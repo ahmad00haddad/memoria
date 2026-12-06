@@ -31,13 +31,14 @@ export default (nitroApp: any) => {
     }
     // نبض: يسجّل النتيجة وينبّه الأدمن عند التعثّر (فشله لا يؤثر على المهام)
     try {
-      await nitroApp.fetch(
+      const hb = await nitroApp.fetch(
         new Request(`${base}/api/public/hooks/heartbeat`, {
           method: "POST",
           headers: { "x-cron-secret": env.CRON_SECRET, "content-type": "application/json" },
           body: JSON.stringify({ results }),
         }),
       );
+      console.log("[cron] heartbeat", hb.status, (await hb.text()).slice(0, 300));
     } catch (e) {
       console.error("[cron] heartbeat failed", e);
     }

@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/hooks/heartbeat")({
         if (results.length) {
           const { data: prevRows } = await admin.from("job_heartbeats").select("*").in("job", results.map((r) => r.job));
           const prevBy = new Map(((prevRows ?? []) as any[]).map((p) => [p.job, p]));
-          await admin.from("job_heartbeats").upsert(results.map((r) => {
+          const { error: writeErr } = await admin.from("job_heartbeats").upsert(results.map((r) => {
             const prev: any = prevBy.get(r.job);
             const ok = r.status >= 200 && r.status < 300;
             return {
@@ -47,6 +47,7 @@ export const Route = createFileRoute("/api/public/hooks/heartbeat")({
               alerted_at: ok ? null : prev?.alerted_at ?? null,
             };
           }), { onConflict: "job" });
+          if (writeErr) return new Response(`heartbeat write failed: ${writeErr.message}`, { status: 500 });
         }
 
         // 2) فحص كل المهام: إخفاق متتالٍ أو تأخر
