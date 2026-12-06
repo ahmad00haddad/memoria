@@ -16,7 +16,7 @@ import { confirmBookingAfterDeposit, softDeleteBooking, regenerateBookingToken
 } from "@/lib/booking.functions";
 import { createContractForBooking } from "@/lib/contracts.functions";
 import { cancelBooking } from "@/lib/cancellation.functions";
-import { approveBookingRequest, rejectBookingRequest, rejectDepositProof } from "@/lib/approval.functions";
+import { approveBookingRequest, rejectBookingRequest, rejectDepositProof, markRefundSent } from "@/lib/approval.functions";
 import { WhatsAppQuickSend } from "@/components/WhatsAppQuickSend";
 import { ShotList } from "@/components/ShotList";
 import { watermarkImageFile } from "@/lib/watermark";
@@ -141,6 +141,7 @@ function BookingDetail() {
   const reportChatFn = useServerFn(reportChatAsPhotographer);
   const rejectFn = useServerFn(rejectBookingRequest);
   const rejectProofFn = useServerFn(rejectDepositProof);
+  const refundSentFn = useServerFn(markRefundSent);
   const createContractFn = useServerFn(createContractForBooking);
   const { isBasic } = usePlan();
   // Server functions آمنة بديلاً عن الكتابة المباشرة
@@ -364,6 +365,20 @@ function BookingDetail() {
       await load();
     } catch (e: any) {
       toast.error(e?.message || tr("تعذّر الرفض"));
+    } finally {
+      setActionLoading(null);
+    }
+  };
+
+  const doRefundSent = async () => {
+    if (!(await confirm({ title: tr("تأكيد إرجاع المبلغ"), description: tr("أكّدي فقط إذا حوّلتِ {0} د.أ للعروس فعلاً. ستصلها رسالة بذلك.", [b.refund_amount]), confirmText: tr("نعم، أرجعت المبلغ") }))) return;
+    setActionLoading("refundsent");
+    try {
+      await refundSentFn({ data: { booking_id: id } });
+      toast.success(tr("سُجّل الإرجاع وأبلغنا العروس"));
+      await load();
+    } catch (e: any) {
+      toast.error(e?.message || tr("تعذّر التسجيل"));
     } finally {
       setActionLoading(null);
     }
@@ -870,6 +885,9 @@ function BookingDetail() {
                       {b.cancellation_reason && <div className="mt-1">{tr("السبب: {0}", [b.cancellation_reason])}</div>}
                       {Number(b.refund_amount || 0) > 0 && (
                         <div className="mt-1">{tr("استرداد:")}{" "}<strong>{tr("{0} د.أ", [b.refund_amount])}</strong> — {b.refund_status === "pending" ? tr("قيد المعالجة") : b.refund_status === "refunded" ? tr("تم الردّ") : b.refund_status}</div>
+                      )}
+                      {Number(b.refund_amount || 0) > 0 && b.refund_status === "pending" && (
+                        <button onClick={doRefundSent} disabled={actionLoading === "refundsent"} className="mt-3 rounded-full bg-gold px-5 py-2 text-sm font-medium text-charcoal disabled:opacity-50">{tr("أرجعت المبلغ")}</button>
                       )}
                     </div>
                   )}

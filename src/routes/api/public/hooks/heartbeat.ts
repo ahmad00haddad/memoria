@@ -30,19 +30,23 @@ export const Route = createFileRoute("/api/public/hooks/heartbeat")({
         const now = new Date();
         const alerts: string[] = [];
 
-        // 1) تسجيل نتائج هذه الدورة
-        for (const r of results) {
-          const { data: prev } = await admin.from("job_heartbeats").select("*").eq("job", r.job).maybeSingle();
-          const ok = r.status >= 200 && r.status < 300;
-          await admin.from("job_heartbeats").upsert({
-            job: r.job,
-            last_run_at: now.toISOString(),
-            last_ok_at: ok ? now.toISOString() : prev?.last_ok_at ?? null,
-            last_status: r.status,
-            fail_streak: ok ? 0 : (prev?.fail_streak ?? 0) + 1,
-            last_error: ok ? null : (r.error ?? `HTTP ${r.status}`),
-            alerted_at: ok ? null : prev?.alerted_at ?? null,
-          }, { onConflict: "job" });
+        // 1) تسجيل نتائج هذه الدورة — قراءة واحدة وكتابة واحدة (حد 50 subrequest على الخطة المجانية)
+        if (results.length) {
+          const { data: prevRows } = await admin.from("job_heartbeats").select("*").in("job", results.map((r) => r.job));
+          const prevBy = new Map(((prevRows ?? []) as any[]).map((p) => [p.job, p]));
+          await admin.from("job_heartbeats").upsert(results.map((r) => {
+            const prev: any = prevBy.get(r.job);
+            const ok = r.status >= 200 && r.status < 300;
+            return {
+              job: r.job,
+              last_run_at: now.toISOString(),
+              last_ok_at: ok ? now.toISOString() : prev?.last_ok_at ?? null,
+              last_status: r.status,
+              fail_streak: ok ? 0 : (prev?.fail_streak ?? 0) + 1,
+              last_error: ok ? null : (r.error ?? `HTTP ${r.status}`),
+              alerted_at: ok ? null : prev?.alerted_at ?? null,
+            };
+          }), { onConflict: "job" });
         }
 
         // 2) فحص كل المهام: إخفاق متتالٍ أو تأخر

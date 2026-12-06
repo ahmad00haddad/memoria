@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { getAdminPlatformStats } from "@/lib/admin.functions";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Users, CreditCard, AlertCircle, Star, ShieldAlert, Bell,
   FileText, TrendingUp, CheckCircle2, XCircle, Clock,
@@ -20,6 +21,20 @@ function AdminDashboard() {
   const getFn = useServerFn(getAdminPlatformStats);
   const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  // المهام المجدولة: يُفحص من متصفح الأدمن فيظهر التوقف حتى لو مات الـ cron نفسه
+  const [staleJobs, setStaleJobs] = useState<string[]>([]);
+  useEffect(() => {
+    (supabase as any).from("job_heartbeats").select("job, last_ok_at").then(({ data, error }: any) => {
+      if (error || !data) return;
+      if (!data.length) { setStaleJobs([t("لم يُسجَّل أي تشغيل بعد")]); return; }
+      setStaleJobs(data
+        .filter((j: any) => {
+          const maxH = String(j.job).includes("email-reminders") ? 30 : 3;
+          return !j.last_ok_at || Date.now() - new Date(j.last_ok_at).getTime() > maxH * 3600_000;
+        })
+        .map((j: any) => String(j.job).split("/").pop() as string));
+    });
+  }, []);
 
   const load = async () => {
     try {
@@ -40,6 +55,11 @@ function AdminDashboard() {
 
   return (
     <div className="space-y-8">
+      {staleJobs.length > 0 && (
+        <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
+          {t("مهام مجدولة متوقفة:")} {staleJobs.join("، ")}
+        </div>
+      )}
       {/* ─── إحصاءات المصورات ─── */}
       <section>
         <h2 className="font-serif text-lg mb-3 text-muted-foreground uppercase tracking-widest text-xs">{t("المصوّرات")}</h2>

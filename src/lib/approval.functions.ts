@@ -169,3 +169,50 @@ export const rejectDepositProof = createServerFn({ method: "POST" })
     });
     return { ok: true };
   });
+
+// إغلاق الاسترداد (ST9): العربون يصل لحساب المصوّرة مباشرة، فهي من تُرجعه وتسجّل ذلك. دفعات البوّابة تبقى للأدمن.
+export const markRefundSent = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: { booking_id: string }) => {
+    if (!d || !isId(d.booking_id)) throw new Error("invalid booking_id");
+    return d;
+  })
+  .handler(async ({ data, context }) => {
+    const { userId } = context as any;
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: bk, error } = await supabaseAdmin.from("bookings")
+      .select("id, photographer_id, status, event_date, refund_amount, refund_status, deposit_payment_provider, deleted_at")
+      .eq("id", data.booking_id).maybeSingle();
+    if (error) throw new Error(error.message);
+    const b: any = bk;
+    if (!b || b.deleted_at) throw new Error(tr("الحجز غير موجود"));
+    if (b.photographer_id !== userId) throw new Error("forbidden");
+    if (b.status !== "cancelled" || b.refund_status !== "pending" || b.deposit_payment_provider === "stripe") {
+      throw new Error(tr("هذا الحجز لا يحتاج استرداداً"));
+    }
+
+    const { data: done, error: uerr } = await supabaseAdmin.from("bookings")
+      .update({ refund_status: "refunded", updated_at: new Date().toISOString() } as any)
+      .eq("id", b.id).eq("status", "cancelled").eq("refund_status", "pending")
+      .select("id").maybeSingle();
+    if (uerr) throw new Error(uerr.message);
+    if (!done) throw new Error(tr("تغيّرت حالة الحجز. حدّثي الصفحة."));
+
+    await supabaseAdmin.from("audit_logs").insert({
+      action: "booking.refund.sent_by_photographer", actor_id: userId, entity_type: "booking", entity_id: b.id,
+      after_data: { refund_status: "refunded", refund_amount: b.refund_amount } as any,
+    });
+
+    const name = await photographerName(supabaseAdmin, b.photographer_id);
+    const { notifyBride } = await import("@/lib/notify.server");
+    await notifyBride(b.id, {
+      subject: `${name}: تم تسجيل إرجاع العربون`,
+      title: "سُجّل إرجاع المبلغ",
+      lines: [
+        `${name} سجّلت إرجاع ${b.refund_amount} د.أ لكِ عن حجز ${b.event_date}.`,
+        "تأكدي من وصول المبلغ إلى حسابك. إذا لم يصل، راسليها من صفحة المتابعة أو تواصلي معنا.",
+      ],
+      template: "refund_sent_client",
+    });
+    return { ok: true };
+  });
