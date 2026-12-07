@@ -12,9 +12,13 @@ import { t } from "@/i18n";
 
 import { isPlanInput, type Period, type Tier } from "@/lib/plans";
 
+// البطاقة مطفأة (قرار المالك 2026-12-08): الدفع عبر زبوني حتى يتأكد أين تصل أموال PayTabs.
+// لإعادتها: PAYTABS_CHECKOUT_ENABLED=1. التسوية والـ callback تبقى تعمل للدفعات السابقة.
+const cardCheckoutEnabled = () => process.env.PAYTABS_CHECKOUT_ENABLED === "1";
+
 export const getPayTabsStatus = createServerFn({ method: "GET" }).handler(async () => {
   const { isPayTabsConfigured } = await import("@/lib/paytabs.server");
-  return { enabled: isPayTabsConfigured() };
+  return { enabled: cardCheckoutEnabled() && isPayTabsConfigured() };
 });
 
 export const startPayTabsSubscription = createServerFn({ method: "POST" })
@@ -26,7 +30,7 @@ export const startPayTabsSubscription = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { userId } = context as any;
     const { isPayTabsConfigured, createHostedPayment } = await import("@/lib/paytabs.server");
-    if (!isPayTabsConfigured()) return { configured: false as const };
+    if (!cardCheckoutEnabled() || !isPayTabsConfigured()) return { configured: false as const };
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { resolvePlan } = await import("@/lib/plans.server");

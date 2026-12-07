@@ -11,21 +11,17 @@ import { t } from "@/i18n";
 //   2) confirmZbooniSubscriptionPaid: المصوّرة تؤكّد أنها دفعت → تنبيه الأدمن،
 //      والأدمن يطابق الدفعة في لوحة زبوني (بالإيميل/المرجع) ويعتمدها.
 // الأسعار والروابط على الخادم فقط (server-authoritative).
-// روابط الباقات من env: ZBOONI_FLEX_URL / ZBOONI_SIGNATURE_URL، وإن غابت نستخدم
-// صفحات المنتجين على متجر cShop (ZBOONI_STORE_URL).
+// روابط الباقات من env (ZBOONI_*_URL). سعر المؤسِّسات: ZBOONI_FLEX_URL / ZBOONI_SIGNATURE_URL.
 // ============================================================================
 
 import { isPlanInput, type Period, type Tier } from "@/lib/plans";
 
-// منتج زبوني سعره ثابت، فكل سعر يحتاج منتجاً خاصاً به. المنتجان القديمان
-// (7 / 70) لسعر المؤسِّسات فقط؛ الأسعار الجديدة من env:
+// منتج زبوني سعره ثابت، فكل سعر يحتاج منتجاً خاصاً به. الأسعار الحالية من env:
 // ZBOONI_BASIC_MONTHLY_URL · ZBOONI_BASIC_YEARLY_URL · ZBOONI_PRO_MONTHLY_URL · ZBOONI_PRO_YEARLY_URL
 function planUrl(tier: Tier, period: Period, legacy: boolean): string | null {
-  const store = process.env.ZBOONI_STORE_URL || "https://ahmad-haddad.zbooni.com";
+  // منتجا 7/70 غير موجودين في المتجر (404): لا نعيد رابطاً إلا إن ضُبط في env.
   if (legacy) {
-    return period === "yearly"
-      ? process.env.ZBOONI_SIGNATURE_URL || `${store}/products/shtrk-snwy-12-months`
-      : process.env.ZBOONI_FLEX_URL || `${store}/products/shtrk-shhry-1840056`;
+    return (period === "yearly" ? process.env.ZBOONI_SIGNATURE_URL : process.env.ZBOONI_FLEX_URL) || null;
   }
   return process.env[`ZBOONI_${tier.toUpperCase()}_${period.toUpperCase()}_URL`] || null;
 }
@@ -49,7 +45,7 @@ export const startZbooniSubscription = createServerFn({ method: "POST" })
     const { resolvePlan } = await import("@/lib/plans.server");
     const plan = await resolvePlan(userId, data.tier, data.period);
     const url = planUrl(plan.tier, plan.period, plan.legacy);
-    if (!url) throw new Error(t("الدفع عبر زبوني غير متاح لهذه الباقة حالياً — ادفعي بالبطاقة"));
+    if (!url) throw new Error(t("الدفع عبر زبوني غير متاح لهذه الباقة حالياً — تواصلي مع الدعم"));
 
     // إعادة استخدام دفعة مفتوحة لنفس الباقة (آخر 24 ساعة) بدل تكديس صفوف.
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
