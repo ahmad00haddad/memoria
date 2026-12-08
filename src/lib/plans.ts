@@ -26,13 +26,13 @@ export const TIER_NAME: Record<Tier, string> = { basic: "Basic", pro: "Pro" };
 export const BASIC_LIMITS = { packages: 3, photos: 20 };
 export const PRO_PHOTOS = 60;
 
-export function isLegacy(legacyUntil: string | null | undefined): boolean {
-  return !!legacyUntil && new Date(legacyUntil).getTime() > Date.now();
+export function isLegacy(legacyUntil: string | null | undefined, now: number = Date.now()): boolean {
+  return !!legacyUntil && new Date(legacyUntil).getTime() > now;
 }
 
 /** السعر الفعلي لهذه المصوّرة. السعر القديم لـPro فقط. */
-export function priceFor(tier: Tier, period: Period, legacyUntil?: string | null): number {
-  if (tier === "pro" && isLegacy(legacyUntil)) return LEGACY_PRICES[period];
+export function priceFor(tier: Tier, period: Period, legacyUntil?: string | null, now?: number): number {
+  if (tier === "pro" && isLegacy(legacyUntil, now)) return LEGACY_PRICES[period];
   return PRICES[tier][period];
 }
 
