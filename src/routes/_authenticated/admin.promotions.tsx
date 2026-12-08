@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Plus, RefreshCw } from "lucide-react";
 import { listPromotionsAdmin, savePromotionAdmin, setPromotionStateAdmin } from "@/lib/promotions.functions";
 import type { AdminPromotion, PromoInput, PromoStateAction } from "@/lib/promotions.admin.server";
-import { ammanToIso, countdown, isoToAmman, promoStatus, targetFor, targetPrice, type PromoStatus } from "@/lib/promotions";
+import { ammanToIso, isoToAmman, promoStatus, targetFor, targetPrice, type PromoStatus } from "@/lib/promotions";
 import { PromoPrice } from "@/components/site/PromoPrice";
 import { PRICES, TIERS, TIER_NAME, type Period, type Tier } from "@/lib/plans";
 import { PageLoader } from "@/components/ui/loading";
@@ -320,7 +320,7 @@ function PromoForm({ promo, onClose, onSaved }: { promo: AdminPromotion | null; 
                 descriptionAr: form.descriptionAr, descriptionEn: form.descriptionEn || null,
                 newOnly: form.audience === "new",
               }}
-              left={countdown(previewEnds, new Date(now).toISOString(), now, now)}
+              clock={{ serverNow: new Date(now).toISOString(), receivedAt: now }}
               per={previewTarget.period === "yearly" ? t("/ سنة") : t("/ شهر")}
             />
           </div>

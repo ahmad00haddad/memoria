@@ -292,7 +292,7 @@ function SubscriptionPage() {
                     )}
                     <div className="font-serif text-lg leading-tight">{TIER_NAME[k]}</div>
                     {promo ? (
-                      <PromoPrice offer={promo.offer} left={promo.left} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
+                      <PromoPrice offer={promo.offer} clock={promo.clock} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
                     ) : (
                       <div className="font-serif text-3xl mt-1">{tx(price)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
                     )}

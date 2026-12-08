@@ -33,18 +33,20 @@ export function useOffers(who: "visitor" | "photographer" | null) {
 
   useEffect(() => { reload(); }, [reload]);
 
+  // الصفحة لا تُعاد كل ثانية: العدّاد يتحرك داخل البطاقة، وهنا مؤقت واحد لأقرب انتهاء.
+  const clock = state && { serverNow: state.serverNow, receivedAt: state.receivedAt };
+  const done = (offer: OfferView) => countdown(offer.endsAt, state!.serverNow, state!.receivedAt, now).done;
+
   useEffect(() => {
-    if (!state?.offers.length) return;
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, [state]);
+    if (!state) return;
+    const serverNow = Date.parse(state.serverNow) + (Date.now() - state.receivedAt);
+    const waits = state.offers.map((o) => Date.parse(o.endsAt) - serverNow).filter((ms) => ms > 0);
+    if (!waits.length) return;
+    const id = setTimeout(() => setNow(Date.now()), Math.min(...waits, 2 ** 31 - 100) + 50);
+    return () => clearTimeout(id);
+  }, [state, now]);
 
-  const live = (state?.offers ?? []).map((offer) => ({
-    offer,
-    left: countdown(offer.endsAt, state!.serverNow, state!.receivedAt, now),
-  }));
-
-  const ended = live.find((x) => x.left.done && !refetched.current.has(x.offer.endsAt))?.offer.endsAt;
+  const ended = state?.offers.find((o) => done(o) && !refetched.current.has(o.endsAt))?.endsAt;
   useEffect(() => {
     if (!ended) return;
     refetched.current.add(ended);
@@ -54,7 +56,9 @@ export function useOffers(who: "visitor" | "photographer" | null) {
   return {
     loaded: state !== null,
     reload,
-    offerFor: (tier: Tier, period: Period) =>
-      live.find((x) => !x.left.done && x.offer.tier === tier && x.offer.period === period) ?? null,
+    offerFor: (tier: Tier, period: Period) => {
+      const offer = state?.offers.find((o) => o.tier === tier && o.period === period && !done(o));
+      return offer ? { offer, clock: clock! } : null;
+    },
   };
 }

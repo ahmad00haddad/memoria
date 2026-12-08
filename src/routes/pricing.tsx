@@ -122,7 +122,7 @@ function PricingPage() {
             <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية الجدية")}</div>
             <h3 className="font-serif text-2xl mb-1">Basic</h3>
             {basicOffer ? (
-              <PromoPrice offer={basicOffer.offer} left={basicOffer.left} per={per} />
+              <PromoPrice offer={basicOffer.offer} clock={basicOffer.clock} per={per} />
             ) : (
               <div className="text-4xl font-serif my-4 tabular-nums">
                 {yearly ? PRICES.basic.yearly : PRICES.basic.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
@@ -155,18 +155,20 @@ function PricingPage() {
             <div className="text-xs uppercase tracking-[0.25em] text-gold mb-2">{t("للمحترفات")}</div>
             <h3 className="font-serif text-2xl mb-1">Pro</h3>
             {proOffer ? (
-              <PromoPrice offer={proOffer.offer} left={proOffer.left} per={per} />
+              <PromoPrice offer={proOffer.offer} clock={proOffer.clock} per={per} />
             ) : (
               <>
                 <div className="text-4xl font-serif my-4 tabular-nums">
                   {yearly && <span className="me-2 text-xl text-muted-foreground line-through decoration-gold/70">{PRICES.pro.monthly * 12}</span>}
                   {yearly ? PRICES.pro.yearly : PRICES.pro.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
                 </div>
-                <div className="-mt-2 mb-3 inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">
-                  {yearly
-                    ? t("شهران مجاناً — وفّري {0} د.أ", [proSaving])
-                    : t("بزيادة {0} د.أ فقط عن Basic", [PRICES.pro.monthly - PRICES.basic.monthly])}
-                </div>
+                {(yearly || !basicOffer) && (
+                  <div className="-mt-2 mb-3 inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">
+                    {yearly
+                      ? t("شهران مجاناً — وفّري {0} د.أ", [proSaving])
+                      : t("بزيادة {0} د.أ فقط عن Basic", [PRICES.pro.monthly - PRICES.basic.monthly])}
+                  </div>
+                )}
                 {yearly && basicOffer ? null : yearly ? (
                   <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
                     {t("فقط {0} د.أ بالسنة أكثر من Basic — أقل من {1} د.أ بالشهر مقابل كل ميزات Pro.", [PRICES.pro.yearly - PRICES.basic.yearly, Math.ceil((PRICES.pro.yearly - PRICES.basic.yearly) / 12)])}
