@@ -280,7 +280,7 @@ function PaymentCard({
             {t("عرض «{0}»: الأصلي {1} − الخصم {2} = المتوقع {3} JOD", [r.promo_snapshot?.titleAr ?? "", r.base_amount, r.discount_amount, r.amount])}
           </div>
         )}
-        {r.promotion_id && r.payer_confirmed_at && r.price_valid_until && r.payer_confirmed_at > r.price_valid_until && (
+        {r.promotion_id && r.payer_confirmed_at && r.price_valid_until && Date.parse(r.payer_confirmed_at) > Date.parse(r.price_valid_until) && (
           <div className="text-xs font-semibold text-destructive">{t("تنبيه: أكّدت الدفع بعد انتهاء مهلة سعر العرض")}</div>
         )}
         {r.over_promo_limit && <div className="text-xs font-semibold text-destructive">{t("تنبيه: تجاوزت حد استخدام العرض")}</div>}

@@ -69,8 +69,12 @@ beforeAll(async () => {
 
 afterAll(async () => {
   const mine = [...created].filter((id) => !before.includes(id));
-  if (mine.length) await db.from("subscription_payments").delete().in("id", mine);
-  if (promoId) await db.from("promotions").delete().eq("id", promoId);
+  if (mine.length) expect((await db.from("subscription_payments").delete().in("id", mine)).error).toBeNull();
+  if (promoId) expect((await db.from("promotions").delete().eq("id", promoId)).error).toBeNull();
+  const left = await db.from("promotions").select("id").eq("internal_name", "dev-test");
+  expect(left.data).toEqual([]);
+  const pays = await db.from("subscription_payments").select("id").eq("photographer_id", USER);
+  expect(pays.data).toEqual([]);
 });
 
 describe("zbooni checkout with promotions (dev)", () => {
