@@ -3,7 +3,7 @@ import type { GlassCard } from "@/components/liquid-glass/glass-card";
 
 /**
  * تجربة liquid-glass: بطاقة زجاجية فوق صورة الغلاف. المحرّك يُحمَّل على الشاشات
- * الكبيرة فقط، وقبل تحميله تظهر البطاقة العادية.
+ * الكبيرة فقط، وقبل تحميله تظهر بطاقة بنفس الشكل تقريباً.
  * لا تضف elastic-* على هذا العنصر: الزجاج له حركته الخاصة.
  */
 export function GlassCaption({ children }: { children: ReactNode }) {
@@ -26,7 +26,7 @@ export function GlassCaption({ children }: { children: ReactNode }) {
 
   if (!Card) {
     return (
-      <div className="bg-ivory/95 text-charcoal backdrop-blur-sm border border-border rounded-sm p-4 shadow-elegant">
+      <div className="bg-charcoal/55 text-ivory backdrop-blur-sm rounded-2xl p-4">
         {children}
       </div>
     );
