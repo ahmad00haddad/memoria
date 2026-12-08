@@ -1,7 +1,7 @@
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BadgeCheck, Instagram, MessageCircle, Copy, Share2, Star, CheckCircle2, Send, ChevronRight, ChevronLeft, Shield, Clock, CalendarCheck, Award, ClipboardCopy, Loader2, Check, Play, ExternalLink } from "lucide-react";
 import { splitPortfolioItem, linkLabel } from "@/lib/portfolio-link";
 import { Header } from "@/components/site/Header";
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/photographers/$username")({
     try {
       const { data } = await (supabase as any)
         .from("profiles")
-        .select("id,display_name,bio,city,cover_url,avatar_url,team_gender")
+        .select("id,display_name,bio,city,cover_url,avatar_url,team_gender,page_settings")
         .eq("username", params.username.trim().toLowerCase())
         .eq("is_published", true)
         .maybeSingle();
@@ -220,9 +220,11 @@ function PhotographerPage() {
   }, []);
 
   // ثيم الصفحة: ألوان وخطوط على <html> طوال وجود الزائرة في الصفحة
-  const activePs = profile ? (psPreview ?? sanitizePageSettings(profile.page_settings)) : null;
+  // قبل وصول البيانات نستخدم إعدادات الـ loader، فلا تتبدّل ألوان الصفحة بعد ظهورها
+  const rawPs = profile ?? seo;
+  const activePs = rawPs ? (psPreview ?? sanitizePageSettings(rawPs.page_settings)) : null;
   const activeKey = activePs ? JSON.stringify(activePs) : "";
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!activePs) return;
     return applyPageTheme(activePs);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1772,12 +1774,17 @@ function SeoPreview({ seo }: { seo: any }) {
   const role = seo.team_gender && seo.team_gender !== "female" ? tr("تصوير أعراس") : tr("مصوّرة أعراس");
   return (
     <div className="min-h-screen bg-background">
-      <Header />
-      <div aria-hidden className="container-editorial py-16 max-w-3xl animate-pulse">
-        <div className="h-10 w-2/3 rounded bg-secondary mb-3" />
-        <div className="h-4 w-1/3 rounded bg-secondary mb-8" />
-        <div className="h-48 rounded-2xl bg-secondary mb-4" />
-        <div className="h-24 rounded-2xl bg-secondary" />
+      <div className="hidden sm:block"><Header /></div>
+      {/* هيكل بنفس لون الغلاف وشكله، فلا تقفز الصفحة عند وصول البيانات */}
+      <div aria-hidden className="min-h-[80vh] bg-charcoal pt-14 sm:pt-0">
+        <div className="container-editorial grid gap-8 py-12 lg:grid-cols-12 animate-pulse">
+          <div className="order-2 lg:order-1 lg:col-span-5">
+            <div className="h-24 w-24 rounded-full bg-ivory/10 mb-6" />
+            <div className="h-14 w-3/4 rounded bg-ivory/10 mb-4" />
+            <div className="h-4 w-1/2 rounded bg-ivory/10" />
+          </div>
+          <div className="order-1 lg:order-2 lg:col-span-7 aspect-[4/3] rounded-sm bg-ivory/10" />
+        </div>
       </div>
       <main className="sr-only">
         <h1>{seo.display_name}</h1>
