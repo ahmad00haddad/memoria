@@ -16,6 +16,7 @@ import { format } from "date-fns";
 import confetti from "canvas-confetti";
 import { useServerFn } from "@tanstack/react-start";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
+import { GlassCaption } from "@/components/GlassCaption";
 import { submitPriceOffer } from "@/lib/negotiation.functions";
 import { submitBookingRequest, getPublicDepositInfo, getBookingByToken } from "@/lib/booking.functions";
 import { VerifyBookingPanel, type VerifyInfo } from "@/components/VerifyBookingPanel";
@@ -615,19 +616,19 @@ function PhotographerPage() {
 
             {/* Floating editorial caption */}
             <div className="hidden sm:block absolute bottom-4 end-4 sm:bottom-6 sm:end-6 max-w-[260px]">
-              <div className="bg-ivory/95 text-charcoal backdrop-blur-sm border border-border rounded-sm p-4 shadow-elegant">
-                <div className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground mb-2">
+              <GlassCaption>
+                <div className="text-[11px] uppercase tracking-[0.3em] opacity-70 mb-2">
                   {tr("مختارة من المعرض")}
                 </div>
                 <div className="font-serif text-base leading-snug">
                   {ps.hero_quote || tr("من أعمال {0}", [profile.display_name])}
                 </div>
                 {profile.city && (
-                  <div className="mt-3 inline-flex items-center gap-1 text-xs text-muted-foreground">
+                  <div className="mt-3 inline-flex items-center gap-1 text-xs opacity-70">
                     <MapPin className="h-3 w-3" /> {tx(profile.city)}
                   </div>
                 )}
-              </div>
+              </GlassCaption>
             </div>
           </motion.div>
         </div>
