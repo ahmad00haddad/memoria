@@ -31,6 +31,12 @@ type PaymentRow = {
   proof_signed_url?: string | null;
   payment_reference?: string | null;
   payer_confirmed_at?: string | null;
+  promotion_id?: string | null;
+  base_amount?: number | null;
+  discount_amount?: number | null;
+  price_valid_until?: string | null;
+  over_promo_limit?: boolean;
+  promo_snapshot?: { titleAr?: string } | null;
   email?: string | null;
   profile?: { username: string; display_name: string } | null;
 };
@@ -168,7 +174,8 @@ function AdminSubs() {
                 <button
                   key={m}
                   onClick={() => setApproveMonths(m)}
-                  className={`py-2.5 rounded-sm text-sm border transition ${approveMonths === m ? "bg-gold text-white border-gold" : "border-border hover:bg-secondary"}`}
+                  disabled={!!approveRow.promotion_id && m !== approveRow.period_months}
+                  className={`py-2.5 rounded-sm text-sm border transition disabled:opacity-40 ${approveMonths === m ? "bg-gold text-white border-gold" : "border-border hover:bg-secondary"}`}
                 >
                   {m === 1 ? t("شهر") : t("{0} أشهر", [m])}
                 </button>
@@ -181,6 +188,7 @@ function AdminSubs() {
                 min={1}
                 max={36}
                 value={approveMonths}
+                disabled={!!approveRow.promotion_id}
                 onChange={(e) => setApproveMonths(Math.max(1, Math.min(36, Number(e.target.value) || 1)))}
                 className="border border-border rounded-sm px-2 py-1.5 text-sm bg-background w-20 focus:outline-none focus:ring-1 focus:ring-gold"
               />
@@ -267,6 +275,15 @@ function PaymentCard({
             {r.tier === "basic" ? "Basic" : "Pro"} · {r.period_months === 12 ? t("سنوي") : t("شهري")}{" "}{t("— طابِق طلب زبوني بقيمة {0} JOD ومنتج «", [r.amount])}{r.period_months === 12 ? t("اشتراك سنوي") : t("اشتراك شهري")}»
           </div>
         )}
+        {r.promotion_id && (
+          <div className="text-xs font-semibold text-gold">
+            {t("عرض «{0}»: الأصلي {1} − الخصم {2} = المتوقع {3} JOD", [r.promo_snapshot?.titleAr ?? "", r.base_amount, r.discount_amount, r.amount])}
+          </div>
+        )}
+        {r.promotion_id && r.payer_confirmed_at && r.price_valid_until && r.payer_confirmed_at > r.price_valid_until && (
+          <div className="text-xs font-semibold text-destructive">{t("تنبيه: أكّدت الدفع بعد انتهاء مهلة سعر العرض")}</div>
+        )}
+        {r.over_promo_limit && <div className="text-xs font-semibold text-destructive">{t("تنبيه: تجاوزت حد استخدام العرض")}</div>}
         {r.payment_reference && <div className="text-xs">{t("رمز الدفعة:")}{" "}<span className="font-mono" dir="ltr">{tx(r.payment_reference)}</span></div>}
         {r.email && <div className="text-xs">{t("الإيميل:")}{" "}<span dir="ltr">{tx(r.email)}</span></div>}
         {r.method === "gateway" && r.status === "pending" && (

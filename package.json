@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:security": "vitest run -c vitest.security.config.ts",
+    "test:dev": "vitest run -c vitest.dev.config.ts",
     "bundle:report": "vite build --sourcemap && node scripts/bundle-report.mjs",
     "deploy:dev": "node scripts/deploy-dev.mjs",
     "deploy:prod": "node scripts/deploy-prod.mjs",

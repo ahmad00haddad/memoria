@@ -329,6 +329,20 @@ export const listSubscriptionPaymentsAdmin = createServerFn({ method: "GET" })
       : { data: [] as any[] };
     const map = new Map((profs ?? []).map((p: any) => [p.id, p]));
 
+    // دفعات العروض: تنبيه إن تجاوزت المصوّرة حد الاستخدام (تأكيدان على دفعتين مفتوحتين).
+    const promoIds = Array.from(new Set((payments ?? []).map((p: any) => p.promotion_id).filter(Boolean)));
+    const { data: promos } = promoIds.length
+      ? await (supabaseAdmin as any).from("promotions").select("id, max_uses_per_user").in("id", promoIds)
+      : { data: [] as any[] };
+    const limits = new Map<string, number | null>((promos ?? []).map((p: any) => [p.id, p.max_uses_per_user]));
+    const uses = new Map<string, number>();
+    for (const p of (payments ?? []) as any[]) {
+      if (p.promotion_id && (p.status === "approved" || (p.status === "pending" && p.payer_confirmed_at))) {
+        const key = `${p.photographer_id}:${p.promotion_id}`;
+        uses.set(key, (uses.get(key) ?? 0) + 1);
+      }
+    }
+
     // signed urls for proofs
     const enriched = await Promise.all((payments ?? []).map(async (p: any) => {
       let proof_signed_url: string | null = null;
@@ -342,7 +356,9 @@ export const listSubscriptionPaymentsAdmin = createServerFn({ method: "GET" })
         const { data: u } = await supabaseAdmin.auth.admin.getUserById(p.photographer_id);
         email = u?.user?.email ?? null;
       }
-      return { ...p, profile: map.get(p.photographer_id) ?? null, proof_signed_url, email };
+      const limit = limits.get(p.promotion_id);
+      const over_promo_limit = p.status === "pending" && !!limit && (uses.get(`${p.photographer_id}:${p.promotion_id}`) ?? 0) > limit;
+      return { ...p, profile: map.get(p.photographer_id) ?? null, proof_signed_url, email, over_promo_limit };
     }));
     return enriched;
   });
@@ -361,11 +377,16 @@ export const adminApproveSubscriptionPayment = createServerFn({ method: "POST" }
 
     const { data: payment, error: pErr } = await supabaseAdmin
       .from("subscription_payments")
-      .select("id, photographer_id, status, tier")
+      .select("*")
       .eq("id", data.payment_id)
       .single();
     if (pErr || !payment) throw new Error(t("الدفعة غير موجودة"));
     if (payment.status !== "pending") throw new Error(t("تمت معالجة هذه الدفعة سابقًا"));
+
+    // دفعة بسعر عرض: المدة هي ما دُفع ثمنه، لا ما يُكتب في النافذة.
+    if ((payment as any).promotion_id && data.months !== (payment as any).period_months) {
+      throw new Error(t("هذه دفعة بسعر عرض — لا يمكن تغيير مدتها"));
+    }
 
     // اعتماد ذرّي في قاعدة البيانات: قلب الحالة + تمديد الفترة + مكافأة الإحالة + سجل التدقيق في معاملة واحدة
     const { data: res, error: rpcErr } = await (supabaseAdmin as any).rpc("apply_subscription_payment", {
@@ -389,11 +410,14 @@ export const adminRejectSubscriptionPayment = createServerFn({ method: "POST" })
     const { supabase, userId } = context as any;
     await ensureAdmin(supabase, userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
+    const { data: rejected, error } = await supabaseAdmin
       .from("subscription_payments")
       .update({ status: "rejected", reviewed_at: new Date().toISOString(), reviewed_by: userId, notes: data.reason })
-      .eq("id", data.payment_id);
+      .eq("id", data.payment_id)
+      .eq("status", "pending")
+      .select("id");
     if (error) throw new Error(error.message);
+    if (!rejected?.length) throw new Error(t("تمت معالجة هذه الدفعة سابقًا"));
     return { ok: true };
   });
 
