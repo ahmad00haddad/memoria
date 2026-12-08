@@ -8,18 +8,9 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { computeQuote, promoSnapshot, targetFor, type Promotion, type PromoUser } from "@/lib/promotions";
 import type { Period, Tier } from "@/lib/plans";
 
-/** العروض غير المؤرشفة التي لم تنتهِ بعد. */
-export async function loadPromotions(now: number): Promise<Promotion[]> {
-  const { data, error } = await (supabaseAdmin as any)
-    .from("promotions")
-    .select("*, promotion_targets(*)")
-    .is("archived_at", null)
-    .gt("ends_at", new Date(now).toISOString());
-  if (error) {
-    console.error("[promotions] load failed:", error.message);
-    return [];
-  }
-  return (data ?? []).map((r: any) => ({
+/** صف promotions مع promotion_targets إلى النوع المستخدم في الحساب. */
+export function mapPromotionRow(r: any): Promotion {
+  return {
     id: r.id,
     createdAt: r.created_at,
     titleAr: r.title_ar,
@@ -38,7 +29,21 @@ export async function loadPromotions(now: number): Promise<Promotion[]> {
       price: Number(x.price),
       zbooniUrl: x.zbooni_url,
     })),
-  }));
+  };
+}
+
+/** العروض غير المؤرشفة التي لم تنتهِ بعد. */
+export async function loadPromotions(now: number): Promise<Promotion[]> {
+  const { data, error } = await (supabaseAdmin as any)
+    .from("promotions")
+    .select("*, promotion_targets(*)")
+    .is("archived_at", null)
+    .gt("ends_at", new Date(now).toISOString());
+  if (error) {
+    console.error("[promotions] load failed:", error.message);
+    return [];
+  }
+  return (data ?? []).map(mapPromotionRow);
 }
 
 /** سجلّ المصوّرة اللازم للأهلية، أو null إن تعذّرت قراءته. */

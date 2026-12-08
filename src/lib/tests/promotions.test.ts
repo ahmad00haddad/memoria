@@ -1,3 +1,4 @@
+import { ammanToIso, isoToAmman } from "@/lib/promotions";
 import { describe, it, expect } from "vitest";
 import { PRICES, TIERS, priceFor, type Period, type Tier } from "@/lib/plans";
 import {
@@ -227,5 +228,13 @@ describe("ما يُخزَّن ويُرسل للمتصفح", () => {
     const text = JSON.stringify([promoSnapshot(secret), quote([secret])]);
     expect(text).not.toContain("SECRET-NAME");
     expect(text).not.toContain("zbooni");
+  });
+});
+
+describe("amman time", () => {
+  it("reads the form value as Amman time, whatever the machine zone", () => {
+    expect(ammanToIso("2027-01-01T00:00")).toBe("2026-12-31T21:00:00.000Z");
+    expect(isoToAmman("2026-12-31T21:00:00.000Z")).toBe("2027-01-01T00:00");
+    expect(ammanToIso("")).toBe("");
   });
 });

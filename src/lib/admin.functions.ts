@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { t } from "@/i18n";
 
-async function ensureAdmin(supabase: any, userId: string) {
+export async function ensureAdmin(supabase: any, userId: string) {
   const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId);
   const ok = (data ?? []).some((r: any) => r.role === "admin");
   if (!ok) throw new Error("forbidden");

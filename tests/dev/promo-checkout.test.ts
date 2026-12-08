@@ -1,18 +1,7 @@
 // دفع زبوني مع العروض على قاعدة التطوير. ينظّف كل ما يُنشئه.
-import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { openZbooniPayment } from "@/lib/zbooni.server";
-
-for (const file of [".env.development", ".dev.vars"]) {
-  for (const line of readFileSync(file, "utf8").split(/\r?\n/)) {
-    const m = line.match(/^([A-Z_]+)=(.*)$/);
-    if (m) process.env[m[1]] = m[2].trim().replace(/^["']|["']$/g, "");
-  }
-}
-// حارس: لا يعمل إلا على مشروع التطوير.
-if (!process.env.SUPABASE_URL?.includes("ysqpmqulbeawzcatauqq")) throw new Error("dev database only");
-if (!process.env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("missing service role key");
 
 const BASE_URL = "https://memoriaa.zbooni.com/products/base";
 const PROMO_URL = "https://memoriaa.zbooni.com/products/promo";

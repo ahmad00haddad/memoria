@@ -158,3 +158,16 @@ export function countdown(endsAt: string, serverNow: string, clientReceivedAt: n
     seconds: s % 60,
   };
 }
+
+// مواعيد العروض تُدخل وتُعرض بتوقيت عمّان (+03:00 ثابت منذ 2022) مهما كانت ساعة جهاز الأدمن.
+const AMMAN_OFFSET_MS = 3 * 3600 * 1000;
+
+/** من قيمة input[type=datetime-local] إلى ISO، أو "" إن كانت ناقصة. */
+export function ammanToIso(local: string): string {
+  const ms = Date.parse(`${local}:00+03:00`);
+  return Number.isNaN(ms) ? "" : new Date(ms).toISOString();
+}
+
+export function isoToAmman(iso: string): string {
+  return new Date(Date.parse(iso) + AMMAN_OFFSET_MS).toISOString().slice(0, 16);
+}

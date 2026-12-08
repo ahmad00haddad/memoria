@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   Users, CreditCard, LayoutDashboard, Star, DollarSign,
   Calendar, AlertTriangle, Bell, FileText, Award, ShieldAlert,
-  Mail, RefreshCw,
+  Mail, RefreshCw, Percent,
 } from "lucide-react";
 import { t, tx } from "@/i18n";
 
@@ -59,6 +59,7 @@ function AdminLayout() {
           <TabLink to="/admin/funnel" icon={<Users className="h-4 w-4" />} label={t("وين بيتعثّروا")} />
           <TabLink to="/admin/bookings" icon={<Calendar className="h-4 w-4" />} label={t("الحجوزات")} />
           <TabLink to="/admin/subscriptions" icon={<CreditCard className="h-4 w-4" />} label={t("الدفعات")} />
+          <TabLink to="/admin/promotions" icon={<Percent className="h-4 w-4" />} label={t("العروض الترويجية")} />
           <TabLink to="/admin/reviews" icon={<Star className="h-4 w-4" />} label={t("التقييمات")} />
           <TabLink to="/admin/disputes" icon={<AlertTriangle className="h-4 w-4" />} label={t("النزاعات")} />
           <TabLink to="/admin/reports" icon={<ShieldAlert className="h-4 w-4" />} label={t("البلاغات")} />
