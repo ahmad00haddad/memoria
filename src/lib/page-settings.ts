@@ -160,9 +160,13 @@ export function sanitizePageSettings(raw: unknown): PageSettings {
 // ── بناء اللوحة ─────────────────────────────────────────────────────────
 const ok = (l: number, c: number, h: number) => `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h})`;
 
+/** لم تغيّر الثيم ولا الوضع: الصفحة تشبه الموقع العام (فاتح أو داكن حسب الزائرة). */
+const isSiteLook = (s: PageSettings) => s.mode === "theme" && s.theme === DEFAULT_PAGE_SETTINGS.theme;
+const followsSite = (s: PageSettings) => s.mode === "auto" || isSiteLook(s);
+
 export function resolveMode(s: PageSettings, siteDark: boolean): "light" | "dark" {
   if (s.mode === "light" || s.mode === "dark") return s.mode;
-  if (s.mode === "auto") return siteDark ? "dark" : "light";
+  if (followsSite(s)) return siteDark ? "dark" : "light";
   return THEMES[s.theme].mode;
 }
 
@@ -181,7 +185,8 @@ export function paletteVars(s: PageSettings, mode: "light" | "dark"): Record<str
   // الغلاف: عمق من نفس الصبغة، أو ورق فاتح بنص الحبر
   const deep = ok(dark ? 0.13 : 0.2, Math.min(c * 1.4, 0.04), h);
   const lightCover = ok(0.93, c * 1.3, h);
-  const heroLight = s.hero_tone === "light";
+  // بشكل الموقع العام يتبع الغلاف الصفحة، فلا تنقسم لنصف داكن ونصف فاتح
+  const heroLight = isSiteLook(s) ? !dark : s.hero_tone === "light";
   return {
     "--background": paper,
     "--foreground": ink,
@@ -223,29 +228,34 @@ export function fontVars(s: PageSettings): Record<string, string> {
 
 /**
  * يطبّق الثيم على <html> (يشمل النوافذ المنبثقة والخلفية) ويُرجع دالة التراجع.
- * الوضع الثابت يضبط صنف dark ليتطابق مع اللوحة، ويعيده كما كان عند الخروج.
+ * الوضع الثابت يضبط صنف dark ليتطابق مع اللوحة، ويعيده لاختيار الزائرة عند الخروج.
  */
 export function applyPageTheme(s: PageSettings): () => void {
   const root = document.documentElement;
   const hadDark = root.classList.contains("dark");
+  const follows = followsSite(s);
   let applied: string[] = [];
   const paint = () => {
     const mode = resolveMode(s, root.classList.contains("dark"));
-    if (s.mode !== "auto") root.classList.toggle("dark", mode === "dark");
+    // الشرط يمنع حلقة لا تنتهي مع المراقب أدناه
+    if (!follows && root.classList.contains("dark") !== (mode === "dark")) root.classList.toggle("dark", mode === "dark");
     const vars = { ...paletteVars(s, mode), ...fontVars(s) };
     for (const [k, v] of Object.entries(vars)) root.style.setProperty(k, v);
     applied = Object.keys(vars);
   };
   paint();
   root.dataset.pfont = s.font;
-  // «حسب الزائرة»: نتبع زر الوضع الليلي في الموقع
-  const mo = s.mode === "auto" ? new MutationObserver(paint) : null;
-  mo?.observe(root, { attributes: true, attributeFilter: ["class"] });
+  // زر الوضع الليلي: الصفحة التابعة للموقع تتبعه، والوضع الثابت لا يتغيّر
+  const mo = new MutationObserver(paint);
+  mo.observe(root, { attributes: true, attributeFilter: ["class"] });
   return () => {
-    mo?.disconnect();
+    mo.disconnect();
     for (const k of applied) root.style.removeProperty(k);
     delete root.dataset.pfont;
-    root.classList.toggle("dark", hadDark);
+    if (follows) return;
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("theme"); } catch { /* ignore */ }
+    root.classList.toggle("dark", saved ? saved === "dark" : hadDark);
   };
 }
 

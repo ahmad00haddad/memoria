@@ -122,13 +122,13 @@ const ASSET_RELOAD_GUARD = `(function(){
   });
 })();`;
 
-// Public page change: the new page rises 8px on a calm spring (back: drops in from above);
-// the old page fades out quickly. Opacity never overshoots.
+// Public page change: the new page rises 8px on a calm spring (back: drops in from above).
+// No exit animation: the old wrapper's <Outlet> would already show the new page, so it
+// appeared, faded out and faded in again.
 const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
 const PAGE_VARIANTS = {
   enter: (d: number) => ({ opacity: 0, y: 8 * d }),
   shown: { opacity: 1, y: 0, transition: { opacity: { duration: 0.24, ease: PAGE_EASE }, y: { type: "spring" as const, stiffness: 260, damping: 24 } } },
-  leave: (d: number) => ({ opacity: 0, y: -4 * d, transition: { duration: 0.18, ease: PAGE_EASE } }),
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -376,6 +376,8 @@ function RootComponent() {
   }, [pathname]);
 
   // Page entrance animation (Task 7)
+  // Keyed on the page actually rendered, not the URL: the URL changes before the content does.
+  const pageKey = useRouterState({ select: (s) => s.matches[s.matches.length - 1]?.pathname });
   const firstPage = useRef(true);
   const appRoute = pathname.startsWith("/dashboard") || pathname === "/notifications";
   useEffect(() => { firstPage.current = false; }, []);
@@ -430,27 +432,24 @@ function RootComponent() {
             {/* No initial={false} here: it is inherited by every page and would make all
                 their entrance animations render already finished. The wrapper itself
                 skips its fade only on the very first page. */}
-            <AnimatePresence mode="wait" custom={navDir}>
-              <motion.div
-                id="main-content"
-                key={pathname}
-                custom={navDir}
-                variants={PAGE_VARIANTS}
-                // صفحات اللوحة: الانتقال بـ View Transitions، بلا انتظار تلاشي الصفحة السابقة (كان يضيف ~280ms)
-                initial={firstPage.current || appRoute ? false : "enter"}
-                animate="shown"
-                exit={appRoute ? undefined : "leave"}
-              >
-                {/* Remounts with each page: on return visits initial={false} renders every
-                    entrance already finished; things that mount later (galleries,
-                    booking steps, filtered results) still animate. */}
-                <IntroContext.Provider key={epoch} value={playEntrances}>
-                  <AnimatePresence initial={playEntrances}>
-                    <Outlet key="page" />
-                  </AnimatePresence>
-                </IntroContext.Provider>
-              </motion.div>
-            </AnimatePresence>
+            <motion.div
+              id="main-content"
+              key={pageKey}
+              custom={navDir}
+              variants={PAGE_VARIANTS}
+              // صفحات اللوحة: الانتقال بـ View Transitions فقط
+              initial={firstPage.current || appRoute ? false : "enter"}
+              animate="shown"
+            >
+              {/* Remounts with each page: on return visits initial={false} renders every
+                  entrance already finished; things that mount later (galleries,
+                  booking steps, filtered results) still animate. */}
+              <IntroContext.Provider key={epoch} value={playEntrances}>
+                <AnimatePresence initial={playEntrances}>
+                  <Outlet key="page" />
+                </AnimatePresence>
+              </IntroContext.Provider>
+            </motion.div>
             <MobileTabBar />
             <Suspense fallback={null}><PhotographerCommandPalette /></Suspense>
             {/* داخل معاينة الإعدادات: الصفحة فقط، بلا جولات أو نوافذ ترويجية */}
