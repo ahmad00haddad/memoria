@@ -1,0 +1,60 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { getMyOffers, getPublicOffers } from "@/lib/offers.functions";
+import { countdown, type OfferView } from "@/lib/promotions";
+import type { Period, Tier } from "@/lib/plans";
+
+type State = { offers: OfferView[]; serverNow: string; receivedAt: number };
+
+/**
+ * العروض الظاهرة الآن. تُجلب من المتصفح بعد التحميل (لا تدخل HTML المخزَّن).
+ * عند الفشل: لا عرض وloaded=false. العدّاد على ساعة الخادم، لا ساعة الجهاز.
+ */
+export function useOffers(who: "visitor" | "photographer" | null) {
+  const publicFn = useServerFn(getPublicOffers);
+  const mineFn = useServerFn(getMyOffers);
+  const [state, setState] = useState<State | null>(null);
+  const [now, setNow] = useState(0);
+  // عرض انتهى عدّاده أُعيد الجلب لأجله مرة، حتى لا ندور إن أعاده الخادم.
+  const refetched = useRef(new Set<string>());
+
+  const reload = useCallback(async () => {
+    if (!who) return;
+    try {
+      const res = who === "photographer" ? await mineFn() : await publicFn();
+      const receivedAt = Date.now();
+      setState({ offers: res.offers as OfferView[], serverNow: res.serverNow, receivedAt });
+      setNow(receivedAt);
+    } catch {
+      setState(null);
+    }
+    /* eslint-disable-next-line react-hooks/exhaustive-deps */
+  }, [who]);
+
+  useEffect(() => { reload(); }, [reload]);
+
+  useEffect(() => {
+    if (!state?.offers.length) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [state]);
+
+  const live = (state?.offers ?? []).map((offer) => ({
+    offer,
+    left: countdown(offer.endsAt, state!.serverNow, state!.receivedAt, now),
+  }));
+
+  const ended = live.find((x) => x.left.done && !refetched.current.has(x.offer.endsAt))?.offer.endsAt;
+  useEffect(() => {
+    if (!ended) return;
+    refetched.current.add(ended);
+    reload();
+  }, [ended, reload]);
+
+  return {
+    loaded: state !== null,
+    reload,
+    offerFor: (tier: Tier, period: Period) =>
+      live.find((x) => !x.left.done && x.offer.tier === tier && x.offer.period === period) ?? null,
+  };
+}

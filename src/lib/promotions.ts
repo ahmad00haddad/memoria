@@ -21,6 +21,8 @@ export type Promotion = {
   createdAt: string;
   titleAr: string;
   titleEn: string | null;
+  descriptionAr?: string;
+  descriptionEn?: string | null;
   discountType: DiscountType;
   audience: Audience;
   /** null = بلا حد */
@@ -170,4 +172,44 @@ export function ammanToIso(local: string): string {
 
 export function isoToAmman(iso: string): string {
   return new Date(Date.parse(iso) + AMMAN_OFFSET_MS).toISOString().slice(0, 16);
+}
+
+/** ما يُرسل إلى المتصفح عن عرض مطبَّق: لا رابط دفع ولا اسم داخلي ولا حد استخدام. */
+export type OfferView = {
+  tier: Tier;
+  period: Period;
+  base: number;
+  final: number;
+  discount: number;
+  endsAt: string;
+  titleAr: string;
+  titleEn: string | null;
+  descriptionAr: string;
+  descriptionEn: string | null;
+  newOnly: boolean;
+};
+
+export function offerViews(promos: Promotion[], user: PromoUser | null, now: number): OfferView[] {
+  const views: OfferView[] = [];
+  for (const tier of ["basic", "pro"] as Tier[]) {
+    for (const period of ["monthly", "yearly"] as Period[]) {
+      const q = computeQuote({ tier, period, promos, user, now });
+      const p = promos.find((x) => x.id === q.promotionId);
+      if (!p) continue;
+      views.push({
+        tier,
+        period,
+        base: q.base,
+        final: q.final,
+        discount: q.discount,
+        endsAt: p.endsAt,
+        titleAr: p.titleAr,
+        titleEn: p.titleEn,
+        descriptionAr: p.descriptionAr ?? "",
+        descriptionEn: p.descriptionEn ?? null,
+        newOnly: p.audience === "new",
+      });
+    }
+  }
+  return views;
 }

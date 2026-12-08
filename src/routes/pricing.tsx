@@ -6,7 +6,9 @@ import { useAuthState } from "@/hooks/use-auth-state";
 import { motion } from "framer-motion";
 import { DrawFrame, EASE_OUT } from "@/components/site/Reveal";
 import { t, tx } from "@/i18n";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useOffers } from "@/hooks/use-offers";
+import { PromoPrice } from "@/components/site/PromoPrice";
 import { mobileHidden, MobileMoreButton } from "@/components/site/MobileMore";
 import { PRICES, BASIC_LIMITS, PRO_PHOTOS, type Period } from "@/lib/plans";
 
@@ -63,6 +65,13 @@ function PricingPage() {
   const yearly = period === "yearly";
   const per = yearly ? t("/ سنة") : t("/ شهر");
   const proSaving = PRICES.pro.monthly * 12 - PRICES.pro.yearly;
+  const { offerFor } = useOffers(authLoading ? null : isPhotographer ? "photographer" : "visitor");
+  const basicOffer = offerFor("basic", period);
+  const proOffer = offerFor("pro", period);
+  // عرض على الشهري فقط: نفتح الصفحة عليه حتى لا يختفي خلف «سنوي».
+  const monthlyOnly =
+    !!(offerFor("basic", "monthly") || offerFor("pro", "monthly")) && !(offerFor("basic", "yearly") || offerFor("pro", "yearly"));
+  useEffect(() => { if (monthlyOnly) setPeriod("monthly"); }, [monthlyOnly]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -112,16 +121,21 @@ function PricingPage() {
           <div className="w-[85%] shrink-0 snap-center md:w-auto rounded-sm border border-border bg-card p-6 sm:p-8">
             <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية الجدية")}</div>
             <h3 className="font-serif text-2xl mb-1">Basic</h3>
-            <div className="text-4xl font-serif my-4 tabular-nums">
-              {yearly ? PRICES.basic.yearly : PRICES.basic.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
-            </div>
-            {yearly && <p className="-mt-2 mb-4 text-xs text-muted-foreground">{t("نفس سعر الشهري × ١٢ — بلا أي توفير")}</p>}
+            {basicOffer ? (
+              <PromoPrice offer={basicOffer.offer} left={basicOffer.left} per={per} />
+            ) : (
+              <div className="text-4xl font-serif my-4 tabular-nums">
+                {yearly ? PRICES.basic.yearly : PRICES.basic.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
+              </div>
+            )}
+            {yearly && !basicOffer && <p className="-mt-2 mb-4 text-xs text-muted-foreground">{t("نفس سعر الشهري × ١٢ — بلا أي توفير")}</p>}
             <FeatureList items={BASIC_FEATURES} extra={BASIC_MISSING} />
             <Link
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}
+              search={basicOffer && (authLoading || isPhotographer) ? ({ plan: "basic", period } as never) : undefined}
               className="block text-center w-full border border-foreground/70 text-foreground py-3 rounded-sm hover:bg-secondary transition-colors"
             >
-              {t("اختاري Basic")}
+              {basicOffer ? t("اشتركي بسعر العرض") : t("اختاري Basic")}
             </Link>
           </div>
 
@@ -140,30 +154,37 @@ function PricingPage() {
             </motion.div>
             <div className="text-xs uppercase tracking-[0.25em] text-gold mb-2">{t("للمحترفات")}</div>
             <h3 className="font-serif text-2xl mb-1">Pro</h3>
-            <div className="text-4xl font-serif my-4 tabular-nums">
-              {yearly && <span className="me-2 text-xl text-muted-foreground line-through decoration-gold/70">{PRICES.pro.monthly * 12}</span>}
-              {yearly ? PRICES.pro.yearly : PRICES.pro.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
-            </div>
-            <div className="-mt-2 mb-3 inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">
-              {yearly
-                ? t("شهران مجاناً — وفّري {0} د.أ", [proSaving])
-                : t("بزيادة {0} د.أ فقط عن Basic", [PRICES.pro.monthly - PRICES.basic.monthly])}
-            </div>
-            {yearly ? (
-              <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-                {t("فقط {0} د.أ بالسنة أكثر من Basic — أقل من {1} د.أ بالشهر مقابل كل ميزات Pro.", [PRICES.pro.yearly - PRICES.basic.yearly, Math.ceil((PRICES.pro.yearly - PRICES.basic.yearly) / 12)])}
-              </p>
+            {proOffer ? (
+              <PromoPrice offer={proOffer.offer} left={proOffer.left} per={per} />
             ) : (
-              <button type="button" onClick={() => setPeriod("yearly")} className="mb-5 block text-start text-sm text-gold underline underline-offset-4">
-                {t("ادفعي سنوياً ووفّري {0} د.أ (شهران مجاناً)", [proSaving])}
-              </button>
+              <>
+                <div className="text-4xl font-serif my-4 tabular-nums">
+                  {yearly && <span className="me-2 text-xl text-muted-foreground line-through decoration-gold/70">{PRICES.pro.monthly * 12}</span>}
+                  {yearly ? PRICES.pro.yearly : PRICES.pro.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
+                </div>
+                <div className="-mt-2 mb-3 inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-medium text-gold">
+                  {yearly
+                    ? t("شهران مجاناً — وفّري {0} د.أ", [proSaving])
+                    : t("بزيادة {0} د.أ فقط عن Basic", [PRICES.pro.monthly - PRICES.basic.monthly])}
+                </div>
+                {yearly && basicOffer ? null : yearly ? (
+                  <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
+                    {t("فقط {0} د.أ بالسنة أكثر من Basic — أقل من {1} د.أ بالشهر مقابل كل ميزات Pro.", [PRICES.pro.yearly - PRICES.basic.yearly, Math.ceil((PRICES.pro.yearly - PRICES.basic.yearly) / 12)])}
+                  </p>
+                ) : (
+                  <button type="button" onClick={() => setPeriod("yearly")} className="mb-5 block text-start text-sm text-gold underline underline-offset-4">
+                    {t("ادفعي سنوياً ووفّري {0} د.أ (شهران مجاناً)", [proSaving])}
+                  </button>
+                )}
+              </>
             )}
             <FeatureList items={yearly ? [...PRO_FEATURES, ...PRO_YEARLY_EXTRAS] : PRO_FEATURES} />
             <Link
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}
+              search={proOffer && (authLoading || isPhotographer) ? ({ plan: "pro", period } as never) : undefined}
               className="block text-center w-full bg-primary text-primary-foreground py-3 rounded-sm shadow-soft hover:opacity-90 transition-opacity"
             >
-              {t("اختاري Pro")}
+              {proOffer ? t("اشتركي بسعر العرض") : t("اختاري Pro")}
             </Link>
           </div>
         </div>

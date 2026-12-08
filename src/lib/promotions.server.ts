@@ -5,7 +5,7 @@
 // ============================================================================
 
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { computeQuote, promoSnapshot, targetFor, type Promotion, type PromoUser } from "@/lib/promotions";
+import { computeQuote, offerViews, promoSnapshot, targetFor, type Promotion, type PromoUser } from "@/lib/promotions";
 import type { Period, Tier } from "@/lib/plans";
 
 /** صف promotions مع promotion_targets إلى النوع المستخدم في الحساب. */
@@ -15,6 +15,8 @@ export function mapPromotionRow(r: any): Promotion {
     createdAt: r.created_at,
     titleAr: r.title_ar,
     titleEn: r.title_en,
+    descriptionAr: r.description_ar,
+    descriptionEn: r.description_en,
     discountType: r.discount_type,
     audience: r.audience,
     maxUsesPerUser: r.max_uses_per_user,
@@ -79,4 +81,13 @@ export async function resolveOffer(userId: string, tier: Tier, period: Period, n
   const promo = promos.find((p) => p.id === quote.promotionId);
   if (!promo) return null;
   return { quote, zbooniUrl: targetFor(promo, tier, period)!.zbooniUrl, snapshot: promoSnapshot(promo) };
+}
+
+/** العروض الظاهرة لزائرة (userId = null) أو لمصوّرة بعينها. */
+export async function offersFor(userId: string | null, now: number = Date.now()) {
+  const promos = await loadPromotions(now);
+  const user = userId && promos.length ? await loadPromoUser(userId) : null;
+  // تعذّر قراءة سجلّ المصوّرة = لا عرض، كما عند بدء الدفع.
+  const offers = userId && !user ? [] : offerViews(promos, user, now);
+  return { serverNow: new Date(now).toISOString(), offers };
 }

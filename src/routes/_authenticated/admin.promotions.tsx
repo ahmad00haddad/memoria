@@ -5,7 +5,8 @@ import { toast } from "sonner";
 import { Plus, RefreshCw } from "lucide-react";
 import { listPromotionsAdmin, savePromotionAdmin, setPromotionStateAdmin } from "@/lib/promotions.functions";
 import type { AdminPromotion, PromoInput, PromoStateAction } from "@/lib/promotions.admin.server";
-import { ammanToIso, isoToAmman, promoStatus, targetFor, targetPrice, type PromoStatus } from "@/lib/promotions";
+import { ammanToIso, countdown, isoToAmman, promoStatus, targetFor, targetPrice, type PromoStatus } from "@/lib/promotions";
+import { PromoPrice } from "@/components/site/PromoPrice";
 import { PRICES, TIERS, TIER_NAME, type Period, type Tier } from "@/lib/plans";
 import { PageLoader } from "@/components/ui/loading";
 import { locale, t, tx } from "@/i18n";
@@ -193,6 +194,10 @@ function PromoForm({ promo, onClose, onSaved }: { promo: AdminPromotion | null; 
     targets.length > 0 &&
     targets.every((x) => x.row.confirmed && x.row.url.trim() && targetPrice(PRICES[x.tier][x.period], form.discountType, Number(x.row.value)) !== null);
 
+  // معاينة البطاقة كما ستظهر، لأول هدف سعره صالح.
+  const previewTarget = targets.find((x) => targetPrice(PRICES[x.tier][x.period], form.discountType, Number(x.row.value)) !== null);
+  const previewEnds = ammanToIso(form.endsAt);
+
   const submit = async (paused: boolean) => {
     setSaving(true);
     try {
@@ -299,6 +304,28 @@ function PromoForm({ promo, onClose, onSaved }: { promo: AdminPromotion | null; 
         {label(t("البداية (توقيت عمّان)"), <input className={field} type="datetime-local" value={form.startsAt} onChange={(e) => set({ startsAt: e.target.value })} />)}
         {label(t("النهاية (توقيت عمّان)"), <input className={field} type="datetime-local" value={form.endsAt} onChange={(e) => set({ endsAt: e.target.value })} />)}
       </div>
+
+      {previewTarget && previewEnds && (() => {
+        const base = PRICES[previewTarget.tier][previewTarget.period];
+        const final = targetPrice(base, form.discountType, Number(previewTarget.row.value))!;
+        const now = Date.now();
+        return (
+          <div className="rounded-sm border border-border bg-card p-4">
+            <div className="text-xs text-muted-foreground">{t("معاينة")} · {TIER_NAME[previewTarget.tier]} · {periodName(previewTarget.period)}</div>
+            <PromoPrice
+              offer={{
+                tier: previewTarget.tier, period: previewTarget.period, base, final,
+                discount: Math.round((base - final) * 1000) / 1000, endsAt: previewEnds,
+                titleAr: form.titleAr, titleEn: form.titleEn || null,
+                descriptionAr: form.descriptionAr, descriptionEn: form.descriptionEn || null,
+                newOnly: form.audience === "new",
+              }}
+              left={countdown(previewEnds, new Date(now).toISOString(), now, now)}
+              per={previewTarget.period === "yearly" ? t("/ سنة") : t("/ شهر")}
+            />
+          </div>
+        );
+      })()}
 
       <div className="flex flex-wrap gap-2 pt-2">
         <button className={primary} disabled={!ready || saving} onClick={() => submit(false)}>{t("حفظ")}</button>

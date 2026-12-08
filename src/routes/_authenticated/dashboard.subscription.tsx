@@ -18,10 +18,17 @@ import { locale } from "@/i18n";
 import { t, tx } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/dashboard/subscription")({
+  // plan/period يأتيان من زر العرض في صفحة الأسعار؛ payment من العودة من البوابة.
+  validateSearch: (s: Record<string, unknown>): { plan?: Tier; period?: Period; payment?: string } => ({
+    ...(isPlanInput({ tier: s.plan, period: s.period }) ? { plan: s.plan as Tier, period: s.period as Period } : {}),
+    ...(typeof s.payment === "string" ? { payment: s.payment } : {}),
+  }),
   component: SubscriptionPage,
 });
 
-import { PRICES, LEGACY_PRICES, PERIOD_MONTHS, TIER_NAME, BASIC_LIMITS, PRO_PHOTOS, isLegacy, priceFor, type Period, type Tier } from "@/lib/plans";
+import { PRICES, LEGACY_PRICES, PERIOD_MONTHS, TIER_NAME, BASIC_LIMITS, PRO_PHOTOS, isLegacy, isPlanInput, priceFor, type Period, type Tier } from "@/lib/plans";
+import { useOffers } from "@/hooks/use-offers";
+import { PromoPrice } from "@/components/site/PromoPrice";
 
 const PERIOD_LABEL: Record<Period, string> = { monthly: "شهري", yearly: "سنوي" };
 
@@ -99,6 +106,16 @@ function SubscriptionPage() {
   const ptStartFn = useServerFn(startPayTabsSubscription);
   const [cardEnabled, setCardEnabled] = useState(false);
   const confirmFn = useServerFn(confirmZbooniSubscriptionPaid);
+  const offers = useOffers("photographer");
+  const search = Route.useSearch();
+
+  // القادمة من زر العرض: نختار باقته ونفتح قسم الدفع ولو بقي من التجربة أيام.
+  useEffect(() => {
+    if (!search.plan || !search.period) return;
+    setTier(search.plan);
+    setPeriod(search.period);
+    setPayEarly(true);
+  }, [search.plan, search.period]);
 
   const load = async () => {
     const { data: { session } } = await supabase.auth.getSession();
@@ -155,7 +172,9 @@ function SubscriptionPage() {
     const win = window.open("", "_blank");
     setStarting(true);
     try {
-      const res = (await startFn({ data: { tier, period } })) as ZbooniCheckout;
+      // المبلغ المعروض للمقارنة فقط؛ لا يُرسل إن تعذّر جلب العروض حتى لا تعلق.
+      const expected_amount = offers.loaded ? amount : undefined;
+      const res = (await startFn({ data: { tier, period, expected_amount } })) as ZbooniCheckout;
       setZb(res);
       if (win) win.location.href = res.url;
       else window.location.href = res.url;
@@ -163,6 +182,7 @@ function SubscriptionPage() {
     } catch (e: any) {
       win?.close();
       toast.error(e?.message || t("تعذّر فتح صفحة الدفع"));
+      offers.reload();
     } finally {
       setStarting(false);
     }
@@ -203,7 +223,9 @@ function SubscriptionPage() {
   const isActive = effectiveStatus === "active" || effectiveStatus === "trial";
   const legacy = isLegacy(sub?.legacy_price_until);
   const legacyEnds = sub?.legacy_price_until ? new Date(sub.legacy_price_until).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", year: "numeric" }) : "";
-  const amount = priceFor(tier, period, sub?.legacy_price_until);
+  const selectedOffer = offers.offerFor(tier, period);
+  const amount = selectedOffer?.offer.final ?? priceFor(tier, period, sub?.legacy_price_until);
+  const yearlyOffer = offers.offerFor("pro", "yearly") || offers.offerFor("basic", "yearly");
   const endsAt = effectiveStatus === "trial" ? trialEnds : periodEnds;
   const daysLeft = endsAt ? Math.max(0, Math.ceil((endsAt.getTime() - Date.now()) / 86400000)) : 0;
   // الدفع يظهر عند الانتهاء أو قرب الانتهاء، وإلا يبقى خلف زر "ادفعي مبكراً"
@@ -233,7 +255,7 @@ function SubscriptionPage() {
         {showPayment && effectiveStatus !== "pending_review" && (
           <div className="mt-10">
             <h2 className="font-serif text-2xl mb-1">{g(t("اختاري باقتك"), t("اختر باقتك"))}</h2>
-            <p className="text-sm text-muted-foreground mb-4">{t("Pro السنوي: شهران مجاناً، وبـ20 د.أ فقط أكثر من Basic بالسنة.")}</p>
+            {!yearlyOffer && <p className="text-sm text-muted-foreground mb-4">{t("Pro السنوي: شهران مجاناً، وبـ20 د.أ فقط أكثر من Basic بالسنة.")}</p>}
             {legacy && (
               <div className="mb-4 rounded-sm border border-gold/40 bg-gold/5 p-3 text-sm">
                 {g(t("أنتِ من أوائل المشتركات: باقة Pro بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]), t("أنت من أوائل المشتركين: باقة Pro بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]))}
@@ -251,6 +273,7 @@ function SubscriptionPage() {
             <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-3 pb-2 mb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 sm:mb-8" role="radiogroup" aria-label={t("الباقة")}>
               {(["basic", "pro"] as Tier[]).map((k) => {
                 const active = tier === k;
+                const promo = offers.offerFor(k, period);
                 const price = priceFor(k, period, sub?.legacy_price_until);
                 const saving = period === "yearly" ? priceFor(k, "monthly", sub?.legacy_price_until) * 12 - price : 0;
                 return (
@@ -262,14 +285,18 @@ function SubscriptionPage() {
                     onClick={() => setTier(k)}
                     className={`relative w-[85%] shrink-0 snap-center sm:w-auto rounded-sm border p-4 text-start transition ${active ? "border-gold bg-gold/5 ring-1 ring-gold" : "border-border bg-card hover:border-foreground/30"}`}
                   >
-                    {k === "pro" && (
+                    {k === "pro" && !promo && (
                       <span className="absolute -top-2.5 end-3 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-charcoal">
                         {saving > 0 ? t("شهران مجاناً — {0} {1} د.أ", [g(t("وفّري"), t("وفّر")), saving]) : t("كل الميزات")}
                       </span>
                     )}
                     <div className="font-serif text-lg leading-tight">{TIER_NAME[k]}</div>
-                    <div className="font-serif text-3xl mt-1">{tx(price)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
-                    <div className="text-xs text-muted-foreground mt-1">
+                    {promo ? (
+                      <PromoPrice offer={promo.offer} left={promo.left} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
+                    ) : (
+                      <div className="font-serif text-3xl mt-1">{tx(price)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
+                    )}
+                    <div className={`text-xs text-muted-foreground mt-1 ${promo ? "hidden" : ""}`}>
                       {period === "yearly"
                         ? (k === "basic" ? t("نفس سعر الشهري × ١٢ — بلا توفير") : t("≈ {0} د.أ للشهر", [(price / 12).toFixed(1)]))
                         : t("دفعة لشهر كامل")}
@@ -283,7 +310,8 @@ function SubscriptionPage() {
                 );
               })}
             </div>
-            {cardEnabled ? (
+            {/* مسار البطاقة يحصّل السعر الأساسي، فعند وجود عرض ندفع عبر زبوني فقط */}
+            {cardEnabled && !selectedOffer ? (
               <CardPayCard
                 planName={TIER_NAME[tier]}
                 planLabel={PERIOD_LABEL[period]}

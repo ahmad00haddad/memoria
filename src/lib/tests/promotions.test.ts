@@ -1,4 +1,4 @@
-import { ammanToIso, isoToAmman } from "@/lib/promotions";
+import { ammanToIso, isoToAmman, offerViews } from "@/lib/promotions";
 import { describe, it, expect } from "vitest";
 import { PRICES, TIERS, priceFor, type Period, type Tier } from "@/lib/plans";
 import {
@@ -236,5 +236,35 @@ describe("amman time", () => {
     expect(ammanToIso("2027-01-01T00:00")).toBe("2026-12-31T21:00:00.000Z");
     expect(isoToAmman("2026-12-31T21:00:00.000Z")).toBe("2027-01-01T00:00");
     expect(ammanToIso("")).toBe("");
+  });
+});
+
+describe("offer views sent to the browser", () => {
+  const now = Date.parse("2027-01-10T00:00:00Z");
+  const promo: Promotion = {
+    id: "p1",
+    createdAt: "2027-01-01T00:00:00Z",
+    titleAr: "عرض",
+    titleEn: null,
+    discountType: "price",
+    audience: "all",
+    maxUsesPerUser: 1,
+    startsAt: "2027-01-01T00:00:00Z",
+    endsAt: "2027-02-01T00:00:00Z",
+    pausedAt: null,
+    archivedAt: null,
+    targets: [{ tier: "pro", period: "yearly", value: 160, price: 160, zbooniUrl: "https://memoriaa.zbooni.com/products/x" }],
+  };
+
+  it("lists only discounted plans and never leaks the payment link or the limit", () => {
+    const views = offerViews([promo], null, now);
+    expect(views.map((v) => [v.tier, v.period, v.base, v.final])).toEqual([["pro", "yearly", 200, 160]]);
+    expect(JSON.stringify(views)).not.toMatch(/zbooni|maxUses|p1/);
+  });
+
+  it("hides existing-only offers from visitors and anything not running", () => {
+    expect(offerViews([{ ...promo, audience: "existing" }], null, now)).toEqual([]);
+    expect(offerViews([promo], null, Date.parse("2027-02-01T00:00:00Z"))).toEqual([]);
+    expect(offerViews([promo], null, Date.parse("2026-12-31T23:59:59Z"))).toEqual([]);
   });
 });

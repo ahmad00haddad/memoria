@@ -4559,5 +4559,11 @@
   "يوجد عرض آخر على نفس الباقة والمدة في نفس الفترة": "Another offer already covers this plan and period in that time range",
   "العرض استُخدم: لا يمكن تغيير نوعه أو باقاته أو أسعاره": "The offer has been used: its type, plans and prices can't change",
   "أوقفي العرض أولاً ثم أرشفيه": "Pause the offer first, then archive it",
-  "العرض مؤرشف": "The offer is archived"
+  "العرض مؤرشف": "The offer is archived",
+  "لفترة محدودة": "Limited time offer",
+  "توفّرين {0} د.أ": "You save {0} JOD",
+  "ينتهي {0} بتوقيت عمّان": "Ends {0}, Amman time",
+  "للمشتركات الجديدات": "For new subscribers",
+  "سعر هذه الدفعة فقط، والتجديد بالسعر العادي": "This payment only; renewal is at the regular price",
+  "اشتركي بسعر العرض": "Subscribe at the offer price"
 }

@@ -2,6 +2,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { openZbooniPayment } from "@/lib/zbooni.server";
+import { offersFor } from "@/lib/promotions.server";
 
 const BASE_URL = "https://memoriaa.zbooni.com/products/base";
 const PROMO_URL = "https://memoriaa.zbooni.com/products/promo";
@@ -40,6 +41,9 @@ async function open(period: "monthly" | "yearly" = "yearly", extra: { expected_a
   created.add(r.payment_id);
   return r;
 }
+
+// السعر المعروض على الصفحة لهذه المصوّرة (سنوي Pro).
+const shown = async () => (await offersFor(USER)).offers.find((o) => o.tier === "pro" && o.period === "yearly")?.final;
 
 async function row(id: string) {
   const { data: r, error } = await db.from("subscription_payments").select("*").eq("id", id).single();
@@ -84,6 +88,7 @@ describe("zbooni checkout with promotions (dev)", () => {
 
   it("active offer: server price, frozen on the row, old base row not reused", async () => {
     await save();
+    expect(await shown()).toBe(160);
     const r = await open("yearly", { expected_amount: 160 });
     promoPayment = r.payment_id;
     expect(r.payment_id).not.toBe(basePayment);
@@ -127,8 +132,23 @@ describe("zbooni checkout with promotions (dev)", () => {
 
   it("usage limit counts a confirmed payment", async () => {
     await db.from("subscription_payments").update({ payer_confirmed_at: iso(0) }).eq("id", promoPayment);
+    expect(await shown()).toBeUndefined();
     const r = await open();
     expect(r.amount).toBe(200);
     expect((await row(r.payment_id)).promotion_id).toBeNull();
+  });
+
+  it("founder price below the offer: page and checkout both skip the offer", async () => {
+    const set = async (v: string | null) =>
+      expect((await db.from("subscriptions").update({ legacy_price_until: v }).eq("photographer_id", USER)).error).toBeNull();
+    process.env.ZBOONI_SIGNATURE_URL = BASE_URL;
+    await db.from("subscription_payments").update({ payer_confirmed_at: null, status: "rejected" }).eq("id", promoPayment);
+    await set(iso(30 * day));
+    try {
+      expect(await shown()).toBeUndefined();
+      expect((await open()).amount).toBe(70);
+    } finally {
+      await set(null);
+    }
   });
 });
