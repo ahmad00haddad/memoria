@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Plus, RefreshCw } from "lucide-react";
 import { listPromotionsAdmin, savePromotionAdmin, setPromotionStateAdmin } from "@/lib/promotions.functions";
-import type { AdminPromotion, PromoInput, PromoStateAction } from "@/lib/promotions.admin.server";
+import type { AdminPromotion, PromoInput, PromoStateAction, PromoStats } from "@/lib/promotions.admin.server";
 import { ammanToIso, isoToAmman, promoStatus, targetFor, targetPrice, type PromoStatus } from "@/lib/promotions";
 import { PromoPrice } from "@/components/site/PromoPrice";
 import { PRICES, TIERS, TIER_NAME, type Period, type Tier } from "@/lib/plans";
@@ -125,6 +125,7 @@ function AdminPromotions() {
                   <span className="font-semibold text-gold">{x.price} {t("د.أ")}</span>
                 </div>
               ))}
+              <PromoStatsLine s={p.stats} />
               {p.used && <div className="text-xs text-muted-foreground">{t("له دفعات: أسعاره مقفلة.")}</div>}
               {tab !== "archived" && (
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -139,6 +140,32 @@ function AdminPromotions() {
         </div>
       )}
     </section>
+  );
+}
+
+// الإيراد قبل رسوم البوابة؛ الاشتراكات والإيراد والخصم من الدفعات المعتمدة فقط.
+function PromoStatsLine({ s }: { s: PromoStats }) {
+  const rate = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
+  const cells: [string, string | number][] = [
+    [t("مشاهدات"), s.views],
+    [t("زائرات"), s.viewers],
+    [t("نقرات"), s.clicks],
+    [t("بدء دفع"), s.starts],
+    [t("اشتراكات"), s.subscriptions],
+    [t("إيراد (د.أ)"), s.revenue],
+    [t("إجمالي الخصم (د.أ)"), s.discount],
+    [t("تحويل من الزائرات"), rate(s.subscriptions, s.viewers)],
+    [t("تحويل من بدء الدفع"), rate(s.subscriptions, s.starts)],
+  ];
+  return (
+    <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs border-t border-border pt-2">
+      {cells.map(([label, value]) => (
+        <div key={label} className="flex gap-1">
+          <dt className="text-muted-foreground">{label}</dt>
+          <dd className="font-semibold tabular-nums">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -314,6 +341,7 @@ function PromoForm({ promo, onClose, onSaved }: { promo: AdminPromotion | null; 
             <div className="text-xs text-muted-foreground">{t("معاينة")} · {TIER_NAME[previewTarget.tier]} · {periodName(previewTarget.period)}</div>
             <PromoPrice
               offer={{
+                promotionId: "",
                 tier: previewTarget.tier, period: previewTarget.period, base, final,
                 discount: Math.round((base - final) * 1000) / 1000, endsAt: previewEnds,
                 titleAr: form.titleAr, titleEn: form.titleEn || null,

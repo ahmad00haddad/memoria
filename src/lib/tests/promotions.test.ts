@@ -259,7 +259,7 @@ describe("offer views sent to the browser", () => {
   it("lists only discounted plans and never leaks the payment link or the limit", () => {
     const views = offerViews([promo], null, now);
     expect(views.map((v) => [v.tier, v.period, v.base, v.final])).toEqual([["pro", "yearly", 200, 160]]);
-    expect(JSON.stringify(views)).not.toMatch(/zbooni|maxUses|p1/);
+    expect(JSON.stringify(views)).not.toMatch(/zbooni|maxUses/);
   });
 
   it("hides existing-only offers from visitors and anything not running", () => {

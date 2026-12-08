@@ -29,6 +29,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/subscription")({
 import { PRICES, LEGACY_PRICES, PERIOD_MONTHS, TIER_NAME, BASIC_LIMITS, PRO_PHOTOS, isLegacy, isPlanInput, priceFor, type Period, type Tier } from "@/lib/plans";
 import { useOffers } from "@/hooks/use-offers";
 import { PromoPrice } from "@/components/site/PromoPrice";
+import { PromoViewed, trackPromo } from "@/lib/promo-track";
 
 const PERIOD_LABEL: Record<Period, string> = { monthly: "شهري", yearly: "سنوي" };
 
@@ -171,6 +172,7 @@ function SubscriptionPage() {
     // نفتح النافذة قبل await حتى لا يحجبها المتصفح
     const win = window.open("", "_blank");
     setStarting(true);
+    if (selectedOffer) trackPromo("click", selectedOffer.offer);
     try {
       // المبلغ المعروض للمقارنة فقط؛ لا يُرسل إن تعذّر جلب العروض حتى لا تعلق.
       const expected_amount = offers.loaded ? amount : undefined;
@@ -292,7 +294,10 @@ function SubscriptionPage() {
                     )}
                     <div className="font-serif text-lg leading-tight">{TIER_NAME[k]}</div>
                     {promo ? (
-                      <PromoPrice offer={promo.offer} clock={promo.clock} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
+                      <>
+                        <PromoViewed offer={promo.offer} />
+                        <PromoPrice offer={promo.offer} clock={promo.clock} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
+                      </>
                     ) : (
                       <div className="font-serif text-3xl mt-1">{tx(price)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
                     )}

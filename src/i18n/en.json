@@ -4565,5 +4565,14 @@
   "ينتهي {0} بتوقيت عمّان": "Ends {0}, Amman time",
   "للمشتركات الجديدات": "For new subscribers",
   "سعر هذه الدفعة فقط، والتجديد بالسعر العادي": "This payment only; renewal is at the regular price",
-  "اشتركي بسعر العرض": "Subscribe at the offer price"
+  "اشتركي بسعر العرض": "Subscribe at the offer price",
+  "مشاهدات": "Views",
+  "زائرات": "Visitors",
+  "نقرات": "Clicks",
+  "بدء دفع": "Checkouts started",
+  "اشتراكات": "Subscriptions",
+  "إيراد (د.أ)": "Revenue (JOD)",
+  "إجمالي الخصم (د.أ)": "Total discount (JOD)",
+  "تحويل من الزائرات": "Visitor conversion",
+  "تحويل من بدء الدفع": "Checkout conversion"
 }

@@ -35,7 +35,21 @@ export type AdminPromotion = Promotion & {
   descriptionEn: string | null;
   /** له دفعات: النوع والأهداف والقيم مقفلة. */
   used: boolean;
+  stats: PromoStats;
 };
+
+/** من دالة promotion_stats في القاعدة. */
+export type PromoStats = {
+  views: number;
+  viewers: number;
+  clicks: number;
+  starts: number;
+  subscriptions: number;
+  revenue: number;
+  discount: number;
+};
+
+const STAT_KEYS = ["views", "viewers", "clicks", "starts", "subscriptions", "revenue", "discount"] as const;
 
 export type PromoStateAction = "pause" | "resume" | "archive";
 
@@ -47,24 +61,19 @@ export async function listPromotions(now: number = Date.now()) {
     .order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
 
-  const used = new Set<string>();
-  await Promise.all(
-    (data ?? []).map(async (r: any) => {
-      const { count, error: e } = await db
-        .from("subscription_payments")
-        .select("id", { count: "exact", head: true })
-        .eq("promotion_id", r.id);
-      if (e) throw new Error(e.message);
-      if (count) used.add(r.id);
-    }),
-  );
+  const counted = await db.rpc("promotion_stats");
+  if (counted.error) throw new Error(counted.error.message);
+  const rows = new Map<string, any>((counted.data ?? []).map((x: any) => [x.promotion_id, x]));
+  const statsOf = (id: string) =>
+    Object.fromEntries(STAT_KEYS.map((k) => [k, Number(rows.get(id)?.[k] ?? 0)])) as PromoStats;
 
   const promotions: AdminPromotion[] = (data ?? []).map((r: any) => ({
     ...mapPromotionRow(r),
     internalName: r.internal_name,
     descriptionAr: r.description_ar,
     descriptionEn: r.description_en,
-    used: used.has(r.id),
+    used: statsOf(r.id).starts > 0,
+    stats: statsOf(r.id),
   }));
   return { serverNow: new Date(now).toISOString(), promotions };
 }

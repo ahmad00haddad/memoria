@@ -176,6 +176,7 @@ export function isoToAmman(iso: string): string {
 
 /** ما يُرسل إلى المتصفح عن عرض مطبَّق: لا رابط دفع ولا اسم داخلي ولا حد استخدام. */
 export type OfferView = {
+  promotionId: string;
   tier: Tier;
   period: Period;
   base: number;
@@ -197,6 +198,7 @@ export function offerViews(promos: Promotion[], user: PromoUser | null, now: num
       const p = promos.find((x) => x.id === q.promotionId);
       if (!p) continue;
       views.push({
+        promotionId: p.id,
         tier,
         period,
         base: q.base,

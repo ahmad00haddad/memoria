@@ -9,6 +9,7 @@ import { t, tx } from "@/i18n";
 import { useEffect, useState } from "react";
 import { useOffers } from "@/hooks/use-offers";
 import { PromoPrice } from "@/components/site/PromoPrice";
+import { PromoViewed, trackPromo } from "@/lib/promo-track";
 import { mobileHidden, MobileMoreButton } from "@/components/site/MobileMore";
 import { PRICES, BASIC_LIMITS, PRO_PHOTOS, type Period } from "@/lib/plans";
 
@@ -122,7 +123,10 @@ function PricingPage() {
             <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية الجدية")}</div>
             <h3 className="font-serif text-2xl mb-1">Basic</h3>
             {basicOffer ? (
-              <PromoPrice offer={basicOffer.offer} clock={basicOffer.clock} per={per} />
+              <>
+                <PromoViewed offer={basicOffer.offer} />
+                <PromoPrice offer={basicOffer.offer} clock={basicOffer.clock} per={per} />
+              </>
             ) : (
               <div className="text-4xl font-serif my-4 tabular-nums">
                 {yearly ? PRICES.basic.yearly : PRICES.basic.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
@@ -133,6 +137,7 @@ function PricingPage() {
             <Link
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}
               search={basicOffer && (authLoading || isPhotographer) ? ({ plan: "basic", period } as never) : undefined}
+              onClick={() => basicOffer && trackPromo("click", basicOffer.offer)}
               className="block text-center w-full border border-foreground/70 text-foreground py-3 rounded-sm hover:bg-secondary transition-colors"
             >
               {basicOffer ? t("اشتركي بسعر العرض") : t("اختاري Basic")}
@@ -155,7 +160,10 @@ function PricingPage() {
             <div className="text-xs uppercase tracking-[0.25em] text-gold mb-2">{t("للمحترفات")}</div>
             <h3 className="font-serif text-2xl mb-1">Pro</h3>
             {proOffer ? (
-              <PromoPrice offer={proOffer.offer} clock={proOffer.clock} per={per} />
+              <>
+                <PromoViewed offer={proOffer.offer} />
+                <PromoPrice offer={proOffer.offer} clock={proOffer.clock} per={per} />
+              </>
             ) : (
               <>
                 <div className="text-4xl font-serif my-4 tabular-nums">
@@ -184,6 +192,7 @@ function PricingPage() {
             <Link
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}
               search={proOffer && (authLoading || isPhotographer) ? ({ plan: "pro", period } as never) : undefined}
+              onClick={() => proOffer && trackPromo("click", proOffer.offer)}
               className="block text-center w-full bg-primary text-primary-foreground py-3 rounded-sm shadow-soft hover:opacity-90 transition-opacity"
             >
               {proOffer ? t("اشتركي بسعر العرض") : t("اختاري Pro")}
