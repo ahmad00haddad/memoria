@@ -23,7 +23,6 @@ const PhotographerCommandPalette = lazy(() => import("@/components/CommandPalett
 import { LazyMotion, domAnimation, motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 const PwaInstallPrompt = lazy(() => import("@/components/site/PwaInstallPrompt").then((m) => ({ default: m.PwaInstallPrompt })));
-const GameHint = lazy(() => import("@/components/site/GameHint").then((m) => ({ default: m.GameHint })));
 import { BrideGame } from "@/components/site/BrideGame";
 import { ClientTour } from "@/components/ClientTour";
 const PhotographerTour = lazy(() => import("@/components/PhotographerTour").then((m) => ({ default: m.PhotographerTour })));
@@ -455,7 +454,6 @@ function RootComponent() {
             {/* داخل معاينة الإعدادات: الصفحة فقط، بلا جولات أو نوافذ ترويجية */}
             {!embedded && <>
             <Suspense fallback={null}><PwaInstallPrompt /></Suspense>
-            <Suspense fallback={null}><GameHint /></Suspense>
             <ClientTour />
             <Suspense fallback={null}><PhotographerTour /></Suspense>
             </>}

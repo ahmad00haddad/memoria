@@ -2,11 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealWords, RiseIn } from "@/components/site/Reveal";
-import { Calendar, DollarSign, FileSignature, MessageCircle, ListChecks, BarChart3, Bell, Share2, Camera, Image as ImageIcon, Lock, Smartphone, Globe, Sparkles, ArrowLeft, Wallet, ShieldCheck, Users } from "lucide-react";
+import { Calendar, DollarSign, FileSignature, MessageCircle, ListChecks, BarChart3, Bell, Camera, Image as ImageIcon, Lock, Smartphone, Globe, Sparkles, ArrowLeft, Wallet, ShieldCheck, Users } from "lucide-react";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
-import { mobileHidden, MobileMoreButton } from "@/components/site/MobileMore";
 
 export const Route = createFileRoute("/for-photographers")({
   head: () => ({
@@ -21,24 +20,26 @@ export const Route = createFileRoute("/for-photographers")({
   component: ForPhotographersPage,
 });
 
+// الأهم أولاً: ثلاث مشاكل نحلّها، والباقي خلف زر
 const FEATURES = [
+  { icon: ListChecks, title: "حجز بلا رسائل", desc: "زبونتكِ ترى الباقات والأسعار وترسل الطلب من رابطكِ. توافقين أو تعتذرين ضمن المهلة التي تحدّدينها." },
+  { icon: Wallet, title: "عربون موثّق", desc: "تحوّل العربون لكِ مباشرة وترفع الإيصال، وتؤكّدين الاستلام بعد فحص حسابكِ. كل شيء محفوظ مع الحجز." },
+  { icon: Calendar, title: "لا تضارب مواعيد", desc: "الأيام المحجوزة تُغلق تلقائياً على صفحتكِ، وتتزامن مع Google Calendar." },
   { icon: Globe, title: "صفحة عامة احترافية", desc: "صفحة بِرابط خاص (@username) تعرضين فيها أعمالك، باقاتك، وتقييماتك — جاهزة للمشاركة على إنستغرام والواتساب." },
-  { icon: Calendar, title: "تقويم وتوفّر ذكي", desc: "احجبي الأيام غير المتاحة بنقرة. التقويم يظهر للعميل فوراً، فلا تستلمين طلبات في أيام ممتلئة." },
-  { icon: ListChecks, title: "نظام حجوزات كامل", desc: "كل حجز يمرّ بمراحل واضحة: طلب → موافقتكِ ضمن المهلة التي تحدّدينها → عربون → تأكيد → تصوير → تحرير → تسليم. لا تضيع طلبية." },
   { icon: FileSignature, title: "عقود رقمية بتوقيع إلكتروني (Pro)", desc: "قوالب عقود جاهزة بالعربية، يوقّعها العميل من الجوال، ويُحفظ مع كل توقيع تاريخه وعنوان IP." },
-  { icon: Wallet, title: "إدارة العربون", desc: "العميل يحوّل العربون ويرفع الإثبات. تستلمين إشعار فوري، تراجعين وتؤكّدين بنقرة." },
   { icon: MessageCircle, title: "قوالب واتساب جاهزة (Pro)", desc: "٦ قوالب جاهزة (ترحيب، طلب عربون، تذكير، تسليم...) بمتغيّرات تلقائية {{اسم العميل}} {{التاريخ}} — توفّر ساعات." },
   { icon: BarChart3, title: "تقارير مالية شفّافة (Pro)", desc: "إيراداتك الشهرية، حسب الخدمة، حسب الحالة. تصدير CSV لمحاسبك أو سجلاتك الضريبية." },
   { icon: Camera, title: "لوحة متابعة الإنتاج (Kanban)", desc: "اسحبي كل حجز بين المراحل: بانتظار الجلسة، تصوير، اختيار، تحرير، جاهز للتسليم. سهلة من الهاتف." },
   { icon: ImageIcon, title: "معرض تسليم خاص بالعميل", desc: "ارفعي الصور النهائية في معرض محمي. العميل يحمّلها برابطه الخاص فقط — مع علامة مائية اختيارية." },
   { icon: Bell, title: "تذكيرات تلقائية بالبريد", desc: "تذكير العميل قبل الموعد، تذكيرك بمواعيد التسليم، تنبيه عند انتهاء صلاحية رابط التتبّع." },
-  { icon: Share2, title: "مزامنة Google Calendar", desc: "اربطي تقويمك بنقرة: نحجب أيامك المشغولة تلقائياً، وتظهر حجوزاتك في تقويم هاتفك." },
   { icon: Users, title: "برنامج إحالة مربح", desc: "ادعي زميلة لتنضم: عند أول اشتراك مدفوع لها يُضاف ١٤ يوماً مجاناً لاشتراكك." },
   { icon: Lock, title: "خصوصية بيانات الدفع", desc: "بيانات الدفع (CliQ أو محفظة أو بنك) ورقمكِ تظهر للعروس فقط بعد موافقتكِ على طلبها — لا للعموم." },
   { icon: ShieldCheck, title: "روابط تتبّع آمنة بصلاحية محدودة", desc: "كل رابط حجز للعميل صالح ٩٠ يوماً فقط، وقابل للتجديد بنقرة — حماية من تسريب الروابط القديمة." },
   { icon: Smartphone, title: "يعمل على الجوال أثناء الأعراس", desc: "كل اللوحات مصمّمة للهاتف أولاً — حدّثي حالة حجز أو ردّي على عميل وأنتِ في موقع التصوير." },
   { icon: Sparkles, title: "تجربة مجانية ١٤ يوم", desc: "ابدئي بدون بطاقة. جرّبي كل المميزات بحجوزات حقيقية. اشتركي فقط إذا أعجبكِ النظام." },
 ];
+
+const MAIN = 3;
 
 function ForPhotographersPage() {
   const { authed, isPhotographer } = useAuthState();
@@ -73,14 +74,14 @@ function ForPhotographersPage() {
         <section className="container-editorial pb-16">
           <div className="text-center mb-12">
             <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("المميّزات")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("١٦ ميزة قوية تُسهّل عملكِ")}</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاث مشاكل نحلّها لكِ")}</h2>
             <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">{t("صُمّمت لطريقة عمل مصوّرات الأعراس في الأردن.")}</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f, i) => {
+            {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => {
               const Icon = f.icon;
               return (
-                <RiseIn key={f.title} index={i} className={mobileHidden(i, 4, showAll)}>
+                <RiseIn key={f.title} index={i}>
                 <div className="group h-full rounded-sm border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
                   <div className="grid h-11 w-11 place-items-center rounded-sm bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
                     <Icon className="h-5 w-5" />
@@ -92,7 +93,11 @@ function ForPhotographersPage() {
               );
             })}
           </div>
-          <MobileMoreButton total={FEATURES.length} limit={4} open={showAll} onToggle={() => setShowAll((v) => !v)} className="mt-6" />
+          {!showAll && (
+            <div className="mt-8 flex justify-center">
+              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:bg-secondary">{t("عرض باقي المزايا")}</button>
+            </div>
+          )}
         </section>
 
         <section className="bg-secondary/40 py-16">

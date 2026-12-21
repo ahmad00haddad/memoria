@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { servesCity, VIDEO_TYPES } from "@/lib/cities";
+import { sameCity, servesCity, VIDEO_TYPES } from "@/lib/cities";
 
 function getPublicClient() {
   return createClient<Database>(
@@ -96,7 +96,7 @@ export const searchPhotographers = createServerFn({ method: "POST" })
         if (f.team_gender) team.set(f.username, f.team_gender);
       }
       if (byId.size) {
-        // باقة Pro: شارة التوثيق وترتيب أعلى بالبحث
+        // باقة Pro: ترتيب أعلى بالبحث (شارة التوثيق للجميع بعد المراجعة)
         const { data: proIds } = await supabase.rpc("pro_photographers", { _ids: [...byId.keys()] });
         for (const id of (proIds ?? []) as string[]) pro.add(byId.get(id)!);
         const { data: rules } = await supabase
@@ -128,7 +128,7 @@ export const searchPhotographers = createServerFn({ method: "POST" })
       avatar_url: r.avatar_url,
       cover_url: r.cover_url,
       is_featured: !!r.is_featured,
-      verification_status: pro.has(r.username) ? r.verification_status ?? null : null,
+      verification_status: r.verification_status ?? null,
       min_price: startFrom.get(r.username) ?? null,
       avg_rating: r.avg_rating != null ? Number(Number(r.avg_rating).toFixed(1)) : 0,
       review_count: r.review_count != null ? Number(r.review_count) : 0,
@@ -144,8 +144,8 @@ export const searchPhotographers = createServerFn({ method: "POST" })
       const dir = data.sort === "price_asc" ? 1 : -1;
       out.sort((a, b) => (a.min_price == null ? 1 : b.min_price == null ? -1 : (a.min_price - b.min_price) * dir));
     }
-    // الحسابات التجريبية دائماً في آخر النتائج حتى لا تختلط بالمصوّرات الحقيقيات
-    out = [...out.filter((r) => !r.is_demo), ...out.filter((r) => r.is_demo)];
+    // الحسابات التجريبية مثال للمصوّرات فقط (رابط مباشر)، ولا تظهر للعروس في البحث
+    out = out.filter((r) => !r.is_demo);
     return out.slice(0, limit);
   });
 
@@ -156,6 +156,7 @@ export const listPublishedCities = createServerFn({ method: "GET" })
       .from("profiles")
       .select("city")
       .eq("is_published", true)
+      .not("is_demo", "is", true)
       .not("city", "is", null);
     if (error) throw new Error(error.message);
     const set = new Set<string>();
@@ -164,4 +165,16 @@ export const listPublishedCities = createServerFn({ method: "GET" })
       if (c) set.add(c);
     }
     return Array.from(set).sort((a, b) => a.localeCompare(b, "ar"));
+  });
+
+/** مدينة فيها أقل من هذا العدد: صفحتها لا تُفهرس ولا تدخل sitemap (صفحة فارغة تخيّب الزائرة) */
+export const MIN_CITY_PHOTOGRAPHERS = 3;
+
+export const cityIsReady = createServerFn({ method: "GET" })
+  .inputValidator((d: { city: string }) => ({ city: String(d?.city ?? "").slice(0, 60) }))
+  .handler(async ({ data }) => {
+    const { data: rows, error } = await getPublicClient().from("profiles").select("city").eq("is_published", true).not("is_demo", "is", true);
+    // عند خطأ مؤقت لا نُخرج الصفحة من الفهرس
+    if (error) return true;
+    return (rows ?? []).filter((r) => sameCity(r.city, data.city)).length >= MIN_CITY_PHOTOGRAPHERS;
   });

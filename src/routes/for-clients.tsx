@@ -2,10 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealWords, RiseIn } from "@/components/site/Reveal";
-import { Search, Shield, Star, Calendar, MessageCircle, Camera, Lock, Eye, CheckCircle2, Heart, FileCheck, Bell, Receipt, ArrowLeft, Sparkles } from "lucide-react";
+import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, Receipt, ArrowLeft, Sparkles } from "lucide-react";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
-import { mobileHidden, MobileMoreButton } from "@/components/site/MobileMore";
 
 export const Route = createFileRoute("/for-clients")({
   head: () => ({
@@ -20,20 +19,23 @@ export const Route = createFileRoute("/for-clients")({
   component: ForClientsPage,
 });
 
+// الأهم أولاً: ثلاثة أسباب، والباقي خلف زر
 const FEATURES = [
-  { icon: Shield, title: "شارة توثيق واضحة", desc: "لا يظهر في البحث إلا من أكملت إعداد ملفها واشتراكها فعّال. وشارة «موثّقة» تظهر لمن راجعنا هويتها وأعمالها ولديها اشتراك Pro، ويمكنكِ عرض الموثّقات وحدهنّ بفلتر واحد." },
+  { icon: Search, title: "السعر واليوم قبل أي رسالة", desc: "الباقات بأسعارها والأيام المحجوزة ظاهرة على صفحة المصوّرة، فلا تسألين «كم؟» و«هل أنتِ متاحة؟»." },
+  { icon: Receipt, title: "إثبات عربون موثّق", desc: "ارفعي إثبات تحويل العربون مباشرة من رابط التتبع. المصوّرة ترى الإشعار فوراً وتؤكّد." },
+  { icon: Eye, title: "تتبّع كامل لحجزكِ", desc: "صفحة تتبّع خاصة بكِ ترين فيها مرحلة الحجز: بانتظار العربون، مؤكّد، يوم التصوير، قيد التحرير، جاهز للتسليم." },
+  { icon: Shield, title: "شارة توثيق واضحة", desc: "لا يظهر في البحث إلا من أكملت إعداد ملفها واشتراكها فعّال. وشارة «موثّقة» تظهر لمن راجعنا هويتها وأعمالها، ولا تُشترى مع أي باقة، ويمكنكِ عرض الموثّقات وحدهنّ بفلتر واحد." },
   { icon: Search, title: "ابحثي بسهولة", desc: "فلترة دقيقة حسب المدينة والسعر والتقييم والتوفّر في تاريخ معيّن وفريق العمل — حتى لا تضيّعي وقتك." },
   { icon: Star, title: "تقييمات حقيقية", desc: "التقييم يُكتب فقط من رابط خاص يصل للعميلة بعد اكتمال حجزها — لا يمكن لأي زائر إضافة تقييم." },
-  { icon: Calendar, title: "اعرفي التوفّر فوراً", desc: "تقويم كل مصوّرة يظهر الأيام المحجوزة. لا حاجة للسؤال «هل أنتِ متاحة بتاريخ كذا؟»." },
   { icon: MessageCircle, title: "تواصل مباشر داخل الموقع", desc: "راسلي المصوّرة من صفحة متابعة حجزكِ واتفقي على التفاصيل — كل المحادثة محفوظة في مكان واحد." },
   { icon: Lock, title: "خصوصية مدفوعاتك", desc: "بيانات الدفع (CliQ أو المحفظة أو البنك) ورقم المصوّرة تظهر لكِ فقط بعد موافقتها على طلبكِ — لا تُنشر للعموم." },
   { icon: FileCheck, title: "عقد رقمي عند مصوّرات Pro", desc: "إذا أرسلت لكِ المصوّرة عقداً، توقّعينه إلكترونياً من هاتفكِ. يوضّح التفاصيل المتفق عليها ويبقى محفوظاً مع حجزكِ." },
-  { icon: Eye, title: "تتبّع كامل لحجزكِ", desc: "صفحة تتبّع خاصة بكِ ترين فيها مرحلة الحجز: بانتظار العربون، مؤكّد، يوم التصوير، قيد التحرير، جاهز للتسليم." },
   { icon: Bell, title: "تذكيرات تلقائية", desc: "تنبيهات للموعد، للعربون، ولاستلام الصور — حتى لا تنسي شيئاً." },
-  { icon: Receipt, title: "إثبات عربون موثّق", desc: "ارفعي إثبات تحويل العربون مباشرة من رابط التتبع. المصوّرة ترى الإشعار فوراً وتؤكّد." },
   { icon: Camera, title: "معرض تسليم خاص", desc: "صور عرسكِ تصلكِ في معرض إلكتروني خاص ومحمي — تستطيعين تحميلها أو مشاركتها." },
   { icon: Heart, title: "دعم بشري بالعربية", desc: "راسلينا بالعربية إذا واجهتِ أي مشكلة في الحجز أو الدفع، ونردّ خلال يومي عمل.", link: "/contact", linkText: "تواصلي مع الدعم" },
 ];
+
+const MAIN = 3;
 
 function ForClientsPage() {
   const [showAll, setShowAll] = useState(false);
@@ -58,13 +60,13 @@ function ForClientsPage() {
         <section className="container-editorial pb-16">
           <div className="text-center mb-12">
             <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("١٢ سبباً لاختيار Memoria")}</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار Memoria")}</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f, i) => {
+            {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => {
               const Icon = f.icon;
               return (
-                <RiseIn key={f.title} index={i} className={mobileHidden(i, 4, showAll)}>
+                <RiseIn key={f.title} index={i}>
                 <div className="group h-full rounded-sm border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
                   <div className="grid h-11 w-11 place-items-center rounded-sm bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
                     <Icon className="h-5 w-5" />
@@ -81,7 +83,11 @@ function ForClientsPage() {
               );
             })}
           </div>
-          <MobileMoreButton total={FEATURES.length} limit={4} open={showAll} onToggle={() => setShowAll((v) => !v)} className="mt-6" />
+          {!showAll && (
+            <div className="mt-8 flex justify-center">
+              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:bg-secondary">{t("عرض باقي المزايا")}</button>
+            </div>
+          )}
         </section>
 
         <section className="bg-secondary/40 py-16">

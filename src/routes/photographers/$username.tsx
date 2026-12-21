@@ -261,8 +261,8 @@ function PhotographerPage() {
         const { pricing: p, reviews: r, unavail: u, bookedSlots: bk, completedCount: cc, responseHours: rh, deliveryDays: dd, isPro, acceptsBookings: ab } = await fetchProfileData({ data: { pid } });
         setDeliveryDays(dd ?? null);
         setAcceptsBookings(ab !== false);
-        // شارة التوثيق وعروض الأسعار لباقة Pro فقط
-        setProfile(isPro ? { ...mergedProfile, is_pro: true } : { ...mergedProfile, is_pro: false, verification_status: null });
+        // عروض الأسعار لباقة Pro فقط
+        setProfile({ ...mergedProfile, is_pro: isPro });
         setResponseHours(rh);
         setPricing(p as Pricing[]);
         setReviews(r);

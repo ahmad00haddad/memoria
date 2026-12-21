@@ -21,7 +21,7 @@ function TermsPage() {
       <main className="container-editorial py-8 sm:py-12 max-w-3xl">
         <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("الشروط والأحكام")}</div>
         <h1 className="font-serif text-3xl sm:text-4xl mb-3 sm:mb-4">{tr("الشروط والأحكام")}</h1>
-        <p className="text-sm text-muted-foreground mb-6 sm:mb-8">{tr("آخر تحديث: {0}", [new Date("2026-10-31").toLocaleDateString(locale("ar-JO"))])}</p>
+        <p className="text-sm text-muted-foreground mb-6 sm:mb-8">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</p>
 
         <section className="space-y-5 sm:space-y-6 leading-relaxed sm:leading-loose">
           <Block t={tr("1. طبيعة المنصة")}>

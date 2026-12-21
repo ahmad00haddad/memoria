@@ -21,6 +21,9 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   spam:    { label: "سبام",        color: "bg-red-100 text-red-700" },
 };
 
+// 0791234567 → 962791234567 (صيغة wa.me)
+const waNumber = (p: string | null | undefined) => (p ?? "").replace(/\D/g, "").replace(/^0/, "962");
+
 function AdminContactMessages() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
@@ -110,9 +113,11 @@ function AdminContactMessages() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h2 className="font-serif text-xl">{tx(selectedMsg.name)}</h2>
-                  <a href={`mailto:${selectedMsg.email}`} className="text-sm text-gold hover:underline">
-                    {tx(selectedMsg.email)}
-                  </a>
+                  {selectedMsg.email && (
+                    <a href={`mailto:${selectedMsg.email}`} className="text-sm text-gold hover:underline">
+                      {tx(selectedMsg.email)}
+                    </a>
+                  )}
                   {selectedMsg.phone && (
                     <div className="text-xs text-muted-foreground mt-0.5">{tx(selectedMsg.phone)}</div>
                   )}
@@ -139,11 +144,13 @@ function AdminContactMessages() {
 
               <div className="flex flex-wrap gap-2">
                 <a
-                  href={t("mailto:{0}?subject=ردّ على رسالتك — Memoria", [selectedMsg.email])}
+                  href={selectedMsg.email ? t("mailto:{0}?subject=ردّ على رسالتك — Memoria", [selectedMsg.email]) : `https://wa.me/${waNumber(selectedMsg.phone)}`}
+                  target={selectedMsg.email ? undefined : "_blank"}
+                  rel="noopener noreferrer"
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "replied", admin_notes: notes })}
                   className="flex items-center gap-1.5 rounded-md bg-charcoal text-ivory px-3 py-1.5 text-xs hover:opacity-90"
                 >
-                  <Mail className="h-3.5 w-3.5" />{" "}{t("الرد بالبريد")}
+                  <Mail className="h-3.5 w-3.5" />{" "}{selectedMsg.email ? t("الرد بالبريد") : t("الرد بواتساب")}
                 </a>
                 <button
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "read", admin_notes: notes })}

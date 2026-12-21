@@ -176,6 +176,7 @@ function Landing() {
       .select("username,display_name,city,cover_url,avatar_url")
       .eq("is_published", true)
       .eq("is_featured", true)
+      .not("is_demo", "is", true)
       .limit(4)
       .then(
         ({ data, error }) => {
@@ -243,6 +244,8 @@ function Landing() {
       }
     } catch { /* ignore */ }
   }, []);
+  // الصفحة تبيع للمصوّرة أولاً؛ من اختارت «عروس» سابقاً ترى البحث
+  const forBride = visitorRole === "client" && !isPhotographer;
   const goSearch = (city?: string, date?: string) => {
     const search: Record<string, string> = {};
     if (city) search.city = city;
@@ -298,7 +301,7 @@ function Landing() {
           >
             <span className="eyebrow">Memoria</span>
             <DrawRule onMount delay={0.3} duration={1.1} className="h-px flex-1 max-w-24 bg-gold/40" />
-            <span className="text-xs">{tr("عمّان · الأردن")}</span>
+            <span className="text-xs">{tr("إربد · الأردن")}</span>
           </motion.div>
 
           <div className="grid gap-12 sm:gap-14 lg:grid-cols-12 items-end">
@@ -309,23 +312,23 @@ function Landing() {
               animate="visible"
             >
               <motion.p variants={fadeUp} className="eyebrow">
-                {tr("منصّة حجز مصوّرات الأعراس في الأردن")}
+                {forBride ? tr("منصّة حجز مصوّرات الأعراس في الأردن") : tr("لمصوّرات الأعراس في الأردن")}
               </motion.p>
               <motion.h1
                 variants={fadeUp}
                 className="font-serif text-[2.4rem] sm:text-7xl lg:text-[5.6rem] !leading-[1.15]"
               >
-                {tr("من أول بحث")}
+                {forBride ? tr("من أول بحث") : tr("رابط واحد")}
                 <span className="block font-script text-gold text-[2.8rem] sm:text-[5.2rem] lg:text-[6rem] !leading-[1.5] mt-1 sm:mt-3 lg:-me-10">
-                  <Calligraphy onMount delay={0.9} duration={2}><Shimmer onMount delay={3.2}>{tr("حتى تستلمي صوركِ")}</Shimmer></Calligraphy>
+                  <Calligraphy onMount delay={0.9} duration={2}><Shimmer onMount delay={3.2}>{forBride ? tr("حتى تستلمي صوركِ") : tr("للحجز والعربون")}</Shimmer></Calligraphy>
                 </span>
               </motion.h1>
               <motion.p variants={fadeUp} className="text-lg text-muted-foreground max-w-md leading-loose">
-                {visitorRole === "photographer" || isPhotographer
-                  ? tr("طلبات الحجز ومواعيدكِ في مكان واحد، والعروس ترفع إيصال العربون بنفسها.")
-                  : tr("اطّلعي على سعر كل باقة والأيام المتاحة قبل أي محادثة، وأرسلي طلب الحجز خلال دقائق.")}
+                {forBride
+                  ? tr("اطّلعي على سعر كل باقة والأيام المتاحة قبل أي محادثة، وأرسلي طلب الحجز خلال دقائق.")
+                  : tr("ضعيه في بايو إنستغرام: زبونتكِ ترى باقاتكِ وأيامكِ المتاحة، ترسل الطلب، وترفع إيصال العربون من المكان نفسه.")}
               </motion.p>
-              {visitorRole !== "photographer" && !isPhotographer && (
+              {forBride && (
                 <motion.form
                   variants={fadeUp}
                   onSubmit={(e) => { e.preventDefault(); goSearch(heroCity, heroDate); }}
@@ -352,7 +355,7 @@ function Landing() {
                   </button>
                 </motion.form>
               )}
-              {resume && visitorRole !== "photographer" && !isPhotographer && (
+              {resume && forBride && (
                 <motion.div variants={fadeUp} className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>{tr("تابعي بحثك:")}</span>
                   <button onClick={() => goSearch(resume.city, resume.date)} className="rounded-full border border-dashed border-border px-3 py-1 hover:border-gold/50 hover:text-foreground">{tx(resume.label)}</button>
@@ -366,13 +369,21 @@ function Landing() {
                   >
                     {tr("لوحتي")}
                   </Link>
-                ) : visitorRole !== "client" ? (
-                  <Link
-                    to="/photographers/join"
-                    className="text-sm border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors"
-                  >
-                    {tr("مصوّرة؟ انضمي مجاناً")}
-                  </Link>
+                ) : !forBride ? (
+                  <>
+                    <Link
+                      to="/photographers/join"
+                      className="inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
+                    >
+                      {tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
+                    </Link>
+                    <Link to="/photographers/$username" params={{ username: "layla-demo" }} className="text-sm border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
+                      {tr("شاهدي مثالاً")}
+                    </Link>
+                    <Link to="/search" className="text-sm text-muted-foreground border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
+                      {tr("عروس؟ ابحثي عن مصوّرة")}
+                    </Link>
+                  </>
                 ) : null}
               </motion.div>
               {isPhotographer && trialDaysLeft !== null && (
@@ -392,10 +403,10 @@ function Landing() {
                   >
                     <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   </motion.span>
-                  {tr("التقييم فقط لمن أكملت حجزها")}
+                  {forBride ? tr("التقييم فقط لمن أكملت حجزها") : tr("بدون عمولة على حجوزاتكِ")}
                 </div>
                 <span className="hidden sm:block h-3 w-px bg-border" />
-                <div className="hidden sm:block">{tr("طلب الحجز من الصفحة مباشرة")}</div>
+                <div className="hidden sm:block">{forBride ? tr("طلب الحجز من الصفحة مباشرة") : tr("١٤ يوماً مجاناً بدون بطاقة")}</div>
               </motion.div>
             </motion.div>
 
@@ -455,7 +466,7 @@ function Landing() {
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/40 to-transparent" />
               </motion.div>
               <span aria-hidden className="hidden lg:block absolute top-1/2 -end-14 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif italic text-sm tracking-[0.3em] text-muted-foreground/60" dir="ltr">
-                <TypeIn onMount text="est. 2026 — Amman" delay={1.4} />
+                <TypeIn onMount text="est. 2026 — Irbid" delay={1.4} />
               </span>
               <motion.div
                 animate={float}

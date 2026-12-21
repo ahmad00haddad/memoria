@@ -1,19 +1,20 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { CITIES, SITE_URL, getCity } from "@/content/seo";
+import { cityIsReady } from "@/lib/search.functions";
 import { SeoLanding, seoHead } from "@/components/site/SeoLanding";
 import { t } from "@/i18n";
 
 export const Route = createFileRoute("/wedding-photographer/$city")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const city = getCity(params.city);
     if (!city) throw notFound();
-    return city;
+    return { ...city, ready: await cityIsReady({ data: { city: city.name } }).catch(() => true) };
   },
   head: ({ loaderData }) => {
     const c = loaderData;
     if (!c) return {};
     const url = `${SITE_URL}/wedding-photographer/${c.slug}`;
-    return seoHead({
+    const head = seoHead({
       title: c.title,
       description: c.description,
       url,
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/wedding-photographer/$city")({
         { name: c.name, url },
       ],
     });
+    return c.ready ? head : { ...head, meta: [...head.meta, { name: "robots", content: "noindex, follow" }] };
   },
   component: CityPage,
 });

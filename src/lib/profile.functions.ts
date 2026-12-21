@@ -31,7 +31,7 @@ export const getPhotographerProfileData = createServerFn({ method: "GET" })
       responseHours: (r.responseHours ?? null) as number | null,
       // معدّل التسليم الفعلي (وسيط آخر سنة، من 3 تسليمات فأكثر)
       deliveryDays: (r.deliveryDays ?? null) as number | null,
-      // شارة التوثيق تظهر لباقة Pro فقط
+      // عروض الأسعار لباقة Pro فقط
       isPro: tier === "pro",
       acceptsBookings,
     };

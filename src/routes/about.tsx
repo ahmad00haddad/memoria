@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealWords, RiseIn } from "@/components/site/Reveal";
-import { Camera, Heart, Shield, MapPin, Mail } from "lucide-react";
+import { Camera, Heart, Shield, User, MapPin, Mail } from "lucide-react";
 import { t, tx } from "@/i18n";
 
 export const Route = createFileRoute("/about")({
@@ -35,6 +35,10 @@ function AboutPage() {
             {t("لأن حجز مصوّرة عرس في الأردن كان يعتمد على واتساب، توصيات متفرّقة، وأسعار غير واضحة. أردنا أن نمنح العروس أداة موثوقة تُريها الخيارات الحقيقية، التوفّر الفعلي، والسياسات بوضوح — وأن نمنح المصوّرة لوحة عمل احترافية تختصر يومها.")}
           </Block>
 
+          <Block icon={User} title={t("من وراء المنصّة")}>
+            {t("أسّسها أحمد حدّاد، مخرج ومصوّر سينمائي من إربد.")}
+          </Block>
+
           <Block icon={Shield} title={t("ما نؤمن به")}>
             {t("الثقة قبل الإبهار. كل وعد على المنصّة يقابله إثبات أو سياسة أو منطق حقيقي. لا نعرض ادعاءات غير قابلة للإثبات، ولا تقييمات وهمية، ولا أرقاماً تجميلية.")}
           </Block>
@@ -47,7 +51,7 @@ function AboutPage() {
         <section className="mt-10 sm:mt-16 rounded-2xl border border-border/60 bg-card p-5 sm:p-8">
           <h2 className="font-serif text-2xl mb-4 sm:mb-6">{t("الكيان والتواصل")}</h2>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold" /><span>{t("عمّان، المملكة الأردنية الهاشمية")}</span></li>
+            <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold" /><span>{t("إربد، المملكة الأردنية الهاشمية")}</span></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold" /><a href="mailto:ahmad000haddad@gmail.com" className="hover:text-gold">ahmad000haddad@gmail.com</a></li>
           </ul>
           <div className="mt-5 sm:mt-6 flex gap-3">

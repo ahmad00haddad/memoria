@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, Images, CalendarCheck, ShieldCheck, X, ArrowLeft } from "lucide-react";
+import { Search, ShieldCheck, X, ArrowLeft } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { t, tx } from "@/i18n";
 
@@ -91,22 +91,8 @@ const STEPS: Step[] = [
     match: (p) => p.startsWith("/search"),
   },
   {
-    icon: Images,
-    title: "٢. قارني الأعمال والأسعار",
-    desc: "هنا ترين الصور والباقات والأسعار، وتقييمات من حجزن قبلكِ. قارني بين أكثر من صفحة قبل أن تقرّري.",
-    cta: "التالي",
-    match: (p) => p.startsWith("/photographers/"),
-  },
-  {
-    icon: CalendarCheck,
-    title: "٣. اختاري التاريخ وأرسلي الطلب",
-    desc: "التقويم يعرض الأيام المتاحة فقط. الطلب لا يكلّفكِ شيئاً، والردّ يصلكِ خلال 24 إلى 72 ساعة حسب مهلة المصوّرة.",
-    cta: "التالي",
-    match: (p) => p.startsWith("/photographers/") && !p.endsWith("/book"),
-  },
-  {
     icon: ShieldCheck,
-    title: "٤. العربون والمتابعة",
+    title: "٢. العربون والمتابعة",
     desc: "بعد قبول الطلب تحوّلين العربون مباشرة، ومن رابط المتابعة ترين كل خطوة حتى استلام صوركِ.",
     cta: "فهمت، لنبدأ",
     match: () => false,
@@ -131,12 +117,7 @@ export function ClientTour() {
     };
   }, []);
 
-  // Smart launch logic
-  useEffect(() => {
-    if (state.status === "idle" && pathname.startsWith("/search")) {
-      startTour();
-    }
-  }, [pathname, state.status]);
+  // لا تبدأ وحدها: تُفتح من زر «أعيدي الجولة التعريفية» في التذييل فقط
 
   // Advance step based on location
   useEffect(() => {
@@ -155,14 +136,13 @@ export function ClientTour() {
     });
   };
 
-  // تظهر فقط في صفحتي البحث وملف المصوّرة — لا فوق الرئيسية أو الأسعار أو الصفحات الأخرى
-  const hidden = HIDDEN_PREFIXES.some((p) => pathname.startsWith(p)) || !(pathname.startsWith("/search") || pathname.startsWith("/photographers/"));
+  // تظهر في صفحة البحث فقط: زائرة صفحة المصوّرة جاءت من إنستغرام ولا تحتاج شرح المنصّة
+  const hidden = HIDDEN_PREFIXES.some((p) => pathname.startsWith(p)) || !pathname.startsWith("/search");
   if (state.status !== "active" || hidden || gateOpen) return null;
 
   const s = STEPS[state.step];
   // بعد «فهمت» في البحث: نختفي حتى تفتح صفحة مصوّرة
   if (!s || (state.waiting && !s.match(pathname))) return null;
-  const onProfile = pathname.startsWith("/photographers/");
   const Icon = s.icon;
   const isLast = state.step === STEPS.length - 1;
 
@@ -187,7 +167,7 @@ export function ClientTour() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 24 }}
         transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-3 z-50 mx-auto max-w-md sm:bottom-6 ${onProfile ? "bottom-24" : "bottom-20"}`}
+        className={`fixed inset-x-3 z-50 mx-auto max-w-md sm:bottom-6 bottom-20`}
         role="dialog"
         aria-label={t("جولة تعريفية سريعة")}
       >

@@ -56,7 +56,6 @@ export function Footer() {
             <li><Link to="/faq" className="inline-block py-1.5 hover:text-gold">{t("الأسئلة الشائعة")}</Link></li>
             <li className="hidden sm:list-item"><Link to="/app" className="inline-block py-1.5 hover:text-gold">{t("ثبّتي التطبيق")}</Link></li>
             <li><Link to="/guide" className="inline-block py-1.5 hover:text-gold">{t("كيف يعمل النظام")}</Link></li>
-            <li><a href="/game/" className="inline-block py-1.5 hover:text-gold">{t("العبي: اهربي يا عروس")}</a></li>
             <li className="hidden sm:list-item">{isPhotographer ? (
               // للمصوّرة: جولتها الخاصة خطوة بخطوة داخل لوحة التحكم
               <button onClick={() => { startPhotographerTour(); nav({ to: "/dashboard" }); }} className="inline-block py-1.5 hover:text-gold text-start">{t("أعيدي الجولة التعريفية")}</button>
@@ -70,10 +69,7 @@ export function Footer() {
             <li><Link to="/pricing" className="inline-block py-1.5 hover:text-gold">{t("باقات المصوّرات")}</Link></li>
             <li><Link to={authed ? "/dashboard" : "/login"} className="inline-block py-1.5 hover:text-gold">{authed ? t("لوحة التحكم") : t("تسجيل الدخول")}</Link></li>
         </FooterSection>
-        <FooterSection id="cities" title={t("مدن ومناسبات")} open={openSection === "cities"} onToggle={toggle}>
-            <li><a href="/wedding-photographer/amman" className="inline-block py-1.5 hover:text-gold">{t("مصورة أعراس في عمّان")}</a></li>
-            <li><a href="/wedding-photographer/irbid" className="inline-block py-1.5 hover:text-gold">{t("مصورة أعراس في إربد")}</a></li>
-            <li><a href="/wedding-photographer/aqaba" className="inline-block py-1.5 hover:text-gold">{t("مصورة أعراس في العقبة")}</a></li>
+        <FooterSection id="cities" title={t("أدلّة ومقالات")} open={openSection === "cities"} onToggle={toggle}>
             <li><a href="/occasion/engagement" className="inline-block py-1.5 hover:text-gold">{t("مصورة خطوبة")}</a></li>
             <li><a href="/occasion/henna" className="inline-block py-1.5 hover:text-gold">{t("مصورة حنّاء")}</a></li>
             <li><a href="/blog" className="inline-block py-1.5 hover:text-gold">{t("المدوّنة")}</a></li>
@@ -96,7 +92,7 @@ export function Footer() {
           <Link to="/refund-policy" className="inline-block py-1.5 hover:text-gold">{t("سياسة الإلغاء والاسترداد")}</Link>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
-          <span>{t("© {0} Memoria · ميموريا. صُمِّم بعناية في عمّان.", [new Date().getFullYear()])}</span>
+          <span>{t("© {0} Memoria · ميموريا. صُمِّم بعناية في إربد.", [new Date().getFullYear()])}</span>
           <span className="sm:hidden text-foreground/80">{t("تصميم وتطوير:")}{" "}<a href="https://haddad-dev.lovable.app/" target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-gold underline underline-offset-2">{t("أحمد حداد")}</a></span>
         </div>
         <div className="hidden sm:block mt-1.5 text-foreground/80">

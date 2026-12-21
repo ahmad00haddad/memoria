@@ -10,6 +10,7 @@ import { Footer } from "@/components/site/Footer";
 import { GridSkeleton } from "@/components/ui/loading";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
 import { EmptyState } from "@/components/ui/empty-state";
+import { WaitlistForm } from "@/components/search/WaitlistForm";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PullToRefresh } from "@/components/ui/pull-to-refresh";
@@ -636,8 +637,11 @@ function SearchPage() {
               <SkeletonCard key={i} aspectRatio="3/4" />
             ))}
           </div>
+        ) : displayResults.length === 0 && (!hasFilters || citiesQ.data?.length === 0) ? (
+          <WaitlistForm key={city + date} city={city} date={date} />
         ) : displayResults.length === 0 ? (
           <div className="space-y-4">
+            {!favsOnly && <WaitlistForm key={city + date} city={city} date={date} />}
             <EmptyState
               icon={Search}
               title={tr("لا توجد نتائج")}

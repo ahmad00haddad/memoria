@@ -26,10 +26,10 @@ const STATIC_PAGES = [
 
 import { CITIES, OCCASIONS } from "@/content/seo";
 import { BLOG_POSTS } from "@/content/blog";
+import { cityIsReady } from "@/lib/search.functions";
 
 const CONTENT_PAGES = [
   { path: "/blog", priority: "0.6", changefreq: "weekly" },
-  ...CITIES.map((c) => ({ path: `/wedding-photographer/${c.slug}`, priority: "0.7", changefreq: "monthly" })),
   ...OCCASIONS.map((o) => ({ path: `/occasion/${o.slug}`, priority: "0.7", changefreq: "monthly" })),
   ...BLOG_POSTS.map((b) => ({ path: `/blog/${b.slug}`, priority: "0.6", changefreq: "monthly" })),
 ];
@@ -59,11 +59,15 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         const today = new Date().toISOString().slice(0, 10);
 
-        const staticEntries = [...STATIC_PAGES, ...CONTENT_PAGES].map((p) =>
+        // مدن فيها عدد كافٍ من المصوّرات فقط
+        const ready = await Promise.all(CITIES.map((c) => cityIsReady({ data: { city: c.name } }).catch(() => true)));
+        const cityPages = CITIES.filter((_, i) => ready[i]).map((c) => ({ path: `/wedding-photographer/${c.slug}`, priority: "0.7", changefreq: "monthly" }));
+
+        const staticEntries = [...STATIC_PAGES, ...CONTENT_PAGES, ...cityPages].map((p) =>
           urlEntry(`${BASE_URL}${p.path}`, today, p.changefreq, p.priority)
         );
 
-        const photographerEntries = ((photographers ?? []) as any[]).map((ph) => {
+        const photographerEntries = ((photographers ?? []) as any[]).filter((ph) => !/-demo$/.test(ph.username)).map((ph) => {
           const lastmod = ph.updated_at
             ? new Date(ph.updated_at).toISOString().slice(0, 10)
             : today;

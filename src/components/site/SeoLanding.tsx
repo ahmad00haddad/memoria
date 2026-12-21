@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { WaitlistForm } from "@/components/search/WaitlistForm";
 import { searchPhotographers } from "@/lib/search.functions";
 import { HOW_BOOKING, type Faq } from "@/content/seo";
 import { t, tx } from "@/i18n";
@@ -84,7 +85,7 @@ export function SeoLanding(props: {
           {q.isLoading ? (
             <p className="text-sm text-muted-foreground">{t("جارٍ التحميل…")}</p>
           ) : list.length === 0 ? (
-            <p className="text-sm text-muted-foreground">{t("لا توجد ملفات منشورة هنا حالياً. يمكنك تصفّح كل المصوّرات من صفحة البحث.")}</p>
+            <WaitlistForm city={props.city} />
           ) : (
             <ul className="grid gap-3 sm:grid-cols-2">
               {list.map((p, i) => (
@@ -98,9 +99,11 @@ export function SeoLanding(props: {
               ))}
             </ul>
           )}
-          <a href={searchHref} className="inline-block mt-5 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90">
-            {props.cityLabel ? t("كل المصوّرات في {0}", [props.cityLabel]) : t("ابحثي عن مصوّرة")}
-          </a>
+          {list.length > 0 && (
+            <a href={searchHref} className="inline-block mt-5 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90">  
+              {props.cityLabel ? t("كل المصوّرات في {0}", [props.cityLabel]) : t("ابحثي عن مصوّرة")}  
+            </a>
+          )}
 
           <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-3 sm:mb-4">{t("أسئلة شائعة")}</h2>
           <div className="space-y-3">
