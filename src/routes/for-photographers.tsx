@@ -24,7 +24,7 @@ export const Route = createFileRoute("/for-photographers")({
 const FEATURES = [
   { icon: Globe, title: "صفحة عامة احترافية", desc: "صفحة بِرابط خاص (@username) تعرضين فيها أعمالك، باقاتك، وتقييماتك — جاهزة للمشاركة على إنستغرام والواتساب." },
   { icon: Calendar, title: "تقويم وتوفّر ذكي", desc: "احجبي الأيام غير المتاحة بنقرة. التقويم يظهر للعميل فوراً، فلا تستلمين طلبات في أيام ممتلئة." },
-  { icon: ListChecks, title: "نظام حجوزات كامل", desc: "كل حجز يمرّ بمراحل واضحة: طلب → موافقتكِ خلال 24 ساعة → عربون → تأكيد → تصوير → تحرير → تسليم. لا تضيع طلبية." },
+  { icon: ListChecks, title: "نظام حجوزات كامل", desc: "كل حجز يمرّ بمراحل واضحة: طلب → موافقتكِ ضمن المهلة التي تحدّدينها → عربون → تأكيد → تصوير → تحرير → تسليم. لا تضيع طلبية." },
   { icon: FileSignature, title: "عقود رقمية بتوقيع إلكتروني (Pro)", desc: "قوالب عقود جاهزة بالعربية، يوقّعها العميل من الجوال، ويُحفظ مع كل توقيع تاريخه وعنوان IP." },
   { icon: Wallet, title: "إدارة العربون", desc: "العميل يحوّل العربون ويرفع الإثبات. تستلمين إشعار فوري، تراجعين وتؤكّدين بنقرة." },
   { icon: MessageCircle, title: "قوالب واتساب جاهزة (Pro)", desc: "٦ قوالب جاهزة (ترحيب، طلب عربون، تذكير، تسليم...) بمتغيّرات تلقائية {{اسم العميل}} {{التاريخ}} — توفّر ساعات." },
@@ -74,7 +74,7 @@ function ForPhotographersPage() {
           <div className="text-center mb-12">
             <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("المميّزات")}</div>
             <h2 className="font-serif text-3xl sm:text-4xl">{t("١٦ ميزة قوية تُسهّل عملكِ")}</h2>
-            <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">{t("صُمّمت كل ميزة بناءً على احتياج حقيقي لمصوّرات يعملن فعلياً في السوق الأردني.")}</p>
+            <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">{t("صُمّمت لطريقة عمل مصوّرات الأعراس في الأردن.")}</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f, i) => {

@@ -392,7 +392,7 @@ function Landing() {
                   >
                     <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   </motion.span>
-                  {tr("تقييمات من عرائس أكملن حجزهن")}
+                  {tr("التقييم فقط لمن أكملت حجزها")}
                 </div>
                 <span className="hidden sm:block h-3 w-px bg-border" />
                 <div className="hidden sm:block">{tr("طلب الحجز من الصفحة مباشرة")}</div>

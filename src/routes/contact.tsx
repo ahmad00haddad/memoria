@@ -12,7 +12,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: t("تواصلي معنا — Memoria · ميموريا") },
-      { name: "description", content: t("فريق ميموريا هنا للمساعدة في الحجوزات، الاشتراكات، والاستفسارات. أرسلي رسالتك وسنردّ خلال 24 ساعة.") },
+      { name: "description", content: t("فريق ميموريا هنا للمساعدة في الحجوزات، الاشتراكات، والاستفسارات. أرسلي رسالتك وسنردّ خلال يومي عمل.") },
       { property: "og:title", content: t("تواصلي معنا — Memoria · ميموريا") },
       { property: "og:description", content: t("بريد الدعم، ساعات الرد، ونموذج تواصل سريع.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/contact" },
@@ -47,7 +47,7 @@ function ContactPage() {
       await sendFn({ data: { name, email, phone, message } });
 
       setSent(true);
-      toast.success(t("تم إرسال رسالتك بنجاح! سنردّ عليكِ خلال 24 ساعة."));
+      toast.success(t("تم إرسال رسالتك بنجاح! سنردّ عليكِ خلال يومي عمل."));
     } catch (err: any) {
       console.error("[contact] failed to save message:", err);
       if (String(err?.message ?? "").includes("محاولات كثيرة")) { toast.error(String(err.message)); return; }
@@ -80,7 +80,7 @@ function ContactPage() {
               </a>
             </Item>
             <Item icon={Clock} label={t("ساعات الرد")}>
-              {t("السبت – الخميس · 9 صباحاً – 8 مساءً (بتوقيت عمّان). نردّ عادة خلال 24 ساعة.")}
+              {t("السبت – الخميس · 9 صباحاً – 8 مساءً (بتوقيت عمّان). نردّ خلال يومي عمل.")}
             </Item>
             <Item icon={MapPin} label={t("المقرّ")} className="hidden sm:flex">
               {t("عمّان، المملكة الأردنية الهاشمية")}
@@ -95,7 +95,7 @@ function ContactPage() {
               <CheckCircle className="h-12 w-12 text-green-500 animate-pop check-draw" />
               <h2 className="font-serif text-2xl">{t("تم إرسال رسالتك!")}</h2>
               <p className="text-muted-foreground text-sm">
-                {t("وصلت رسالتك بنجاح. سنتواصل معكِ على البريد الإلكتروني خلال 24 ساعة.")}
+                {t("وصلت رسالتك بنجاح. سنتواصل معكِ على البريد الإلكتروني خلال يومي عمل.")}
               </p>
               <button
                 onClick={() => setSent(false)}
