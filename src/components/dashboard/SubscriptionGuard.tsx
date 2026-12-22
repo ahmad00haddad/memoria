@@ -13,7 +13,7 @@ import { t, tx } from "@/i18n";
 // كل ما يُقال هنا حقيقي: عند انتهاء الاشتراك يختفي الملف العام (RLS على
 // profiles) فيتوقّف رابط البايو وتتوقّف طلبات الحجز الجديدة. حجوزات العميلات
 // الحالية تبقى تعمل (صفحات التتبّع والعقود عبر service role).
-// يظهر: منتهٍ (دائماً، لا يُغلق) · ≤7 أيام لاشتراك مدفوع · ≤3 أيام للتجربة.
+// يظهر: منتهٍ (دائماً، لا يُغلق) · ≤7 أيام للاشتراك أو الفترة المجانية.
 // ============================================================================
 
 type State = {
@@ -53,7 +53,7 @@ export function SubscriptionGuard() {
       const end = endIso ? new Date(endIso).getTime() : 0;
       const daysLeft = Math.ceil((end - Date.now()) / 86400000);
       const expired = sub.status === "expired" || sub.status === "canceled" || daysLeft <= 0;
-      if (!expired && daysLeft > (trial ? 3 : 7)) return;
+      if (!expired && daysLeft > 7) return;
       setS({ kind: expired ? "expired" : "ending", daysLeft: Math.max(0, daysLeft), trial, upcoming: count ?? 0, username: (prof as any)?.username ?? null });
     })().catch(() => {});
   }, []);
@@ -74,7 +74,7 @@ export function SubscriptionGuard() {
           <div className={`font-semibold ${expired ? "text-destructive" : "text-amber-800 dark:text-amber-300"}`}>
             {expired
               ? t("اشتراكك منتهي — ملفك مخفي من البحث")
-              : `${s.trial ? t("تجربتك المجانية تنتهي") : t("اشتراكك ينتهي")} ${when}`}
+              : `${s.trial ? t("فترتك المجانية تنتهي") : t("اشتراكك ينتهي")} ${when}`}
           </div>
           {/* على الهاتف يكفي العنوان والزر؛ التفاصيل للشاشات الأكبر */}
           <div className={`text-foreground/80 ${expired ? "" : "hidden sm:block"}`}>

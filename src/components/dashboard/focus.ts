@@ -209,7 +209,7 @@ export function computeFocusItems(bookings: FocusBooking[], sub: any): FocusItem
       if (d >= 0 && d <= 7 && (sub.status === "trial" || sub.status === "active")) {
         items.push({
           id: "sub", tone: d <= 3 ? "urgent" : "soon", priority: 70,
-          title: sub.status === "trial" ? t("الفترة التجريبية تنتهي {0}", [relativeDay(d)]) : t("اشتراكك ينتهي {0}", [relativeDay(d)]),
+          title: sub.status === "trial" ? t("الفترة المجانية تنتهي {0}", [relativeDay(d)]) : t("اشتراكك ينتهي {0}", [relativeDay(d)]),
           detail: g(t("جدّدي الآن ليبقى ملفك ظاهراً للعرائس دون انقطاع"), t("جدّد الآن ليبقى ملفك ظاهراً للعرائس دون انقطاع")),
           cta: g(t("جدّدي"), t("جدّد")), to: "/dashboard/subscription",
         });

@@ -264,7 +264,7 @@ function PricingMgr() {
         )}
         {isBasic && rules.filter((r) => r.package !== "addon" && r.is_visible !== false).length > BASIC_LIMITS.packages && (
           <div className="mb-6 rounded-2xl border border-amber-400/60 bg-amber-50/50 p-4 text-sm dark:border-amber-800/60 dark:bg-amber-950/20">
-            <strong className="block">{t("باقة Basic تُظهر {0} باقات فقط للعرائس", [BASIC_LIMITS.packages])}</strong>
+            <strong className="block">{t("بعد انتهاء الاشتراك تظهر {0} باقات فقط للعرائس", [BASIC_LIMITS.packages])}</strong>
             {g(t("عندكِ باقات أكثر من الحد. اختاري أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندكِ. لو ما اخترتِ، تظهر الأرخص.", [BASIC_LIMITS.packages]), t("عندك باقات أكثر من الحد. اختر أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندك. لو ما اخترت، تظهر الأرخص.", [BASIC_LIMITS.packages]))}
           </div>
         )}

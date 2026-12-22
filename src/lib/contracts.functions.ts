@@ -96,9 +96,9 @@ export const createContractForBooking = createServerFn({ method: "POST" })
     if (!bk) throw new Error("Booking not found");
     if (bk.photographer_id !== userId) throw new Error("Forbidden");
 
-    // العقود الرقمية من ميزات Pro (التجربة = Pro)
+    // العقود الرقمية تحتاج اشتراكاً فعّالاً (أو الفترة المجانية)
     const { data: tier } = await supabase.rpc("photographer_tier", { _pid: userId });
-    if (tier !== "pro") throw new Error(t("العقود الرقمية متاحة في باقة Pro — رقّي اشتراكك لإرسال عقد للعروس."));
+    if (tier !== "pro") throw new Error(t("انتهى اشتراكك — فعّليه لإرسال عقد للعروس."));
 
     // لا تكرّري عقدًا قائمًا
     const { data: existing } = await supabase

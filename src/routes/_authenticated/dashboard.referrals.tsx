@@ -46,7 +46,7 @@ function ReferralsPage() {
   if (loading) return <PageLoader />;
 
   const link = `${typeof window !== "undefined" ? window.location.origin : ""}/photographers/join?ref=${profile?.referral_code ?? ""}`;
-  const shareText = g(tr("مرحباً! أستخدم ميموريا لإدارة حجوزات التصوير (العربون، العقود، التسليم) ووفّر عليّ وقتاً كثيراً. سجّلي من هنا وجرّبيه مجاناً ١٤ يوماً: {0}", [link]), tr("مرحباً! أستخدم ميموريا لإدارة حجوزات التصوير (العربون، العقود، التسليم) ووفّر عليّ وقتاً كثيراً. سجّل من هنا وجرّبه مجاناً ١٤ يوماً: {0}", [link]));
+  const shareText = g(tr("مرحباً! أستخدم ميموريا لإدارة حجوزات التصوير (العربون، العقود، التسليم) ووفّر عليّ وقتاً كثيراً. سجّلي من هنا واستخدميه مجاناً حتى أول عربون: {0}", [link]), tr("مرحباً! أستخدم ميموريا لإدارة حجوزات التصوير (العربون، العقود، التسليم) ووفّر عليّ وقتاً كثيراً. سجّل من هنا واستخدمه مجاناً حتى أول عربون: {0}", [link]));
   const pending = refs.length - grantedCount;
 
   return (
@@ -114,7 +114,7 @@ function ReferralsPage() {
         )}
 
         <ol className="grid gap-3 text-sm sm:grid-cols-3">
-          {[g(tr("أرسلي رابطك لزميلة"), tr("أرسل رابطك لزميلة")), tr("تسجّل وتجرّب ١٤ يوماً مجاناً"), g(tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لكِ", [REWARD_DAYS]), tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لك", [REWARD_DAYS]))].map((t, i) => (
+          {[g(tr("أرسلي رابطك لزميلة"), tr("أرسل رابطك لزميلة")), tr("تسجّل وتستخدمها مجاناً حتى أول عربون"), g(tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لكِ", [REWARD_DAYS]), tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لك", [REWARD_DAYS]))].map((t, i) => (
             <li key={t} className="flex items-start gap-3 rounded-xl bg-secondary/50 p-4">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold/20 text-xs font-bold text-gold">{i + 1}</span>
               <span>{tx(t)}</span>

@@ -8,7 +8,7 @@
 // التصميم: docs/superpowers/specs/2026-12-08-promotions-system-design.md
 // ============================================================================
 
-import { priceFor, type Period, type Tier } from "./plans";
+import { TIERS, priceFor, type Period, type Tier } from "./plans";
 
 export type DiscountType = "percent" | "fixed" | "price";
 export type Audience = "all" | "new" | "existing";
@@ -192,7 +192,7 @@ export type OfferView = {
 
 export function offerViews(promos: Promotion[], user: PromoUser | null, now: number): OfferView[] {
   const views: OfferView[] = [];
-  for (const tier of ["basic", "pro"] as Tier[]) {
+  for (const tier of TIERS) {
     for (const period of ["monthly", "yearly"] as Period[]) {
       const q = computeQuote({ tier, period, promos, user, now });
       const p = promos.find((x) => x.id === q.promotionId);

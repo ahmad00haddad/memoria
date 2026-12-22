@@ -5,6 +5,7 @@ import { useAuthState } from "@/hooks/use-auth-state";
 import { startTour } from "@/components/ClientTour";
 import { startPhotographerTour } from "@/components/tour-start";
 import { DrawRule } from "@/components/site/Reveal";
+import { SUPPORT_WHATSAPP_LABEL, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 import { t } from "@/i18n";
 
 // قسم في التذييل: على الهاتف عنوان قابل للنقر يفتح القائمة، وعلى الشاشات الكبيرة مفتوح دائماً.
@@ -77,6 +78,7 @@ export function Footer() {
         <FooterSection id="platform" title={t("المنصة")} open={openSection === "platform"} onToggle={toggle}>
             <li><Link to="/about" className="inline-block py-1.5 hover:text-gold">{t("من نحن")}</Link></li>
             <li><Link to="/contact" className="inline-block py-1.5 hover:text-gold">{t("تواصلي معنا")}</Link></li>
+            <li><a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-gold">{t("واتساب")}{" "}<span dir="ltr">{SUPPORT_WHATSAPP_LABEL}</span></a></li>
             <li className="hidden sm:list-item"><Link to="/refund-policy" className="inline-block py-1.5 hover:text-gold">{t("سياسة الإلغاء والاسترداد")}</Link></li>
             <li className="hidden sm:list-item"><Link to="/privacy" className="inline-block py-1.5 hover:text-gold">{t("سياسة الخصوصية")}</Link></li>
             <li className="hidden sm:list-item"><Link to="/terms" className="inline-block py-1.5 hover:text-gold">{t("الشروط والأحكام")}</Link></li>

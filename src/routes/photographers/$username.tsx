@@ -6,6 +6,7 @@ import { BadgeCheck, Instagram, MessageCircle, Copy, Share2, Star, CheckCircle2,
 import { splitPortfolioItem, linkLabel } from "@/lib/portfolio-link";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { PhotographerFooter, PhotographerHeader } from "@/components/site/PhotographerBrand";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Calendar } from "@/components/ui/calendar";
@@ -452,7 +453,7 @@ function PhotographerPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background pb-20 lg:pb-0">
+    <div id="top" className="min-h-screen bg-background pb-20 lg:pb-0">
       {ps.announcement && (
         <div className="relative z-30 bg-gold px-4 py-2 pt-[calc(0.5rem+3.5rem)] sm:pt-2 text-center text-sm text-gold-foreground">{ps.announcement}</div>
       )}
@@ -465,7 +466,7 @@ function PhotographerPage() {
       
       {/* إخفاء الهيدر التقليدي في الموبايل واستبداله بزر رجوع بسيط */}
       <div className="hidden sm:block">
-      <Header />
+        <PhotographerHeader name={profile.display_name} avatar={profile.avatar_url} />
       </div>
 
       {/* شريط التنقل العلوي للموبايل (App-like Top Bar) */}
@@ -478,6 +479,8 @@ function PhotographerPage() {
         >
           <ChevronRight className="h-5 w-5" />
         </button>
+        <span className="min-w-0 flex-1 truncate px-3 text-center font-serif text-lg text-ivory">{tx(profile.display_name)}</span>
+        <span aria-hidden className="w-8" />
       </div>
 
       {/* HERO */}
@@ -485,7 +488,7 @@ function PhotographerPage() {
       <section className="relative bg-charcoal text-ivory grain-overlay overflow-hidden pt-14 sm:pt-0">
         {/* Top meta strip: ISSUE / DATE / FEATURE — like a magazine masthead */}
         <div className="container-editorial pt-8 pb-4 border-b border-ivory/10 hidden sm:flex flex-wrap items-center gap-x-8 gap-y-2 text-[11px] uppercase tracking-[0.35em] opacity-70">
-          <span>{tr("Memoria · العدد ٠١")}</span>
+          <span dir="ltr" className="normal-case tracking-[0.15em]">@{profile.username}</span>
           <span className="hidden sm:inline">{new Date().toLocaleDateString(locale("ar-JO"), { year: "numeric", month: "long" })}</span>
           <span className="ms-auto inline-flex items-center gap-2">
             <span className="relative inline-flex h-1.5 w-1.5">
@@ -792,7 +795,7 @@ function PhotographerPage() {
       </section>
 
       <ReportProfile photographerId={profile.id} />
-      <Footer />
+      <PhotographerFooter name={profile.display_name} />
 
       {/* شريط حجز ثابت على الموبايل — يختفي عندما يكون نموذج الحجز ظاهراً */}
       <StickyBookBar name={profile.display_name} onBook={() => scrollTo("book")} />
@@ -1568,7 +1571,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-gold" />
           <span>
             {tr("أوافق على")}{" "}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{" "}{tr("و")}
-            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
+            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن الاتفاق بيني وبين مقدّم الخدمة مباشرة وMemoria ليست طرفاً فيه، وبأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
           </span>
         </label>
       </motion.div>
@@ -1774,7 +1777,7 @@ function SeoPreview({ seo }: { seo: any }) {
   const role = seo.team_gender && seo.team_gender !== "female" ? tr("تصوير أعراس") : tr("مصوّرة أعراس");
   return (
     <div className="min-h-screen bg-background">
-      <div className="hidden sm:block"><Header /></div>
+      <div className="hidden sm:block"><PhotographerHeader name={seo.display_name} avatar={seo.avatar_url} /></div>
       {/* هيكل بنفس لون الغلاف وشكله، فلا تقفز الصفحة عند وصول البيانات */}
       <div aria-hidden className="min-h-[80vh] bg-charcoal pt-14 sm:pt-0">
         <div className="container-editorial grid gap-8 py-12 lg:grid-cols-12 animate-pulse">
@@ -1805,7 +1808,7 @@ function SeoPreview({ seo }: { seo: any }) {
         )}
         <p className="mt-8 text-sm text-muted-foreground">{tr("جاري تحميل الصفحة…")}</p>
       </main>
-      <Footer />
+      <PhotographerFooter name={seo.display_name} />
     </div>
   );
 }

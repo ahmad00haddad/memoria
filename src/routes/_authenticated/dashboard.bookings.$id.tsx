@@ -1092,7 +1092,7 @@ function ContractCard({ contract, templates, busy, onGenerate, isBasic }: { cont
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-muted-foreground">{isBasic ? tr("العقود الرقمية ضمن باقة Pro.") : g(tr("لا يوجد عقد بعد. يُنشأ تلقائياً عند تأكيد العربون، أو أنشئيه الآن."), tr("لا يوجد عقد بعد. يُنشأ تلقائياً عند تأكيد العربون، أو أنشئه الآن."))}</p>
+          <p className="text-muted-foreground">{isBasic ? tr("العقود الرقمية تحتاج اشتراكاً فعّالاً.") : g(tr("لا يوجد عقد بعد. يُنشأ تلقائياً عند تأكيد العربون، أو أنشئيه الآن."), tr("لا يوجد عقد بعد. يُنشأ تلقائياً عند تأكيد العربون، أو أنشئه الآن."))}</p>
           <div className="flex flex-wrap gap-2">
             <button onClick={() => onGenerate()} disabled={busy} className="rounded-full bg-charcoal px-4 py-2 text-ivory transition-transform active:scale-95 disabled:opacity-60 dark:bg-gold dark:text-charcoal">{tr("عقد قياسي")}</button>
             {templates.map((t) => (

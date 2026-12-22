@@ -84,7 +84,6 @@ export const searchPhotographers = createServerFn({ method: "POST" })
     const names = (rows ?? []).map((r: any) => r.username);
     const demo = new Set<string>();
     const team = new Map<string, SearchResultItem["team_gender"]>();
-    const pro = new Set<string>();
     const startFrom = new Map<string, number>();
     const hasVideoType = new Set<string>();
     if (names.length) {
@@ -96,9 +95,6 @@ export const searchPhotographers = createServerFn({ method: "POST" })
         if (f.team_gender) team.set(f.username, f.team_gender);
       }
       if (byId.size) {
-        // باقة Pro: ترتيب أعلى بالبحث (شارة التوثيق للجميع بعد المراجعة)
-        const { data: proIds } = await supabase.rpc("pro_photographers", { _ids: [...byId.keys()] });
-        for (const id of (proIds ?? []) as string[]) pro.add(byId.get(id)!);
         const { data: rules } = await supabase
           .from("pricing_rules")
           .select("photographer_id, price, package, cities, video_types, is_visible")
@@ -137,9 +133,6 @@ export const searchPhotographers = createServerFn({ method: "POST" })
     if (data.video_type) out = out.filter((r) => hasVideoType.has(r.username));
     if (data.min_price != null) out = out.filter((r) => r.min_price != null && r.min_price >= data.min_price!);
     if (data.max_price != null) out = out.filter((r) => r.min_price != null && r.min_price <= data.max_price!);
-    if (!priceSorted && (data.sort || "featured") === "featured") {
-      out = [...out.filter((r) => pro.has(r.username)), ...out.filter((r) => !pro.has(r.username))];
-    }
     if (priceSorted) {
       const dir = data.sort === "price_asc" ? 1 : -1;
       out.sort((a, b) => (a.min_price == null ? 1 : b.min_price == null ? -1 : (a.min_price - b.min_price) * dir));

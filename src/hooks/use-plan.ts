@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tier } from "@/lib/plans";
 
-/** باقة المصوّرة الحالية (التجربة = pro) — للعدّادات والتلميحات في الواجهة. */
+/** basic = انتهى اشتراكها أو فترتها المجانية؛ pro = فعّالة بكل الميزات. */
 export function usePlan() {
   const [tier, setTier] = useState<Tier | null>(null);
   useEffect(() => {

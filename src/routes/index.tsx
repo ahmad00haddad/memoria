@@ -109,7 +109,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
           <motion.div className="text-4xl mb-4" variants={{ hidden: { scale: 0.6, opacity: 0 }, visible: { scale: [0.6, 1.25, 1], opacity: 1, transition: { duration: 0.9, delay: 0.35, ease: EASE_OUT } } }}>📷</motion.div>
           <div className="font-serif text-2xl mb-2">{tr("مصوّرة محترفة")}</div>
           <p className="text-sm text-ivory/70 leading-relaxed mb-6 flex-1">
-            {tr("جرّبي المنصّة ١٤ يوماً مجاناً ومن غير بطاقة دفع. خلالها تجهّزين ملفكِ وأسعاركِ وتبدئين باستقبال الطلبات.")}
+            {tr("جهّزي ملفكِ وأسعاركِ وابدئي باستقبال الطلبات بدون بطاقة دفع. مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى.")}
           </p>
           <div className="inline-flex items-center gap-2 text-sm text-gold font-medium">
             {tr("انضمّي مجاناً")}{" "}<ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />
@@ -389,8 +389,8 @@ function Landing() {
               {isPhotographer && trialDaysLeft !== null && (
                 <motion.div variants={fadeUp} className="border-s-2 border-gold ps-4 py-1 text-sm text-foreground max-w-md">
                   {trialDaysLeft > 0
-                    ? tr("متبقّي {0} يومًا من التجربة المجانية لحسابك.", [trialDaysLeft])
-                    : tr("انتهت التجربة المجانية، ويجب تفعيل الاشتراك للاستمرار في استقبال الحجوزات.")}
+                    ? tr("متبقّي {0} يومًا من الفترة المجانية لحسابك.", [trialDaysLeft])
+                    : tr("انتهت الفترة المجانية، ويجب تفعيل الاشتراك للاستمرار في استقبال الحجوزات.")}
                 </motion.div>
               )}
               <motion.div variants={fadeUp} className="flex items-center gap-6 pt-2 text-sm text-muted-foreground flex-wrap">
@@ -406,7 +406,7 @@ function Landing() {
                   {forBride ? tr("التقييم فقط لمن أكملت حجزها") : tr("بدون عمولة على حجوزاتكِ")}
                 </div>
                 <span className="hidden sm:block h-3 w-px bg-border" />
-                <div className="hidden sm:block">{forBride ? tr("طلب الحجز من الصفحة مباشرة") : tr("١٤ يوماً مجاناً بدون بطاقة")}</div>
+                <div className="hidden sm:block">{forBride ? tr("طلب الحجز من الصفحة مباشرة") : tr("مجاناً حتى أول عربون")}</div>
               </motion.div>
             </motion.div>
 

@@ -26,9 +26,9 @@ const FEATURES = [
   { icon: Wallet, title: "عربون موثّق", desc: "تحوّل العربون لكِ مباشرة وترفع الإيصال، وتؤكّدين الاستلام بعد فحص حسابكِ. كل شيء محفوظ مع الحجز." },
   { icon: Calendar, title: "لا تضارب مواعيد", desc: "الأيام المحجوزة تُغلق تلقائياً على صفحتكِ، وتتزامن مع Google Calendar." },
   { icon: Globe, title: "صفحة عامة احترافية", desc: "صفحة بِرابط خاص (@username) تعرضين فيها أعمالك، باقاتك، وتقييماتك — جاهزة للمشاركة على إنستغرام والواتساب." },
-  { icon: FileSignature, title: "عقود رقمية بتوقيع إلكتروني (Pro)", desc: "قوالب عقود جاهزة بالعربية، يوقّعها العميل من الجوال، ويُحفظ مع كل توقيع تاريخه وعنوان IP." },
-  { icon: MessageCircle, title: "قوالب واتساب جاهزة (Pro)", desc: "٦ قوالب جاهزة (ترحيب، طلب عربون، تذكير، تسليم...) بمتغيّرات تلقائية {{اسم العميل}} {{التاريخ}} — توفّر ساعات." },
-  { icon: BarChart3, title: "تقارير مالية شفّافة (Pro)", desc: "إيراداتك الشهرية، حسب الخدمة، حسب الحالة. تصدير CSV لمحاسبك أو سجلاتك الضريبية." },
+  { icon: FileSignature, title: "عقود رقمية بتوقيع إلكتروني", desc: "قوالب عقود جاهزة بالعربية، يوقّعها العميل من الجوال، ويُحفظ مع كل توقيع تاريخه وعنوان IP." },
+  { icon: MessageCircle, title: "قوالب واتساب جاهزة", desc: "٦ قوالب جاهزة (ترحيب، طلب عربون، تذكير، تسليم...) بمتغيّرات تلقائية {{اسم العميل}} {{التاريخ}} — توفّر ساعات." },
+  { icon: BarChart3, title: "تقارير مالية شفّافة", desc: "إيراداتك الشهرية، حسب الخدمة، حسب الحالة. تصدير CSV لمحاسبك أو سجلاتك الضريبية." },
   { icon: Camera, title: "لوحة متابعة الإنتاج (Kanban)", desc: "اسحبي كل حجز بين المراحل: بانتظار الجلسة، تصوير، اختيار، تحرير، جاهز للتسليم. سهلة من الهاتف." },
   { icon: ImageIcon, title: "معرض تسليم خاص بالعميل", desc: "ارفعي الصور النهائية في معرض محمي. العميل يحمّلها برابطه الخاص فقط — مع علامة مائية اختيارية." },
   { icon: Bell, title: "تذكيرات تلقائية بالبريد", desc: "تذكير العميل قبل الموعد، تذكيرك بمواعيد التسليم، تنبيه عند انتهاء صلاحية رابط التتبّع." },
@@ -36,7 +36,7 @@ const FEATURES = [
   { icon: Lock, title: "خصوصية بيانات الدفع", desc: "بيانات الدفع (CliQ أو محفظة أو بنك) ورقمكِ تظهر للعروس فقط بعد موافقتكِ على طلبها — لا للعموم." },
   { icon: ShieldCheck, title: "روابط تتبّع آمنة بصلاحية محدودة", desc: "كل رابط حجز للعميل صالح ٩٠ يوماً فقط، وقابل للتجديد بنقرة — حماية من تسريب الروابط القديمة." },
   { icon: Smartphone, title: "يعمل على الجوال أثناء الأعراس", desc: "كل اللوحات مصمّمة للهاتف أولاً — حدّثي حالة حجز أو ردّي على عميل وأنتِ في موقع التصوير." },
-  { icon: Sparkles, title: "تجربة مجانية ١٤ يوم", desc: "ابدئي بدون بطاقة. جرّبي كل المميزات بحجوزات حقيقية. اشتركي فقط إذا أعجبكِ النظام." },
+  { icon: Sparkles, title: "مجاناً حتى أول عربون", desc: "ابدئي بدون بطاقة وبكل الميزات. تدفعين فقط بعد أن يصلكِ أول عربون عبر صفحتكِ، أو بعد ٩٠ يوماً." },
 ];
 
 const MAIN = 3;
@@ -64,7 +64,7 @@ function ForPhotographersPage() {
               </Link>
             ) : (
               <Link to="/photographers/join" className="bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
-                {t("انضمّي مجاناً ١٤ يوم")}{" "}<ArrowLeft className="h-4 w-4" />
+                {t("انضمّي مجاناً")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             )}
             <Link to="/pricing" className="border border-border px-6 py-3 rounded-sm hover:bg-secondary">{t("شاهدي خطط الاشتراك")}</Link>
@@ -104,7 +104,7 @@ function ForPhotographersPage() {
           <div className="container-editorial text-center">
             <DollarSign className="h-10 w-10 text-gold mx-auto mb-4" />
             <h2 className="font-serif text-3xl mb-3">{t("ابدئي اليوم — بدون بطاقة")}</h2>
-            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("تجربة مجانية ١٤ يوماً. كل المميزات مفتوحة. ألغي في أي وقت دون التزام.")}</p>
+            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى. كل الميزات مفتوحة.")}</p>
             {authed && isPhotographer ? (
               <Link to="/dashboard" className="bg-gold text-charcoal px-8 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
                 {t("انتقلي إلى لوحة التحكم")}{" "}<ArrowLeft className="h-4 w-4" />

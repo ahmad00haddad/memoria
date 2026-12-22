@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { sendContactMessage } from "@/lib/contact.functions";
+import { SUPPORT_WHATSAPP_LABEL, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 import { t, tx } from "@/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -74,6 +75,11 @@ function ContactPage() {
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-2">
           {/* على الهاتف: النموذج أولاً، ثم البريد وساعات الرد فقط */}
           <div className="space-y-4 sm:space-y-6 max-sm:order-2">
+            <Item icon={MessageCircle} label={t("واتساب")}>
+              <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" dir="ltr" className="hover:text-gold">
+                {SUPPORT_WHATSAPP_LABEL}
+              </a>
+            </Item>
             <Item icon={Mail} label={t("البريد الإلكتروني")}>
               <a href="mailto:ahmad000haddad@gmail.com" className="hover:text-gold">
                 ahmad000haddad@gmail.com

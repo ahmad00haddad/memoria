@@ -210,9 +210,12 @@ function JoinPage() {
         <div className="text-center mb-5 sm:mb-8">
           <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("بوابة المصوّرات")}</div>
           <h1 className="font-serif text-3xl sm:text-4xl">{tr("انضمي إلى ميموريا")}</h1>
-          <p className="text-sm text-muted-foreground mt-2">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق — ١٤ يوماً مجاناً بدون بطاقة.")}</p>
+          <p className="text-sm text-muted-foreground mt-2">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق. مجاناً حتى أول عربون، وبدون بطاقة.")}</p>
         </div>
         <div className="mb-4 space-y-3">
+          <p className="text-center text-xs text-muted-foreground">
+            {tr("بإنشاء الحساب توافقين على")}{" "}<Link to="/terms" className="text-gold underline">{tr("الشروط والأحكام")}</Link>{" "}{tr("و")}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{tr("، ومنها أن الاتفاق مع العميلة بينكما مباشرة وMemoria ليست طرفاً فيه.")}
+          </p>
           <GoogleSignIn
             label={tr("أنشئي حسابك بواسطة Google")}
             onError={fail}
@@ -231,7 +234,7 @@ function JoinPage() {
         >
           {refCode && (
             <div className="text-xs bg-gold/10 border border-gold/30 px-3 py-2 rounded-sm text-gold">
-              {tr("تمّ تطبيق رمز إحالة:")}{" "}<strong>{tx(refCode)}</strong>{" "}{tr("— دعتكِ زميلة، وتجربتكِ المجانية ١٤ يوماً تبدأ الآن.")}
+              {tr("تمّ تطبيق رمز إحالة:")}{" "}<strong>{tx(refCode)}</strong>{" "}{tr("— دعتكِ زميلة، وفترتكِ المجانية تبدأ الآن.")}
             </div>
           )}
           <Field label={tr("الاسم الكامل / اسم الاستوديو")} value={form.display_name} onChange={upd("display_name")} required />

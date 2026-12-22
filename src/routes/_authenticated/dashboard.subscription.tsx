@@ -26,7 +26,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/subscription")({
   component: SubscriptionPage,
 });
 
-import { PRICES, LEGACY_PRICES, PERIOD_MONTHS, TIER_NAME, BASIC_LIMITS, PRO_PHOTOS, isLegacy, isPlanInput, priceFor, type Period, type Tier } from "@/lib/plans";
+import { LEGACY_PRICES, TIER_NAME, PRO_PHOTOS, isLegacy, isPlanInput, priceFor, type Period, type Tier } from "@/lib/plans";
 import { useOffers } from "@/hooks/use-offers";
 import { PromoPrice } from "@/components/site/PromoPrice";
 import { PromoViewed, trackPromo } from "@/lib/promo-track";
@@ -34,25 +34,14 @@ import { PromoViewed, trackPromo } from "@/lib/promo-track";
 const PERIOD_LABEL: Record<Period, string> = { monthly: "شهري", yearly: "سنوي" };
 
 // ما يميّز كل باقة — نفس ما هو مفروض فعلاً في المنصّة (لا وعود غير منفّذة).
-const TIER_FEATURES: Record<Tier, string[]> = {
-  basic: [
-    "صفحتك العامة واستقبال الحجوزات والعربون",
-    "التقويم والحجوزات اليدوية",
-    "إشعارات الإيميل وتيليغرام",
-    "شارة التوثيق ✓ مجاناً بعد مراجعة ملفك",
-    `حتى ${BASIC_LIMITS.packages} باقات و${BASIC_LIMITS.photos} صورة`,
-  ],
-  pro: [
-    "كل ما في Basic",
-    "أول النتائج في البحث، قبل حسابات Basic",
-    `باقات بلا حد و${PRO_PHOTOS} صورة — ٣ أضعاف Basic`,
-    "عروض الأسعار والعقود الرقمية",
-    "قوالب واتساب والتقارير",
-  ],
-};
-
-// مزايا Pro السنوي تحديداً
-const PRO_YEARLY_EXTRAS = ["سعر ثابت لسنة كاملة بدفعة واحدة", "لا انقطاع وسط موسم الأعراس"];
+const FEATURES = [
+  "صفحتك العامة واستقبال الحجوزات والعربون",
+  "التقويم والحجوزات اليدوية",
+  `باقات بلا حد و${PRO_PHOTOS} صورة`,
+  "عروض الأسعار والعقود الرقمية",
+  "قوالب واتساب والتقارير",
+  "شارة التوثيق ✓ مجاناً بعد مراجعة ملفك",
+];
 
 type Sub = {
   id: string;
@@ -61,6 +50,7 @@ type Sub = {
   tier: Tier;
   legacy_price_until: string | null;
   trial_ends_at: string;
+  first_deposit_at: string | null;
   current_period_end: string | null;
 };
 
@@ -100,7 +90,7 @@ function SubscriptionPage() {
   const [zb, setZb] = useState<ZbooniCheckout | null>(null);
   const [starting, setStarting] = useState(false);
   const [confirming, setConfirming] = useState(false);
-  const [tier, setTier] = useState<Tier>("pro");
+  const tier: Tier = "pro"; // باقة واحدة
   const [period, setPeriod] = useState<Period>("yearly");
   const startFn = useServerFn(startZbooniSubscription);
   const ptStatusFn = useServerFn(getPayTabsStatus);
@@ -113,7 +103,6 @@ function SubscriptionPage() {
   // القادمة من زر العرض: نختار باقته ونفتح قسم الدفع ولو بقي من التجربة أيام.
   useEffect(() => {
     if (!search.plan || !search.period) return;
-    setTier(search.plan);
     setPeriod(search.period);
     setPayEarly(true);
   }, [search.plan, search.period]);
@@ -227,7 +216,7 @@ function SubscriptionPage() {
   const legacyEnds = sub?.legacy_price_until ? new Date(sub.legacy_price_until).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", year: "numeric" }) : "";
   const selectedOffer = offers.offerFor(tier, period);
   const amount = selectedOffer?.offer.final ?? priceFor(tier, period, sub?.legacy_price_until);
-  const yearlyOffer = offers.offerFor("pro", "yearly") || offers.offerFor("basic", "yearly");
+  const yearlyOffer = offers.offerFor("pro", "yearly");
   const endsAt = effectiveStatus === "trial" ? trialEnds : periodEnds;
   const daysLeft = endsAt ? Math.max(0, Math.ceil((endsAt.getTime() - Date.now()) / 86400000)) : 0;
   // الدفع يظهر عند الانتهاء أو قرب الانتهاء، وإلا يبقى خلف زر "ادفعي مبكراً"
@@ -248,7 +237,7 @@ function SubscriptionPage() {
 
         {isActive && !showPayment && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-            <span>{g(t("سيصلك تذكير قبل الانتهاء بـ ٧ أيام و٣ أيام. لا شيء مطلوب منكِ الآن."), t("سيصلك تذكير قبل الانتهاء بـ ٧ أيام و٣ أيام. لا شيء مطلوب منك الآن."))}</span>
+            <span>{g(t("نذكّركِ هنا قبل الانتهاء بـ ٧ أيام. لا شيء مطلوب منكِ الآن."), t("نذكّرك هنا قبل الانتهاء بـ ٧ أيام. لا شيء مطلوب منك الآن."))}</span>
             <button onClick={() => setPayEarly(true)} className="rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{g(t("ادفعي مبكراً"), t("ادفع مبكراً"))}</button>
           </div>
         )}
@@ -256,11 +245,11 @@ function SubscriptionPage() {
         {/* Payment methods */}
         {showPayment && effectiveStatus !== "pending_review" && (
           <div className="mt-10">
-            <h2 className="font-serif text-2xl mb-1">{g(t("اختاري باقتك"), t("اختر باقتك"))}</h2>
-            {!yearlyOffer && <p className="text-sm text-muted-foreground mb-4">{t("Pro السنوي: شهران مجاناً، وبـ20 د.أ فقط أكثر من Basic بالسنة.")}</p>}
+            <h2 className="font-serif text-2xl mb-1">{t("باقة واحدة بكل الميزات")}</h2>
+            {!yearlyOffer && <p className="text-sm text-muted-foreground mb-4">{t("السنوي أوفر: شهران مجاناً.")}</p>}
             {legacy && (
               <div className="mb-4 rounded-sm border border-gold/40 bg-gold/5 p-3 text-sm">
-                {g(t("أنتِ من أوائل المشتركات: باقة Pro بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]), t("أنت من أوائل المشتركين: باقة Pro بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]))}
+                {g(t("أنتِ من أوائل المشتركات: الاشتراك بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]), t("أنت من أوائل المشتركين: الاشتراك بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]))}
               </div>
             )}
             <div className="mb-4 inline-flex rounded-full border border-border p-1" role="radiogroup" aria-label={t("مدة الاشتراك")}>
@@ -271,49 +260,23 @@ function SubscriptionPage() {
                 </button>
               ))}
             </div>
-            {/* على الهاتف: الباقتان تتمرّران أفقياً بالسحب، ويظهر طرف الثانية */}
-            <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pt-3 pb-2 mb-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pt-0 sm:pb-0 sm:mb-8" role="radiogroup" aria-label={t("الباقة")}>
-              {(["basic", "pro"] as Tier[]).map((k) => {
-                const active = tier === k;
-                const promo = offers.offerFor(k, period);
-                const price = priceFor(k, period, sub?.legacy_price_until);
-                const saving = period === "yearly" ? priceFor(k, "monthly", sub?.legacy_price_until) * 12 - price : 0;
-                return (
-                  <button
-                    key={k}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => setTier(k)}
-                    className={`relative w-[85%] shrink-0 snap-center sm:w-auto rounded-sm border p-4 text-start transition ${active ? "border-gold bg-gold/5 ring-1 ring-gold" : "border-border bg-card hover:border-foreground/30"}`}
-                  >
-                    {k === "pro" && !promo && (
-                      <span className="absolute -top-2.5 end-3 rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-charcoal">
-                        {saving > 0 ? t("شهران مجاناً — {0} {1} د.أ", [g(t("وفّري"), t("وفّر")), saving]) : t("كل الميزات")}
-                      </span>
-                    )}
-                    <div className="font-serif text-lg leading-tight">{TIER_NAME[k]}</div>
-                    {promo ? (
-                      <>
-                        <PromoViewed offer={promo.offer} />
-                        <PromoPrice offer={promo.offer} clock={promo.clock} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
-                      </>
-                    ) : (
-                      <div className="font-serif text-3xl mt-1">{tx(price)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
-                    )}
-                    <div className={`text-xs text-muted-foreground mt-1 ${promo ? "hidden" : ""}`}>
-                      {period === "yearly"
-                        ? (k === "basic" ? t("نفس سعر الشهري × ١٢ — بلا توفير") : t("≈ {0} د.أ للشهر", [(price / 12).toFixed(1)]))
-                        : t("دفعة لشهر كامل")}
-                    </div>
-                    <ul className="mt-3 space-y-1 text-xs">
-                      {(k === "pro" && period === "yearly" ? [...TIER_FEATURES.pro, ...PRO_YEARLY_EXTRAS] : TIER_FEATURES[k]).map((f) => (
-                        <li key={f} className="flex gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold mt-0.5" />{tx(f)}</li>
-                      ))}
-                    </ul>
-                  </button>
-                );
-              })}
+            <div className="mb-6 rounded-sm border border-gold bg-gold/5 p-4 sm:mb-8">
+              {selectedOffer ? (
+                <>
+                  <PromoViewed offer={selectedOffer.offer} />
+                  <PromoPrice offer={selectedOffer.offer} clock={selectedOffer.clock} per={period === "yearly" ? t("/ سنة") : t("/ شهر")} compact />
+                </>
+              ) : (
+                <>
+                  <div className="font-serif text-3xl">{tx(amount)} <span className="text-sm font-sans">{t("د.أ")}</span> <span className="text-xs text-muted-foreground font-sans">{period === "yearly" ? t("/ سنة") : t("/ شهر")}</span></div>
+                  <div className="text-xs text-muted-foreground mt-1">{period === "yearly" ? t("≈ {0} د.أ للشهر", [(amount / 12).toFixed(1)]) : t("دفعة لشهر كامل")}</div>
+                </>
+              )}
+              <ul className="mt-3 grid gap-1 text-xs sm:grid-cols-2">
+                {FEATURES.map((f) => (
+                  <li key={f} className="flex gap-1.5"><CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold mt-0.5" />{tx(f)}</li>
+                ))}
+              </ul>
             </div>
             {/* مسار البطاقة يحصّل السعر الأساسي، فعند وجود عرض ندفع عبر زبوني فقط */}
             {cardEnabled && !selectedOffer ? (
@@ -490,7 +453,7 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
   }
 
   const config = {
-    trial: { color: "text-gold", bg: "bg-gold/10 border-gold/30", icon: <Clock className="h-5 w-5 text-gold" />, label: t("تجربة مجانية") },
+    trial: { color: "text-gold", bg: "bg-gold/10 border-gold/30", icon: <Clock className="h-5 w-5 text-gold" />, label: t("مجاناً") },
     active: { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/50", icon: <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />, label: t("نشط") },
     pending_review: { color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50", icon: <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" />, label: t("قيد المراجعة") },
     expired: { color: "text-destructive", bg: "bg-destructive/10 border-destructive/30", icon: <AlertTriangle className="h-5 w-5 text-destructive" />, label: t("منتهي") },
@@ -505,13 +468,13 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
           <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-1">{t("حالة الاشتراك")}</div>
           <div className={`font-serif text-2xl ${config.color} mb-2`}>
             {tx(config.label)}
-            {effectiveStatus === "active" && <span className="ms-2 align-middle rounded-full border border-gold/40 px-2 py-0.5 text-xs font-sans text-gold">{TIER_NAME[sub.tier] ?? "Pro"}</span>}
-            {effectiveStatus === "trial" && <span className="ms-2 align-middle rounded-full border border-gold/40 px-2 py-0.5 text-xs font-sans text-gold">{t("كل ميزات Pro")}</span>}
           </div>
           {effectiveStatus === "trial" && (
             <div className="text-sm">
-              {t("متبقّي")}{" "}<span className="font-semibold">{t("{0} يومًا", [trialDaysLeft])}</span>{" "}{t("من تجربتك المجانية.")}
-              {trialDaysLeft <= 5 && <span className="text-destructive"> {g(t("اشتركي الآن لتجنّب التوقف!"), t("اشترك الآن لتجنّب التوقف!"))}</span>}
+              {sub.first_deposit_at
+                ? t("وصلك أول عربون، فانتهت الفترة المجانية. متبقّي {0} يوماً لتفعيل الاشتراك.", [trialDaysLeft])
+                : t("مجاناً حتى أول عربون مؤكّد عبر صفحتك، وبحد أقصى {0} يوماً من الآن. الحجوزات اليدوية لا تُحسب.", [trialDaysLeft])}
+              {trialDaysLeft <= 7 && <span className="text-destructive"> {g(t("اشتركي الآن لتجنّب التوقف!"), t("اشترك الآن لتجنّب التوقف!"))}</span>}
             </div>
           )}
           {effectiveStatus === "active" && periodEnds && (

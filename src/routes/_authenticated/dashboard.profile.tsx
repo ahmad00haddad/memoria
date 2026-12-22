@@ -134,7 +134,7 @@ function ProfilePage() {
 
   const onPortfolio = async (files: FileList) => {
     if (isBasic && (p.portfolio_urls ?? []).length >= MAX_PORTFOLIO_PHOTOS) {
-      return toast.error(g(tr("وصلتِ لحد باقة Basic ({0} صورة). رقّي لـPro لحتى {1} صورة.", [MAX_PORTFOLIO_PHOTOS, PRO_PHOTOS]), tr("وصلت لحد باقة Basic ({0} صورة). رقّ لـPro لحتى {1} صورة.", [MAX_PORTFOLIO_PHOTOS, PRO_PHOTOS])));
+      return toast.error(g(tr("اشتراكك منتهٍ والحد {0} صورة. فعّليه لحتى {1} صورة.", [MAX_PORTFOLIO_PHOTOS, PRO_PHOTOS]), tr("اشتراكك منتهٍ والحد {0} صورة. فعّله لحتى {1} صورة.", [MAX_PORTFOLIO_PHOTOS, PRO_PHOTOS])));
     }
     const room = MAX_PORTFOLIO_PHOTOS - (p.portfolio_urls ?? []).length;
     if (room <= 0) return toast.error(g(tr("وصلتِ للحد الأقصى ({0} صورة). احذفي صورة لإضافة أخرى.", [MAX_PORTFOLIO_PHOTOS]), tr("وصلت للحد الأقصى ({0} صورة). احذف صورة لإضافة أخرى.", [MAX_PORTFOLIO_PHOTOS])));
