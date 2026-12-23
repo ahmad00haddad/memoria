@@ -1,0 +1,13 @@
+:root{
+  --h-ivory:#FAF7F2;
+  --h-blush:#EBDDD1;
+  --h-champagne:#C9AC92;
+  --h-clay:#8A6A54;
+  --h-espresso:#2E2622;
+  --h-text:var(--h-espresso);
+  --h-text-soft:var(--h-clay); /* on ivory only */
+  --h-font-display:'Cormorant Garamond','El Messiri',serif;
+  --h-font-display-ar:'El Messiri','Cormorant Garamond',serif;
+  --h-font-body:'Cairo',sans-serif;
+  --h-radius-door:999px 999px 0 0;
+}
