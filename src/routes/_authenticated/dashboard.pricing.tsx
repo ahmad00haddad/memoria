@@ -284,7 +284,7 @@ function PricingMgr() {
               </p>
               <button 
                 onClick={injectMarketTemplates}
-                className="bg-gold text-white px-6 py-2.5 rounded-sm hover:shadow-elegant hover:-translate-y-0.5 active:scale-95 transition duration-300 font-medium"
+                className="bg-gold text-charcoal px-6 py-2.5 rounded-sm hover:shadow-elegant hover:-translate-y-0.5 active:scale-95 transition duration-300 font-medium"
               >
                 {t("استخدام الباقات القياسية الآن 🪄")}
               </button>
@@ -313,7 +313,7 @@ function PricingMgr() {
           </div>
         )}
 
-        <button data-tour="add-package" onClick={add} className="mb-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-base font-medium text-white shadow-elegant transition hover:opacity-90 active:scale-[0.98]">
+        <button data-tour="add-package" onClick={add} className="mb-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-base font-medium text-charcoal shadow-elegant transition hover:opacity-90 active:scale-[0.98]">
           <Plus className="h-5 w-5" />
           {t("إضافة باقة جديدة")}
         </button>

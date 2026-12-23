@@ -469,7 +469,7 @@ function CalendarPage() {
                 ) : (
                   <>
                     <input value={dayReason} onChange={(e) => setDayReason(e.target.value)} maxLength={80} placeholder={t("السبب (اختياري، لا يظهر للعرائس)")} className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-base" />
-                    <button type="button" onClick={() => { const d = daySel.date; setDaySel(null); void toggleDay(d, undefined, dayReason.trim()); }} className="mt-3 h-12 w-full rounded-full bg-gold text-sm font-medium text-white">{g(t("احجبي هذا اليوم"), t("احجب هذا اليوم"))}</button>
+                    <button type="button" onClick={() => { const d = daySel.date; setDaySel(null); void toggleDay(d, undefined, dayReason.trim()); }} className="mt-3 h-12 w-full rounded-full bg-gold text-sm font-medium text-charcoal">{g(t("احجبي هذا اليوم"), t("احجب هذا اليوم"))}</button>
                   </>
                 )}
               </>

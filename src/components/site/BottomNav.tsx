@@ -108,13 +108,13 @@ export function BottomNav() {
                 >
                   <div className="relative">
                     <motion.div
-                      animate={{ color: active ? "var(--gold)" : "var(--muted-foreground)" }}
+                      animate={{ color: active ? "var(--gold-ink)" : "var(--muted-foreground)" }}
                       transition={{ duration: 0.2 }}
                     >
                       {tx(tab.icon)}
                     </motion.div>
                     {tab.badge && tab.badge > 0 ? (
-                      <span className="absolute -top-1 -start-1 bg-gold text-white
+                      <span className="absolute -top-1 -start-1 bg-gold text-charcoal
                                        text-[10px] h-4 w-4 rounded-full flex items-center
                                        justify-center font-medium leading-none">
                         {tab.badge > 9 ? "9+" : tab.badge}
@@ -123,7 +123,7 @@ export function BottomNav() {
                   </div>
                   <span
                     className={`text-[10px] font-medium transition-colors ${
-                      active ? "text-[var(--gold)]" : "text-muted-foreground"
+                      active ? "text-gold" : "text-muted-foreground"
                     }`}
                   >
                     {tx(tab.label)}

@@ -453,7 +453,7 @@ function PhotographerPage() {
   );
 
   return (
-    <div id="top" className="min-h-screen bg-background pb-20 lg:pb-0">
+    <div id="top" data-pf-page className="min-h-screen bg-background pb-20 lg:pb-0">
       {ps.announcement && (
         <div className="relative z-30 bg-gold px-4 py-2 pt-[calc(0.5rem+3.5rem)] sm:pt-2 text-center text-sm text-gold-foreground">{ps.announcement}</div>
       )}
@@ -1776,7 +1776,7 @@ function Field({ label, v, on, type = "text" }: { label: string; v: string; on: 
 function SeoPreview({ seo }: { seo: any }) {
   const role = seo.team_gender && seo.team_gender !== "female" ? tr("تصوير أعراس") : tr("مصوّرة أعراس");
   return (
-    <div className="min-h-screen bg-background">
+    <div data-pf-page className="min-h-screen bg-background">
       <div className="hidden sm:block"><PhotographerHeader name={seo.display_name} avatar={seo.avatar_url} /></div>
       {/* هيكل بنفس لون الغلاف وشكله، فلا تقفز الصفحة عند وصول البيانات */}
       <div aria-hidden className="min-h-[80vh] bg-charcoal pt-14 sm:pt-0">

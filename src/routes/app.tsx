@@ -235,7 +235,7 @@ function AppDownloadPage() {
                 <button
                   onClick={triggerInstall}
                   disabled={busy}
-                  className="w-full bg-gold text-background font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
+                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
                 >
                   {busy ? t("جاري التثبيت…") : t("ثبّت التطبيق")}
                 </button>
@@ -291,7 +291,7 @@ function AppDownloadPage() {
                 <button
                   onClick={triggerInstall}
                   disabled={busy}
-                  className="w-full bg-gold text-background font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
+                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
                 >
                   {busy ? t("جاري التثبيت…") : t("ثبّت التطبيق الآن")}
                 </button>

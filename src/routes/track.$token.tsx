@@ -497,7 +497,7 @@ function TrackingPage() {
           {b.sneak_peek_url && (
             <div className="rounded-sm border border-border bg-card overflow-hidden mb-6 relative">
               <div className="p-5 border-b border-border/50 bg-secondary/20 flex items-center gap-2">
-                <ImageIcon className="h-5 w-5 text-[var(--gold)]" />
+                <ImageIcon className="h-5 w-5 text-gold" />
                 <h2 className="font-serif text-lg font-bold">{t("لمحة من صورك!")}</h2>
               </div>
               <div className="relative h-48 sm:h-64 w-full">
@@ -635,7 +635,7 @@ function TrackingPage() {
                 </span>
               </label>
               <button onClick={onSendDeposit} disabled={uploading || !termsOk}
-                      className="bg-gold text-charcoal py-3 rounded-sm font-medium hover:opacity-90 disabled:opacity-60 inline-flex items-center justify-center gap-2">
+                      className="bg-gold text-charcoal py-3 rounded-sm font-medium hover:opacity-90 disabled:opacity-75 inline-flex items-center justify-center gap-2">
                 <Upload className="h-4 w-4" /> {uploading ? t("جاري الإرسال…") : t("تم إرسال العربون")}
               </button>
               {!termsOk && !uploading && <p className="text-center text-xs text-muted-foreground">{t("أشّري «قرأت وفهمت» على الشروط أعلاه حتى يتفعّل الزر.")}</p>}
@@ -936,7 +936,7 @@ function ClientGallery({ token }: { token: string }) {
             </p>
           </div>
           <button
-            className="shrink-0 bg-[var(--gold)] text-white text-sm font-medium
+            className="shrink-0 bg-[var(--gold)] text-charcoal text-sm font-medium
                        px-5 py-2 rounded-sm hover:opacity-90 transition-opacity
                        whitespace-nowrap"
             onClick={() => {}}
@@ -951,7 +951,7 @@ function ClientGallery({ token }: { token: string }) {
         <div className="md:hidden fixed bottom-0 start-0 end-0 z-40 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-md border-t border-border">
           <button
             onClick={() => {}}
-            className="w-full bg-[var(--gold)] text-white font-medium py-3 rounded-sm active:scale-[0.98] transition-transform"
+            className="w-full bg-[var(--gold)] text-charcoal font-medium py-3 rounded-sm active:scale-[0.98] transition-transform"
           >
             {t("أكملي الدفع النهائي ✦")}
           </button>

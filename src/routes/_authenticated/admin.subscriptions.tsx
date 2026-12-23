@@ -175,7 +175,7 @@ function AdminSubs() {
                   key={m}
                   onClick={() => setApproveMonths(m)}
                   disabled={!!approveRow.promotion_id && m !== approveRow.period_months}
-                  className={`py-2.5 rounded-sm text-sm border transition disabled:opacity-40 ${approveMonths === m ? "bg-gold text-white border-gold" : "border-border hover:bg-secondary"}`}
+                  className={`py-2.5 rounded-sm text-sm border transition disabled:opacity-40 ${approveMonths === m ? "bg-gold text-charcoal border-gold" : "border-border hover:bg-secondary"}`}
                 >
                   {m === 1 ? t("شهر") : t("{0} أشهر", [m])}
                 </button>

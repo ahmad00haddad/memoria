@@ -12,6 +12,7 @@
 @import "@fontsource-variable/cormorant-garamond";
 /* أزواج خطوط إعدادات الصفحة — @font-face فقط، يُحمَّل الملف عند الاستخدام */
 @import "@fontsource/el-messiri/600.css";
+@import "@fontsource/el-messiri/500.css"; /* site headings */
 @import "@fontsource-variable/reem-kufi";
 @import "@fontsource-variable/readex-pro";
 @import "@fontsource-variable/alexandria";
@@ -39,9 +40,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-serif: "Cormorant Garamond Variable", "Amiri", "Playfair Display Variable", serif;
+  --font-serif: var(--serif);
   --font-sans: "Cairo Variable", system-ui, sans-serif;
-  --font-script: "Amiri Brackets", "Aref Ruqaa", "Amiri", serif;
+  --font-script: var(--script);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -63,6 +64,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-gold: var(--gold);
+  --text-color-gold: var(--gold-ink); /* text-gold only; bg/border/ring keep --gold */
   --color-gold-foreground: var(--gold-foreground);
   --color-ivory: var(--ivory);
   --color-charcoal: var(--charcoal);
@@ -83,6 +85,15 @@
   --gold-foreground: oklch(0.2 0.012 55);
   /* ذهبي للنص: أغمق من --gold ليبلغ تباين 6:1 على العاجي (الذهبي الأصلي 2.9:1). يتبع لون المصوّرة لأنه مشتق من --gold */
   --gold-text: color-mix(in oklab, var(--gold) 60%, var(--charcoal));
+
+  /* gold as display text and icons. The site darkens it (see Halesse below); photographer pages keep their accent */
+  --gold-ink: var(--gold);
+
+  --ar-display: "Amiri Brackets", "Amiri", "Cormorant Garamond Variable", serif;
+  --ar-display-w: 700;
+  --en-body: "Jost Variable", system-ui, sans-serif;
+  --script: "Amiri Brackets", "Aref Ruqaa", "Amiri", serif;
+  --serif: "Cormorant Garamond Variable", "Amiri", "Playfair Display Variable", serif;
 
   --background: var(--ivory);
   --foreground: var(--charcoal);
@@ -139,6 +150,75 @@
   --shadow-soft: inset 0 1px 0 oklch(1 0 0 / 0.04), 0 12px 30px -18px oklch(0 0 0 / 0.5);
 }
 
+/* ── Halesse: the site's own look ─────────────────────────────────────────
+   :root and .dark above are the base that photographer pages were designed on, so they stay as they are.
+   Everything else gets the brand values here. data-pf-page is in the server HTML, data-pfont comes with
+   the saved theme: together they keep the brand off photographer pages from the first paint. */
+html:not([data-pfont], :has([data-pf-page])) {
+  --ivory: #FAF7F2;
+  --charcoal: #2E2622;
+  --gold: #C9AC92;                 /* champagne: shapes and light, never text on a light ground */
+  --gold-foreground: #2E2622;
+  --gold-ink: #8A6A54;             /* clay: accent text on ivory and white */
+  --gold-text: var(--gold-ink);
+
+  --card: #FFFFFF;
+  --popover: #FFFFFF;
+  --secondary: #EBDDD1;
+  --muted: #F3EAE2;
+  --muted-foreground: #735643;
+  --accent: #EBDDD1;
+  --accent-foreground: #2E2622;
+  --border: #E6DACF;
+  --input: #D9C8BA;
+  --ring: #8A6A54;
+
+  --gradient-royal: linear-gradient(135deg, #FAF7F2 0%, #F3EAE2 100%);
+  --gradient-gold: linear-gradient(135deg, #D8C0AA 0%, #C9AC92 100%);
+  --shadow-elegant: 0 1px 2px rgb(46 38 34 / 0.05), 0 24px 48px -30px rgb(46 38 34 / 0.25);
+  --shadow-soft: 0 1px 1px rgb(46 38 34 / 0.03), 0 10px 26px -18px rgb(46 38 34 / 0.16);
+
+  /* Cormorant first: it has no Arabic, so Arabic falls to El Messiri and Latin, digits and brackets stay Cormorant */
+  --serif: "Cormorant Garamond Variable", "El Messiri", serif;
+  --script: var(--serif);
+  --ar-display: var(--serif);
+  --ar-display-w: 500;
+  --en-body: "Cairo Variable", system-ui, sans-serif;
+
+  /* clay is too faint on tinted grounds, so accent text goes one step deeper there */
+  & :is(.bg-secondary, .bg-secondary\/80, .bg-secondary\/70, .bg-secondary\/60, .bg-secondary\/50, .bg-secondary\/40, .bg-muted, .bg-accent, .bg-gold\/5, .bg-gold\/10, .bg-gold\/15, .bg-gold\/20, .bg-gold\/25) { --gold-ink: #735643; --gold-text: #735643; }
+  & :is(.bg-card, .bg-background, .bg-popover, .bg-ivory) { --gold-ink: #8A6A54; --gold-text: #8A6A54; }
+  & :is(.bg-charcoal, .bg-primary), & .bg-charcoal :is(.bg-gold\/5, .bg-gold\/10, .bg-gold\/15, .bg-gold\/20) { --gold-ink: #C9AC92; --gold-text: #C9AC92; }
+}
+html.dark:not([data-pfont], :has([data-pf-page])) {
+  --gold-ink: #C9AC92;
+  --background: #241D1A;
+  --foreground: #FAF7F2;
+  --card: #2E2622;
+  --card-foreground: #FAF7F2;
+  --popover: #2E2622;
+  --popover-foreground: #FAF7F2;
+  --primary: #C9AC92;
+  --primary-foreground: #2E2622;
+  --secondary: #3A302B;
+  --secondary-foreground: #FAF7F2;
+  --muted: #3A302B;
+  --muted-foreground: #CDBFB3;
+  --accent: #463A33;
+  --accent-foreground: #FAF7F2;
+  --border: rgb(250 247 242 / 0.12);
+  --input: rgb(250 247 242 / 0.2);
+  --ring: #C9AC92;
+  --gradient-royal: linear-gradient(135deg, #2E2622 0%, #241D1A 100%);
+  --shadow-elegant: inset 0 1px 0 rgb(250 247 242 / 0.05), 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  --shadow-soft: inset 0 1px 0 rgb(250 247 242 / 0.04), 0 12px 30px -18px rgb(0 0 0 / 0.5);
+
+  /* dark grounds take champagne everywhere; only a champagne or ivory ground needs clay */
+  & :is(.bg-secondary, .bg-secondary\/80, .bg-secondary\/70, .bg-secondary\/60, .bg-secondary\/50, .bg-secondary\/40, .bg-muted, .bg-accent, .bg-card, .bg-background, .bg-popover, .bg-charcoal, .bg-gold\/5, .bg-gold\/10, .bg-gold\/15, .bg-gold\/20, .bg-gold\/25) { --gold-ink: #C9AC92; --gold-text: #C9AC92; }
+  & .bg-ivory { --gold-ink: #8A6A54; --gold-text: #8A6A54; }
+  & .bg-primary { --gold-ink: #2E2622; --gold-text: #2E2622; }
+}
+
 @layer base {
   * { border-color: var(--color-border); }
 
@@ -163,7 +243,7 @@
     user-select: auto;
   }
 
-  h1, h2, h3, .font-serif { font-family: var(--font-serif); letter-spacing: -0.02em; }
+  h1, h2, h3, .font-serif { font-family: var(--serif); letter-spacing: -0.02em; }
   /* Cormorant defaults to old-style figures (0 reads as "o"); use lining. */
   h1, h2, h3, .font-serif { font-feature-settings: "lnum" 1; }
 
@@ -179,20 +259,20 @@
     font-family: "Cairo Variable", system-ui, sans-serif;
   }
   [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .font-serif {
-    font-family: "Amiri Brackets", "Amiri", "Cormorant Garamond Variable", serif;
-    font-weight: 700;
+    font-family: var(--ar-display);
+    font-weight: var(--ar-display-w);
     letter-spacing: 0;
     line-height: 1.25;
   }
   /* Arabic has no true italic; browsers fake a slant. Use the calligraphic
      face for emphasis instead (see .font-script). */
   [dir="rtl"] .italic, [dir="rtl"] em { font-style: normal; }
-  [dir="rtl"] h1 .italic, [dir="rtl"] h2 .italic { font-family: var(--font-script); font-weight: 400; }
+  [dir="rtl"] h1 .italic, [dir="rtl"] h2 .italic { font-family: var(--script); font-weight: 400; }
 
   /* English: Cormorant display + Jost text, an invitation-card pairing */
   html[lang="en"], html[lang="en"] body, html[lang="en"] button, html[lang="en"] input,
   html[lang="en"] textarea, html[lang="en"] select, html[lang="en"] .font-sans {
-    font-family: "Jost Variable", system-ui, sans-serif;
+    font-family: var(--en-body);
   }
   html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] h3, html[lang="en"] .font-serif {
     font-family: "Cormorant Garamond Variable", "Playfair Display Variable", serif;
@@ -206,15 +286,15 @@
   /* anchor jumps stop below the sticky header */
   html { scroll-padding-top: 5rem; }
 
-  /* one gold keyboard ring for links and buttons that don't draw their own */
+  /* one keyboard ring for links and buttons that don't draw their own */
   :where(a, button, summary, [role="button"], [role="tab"]):focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
 
   /* browser surfaces drawn from the palette: caret, native controls, scrollbar, link underlines */
-  input, textarea, [contenteditable="true"] { caret-color: var(--gold); }
-  input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--gold); }
+  input, textarea, [contenteditable="true"] { caret-color: var(--ring); }
+  input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--ring); }
   html { scrollbar-color: color-mix(in oklab, var(--foreground) 26%, transparent) transparent; }
   a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 
@@ -240,7 +320,7 @@
 }
 
 @utility font-script {
-  font-family: var(--font-script);
+  font-family: var(--script);
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -306,7 +386,7 @@
 
 /* Editorial display type — for magazine-style names/titles. */
 @utility display-serif {
-  font-family: var(--font-serif);
+  font-family: var(--serif);
   font-weight: 400;
   font-feature-settings: "liga", "dlig", "swsh";
   letter-spacing: -0.02em;
@@ -371,10 +451,14 @@
   animation: shimmer 1.6s ease-in-out infinite;
 }
 
+html:not(.dark, [data-pfont], :has([data-pf-page])) .skeleton { background-image: linear-gradient(90deg, #F3EAE2 0%, #FAF7F2 50%, #F3EAE2 100%); }
+/* the brand is quiet: no band of light crossing its buttons on hover */
+html:not([data-pfont], :has([data-pf-page])) :is(.btn-sheen::before, .bg-gold::after, .bg-gradient-gold::after) { display: none; }
+
 /* Gold focus ring for inputs */
 .input-gold:focus {
   outline: none;
-  border-color: var(--gold);
+  border-color: var(--ring);
   box-shadow: 0 0 0 3px oklch(0.78 0.09 80 / 0.15);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -564,9 +648,9 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   margin-block: -0.2em;
   background-image: linear-gradient(
     105deg,
-    var(--gold) 40%,
-    color-mix(in oklab, var(--gold) 35%, white) 50%,
-    var(--gold) 60%
+    var(--gold-ink) 40%,
+    color-mix(in oklab, var(--gold-ink) 35%, white) 50%,
+    var(--gold-ink) 60%
   );
   background-size: 300% 100%;
   background-position: 100% 0;
@@ -576,7 +660,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   animation: shimmer-sweep 1.8s cubic-bezier(0.65, 0, 0.35, 1) 1 both;
 }
 @keyframes shimmer-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
-@media (prefers-reduced-motion: reduce) { .shimmer-once { animation: none; color: var(--gold); background: none; } }
+@media (prefers-reduced-motion: reduce) { .shimmer-once { animation: none; color: var(--gold-ink); background: none; } }
 
 /* Gold buttons: one soft band of light crosses them on hover */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

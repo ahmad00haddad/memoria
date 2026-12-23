@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin/promotions")({
 const PERIODS: Period[] = ["monthly", "yearly"];
 const field = "w-full border border-border rounded-sm px-3 py-2 text-sm bg-background focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50";
 const button = "px-3 py-1.5 rounded-sm text-xs border border-border hover:bg-secondary disabled:opacity-40";
-const primary = "px-4 py-2 rounded-sm text-sm bg-gold text-white inline-flex items-center gap-1 disabled:opacity-40";
+const primary = "px-4 py-2 rounded-sm text-sm bg-gold text-charcoal inline-flex items-center gap-1 disabled:opacity-40";
 
 const periodName = (p: Period) => (p === "yearly" ? t("سنوي") : t("شهري"));
 const when = (iso: string) =>

@@ -66,7 +66,7 @@ for (const [device, viewport] of [["desktop", { width: 1280, height: 900 }], ["m
         if (name === "dashboard" || name === "booking") await expect(page).toHaveURL(new RegExp(url()));
         await page.screenshot({ path: `${DIR}/${name}-${device}.jpg`, type: "jpeg", quality: 80, fullPage: true, animations: "disabled" });
         for (const mode of ["light", "dark"] as const) {
-          if (mode === "dark") { if (name === "photographer") continue; await page.evaluate(() => document.documentElement.classList.add("dark")); await page.waitForTimeout(600); }
+          if (mode === "dark") { if (name === "photographer") continue; await page.evaluate(() => document.documentElement.classList.add("dark")); await page.waitForTimeout(600); await page.screenshot({ path: `${DIR}/${name}-${device}-dark.jpg`, type: "jpeg", quality: 80, fullPage: true, animations: "disabled" }); }
           const key = `${name}-${device}-${mode}`;
           const weak = await weakText(page);
           if (RECORD) base[key] = weak; else problems.push(...worse(base[key] ?? {}, weak).map((w) => `${key}: ${w}`));

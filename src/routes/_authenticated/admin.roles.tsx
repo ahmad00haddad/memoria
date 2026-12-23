@@ -118,7 +118,7 @@ function AdminRoles() {
             <button
               onClick={grant}
               disabled={granting}
-              className="bg-gold text-white px-4 py-2 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50"
+              className="bg-gold text-charcoal px-4 py-2 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50"
             >
               {granting ? t("جاري المنح…") : t("منح الدور")}
             </button>
