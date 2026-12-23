@@ -10,9 +10,10 @@ export async function watch(page: Page) {
   const bad: string[] = [];
   const crashes: string[] = [];
   page.on("request", (r) => { if (FORBIDDEN.some((f) => r.url().includes(f))) bad.push(r.url()); });
-  // خلل قديم معروف: الصفحة الرئيسية للوحة عند فتحها مباشرة يرسمها React من جديد (hydration)، فيشترك بالتحديث الحي مرتين
-  const known = (m: string) => !process.env.E2E_ALL_ERRORS && new URL(page.url()).pathname === "/dashboard"
-    && /hydrat|cannot add `postgres_changes` callbacks for realtime:home-bookings/i.test(m);
+  // خلل قديم معروف (مُثبت على الكود قبل أي تعديل): عند فتح اللوحة مباشرة يختلف هيكل التحميل بين الخادم والمتصفح،
+  // فيرسمها React من جديد ويشترك بالتحديث الحي مرتين. أي hydration ثاني، حتى داخل اللوحة، يفشّل الاختبار
+  const known = (m: string) => !process.env.E2E_ALL_ERRORS && new URL(page.url()).pathname.startsWith("/dashboard")
+    && ((/^Hydration failed/.test(m) && m.includes("ui/loading.tsx") && m.includes("app-shell")) || m.includes("callbacks for realtime:home-bookings"));
   page.on("pageerror", (e) => { if (!known(e.message)) crashes.push(`${page.url()}: ${e.message.slice(0, 300)}`); });
   await page.route(/challenges\.cloudflare\.com/, (r) => r.abort());
   await page.route(/_serverFn/, (r) => r.continue({ headers: { ...r.request().headers(), "x-forwarded-for": IP } }));
