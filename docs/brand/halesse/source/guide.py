@@ -12,7 +12,7 @@ def img(svgfn,x,y,w,h,W0,H0,r=16,i=[0]):
     b=re.sub(r'(id="|url\(#)(g\d)',lambda m:f'{m[1]}{m[2]}_{i[0]}',b)
     return f'<defs><clipPath id="c{i[0]}"><rect width="{W0}" height="{H0}" rx="{r/k}"/></clipPath></defs><g transform="translate({x} {y}) scale({k:.5f})"><g clip-path="url(#c{i[0]})">{b}</g></g>'
 # 1 cover
-page('',grad('gc',CH,INK)+door(190,170,520,910,'url(#gc)',760)+en('halesse',250,1800,560,IV,track=.03,anchor='end')+ar('هاليس',120,1800,720,CH)+ar('دليل الهوية البصرية',44,1800,960,IV),INK)
+page('',grad('gc',CH,INK)+door(190,170,520,910,'url(#gc)',760)+en('halesse',300,1800,480,IV,light=CH,anchor='end')+ar('هاليس',170,1800,720,CH)+ar('دليل الهوية البصرية',44,1800,960,IV),INK)
 # 2 idea
 def step(x,b,h,l): return R(x,300,540,440,'#fff',20)+b+ar(h,46,x+540,830,INK)+B(l,x+540,890,28,CLAY)
 sc=lambda x,b:f'<g transform="translate({x+270-198*.8:.1f} {520-256*.8:.1f}) scale(.8)">{b}</g>'
@@ -21,6 +21,8 @@ page('ضوّ طالع من باب',step(1260,sc(1260,line%(INK,'453.5')),'حرف
 # 3 logo versions
 def cell(x,y,w,h,bg,b): return R(x,y,w,h,bg,20)+b
 page('اللوجو',cell(1240,260,560,680,'#fff',stack(INK,CH,INK,CLAY,1520,395,205))+cell(680,260,540,330,BL,lock_ar(INK,CLAY,INK,1140,350,130))+cell(680,610,540,330,INK,lock_en(IV,CH,IV,725,710,125))+cell(120,260,540,330,'#fff',mid('#000','#000',390,425,190))+cell(120,610,540,330,CLAY,mid('#fff','#fff',390,775,190)))
+page('الاسم مرسوم إلنا',R(120,260,820,560,'#fff',20)+en('halesse',245,530,620,INK,light=CH,anchor='middle')+R(980,260,820,560,INK,20)+ar('هاليس',250,1390,610,IV,light=CH,anchor='middle')
+ +B(['الضو بيطلع من باب حرف h وبيمشي تحت الاسم'],940,890,30)+B(['كاسة السين هي ذيل الضو'],1800,890,30)+B(['تحت عرض 160 بكسل: النسخة البسيطة بدون ضو'],1800,960,28,CLAY))
 # 4 clear space, sizes
 page('المساحة والحجم',R(960,260,840,520,'#fff',20)+f'<rect x="1096" y="386" width="568" height="268" fill="none" stroke="{CH}" stroke-width="2" stroke-dasharray="8 8"/>'+lock_en(INK,CH,INK,1165,455,120)+B(['اترك حوالين اللوجو فراغ','قدّ عرض الباب، من كل الجهات'],1800,850,30)
  +R(120,260,800,520,'#fff',20)+''.join(mid(INK,CLAY if s<=48 else CH,cx,500,s,s<=48)+en(str(s),24,cx,700,CLAY,CL,400,0,'middle') for cx,s in ((760,160),(530,80),(360,48),(240,24)))+B(['من 48 بكسل ونزول، استعمل النسخة الصغيرة','خطها أسمك، وضوّها أغمق'],920,850,30))

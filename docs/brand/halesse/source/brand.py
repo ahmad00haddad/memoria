@@ -1,6 +1,7 @@
 # Halesse brand kit. Run: python brand.py && node render.cjs && python pack.py
 import json,pathlib
 from text import *
+from lettering import word_en,word_ar
 OUT=pathlib.Path(__file__).resolve().parents[1]
 INK,CLAY,CH,BL,IV='#2E2622','#8A6A54','#C9AC92','#EBDDD1','#FAF7F2'
 EM5=EM.replace('400','500'); EML=EM.replace('arabic','latin')
@@ -11,12 +12,14 @@ def has(p,c):
     if p not in _cm: _cm[p]=set(TTFont(ROOT/p).getBestCmap())
     return ord(c) in _cm[p]
 def isar(c): return '\u0600'<=c<='\u06ff'
-def en(s,size,x,y,fill,p=CG,w=500,track=.02,anchor='start'):
+def en(s,size,x,y,fill,p=CG,w=500,track=.02,anchor='start',light=None):
+    if s=='halesse': return word_en(size,x,y,fill,light,anchor) # custom lettering
     r=[text(q,p,size,w=w,track=track,fill=fill) for q in s.split(' ')]; sp=size*.27
     W=sum(q[1] for q in r)+sp*(len(r)-1); cur=x-(W if anchor=='end' else W/2 if anchor=='middle' else 0); o=''
     for g,ww in r: o+=f'<g transform="translate({cur:.2f} {y})">{g}</g>'; cur+=ww+sp
     return o
-def ar(s,size,x,y,fill,head=True,anchor='end',w=400):
+def ar(s,size,x,y,fill,head=True,anchor='end',w=400,light=None):
+    if s=='هاليس': return word_ar(size,x,y,fill,light,anchor)
     """Right-to-left line. Latin words are set in the Latin face, punctuation falls back to it too."""
     ws=[]
     for word in s.split(' '):
@@ -55,12 +58,13 @@ def stack(a,b,t,s,cx,y,h): return mid(a,b,cx,y+h/2,h)+en('halesse',h*.62,cx,y+h*
 for n,(a,b,t,s) in THEMES.items():
     save(f'logo/mark-{n}.svg',512,512,mid(a,b,256,256,412)); save(f'logo/horizontal-en-{n}.svg',810,280,lock_en(a,b,t,40,40,200))
     save(f'logo/horizontal-ar-{n}.svg',740,300,lock_ar(a,b,t,700,40,200)); save(f'logo/stacked-{n}.svg',640,600,stack(a,b,t,s,320,40,230))
-    save(f'logo/wordmark-en-{n}.svg',640,220,en('halesse',190,320,165,t,track=.03,anchor='middle')); save(f'logo/wordmark-ar-{n}.svg',460,240,ar('هاليس',160,230,160,t,anchor='middle'))
+    g=CLAY if n=='light' else b
+    save(f'logo/wordmark-en-{n}.svg',900,360,en('halesse',300,450,270,t,light=b,anchor='middle')); save(f'logo/wordmark-en-plain-{n}.svg',900,320,en('halesse',300,450,270,t,anchor='middle')); save(f'logo/wordmark-ar-{n}.svg',880,400,ar('هاليس',300,440,275,t,light=g,anchor='middle'))
 save('icon/favicon.svg',512,512,mid(INK,CLAY,256,256,440,True)); save('icon/favicon-dark.svg',512,512,mid(IV,CH,256,256,440,True))
 save('icon/app-icon.svg',1024,1024,R(0,0,1024,1024,INK)+mid(IV,CH,512,512,560)); save('icon/maskable.svg',1024,1024,R(0,0,1024,1024,INK)+mid(IV,CH,512,512,470))
 # photographers' badge and watermark
 def badge(l,x,y,k=1): return f'<g transform="translate({x} {y}) scale({k})">{R(0,0,350,110,IV,55)}{at(INK,CLAY,265,28,54,True)}{ar(l,36,242,68,INK,head=False,w=600)}</g>'
-save('badge/verified.svg',350,110,badge('مصوّرة موثّقة',0,0)); save('badge/watermark-white.svg',430,120,f'<g opacity=".85">{lock_en("#fff","#fff","#fff",20,20,80)}</g>')
+save('badge/verified.svg',350,110,badge('مصوّرة موثّقة',0,0)); save('badge/watermark-white.svg',320,120,f'<g opacity=".85">{lock_en("#fff","#fff","#fff",20,20,80)}</g>')
 def pattern(w,h,bg,cols,s=120):
     o=R(0,0,w,h,bg); i=0
     for r in range(int(h/s/1.5)+2):
@@ -70,7 +74,7 @@ save('pattern/doors-light.svg',1600,1200,pattern(1600,1200,IV,[BL,'#F3EAE1',BL,C
 # social
 S={}
 def post1(): # pronunciation launch
-    return R(0,0,1080,1350,IV)+mid(INK,CH,540,300,250)+en('halesse',210,540,690,INK,track=.03,anchor='middle')+ar('ها · لِسّ',120,540,885,CLAY,anchor='middle')+ar('اسم جديد، وضوّ جديد ليومك',50,540,1090,INK,anchor='middle')
+    return R(0,0,1080,1350,IV)+en('halesse',320,540,520,INK,light=CH,anchor='middle')+ar('ها · لِسّ',130,540,790,CLAY,anchor='middle')+ar('اسم جديد، وضوّ جديد ليومك',50,540,960,INK,anchor='middle')+mid(INK,CH,540,1190,80)
 def post2():
     return R(0,0,1080,1350,CH)+grad('g2',IV,BL)+door(190,250,420,1100,'url(#g2)',560)+ar('ضوّ يومك بيضلّ',96,985,175,INK)+at(INK,CLAY,235,1235,62,True)
 def post3():
@@ -83,7 +87,7 @@ for n,w,h,f in (('post-1-name',1080,1350,post1),('post-2-brides',1080,1350,post2
 save('social/avatar.svg',1080,1080,R(0,0,1080,1080,INK)+mid(IV,CH,540,540,500))
 # print card 85x55mm plus 3mm bleed at 20 units/mm
 save('print/card-front.svg',1820,1220,R(0,0,1820,1220,IV)+mid(INK,CH,910,610,430))
-save('print/card-back.svg',1820,1220,R(0,0,1820,1220,INK)+en('halesse',250,910,640,IV,track=.03,anchor='middle')+ar('هاليس',120,910,850,CH,anchor='middle'))
+save('print/card-back.svg',1820,1220,R(0,0,1820,1220,INK)+en('halesse',300,910,600,IV,light=CH,anchor='middle')+ar('هاليس',130,910,890,CH,anchor='middle'))
 # animated logo: the arch draws, then the light pours out of the door
 (OUT/'motion').mkdir(exist_ok=True)
 (OUT/'motion/logo-animated.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Halesse"><style>

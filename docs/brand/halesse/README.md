@@ -3,12 +3,14 @@
 Draft identity. The live site still uses the Memoria name and logo.
 
 - `halesse-brand-guide.pdf`: the guide (Arabic)
-- `logo/`: mark, horizontal (en, ar), stacked, wordmarks. Each in light, dark, black, white. SVG, with PNG in `png/`
+- `logo/`: mark, horizontal (en, ar), stacked, custom-drawn wordmarks (`source/lettering.py`, no font). `wordmark-en` carries the light, `wordmark-en-plain` is for use beside the mark or under 160 px wide. The Arabic bowl is clay on light grounds, because champagne there is too faint to read. Each in light, dark, black, white. SVG, with PNG in `png/`
 - `icon/`: favicon (SVG, ICO, PNG), app icons, maskable
 - `social/`: avatar, three posts, story, OG image, Facebook cover
 - `badge/`: verified photographer badge, photo watermark
 - `pattern/`, `print/` (card 85x55 mm + 3 mm bleed, RGB), `motion/`, `tokens/`
 - Rebuild: `cd source && python brand.py && python guide.py && node render.cjs && python pack.py`
+
+Letter outlines are overlapping shapes: run a union (Illustrator: Pathfinder > Unite) before vinyl cutting or foil.
 
 ## Checks, 2026-12-23
 
