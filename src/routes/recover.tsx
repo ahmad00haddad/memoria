@@ -91,7 +91,7 @@ function RecoverPage() {
             </button>
             
             <p className="text-xs text-center text-muted-foreground mt-4">
-              {t("هل تواجهين مشكلة؟ تواصلي مع")}{" "}<a href="mailto:support@memoria.jo" className="underline">{t("الدعم الفني")}</a>.
+              {t("هل تواجهين مشكلة؟ تواصلي مع")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="underline">{t("الدعم الفني")}</a>.
             </p>
           </form>
         )}
