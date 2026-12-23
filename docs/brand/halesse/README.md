@@ -1,9 +1,9 @@
-# Halesse / هاليس: brand kit
+# Halesse / هالِس: brand kit
 
 Draft identity. The live site still uses the Memoria name and logo.
 
 - `halesse-brand-guide.pdf`: the guide (Arabic)
-- `logo/`: mark, horizontal (en, ar), stacked, custom-drawn wordmarks (`source/lettering.py`, no font). `wordmark-en` carries the light, `wordmark-en-plain` is for use beside the mark or under 160 px wide. In Arabic the two yeh dots are written as one dash, the light. It is clay on light grounds, because champagne there is too faint to read. `wordmark-ar-small` has a heavier pen for use under 160 px wide. Each in light, dark, black, white. SVG, with PNG in `png/`
+- `logo/`: mark, horizontal (en, ar), stacked, custom-drawn wordmarks (`source/lettering.py`, no font). `wordmark-en` carries the light, `wordmark-en-plain` is for use beside the mark or under 160 px wide. In Arabic the kasra under the lam is the light. It is clay on light grounds, because champagne there is too faint to read. `wordmark-ar-small` has a heavier pen for use under 160 px wide. Each in light, dark, black, white. SVG, with PNG in `png/`
 - `icon/`: favicon (SVG, ICO, PNG), app icons, maskable
 - `social/`: avatar, three posts, story, OG image, Facebook cover
 - `badge/`: verified photographer badge, photo watermark

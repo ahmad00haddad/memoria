@@ -43,13 +43,13 @@ _s=lambda x:[f'M{x+66} 208C{x+60} 195 {x+49} 188 {x+36} 188C{x+18} 188 {x+6} 199
 def _latin(down): return [f'M0 72V{down}','M0 237a49 49 0 0 1 98 0V262','M250 244A54 56 0 1 0 142 244A54 56 0 1 0 250 244','M250 194V295','M302 72V295']+_e(404)+_s(490)+_s(590)+_e(746)
 ARABIC=['M-66 176C-20 176 10 204 10 240C10 276 -18 300 -60 300H-146C-168 300 -180 288 -180 266V122',
  'M-66 176C-94 176 -110 206 -110 240C-110 274 -98 300 -76 300C-54 300 -44 274 -44 246C-44 214 -50 176 -66 176',
- 'M-262 122V262C-262 286 -274 300 -298 300H-346C-366 300 -378 288 -378 266V206','M-378 266C-378 288 -390 300 -412 300H-436C-456 300 -466 288 -466 268V214',
- 'M-466 268C-466 288 -478 300 -496 300C-514 300 -526 288 -526 268V214','M-526 268C-526 288 -538 300 -556 300C-574 300 -586 288 -586 268V214']
+ 'M-262 122V262C-262 286 -274 300 -298 300H-346C-366 300 -378 288 -378 266V214','M-378 268C-378 288 -390 300 -408 300C-426 300 -438 288 -438 268V214',
+ 'M-438 268C-438 288 -450 300 -468 300C-486 300 -498 288 -498 268V214']
 def _bowl(k,n): # tail of the seen; k = pen width where it leaves the letter, n = fullness at the bottom
-    h=k/2; b=384-n; return f'M{-586+h} 262V304C{-586+h} 356 -628 384 -692 384C-770 384 -826 356 -842 296C-814 340 -768 {b} -712 {b}C-646 {b} {-586-h} 338 {-586-h} 296V262Z'
-# the two yeh dots written as one quiet dash: the light
-DASH='M-262 330C-300 344 -360 352 -452 358H-300C-268 358 -250 346 -250 334Q-252 326 -262 330Z'
-DASH_S='M-262 326C-300 338 -350 346 -430 352Q-444 362 -430 364H-300C-262 364 -242 348 -242 332Q-246 320 -262 326Z'
+    h=k/2; b=384-n; return f'M{-498+h} 262V304C{-498+h} 356 -540 384 -604 384C-682 384 -738 356 -754 296C-726 340 -680 {b} -624 {b}C-558 {b} {-498-h} 338 {-498-h} 296V262Z'
+# the kasra under the lam, one quiet dash: the light
+DASH='M-262 330C-294 344 -344 352 -418 358H-300C-268 358 -250 346 -250 334Q-252 326 -262 330Z'
+DASH_S='M-262 326C-294 338 -338 346 -402 352Q-416 362 -402 364H-300C-262 364 -242 348 -242 332Q-246 320 -262 326Z'
 UNDER='M27 237a22 22 0 0 1 44 0V256C71 318 190 338 640 344H27z'
 _d=lambda st:''.join(stroke(d,TN,TK) for d in st)
 EN_PLAIN,EN_LIT=_d(_latin(295)),_d(_latin(335.3))
@@ -62,4 +62,4 @@ def word_en(size,x,y,fill,light=None,anchor='start'):
 def word_ar(size,x,y,fill,light=None,anchor='end',small=None):
     """small=True: heavier pen for small sizes. By default it switches on under size 60."""
     s=size<60 if small is None else small
-    return _put(f'<path fill="{light or fill}" d="{DASH_S if s else DASH}"/>'+''.join(f'<path fill="{fill}" d="{p}"/>' for p in (AR_S if s else AR)),-842,24 if s else 20,303,size,x,y,anchor)
+    return _put(f'<path fill="{light or fill}" d="{DASH_S if s else DASH}"/>'+''.join(f'<path fill="{fill}" d="{p}"/>' for p in (AR_S if s else AR)),-754,24 if s else 20,303,size,x,y,anchor)
