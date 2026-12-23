@@ -38,3 +38,8 @@ dist-ssr
 
 supabase/.temp/
 .claude/
+
+# Browser tests
+test-results/
+playwright-report/
+tests/e2e/shots/

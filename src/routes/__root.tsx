@@ -233,6 +233,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+let formTouched = false;
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [mounted, setMounted] = useState(false);
@@ -302,6 +304,20 @@ function RootComponent() {
     };
   }, []);
 
+  // هل كتبت الزائرة شيئاً أو فتحت اختيار ملف في هذه الصفحة؟ يمنع التحديث الصامت من مسحه.
+  useEffect(() => {
+    const touch = () => { formTouched = true; };
+    const pickFile = (e: Event) => { if ((e.target as HTMLElement | null)?.matches?.('input[type="file"]')) touch(); };
+    document.addEventListener("input", touch, true);
+    document.addEventListener("change", touch, true);
+    document.addEventListener("click", pickFile, true);
+    return () => {
+      document.removeEventListener("input", touch, true);
+      document.removeEventListener("change", touch, true);
+      document.removeEventListener("click", pickFile, true);
+    };
+  }, []);
+
   // PWA (PR4): تسجيل الـ service worker + التقاط حدث التثبيت لاستخدامه في صفحة /app.
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -314,11 +330,16 @@ function RootComponent() {
         }).catch(() => {});
       };
       // نسخة جديدة استلمت التحكم: نحدّث بصمت عندما يكون التطبيق في الخلفية (لا «حدّث الصفحة»)
+      // ولا نحدّث وفي الصفحة نموذج لمسته: قد تكون بدّلت لتطبيق البنك أو تختار صورة الإيصال
       let hadController = !!navigator.serviceWorker.controller;
+      let updateWaiting = false;
       navigator.serviceWorker.addEventListener("controllerchange", () => {
         if (!hadController) { hadController = true; return; }
-        const reloadWhenHidden = () => { if (document.visibilityState === "hidden") window.location.reload(); };
-        document.addEventListener("visibilitychange", reloadWhenHidden, { once: true });
+        if (updateWaiting) return;
+        updateWaiting = true;
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "hidden" && !formTouched) window.location.reload();
+        });
       });
       window.addEventListener("load", onLoad);
       // إن كانت الصفحة محمّلة مسبقاً
@@ -343,6 +364,7 @@ function RootComponent() {
 
   // M7: Smooth scroll with Lenis — مُعطّل في مسارات Dashboard/Admin (جداول + Kanban لا تحتاج smooth scroll)
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => { formTouched = false; }, [pathname]);
   useEffect(() => {
     if (typeof window === "undefined") return;
     // تعطيل Lenis في لوحة التحكم والمسارات الإدارية
