@@ -53,13 +53,13 @@ def save(rel,w,h,b):
     p.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{b}</svg>',encoding='utf-8')
 THEMES={'light':(INK,CH,INK,CLAY),'dark':(IV,CH,IV,CH),'black':('#000','#000','#000','#000'),'white':('#fff','#fff','#fff','#fff')}
 def lock_en(a,b,t,x,y,h): return at(a,b,x,y,h)+en('halesse',h*.86,x+h*1.13,y+h*.985,t,track=.03)
-def lock_ar(a,b,t,x,y,h): return at(a,b,x-h*.97,y,h)+ar('هاليس',h*.72,x-h*1.17,y+h*.97,t)
+def lock_ar(a,b,t,x,y,h): return at(a,b,x-h*.97,y,h)+ar('هاليس',h*.72,x-h*1.24,y+h*.97,t)
 def stack(a,b,t,s,cx,y,h): return mid(a,b,cx,y+h/2,h)+en('halesse',h*.62,cx,y+h*1.62,t,track=.04,anchor='middle')+ar('هاليس',h*.36,cx,y+h*2.12,s,anchor='middle')
 for n,(a,b,t,s) in THEMES.items():
     save(f'logo/mark-{n}.svg',512,512,mid(a,b,256,256,412)); save(f'logo/horizontal-en-{n}.svg',810,280,lock_en(a,b,t,40,40,200))
     save(f'logo/horizontal-ar-{n}.svg',740,300,lock_ar(a,b,t,700,40,200)); save(f'logo/stacked-{n}.svg',640,600,stack(a,b,t,s,320,40,230))
     g=CLAY if n=='light' else b
-    save(f'logo/wordmark-en-{n}.svg',900,360,en('halesse',300,450,270,t,light=b,anchor='middle')); save(f'logo/wordmark-en-plain-{n}.svg',900,320,en('halesse',300,450,270,t,anchor='middle')); save(f'logo/wordmark-ar-{n}.svg',880,400,ar('هاليس',300,440,275,t,light=g,anchor='middle'))
+    save(f'logo/wordmark-en-{n}.svg',900,360,en('halesse',300,450,270,t,light=b,anchor='middle')); save(f'logo/wordmark-en-plain-{n}.svg',900,320,en('halesse',300,450,270,t,anchor='middle')); save(f'logo/wordmark-ar-{n}.svg',960,360,ar('هاليس',300,480,235,t,light=g,anchor='middle')); save(f'logo/wordmark-ar-small-{n}.svg',960,360,word_ar(300,480,235,t,g,'middle',True))
 save('icon/favicon.svg',512,512,mid(INK,CLAY,256,256,440,True)); save('icon/favicon-dark.svg',512,512,mid(IV,CH,256,256,440,True))
 save('icon/app-icon.svg',1024,1024,R(0,0,1024,1024,INK)+mid(IV,CH,512,512,560)); save('icon/maskable.svg',1024,1024,R(0,0,1024,1024,INK)+mid(IV,CH,512,512,470))
 # photographers' badge and watermark
