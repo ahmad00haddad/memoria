@@ -1,5 +1,5 @@
 // رحلة الحجز كاملة، من البحث حتى التقييم، كما تعملها العروس والمصوّرة. بعد كل خطوة نفحص القاعدة نفسها.
-import { test, expect, open } from "./fixtures";
+import { test, expect, open, watch, finish } from "./fixtures";
 import { booking, db, readSeed } from "./db";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
 
@@ -57,7 +57,7 @@ async function book(page: Page, date: string, phone: string, who: string) {
   return url.trim().split("/track/")[1];
 }
 
-const photographerPage = async (browser: Browser) => (await browser.newContext({ storageState: state })).newPage();
+const photographerPage = async (browser: Browser) => watch(await (await browser.newContext({ storageState: state })).newPage());
 
 async function openBooking(browser: Browser, id: string) {
   const page = await photographerPage(browser);
@@ -117,7 +117,7 @@ test("approval", async ({ browser }) => {
   await page.getByRole("button", { name: "موافقة", exact: true }).first().click();
   await page.getByRole("alertdialog").getByRole("button", { name: "موافقة", exact: true }).click();
   await expect.poll(async () => (await booking(main)).approved_at, { timeout: 30_000 }).not.toBeNull();
-  await page.context().close();
+  await finish(page);
 });
 
 test("deposit upload: blocked without terms, then stored", async ({ page }) => {
@@ -149,7 +149,7 @@ test("photographer confirms the deposit and the contract is created", async ({ b
   await page.getByRole("button", { name: "تأكيد العربون" }).first().click();
   await expect.poll(async () => (await booking(main)).status, { timeout: 30_000 }).toBe("confirmed");
   await expect.poll(async () => (await db.from("contracts").select("status").eq("booking_id", id)).data, { timeout: 30_000 }).toHaveLength(1);
-  await page.context().close();
+  await finish(page);
 });
 
 test("contract signing: refused without consent, then signed and locked", async ({ page }) => {
@@ -178,12 +178,12 @@ test("cancellation before the deposit frees the day", async ({ page, browser }) 
   await dialog.getByRole("button", { name: "تأكيد الإلغاء" }).click();
   await expect.poll(async () => (await booking(cancelled)).status, { timeout: 30_000 }).toBe("cancelled");
   // متصفح جديد: جهاز العروس نفسه يعرض شاشة «تم إرسال طلبك» المحفوظة
-  const other = await (await browser.newContext()).newPage();
+  const other = await watch(await (await browser.newContext()).newPage());
   await open(other, `/photographers/${seed().username}`);
   await other.locator("#book").getByRole("button", { name: "اختاري اليوم" }).click();
   await other.getByRole("button", { name: /next month/i }).click();
   await expect(other.locator(`[data-day="${nextMonth(20)}"] button`)).toBeEnabled();
-  await other.context().close();
+  await finish(other);
 });
 
 test("delivery: stages in order, refused before the wedding day, link reaches the bride", async ({ browser, page }) => {
@@ -215,7 +215,7 @@ test("delivery: stages in order, refused before the wedding day, link reaches th
   await p.waitForTimeout(1500);
   await deliver();
   await expect.poll(async () => (await booking(main)).status, { timeout: 30_000 }).toBe("completed");
-  await p.context().close();
+  await finish(p);
   await open(page, `/track/${main}`);
   await expect(page.locator('a[href="https://example.com/e2e-photos"]').first()).toBeVisible({ timeout: 30_000 });
 });

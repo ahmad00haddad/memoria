@@ -12,7 +12,7 @@
     "test:security": "vitest run -c vitest.security.config.ts",
     "test:dev": "vitest run -c vitest.dev.config.ts",
     "bundle:report": "vite build --sourcemap && node scripts/bundle-report.mjs",
-    "guards": "node --test scripts/guards/guards.test.mjs && node scripts/guards/i18n.mjs && node scripts/guards/logic.mjs",
+    "guards": "node --test scripts/guards/guards.test.mjs && node scripts/guards/i18n.mjs halesse-before && node scripts/guards/logic.mjs halesse-before",
     "test:e2e": "playwright test --project=flows",
     "test:visual": "playwright test --project=visual",
     "deploy:dev": "node scripts/deploy-dev.mjs",
