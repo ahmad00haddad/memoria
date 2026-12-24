@@ -25,7 +25,7 @@ function AboutPage() {
       <Header />
       <main className="container-editorial py-8 sm:py-16 max-w-3xl">
         <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("من نحن")}</div>
-        <h1 className="font-serif text-4xl sm:text-5xl mb-4 sm:mb-6"><RevealWords lines={[t("ذاكرة يومكِ، تُحفظ بأمان.")]} /></h1>
+        <h1 className="font-serif text-4xl sm:text-5xl mb-4 sm:mb-6"><RevealWords lines={[t("ليومٍ لا يتكرّر.")]} /></h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed sm:leading-loose mb-8 sm:mb-12">
           {t("هالِس منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
         </p>

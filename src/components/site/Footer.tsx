@@ -48,8 +48,8 @@ export function Footer() {
       <div className="container-editorial py-8 sm:py-12 grid gap-0 sm:gap-8 sm:grid-cols-5 text-sm">
         <div className="pb-4 sm:pb-0">
           <BrandLogo className="mb-3" />
-          <p className="text-muted-foreground leading-relaxed sm:hidden">{t("ذاكرة يومكِ، تُحفظ بأمان.")}</p>
-          <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ذاكرة يومكِ، محفوظة بأمان. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
+          <p className="text-muted-foreground leading-relaxed sm:hidden">{t("ليومٍ لا يتكرّر.")}</p>
+          <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ليومٍ لا يتكرّر. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
           <p className="text-xs text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>
         </div>
         <FooterSection id="clients" title={t("للعرائس")} open={openSection === "clients"} onToggle={toggle}>
