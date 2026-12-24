@@ -38,12 +38,12 @@ export function MobileBottomNav() {
     const active = it.exact ? pathname === it.to : pathname.startsWith(it.to);
     const Icon = it.icon;
     return (
-      <li key={it.to} className="flex-none">
+      <li key={it.to} className={active ? "min-w-0" : "flex-none"}>
         <Link
           to={it.to as any}
           aria-label={tx(it.label)}
           title={tx(it.label)}
-          className={`elastic-press relative flex h-12 items-center justify-center gap-1.5 rounded-full transition-colors duration-300 ${active ? "px-3.5 text-charcoal" : "w-12 text-ivory/70 hover:text-ivory"}`}
+          className={`elastic-press relative flex h-[48px] items-center justify-center gap-[6px] rounded-full transition-colors duration-300 ${active ? "px-[14px] text-charcoal" : "w-[48px] text-ivory/70 hover:text-ivory"}`}
         >
           {active && (
             <motion.span
@@ -58,7 +58,7 @@ export function MobileBottomNav() {
               initial={{ opacity: 0, x: 6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.25, delay: 0.08 }}
-              className="relative whitespace-nowrap text-[13px] font-medium"
+              className="relative truncate text-[13px] font-medium"
             >
               {tx(it.label)}
             </motion.span>
@@ -70,17 +70,17 @@ export function MobileBottomNav() {
 
   return (
     <>
-      <nav className={`vt-bottom-nav md:hidden fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex justify-center px-4 pointer-events-none transition-transform duration-300 ease-out ${navHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"}`}>
-        <ul className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-charcoal/95 p-1.5 shadow-[0_10px_30px_-8px_rgba(46,38,34,0.35)] backdrop-blur-md">
+      <nav className={`vt-bottom-nav md:hidden fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex justify-center px-[16px] pointer-events-none transition-transform duration-300 ease-out ${navHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"}`}>
+        <ul className="pointer-events-auto flex max-w-[calc(100vw-6px)] items-center gap-[4px] rounded-full border border-white/10 bg-charcoal/95 p-[6px] shadow-[0_10px_30px_-8px_rgba(46,38,34,0.35)] backdrop-blur-md">
           {left.map(tab)}
           <li className="flex-none">
             <button
               type="button"
               onClick={() => setOpen(true)}
               aria-label={t("إجراء سريع")}
-              className="grid h-12 w-12 place-items-center rounded-full bg-gold text-charcoal elastic-press"
+              className="grid h-[48px] w-[48px] place-items-center rounded-full bg-gold text-charcoal elastic-press"
             >
-              <Plus className="h-6 w-6" />
+              <Plus className="h-[24px] w-[24px]" />
             </button>
           </li>
           {right.map(tab)}
