@@ -121,7 +121,7 @@ export function PwaInstallPrompt() {
             {!isIOS && (
               <button
                 onClick={handleInstall}
-                className="bg-gold text-charcoal px-3 py-1.5 rounded-sm text-xs font-bold hover:bg-gold/90 transition-colors"
+                className="bg-gold text-charcoal px-3 py-1.5 rounded-md text-xs font-medium hover:bg-gold/90 transition-colors"
               >
                 {t("تثبيت")}
               </button>

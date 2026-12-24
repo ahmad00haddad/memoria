@@ -234,7 +234,7 @@ export function Header() {
               <Link to="/dashboard" className="relative px-2 py-2 rounded-sm hover:bg-secondary transition-colors" aria-label={t("الرسائل")}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-message-square"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 {unreadMsgs > 0 && (
-                  <span key={unreadMsgs} className="elastic-dot absolute -top-1 -end-1 bg-blue-600 text-white text-[11px] min-w-[18px] h-[18px] grid place-items-center rounded-full px-1">{tx(unreadMsgs)}</span>
+                  <span key={unreadMsgs} className="elastic-dot absolute -top-1 -end-1 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal text-[11px] min-w-[18px] h-[18px] grid place-items-center rounded-full px-1">{tx(unreadMsgs)}</span>
                 )}
               </Link>
               <Link to="/notifications" className="relative px-2 py-2 rounded-sm hover:bg-secondary transition-colors group" aria-label={t("إشعارات")}>

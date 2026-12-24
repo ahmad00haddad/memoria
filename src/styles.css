@@ -454,6 +454,11 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
 html:not(.dark, [data-pfont], :has([data-pf-page])) .skeleton { background-image: linear-gradient(90deg, #F3EAE2 0%, #FAF7F2 50%, #F3EAE2 100%); }
 /* the brand is quiet: no band of light crossing its buttons on hover */
 html:not([data-pfont], :has([data-pf-page])) :is(.btn-sheen::before, .bg-gold::after, .bg-gradient-gold::after) { display: none; }
+/* its headings simply appear: no pen wipe, no shimmer (both were made for the old calligraphic face) */
+html:not([data-pfont], :has([data-pf-page])) .shimmer-once { animation: none; background: none; color: var(--gold-ink); }
+html:not([data-pfont], :has([data-pf-page])) .calligraphy-write { -webkit-mask-image: none; mask-image: none; transition: none; }
+/* Arabic letters are joined, so spacing them out breaks words */
+html[dir="rtl"]:not([data-pfont], :has([data-pf-page])) [class*="tracking-"]:not([dir="ltr"], [dir="ltr"] *) { letter-spacing: 0; }
 
 /* Gold focus ring for inputs */
 .input-gold:focus {
