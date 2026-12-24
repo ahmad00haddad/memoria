@@ -873,6 +873,15 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const photoEl = useRef<HTMLElement | null>(null); // الصورة التي فُتح منها العرض؛ يعود التركيز إليها
+  const closePhoto = () => { setLightboxIdx(null); photoEl.current?.focus(); };
+  const photoOpen = lightboxIdx !== null;
+  useEffect(() => {
+    if (!photoOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") closePhoto(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [photoOpen]);
   const [finalPaid, setFinalPaid] = useState(false);
   const [dlProgress, setDlProgress] = useState<number | null>(null);
 
@@ -990,7 +999,7 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {data.photos.map((p: any, idx: number) => (
-            <div key={p.id} className="elastic-press relative group aspect-square bg-secondary rounded-md overflow-hidden cursor-pointer" onClick={() => setLightboxIdx(idx)} style={{ touchAction: 'manipulation' }}>
+            <div key={p.id} className="elastic-press relative group aspect-square bg-secondary rounded-md overflow-hidden cursor-pointer" tabIndex={-1} onClick={(e) => { photoEl.current = e.currentTarget; setLightboxIdx(idx); }} style={{ touchAction: 'manipulation' }}>
               {/* Fix #3: استخدام thumbnail_url المضغوط في الشبكة — أداء أسرع بكثير */}
               {(p.thumbnail_url || p.url) && (
                 <img
@@ -1040,8 +1049,11 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4"
-            onClick={() => setLightboxIdx(null)}
+            onClick={closePhoto}
           >
+            <button type="button" autoFocus onClick={closePhoto} aria-label={t("إغلاق")} className="absolute top-3 end-3 z-10 p-3 text-white/80 hover:text-white">
+              <X className="h-6 w-6" />
+            </button>
             <motion.img
               key={lightboxIdx}
               initial={{ scale: 0.92, opacity: 0 }}

@@ -95,6 +95,18 @@ test.describe("bride gallery", () => {
     await expect(page.locator("#balance-step")).toBeInViewport({ timeout: 10_000 });
   });
 
+  test("the photo viewer closes by button and by Escape, and focus returns", async ({ page }) => {
+    await open(page, `/track/${b.track}`);
+    const close = page.getByRole("button", { name: "إغلاق", exact: true });
+    for (const how of ["button", "Escape"]) {
+      await photo(page).click();
+      await expect(close).toBeFocused();
+      if (how === "button") await close.click(); else await page.keyboard.press("Escape");
+      await expect(close).toHaveCount(0);
+      await expect(photo(page)).toBeFocused();
+    }
+  });
+
 });
 
 test("home page in English by address has no hydration mismatch", async ({ page }) => {
