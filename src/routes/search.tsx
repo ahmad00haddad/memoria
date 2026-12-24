@@ -227,11 +227,11 @@ function SearchPage() {
         <section className="container-editorial py-6 sm:py-10 md:py-12">
           {/* Mobile Large Title */}
           <div className="sm:hidden mb-6 px-2">
-            <p className="font-serif text-3xl font-bold">{tr("البحث")}</p>
+            <p className="font-serif text-3xl font-medium">{tr("البحث")}</p>
           </div>
 
           <div className="hidden sm:block text-center mb-6 md:mb-8">
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("دليل المصوّرات")}</div>
+            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("دليل المصوّرات")}</div>
             <h1 className="font-serif text-3xl md:text-4xl">{tr("اعثري على مصوّرة عرسك")}</h1>
             <p className="text-sm text-muted-foreground mt-2">
             {results.length > 0
@@ -248,7 +248,7 @@ function SearchPage() {
             if (direct && !/\s/.test(direct))
               navigate({ to: "/photographers/$username", params: { username: direct.toLowerCase() } });
           }}
-          className={`sm:rounded-md sm:border sm:border-border bg-card p-3 sm:p-4 md:p-5 mb-4 sm:mb-6 md:mb-8 sm:shadow-soft sticky top-0 z-30 transition-transform duration-300 ease-out ${barHidden ? "-translate-y-full sm:translate-y-0" : ""} sm:relative sm:top-auto sm:z-auto border-b border-border sm:border-b-0 -mx-4 sm:mx-0 px-4 sm:px-4`}
+          className={`sm:rounded-xl sm:border sm:border-border bg-card p-3 sm:p-4 md:p-5 mb-4 sm:mb-6 md:mb-8 sm:shadow-soft sticky top-0 z-30 transition-transform duration-300 ease-out ${barHidden ? "-translate-y-full sm:translate-y-0" : ""} sm:relative sm:top-auto sm:z-auto border-b border-border sm:border-b-0 -mx-4 sm:mx-0 px-4 sm:px-4`}
         >
       <fieldset className="grid gap-3 md:grid-cols-12" aria-label={tr("فلاتر البحث الأساسية")}>
             <div className="md:col-span-4 relative flex items-center gap-2">
@@ -262,7 +262,7 @@ function SearchPage() {
                   autoCorrect="off"
                   autoComplete="off"
                   spellCheck={false}
-                  className="w-full sm:rounded-sm rounded-full sm:border border-transparent sm:border-input bg-secondary/50 sm:bg-background ps-9 pe-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                  className="w-full sm:rounded-md rounded-full sm:border border-transparent sm:border-input bg-secondary/50 sm:bg-background ps-9 pe-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                   aria-label={tr("كلمات مفتاحية للبحث")}
                 />
                 <AnimatePresence>
@@ -306,7 +306,7 @@ function SearchPage() {
                             value={date}
                             min={jordanToday()}
                             onChange={(e) => setDate(e.target.value)}
-                            className={`w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm ${date ? "" : "text-muted-foreground"}`}
+                            className={`w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm ${date ? "" : "text-muted-foreground"}`}
                           />
                         </div>
                         <div className="space-y-2">
@@ -319,7 +319,7 @@ function SearchPage() {
                               value={minPrice}
                               onChange={(e) => setMinPrice(e.target.value)}
                               placeholder={tr("من")}
-                              className="w-1/2 rounded-sm border border-input bg-background px-3 py-2.5 text-sm"
+                              className="w-1/2 rounded-md border border-input bg-background px-3 py-2.5 text-sm"
                             />
                             <input
                               type="number"
@@ -328,14 +328,14 @@ function SearchPage() {
                               value={maxPrice}
                               onChange={(e) => setMaxPrice(e.target.value)}
                               placeholder={tr("إلى")}
-                              className="w-1/2 rounded-sm border border-input bg-background px-3 py-2.5 text-sm"
+                              className="w-1/2 rounded-md border border-input bg-background px-3 py-2.5 text-sm"
                             />
                           </div>
                           <PriceRange min={minPrice} max={maxPrice} onChange={(a, b) => { setMinPrice(a); setMaxPrice(b); }} />
                         </div>
                         <div className="space-y-2">
                           <label htmlFor="search-sort-m" className="text-xs text-muted-foreground">{tr("الترتيب")}</label>
-                          <select id="search-sort-m" value={sort} onChange={(e) => setSort(e.target.value as any)} className="w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm">
+                          <select id="search-sort-m" value={sort} onChange={(e) => setSort(e.target.value as any)} className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm">
                             <option value="featured">{tr("الأبرز")}</option>
                             <option value="rating">{tr("الأعلى تقييماً")}</option>
                             <option value="price_asc">{tr("الأقل سعراً")}</option>
@@ -361,7 +361,7 @@ function SearchPage() {
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("المدينة")}
               >
                 <option value="">{tr("كل المدن")}</option>
@@ -381,7 +381,7 @@ function SearchPage() {
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder={tr("السعر من")}
-                className="w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("الحد الأدنى للسعر")}
               />
             </div>
@@ -393,7 +393,7 @@ function SearchPage() {
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder={tr("إلى")}
-                className="w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("الحد الأعلى للسعر")}
               />
             </div>
@@ -404,7 +404,7 @@ function SearchPage() {
                 value={date}
                 min={jordanToday()}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("تاريخ المناسبة")}
               />
             </div>
@@ -417,7 +417,7 @@ function SearchPage() {
                 type="button"
                 onClick={() => { hapticVibrate("light"); setVerifiedOnly((v) => !v); }}
                 className={`elastic-press min-h-10 px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1 touch-card ${
-                  verifiedOnly ? "bg-charcoal text-ivory font-medium" : "bg-secondary/50 text-foreground border border-border"
+                  verifiedOnly ? "bg-charcoal text-ivory font-medium dark:bg-gold dark:text-charcoal" : "bg-secondary/50 text-foreground border border-border"
                 }`}
               >
                 <BadgeCheck className="h-3.5 w-3.5" />
@@ -427,7 +427,7 @@ function SearchPage() {
                 type="button"
                 onClick={() => { hapticVibrate("light"); setMinRating((r) => (r === 4.5 ? 0 : 4.5)); }}
                 className={`elastic-press min-h-10 px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1 touch-card ${
-                  minRating === 4.5 ? "bg-charcoal text-ivory font-medium" : "bg-secondary/50 text-foreground border border-border"
+                  minRating === 4.5 ? "bg-charcoal text-ivory font-medium dark:bg-gold dark:text-charcoal" : "bg-secondary/50 text-foreground border border-border"
                 }`}
               >
                 <Star className="h-3.5 w-3.5" />
@@ -437,7 +437,7 @@ function SearchPage() {
                 <button
                   type="button"
                   onClick={() => { hapticVibrate("light"); setFavsOnly((v) => !v); }}
-                  className={`elastic-press min-h-10 px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1 touch-card ${favsOnly ? "bg-charcoal text-ivory font-medium" : "bg-secondary/50 text-foreground border border-border"}`}
+                  className={`elastic-press min-h-10 px-4 py-2 rounded-full text-[13px] whitespace-nowrap transition-colors flex items-center gap-1 touch-card ${favsOnly ? "bg-charcoal text-ivory font-medium dark:bg-gold dark:text-charcoal" : "bg-secondary/50 text-foreground border border-border"}`}
                 >
                   <Heart className="h-3.5 w-3.5" /><span key={favs.length} className="elastic-bump">{tr("مفضّلتي ({0})", [favs.length])}</span></button>
               )}
@@ -493,7 +493,7 @@ function SearchPage() {
             <button
               type="button"
               onClick={() => setShowAdvanced((v) => !v)}
-              className={`${hasFilters ? "" : "ms-auto"} text-xs inline-flex items-center gap-1 px-2 py-1 rounded-sm border border-border hover:bg-secondary transition`}
+              className={`${hasFilters ? "" : "ms-auto"} text-xs inline-flex items-center gap-1 px-2 py-1 rounded-md border border-border hover:bg-secondary transition`}
             >
               <SlidersHorizontal className="h-3 w-3" />
               {showAdvanced ? tr("إخفاء الفلاتر المتقدّمة") : tr("فلاتر متقدّمة")}
@@ -521,9 +521,9 @@ function SearchPage() {
                       key={r}
                       type="button"
                       onClick={() => setMinRating(r)}
-                      className={`elastic-press relative inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-sm border transition ${minRating === r ? "text-ivory border-charcoal" : "border-border bg-card hover:bg-secondary"}`}
+                      className={`elastic-press relative inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${minRating === r ? "text-ivory border-charcoal dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
                     >
-                      {minRating === r && <motion.span layoutId="rating-pill" transition={{ type: "spring", stiffness: 520, damping: 24 }} className="absolute -inset-px rounded-sm bg-charcoal" />}
+                      {minRating === r && <motion.span layoutId="rating-pill" transition={{ type: "spring", stiffness: 520, damping: 24 }} className="absolute -inset-px rounded-md bg-charcoal dark:bg-gold" />}
                       <span className="relative inline-flex items-center gap-1">{r === 0 ? tr("الكل") : (<><Star className="h-3 w-3 fill-gold text-gold" />{tx(r)}+</>)}</span>
                     </button>
                   ))}
@@ -531,7 +531,7 @@ function SearchPage() {
                   <button
                     type="button"
                     onClick={() => setVerifiedOnly((v) => !v)}
-                    className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-sm border transition ${verifiedOnly ? "bg-charcoal text-ivory border-charcoal" : "border-border bg-card hover:bg-secondary"}`}
+                    className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${verifiedOnly ? "bg-charcoal text-ivory border-charcoal dark:bg-gold dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
                   >
                     <BadgeCheck className="h-3 w-3" />{" "}{tr("موثّقة فقط")}
                   </button>
@@ -540,7 +540,7 @@ function SearchPage() {
                       key={v}
                       type="button"
                       onClick={() => setTeamFilter((x) => (x === v ? "" : v))}
-                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-sm border transition ${teamFilter === v ? "bg-charcoal text-ivory border-charcoal" : "border-border bg-card hover:bg-secondary"}`}
+                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${teamFilter === v ? "bg-charcoal text-ivory border-charcoal dark:bg-gold dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
                     >
                       {label}
                     </button>
@@ -551,7 +551,7 @@ function SearchPage() {
                       key={v}
                       type="button"
                       onClick={() => setVideoType((x) => (x === v ? "" : v))}
-                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-sm border transition ${videoType === v ? "bg-charcoal text-ivory border-charcoal" : "border-border bg-card hover:bg-secondary"}`}
+                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${videoType === v ? "bg-charcoal text-ivory border-charcoal dark:bg-gold dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
                     >
                       {label}
                     </button>
@@ -560,7 +560,7 @@ function SearchPage() {
                     <button
                       type="button"
                       onClick={() => setFavsOnly((v) => !v)}
-                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-sm border transition ${favsOnly ? "bg-charcoal text-ivory border-charcoal" : "border-border bg-card hover:bg-secondary"}`}
+                      className={`elastic-press inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${favsOnly ? "bg-charcoal text-ivory border-charcoal dark:bg-gold dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
                     >
                       <Heart className="h-3 w-3" />{" "}<span key={favs.length} className="elastic-bump">{tr("مفضّلتي ({0})", [favs.length])}</span></button>
                   )}
@@ -653,38 +653,38 @@ function SearchPage() {
                       const d = new Date(Date.parse(date) + n * 86400000).toISOString().slice(0, 10);
                       if (d < jordanToday()) return null;
                       return (
-                        <button key={n} onClick={() => setDate(d)} className="text-xs border border-gold/40 bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                        <button key={n} onClick={() => setDate(d)} className="text-xs border border-gold/40 bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                           {tr(n < 0 ? "يوم قبل: {0}" : "يوم بعد: {0}", [new Date(d).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long" })])}
                         </button>
                       );
                     })}
                     {city && (NEARBY_CITIES[city] ?? []).filter((c) => (citiesQ.data ?? []).includes(c)).map((c) => (
-                      <button key={c} onClick={() => setCity(c)} className="text-xs border border-gold/40 bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                      <button key={c} onClick={() => setCity(c)} className="text-xs border border-gold/40 bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                         {tr("جرّبي {0} (قريبة)", [c])}
                       </button>
                     ))}
                     {date && (
-                      <button onClick={() => setDate("")} className="text-xs border border-border bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                      <button onClick={() => setDate("")} className="text-xs border border-border bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                         {tr("إزالة التاريخ")}
                       </button>
                     )}
                     {city && (
-                      <button onClick={() => setCity("")} className="text-xs border border-border bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                      <button onClick={() => setCity("")} className="text-xs border border-border bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                         {tr("البحث في كل المدن")}
                       </button>
                     )}
                     {(minPrice || maxPrice) && (
-                      <button onClick={() => { setMinPrice(""); setMaxPrice(""); }} className="text-xs border border-border bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                      <button onClick={() => { setMinPrice(""); setMaxPrice(""); }} className="text-xs border border-border bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                         {tr("إزالة السعر")}
                       </button>
                     )}
                     {verifiedOnly && (
-                      <button onClick={() => setVerifiedOnly(false)} className="text-xs border border-border bg-card px-3 py-1.5 rounded-sm hover:bg-secondary">
+                      <button onClick={() => setVerifiedOnly(false)} className="text-xs border border-border bg-card px-3 py-1.5 rounded-md hover:bg-secondary">
                         {tr("إظهار جميع المصوّرات")}
                       </button>
                     )}
                     {hasFilters && (
-                      <button onClick={clearAll} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-5 py-2 rounded-sm hover:opacity-90 text-sm">
+                      <button onClick={clearAll} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-5 py-2 rounded-md hover:opacity-90 text-sm dark:bg-gold dark:text-charcoal">
                         <X className="h-4 w-4" />{" "}{tr("مسح كل الفلاتر")}
                       </button>
                     )}
@@ -693,13 +693,13 @@ function SearchPage() {
                   {/* Idea 5: Empty Search Suggestions */}
                   <div className="flex flex-wrap items-center justify-center gap-2 mt-2">
                     <span className="text-xs text-muted-foreground w-full block mb-1">{tr("اقتراحات سريعة:")}</span>
-                    <button onClick={() => { clearAll(); setCity(tr("عمان")); }} className="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full hover:bg-emerald-100 transition-colors">
+                    <button onClick={() => { clearAll(); setCity(tr("عمان")); }} className="text-xs bg-card text-foreground border border-border px-3 py-1.5 rounded-full hover:bg-secondary transition-colors">
                       {tr("استكشفي مصورات عمّان")}
                     </button>
-                    <button onClick={() => { clearAll(); setQ(tr("فيديو")); }} className="text-xs bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-full hover:bg-indigo-100 transition-colors">
+                    <button onClick={() => { clearAll(); setQ(tr("فيديو")); }} className="text-xs bg-card text-foreground border border-border px-3 py-1.5 rounded-full hover:bg-secondary transition-colors">
                       {tr("تصوير فيديو سينمائي")}
                     </button>
-                    <button onClick={() => { clearAll(); setMaxPrice("300"); }} className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-full hover:bg-amber-100 transition-colors">
+                    <button onClick={() => { clearAll(); setMaxPrice("300"); }} className="text-xs bg-card text-foreground border border-border px-3 py-1.5 rounded-full hover:bg-secondary transition-colors">
                       {tr("أقل من 300 دينار")}
                     </button>
                   </div>
@@ -707,21 +707,21 @@ function SearchPage() {
               }
             />
             {city && city !== "عمان" && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-md mx-auto bg-gold/10 border border-gold/20 rounded-sm p-4 text-center">
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-md mx-auto bg-gold/10 border border-gold/20 rounded-xl p-4 text-center">
                 <p className="text-sm text-foreground">
                   💡 <strong>{tr("تلميح:")}</strong>{" "}{tr("لم تجدي طلبكِ في")}{" "}<span className="font-bold">{tx(city)}</span>{tr("؟ العديد من مصوّرات عمّان يغطّين المحافظات الأخرى (قد تُضاف رسوم تنقّل بسيطة).")}
                 </p>
-                <button onClick={() => setCity(tr("عمان"))} className="mt-3 text-xs bg-background border border-border px-4 py-1.5 rounded-sm hover:bg-secondary transition">
+                <button onClick={() => setCity(tr("عمان"))} className="mt-3 text-xs bg-background border border-border px-4 py-1.5 rounded-md hover:bg-secondary transition">
                   {tr("جربي البحث في عمّان")}
                 </button>
               </motion.div>
             )}
             {maxPrice && Number(maxPrice) <= 100 && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-md mx-auto bg-amber-50 border border-amber-200 text-amber-800 rounded-sm p-4 text-center">
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="max-w-md mx-auto bg-secondary border border-border text-foreground rounded-xl p-4 text-center">
                 <p className="text-sm">
                   💡 <strong>{tr("تلميح الميزانية:")}</strong>{" "}{tr("باقات تصوير الأعراس الاحترافية في الأردن تبدأ عادةً من 150 د.أ.")}
                 </p>
-                <button onClick={() => { setMaxPrice("150"); setMinPrice(""); }} className="mt-3 text-xs bg-background border border-border px-4 py-1.5 rounded-sm hover:bg-secondary transition">
+                <button onClick={() => { setMaxPrice("150"); setMinPrice(""); }} className="mt-3 text-xs bg-background border border-border px-4 py-1.5 rounded-md hover:bg-secondary transition">
                   {tr("رفع الحد الأعلى إلى 150 د.أ")}
                 </button>
               </motion.div>
@@ -753,7 +753,7 @@ function SearchPage() {
             whileTap={{ scale: 0.85 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label={tr("العودة للأعلى")}
-            className="fixed bottom-24 sm:bottom-8 start-4 sm:start-8 z-50 h-12 w-12 rounded-full bg-background/80 backdrop-blur-md border border-border shadow-[0_8px_32px_rgba(0,0,0,0.1)] flex items-center justify-center text-foreground hover:bg-background transition-colors"
+            className="fixed bottom-24 sm:bottom-8 start-4 sm:start-8 z-50 h-12 w-12 rounded-full bg-background/80 backdrop-blur-md border border-border shadow-soft flex items-center justify-center text-foreground hover:bg-background transition-colors"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6"/></svg>
           </motion.button>
@@ -827,7 +827,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
           whileTap={{ scale: 0.985 }}
           transition={{ type: "spring", stiffness: 380, damping: 28 }}
           // على الهاتف مربّع حتى تظهر ثلاث مصوّرات تقريباً في الشاشة؛ 3:4 من الشاشات المتوسطة فما فوق
-          className="relative overflow-hidden sm:rounded-sm cursor-pointer group bg-gradient-royal border-b sm:border-0 border-border/5 aspect-square sm:aspect-[3/4]"
+          className="relative overflow-hidden sm:rounded-xl cursor-pointer group bg-gradient-royal border-b sm:border-0 border-border/5 aspect-square sm:aspect-[3/4]"
         >
           <button
             onClick={(e) => {
@@ -925,7 +925,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
           {/* Featured badge */}
           {p.is_featured && (
             <div className="absolute top-3 start-3 text-[11px] uppercase
-                            tracking-widest bg-gold/90 text-white px-2 py-0.5
+                            ltr:tracking-widest bg-gold/90 text-charcoal px-2 py-0.5
                             rounded-full backdrop-blur-sm">
               {tr("مميّز ✦")}
             </div>
