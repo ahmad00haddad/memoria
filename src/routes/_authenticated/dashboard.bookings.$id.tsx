@@ -678,11 +678,11 @@ function BookingDetail() {
                 <div className="font-medium">{tx(next.title)}</div>
                 <div className="text-xs text-ivory/60 dark:text-muted-foreground">{tx(next.detail)}</div>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
               {next.secondary && (
                 <button
                   onClick={next.secondary.run}
-                  className="inline-flex min-h-11 flex-1 sm:flex-none items-center justify-center rounded-full border border-ivory/30 px-5 py-2.5 text-sm transition-transform active:scale-95 dark:border-border"
+                  className="inline-flex min-h-11 min-w-min flex-1 sm:flex-none items-center justify-center rounded-full border border-ivory/30 px-5 py-2.5 text-sm transition-transform active:scale-95 dark:border-border"
                 >
                   {tx(next.secondary.label)}
                 </button>
@@ -690,7 +690,7 @@ function BookingDetail() {
               <button
                 onClick={next.run}
                 disabled={next.busy}
-                className="inline-flex min-h-11 flex-1 sm:flex-none shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-charcoal transition-transform active:scale-95 disabled:opacity-60"
+                className="inline-flex min-h-11 min-w-min flex-1 sm:flex-none shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-charcoal transition-transform active:scale-95 disabled:opacity-60"
               >
                 {next.busy ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-charcoal/30 border-t-charcoal" /> : next.icon}
                 {tx(next.cta)}
@@ -774,7 +774,7 @@ function BookingDetail() {
                       </span>
                     )} />
                     <Row k={tr("البريد")} v={b.client_email && (
-                      <span className="inline-flex items-center gap-2"><span className="truncate max-w-[180px]" dir="ltr">{tx(b.client_email)}</span><CopyButton value={b.client_email} iconOnly label={tr("نسخ البريد")} className="px-2" /></span>
+                      <span className="inline-flex items-center gap-2"><span className="truncate max-w-[calc(196px-1rem)]" dir="ltr">{tx(b.client_email)}</span><CopyButton value={b.client_email} iconOnly label={tr("نسخ البريد")} className="px-2" /></span>
                     )} />
                     <Row k={tr("المكان")} v={b.venue_name} />
                     <Row k={tr("العنوان")} v={b.venue_address} />
@@ -1107,7 +1107,8 @@ function ContractCard({ contract, templates, busy, onGenerate, isBasic }: { cont
 
 
 function Row({ k, v, bold }: any) {
-  return <div className="flex justify-between gap-3"><span className="text-muted-foreground">{tx(k)}</span><span className={bold ? "font-semibold" : ""}>{v || "—"}</span></div>;
+  // القيمة تنزل لسطر جديد فقط إذا لم يتّسع لها السطر (خط المتصفح مكبّر)
+  return <div className="flex flex-wrap justify-between gap-x-3"><span className="text-muted-foreground">{tx(k)}</span><span className="flex min-w-min grow basis-0 justify-end"><span className={bold ? "font-semibold" : ""}>{v || "—"}</span></span></div>;
 }
 
 function PrivacyBadge({ level }: { level?: string }) {
