@@ -6,7 +6,7 @@ import path from "node:path";
 const NAME = /ميموريا|memoria/i;
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", ".output", ".wrangler", "graphify-out", ".venv", "tools", ".tanstack", ".claude", "Lost videos", ".temp"]);
 const SKIP_PATHS = /^docs\/(brand|logo-concepts)\//; // the new identity's own files
-const SKIP_FILES = /package-lock\.json$|routeTree\.gen\.ts$|brand-name-locations\.md$|RENAME_PLAN_HALESSE\.md$|brand-locations\.mjs$|\.(png|jpe?g|webp|gif|ico|mp4|woff2?|ttf|zip|pdf)$/i;
+const SKIP_FILES = /package-lock\.json$|routeTree\.gen\.ts$|brand-name-locations\.md$|RENAME_PLAN_HALESSE\.md$|brand-locations\.mjs$|rename-brand\.mjs$|guards\.test\.mjs$|\.(png|jpe?g|webp|gif|ico|mp4|woff2?|ttf|zip|pdf)$/i;
 
 const ARCHIVE = /^(docs|memoria-reel|\.lovable)\/|^(AUDIT_REPORT|ROADMAP|README)\.md$|^apply_ux\.js$|^supabase\/migrations\//;
 const TOOLING = /^(scripts|tests|\.github|supabase\/tests)\/|\/tests\/|\.test\.ts$/;
