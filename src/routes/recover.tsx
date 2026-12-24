@@ -54,7 +54,7 @@ function RecoverPage() {
       <Header />
       <div className="container-editorial py-16 max-w-md">
         <div className="text-center mb-8">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("استرداد الحجز")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.2em] text-gold mb-2">{t("استرداد الحجز")}</div>
           <h1 className="font-serif text-4xl">{t("أضعتِ رابط التتبع؟")}</h1>
           <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
             {t("لا تقلقي. أدخلي البريد الإلكتروني أو رقم الهاتف الذي حجزتِ به، وسنرسل لك روابط تتبع جميع حجوزاتك النشطة.")}
@@ -62,31 +62,31 @@ function RecoverPage() {
         </div>
         
         {success ? (
-          <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-sm p-6 text-center space-y-4">
+          <div className="bg-emerald-600/10 dark:bg-emerald-500/10 border border-emerald-600/25 dark:border-emerald-500/20 rounded-xl p-6 text-center space-y-4">
             <h3 className="font-serif text-emerald-800 dark:text-emerald-300 text-xl">{t("تم استلام طلبك")}</h3>
-            <p className="text-sm text-emerald-700 dark:text-emerald-400">
+            <p className="text-sm text-emerald-800 dark:text-emerald-300">
               {t("إذا كان هذا الحساب مسجلاً لدينا ويحتوي على حجوزات نشطة، ستصلك رسالة قريباً تحتوي على روابط التتبع الخاصة بك.")}
             </p>
-            <Link to="/" className="inline-block w-full bg-charcoal text-ivory py-3 rounded-sm hover:opacity-90 mt-4 text-sm">
+            <Link to="/" className="inline-block w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 mt-4 text-sm">
               {t("العودة للرئيسية")}
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 bg-card border border-border rounded-sm p-6 shadow-soft">
+          <form onSubmit={handleSubmit} className="space-y-4 bg-card border border-border rounded-xl p-6 shadow-soft">
             <label className="block">
-              <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("البريد الإلكتروني أو الهاتف")}</span>
+              <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("البريد الإلكتروني أو الهاتف")}</span>
               <input
                 name="contact"
                 type="text"
                 placeholder={t("user@example.com أو 079XXXXXXX")}
                 required
-                className="mt-2 w-full rounded-sm border border-input bg-background px-3 py-2.5 text-end direction-ltr focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="mt-2 w-full rounded-md border border-input bg-background px-3 py-2.5 text-end direction-ltr focus:outline-none focus:ring-2 focus:ring-gold/60"
               />
             </label>
             
             {err && <p className="text-sm text-destructive">{friendlyError(err)}</p>}
             
-            <button disabled={loading} className="w-full bg-charcoal text-ivory py-3 rounded-sm hover:opacity-90 disabled:opacity-60">
+            <button disabled={loading} className="w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 disabled:opacity-60">
               {loading ? t("جاري الإرسال…") : t("أرسل لي روابط التتبع")}
             </button>
             
