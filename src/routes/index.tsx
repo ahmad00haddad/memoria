@@ -4,7 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useIntro } from "@/lib/intro";
 import { useServerFn } from "@tanstack/react-start";
 import { listPublishedCities } from "@/lib/search.functions";
-import { ArrowLeft, Calendar, MessageSquareOff, Receipt, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,10 +12,13 @@ import { BrandLogo } from "@/components/site/BrandLogo";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import heroImg from "@/assets/hero-bride.jpg";
+import doorBride from "@/assets/door-bride.jpg";
+import doorPhotographer from "@/assets/door-photographer.jpg";
+import { DoorLink, LightSteps, LivingMark, OpenDoor } from "@/components/site/DoorScene";
 import { useAuthState } from "@/hooks/use-auth-state";
-import { fadeUp, scaleIn, staggerContainer, cardHover, viewportOnce } from "@/lib/animations";
+import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { CountTo, DrawIcon, DrawRule, RiseImg, TypeIn, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
+import { CountTo, DrawRule, RiseImg, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
 import { t as tr, tx, locale } from "@/i18n";
 
 export const Route = createFileRoute("/")({
@@ -282,23 +285,23 @@ function Landing() {
         <Header />
 
 
-      {/* Hero — invitation-card composition: arch-framed portrait, calligraphic accent */}
+      {/* Hero: the brand mark at room size, with the bride in its door and its light under the words */}
       <section className="relative overflow-hidden">
-        <div className="container-editorial relative pt-10 lg:pt-16 pb-16 sm:pb-24 lg:pb-24">
+        <div className="container-editorial relative pt-8 lg:pt-10 pb-12 sm:pb-20">
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate="visible"
-            className="flex items-center gap-4 text-muted-foreground mb-6 sm:mb-10 lg:mb-14"
+            className="hidden sm:flex items-center gap-4 text-muted-foreground mb-10"
           >
             <span className="eyebrow">Halesse</span>
             <DrawRule onMount delay={0.3} duration={1.1} className="h-px flex-1 max-w-24 bg-gold/40" />
             <span className="text-xs">{tr("إربد · الأردن")}</span>
           </motion.div>
 
-          <div className="grid gap-12 sm:gap-14 lg:grid-cols-12 items-end">
+          <div className="grid gap-12 sm:gap-14 lg:grid-cols-12 items-end lg:items-start">
             <motion.div
-              className="order-1 lg:col-span-7 space-y-6 sm:space-y-8"
+              className="relative z-10 order-1 lg:col-span-7 space-y-6 sm:space-y-8 lg:pb-16"
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
@@ -395,47 +398,8 @@ function Landing() {
               </motion.div>
             </motion.div>
 
-            <motion.div
-              className="group/hero order-2 lg:col-span-5 relative mx-auto w-full max-w-[220px] sm:max-w-[420px] lg:max-w-none"
-              variants={scaleIn}
-              initial="hidden"
-              animate="visible"
-            >
-              {/* thin offset arch outline behind the photo */}
-              {/* The gold arch draws itself while sliding out from behind the photo to its
-                  offset; on hover it eases back toward the photo. */}
-              <motion.div
-                aria-hidden
-                className="absolute inset-0"
-                initial={{ x: -20, y: 20 }}
-                animate={archDrawn ? { x: 0, y: 0 } : { x: -20, y: 20 }}
-                transition={{ duration: 2.6, delay: 1.1, ease: [0.65, 0, 0.35, 1] }}
-              >
-                <svg
-                  viewBox="0 0 300 420"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 h-full w-full translate-x-3 -translate-y-3 overflow-visible text-gold transition-transform duration-700 ease-out group-hover/hero:translate-x-1.5 group-hover/hero:-translate-y-1.5 lg:translate-x-5 lg:-translate-y-5 lg:group-hover/hero:translate-x-2.5 lg:group-hover/hero:-translate-y-2.5"
-                >
-                  <motion.path
-                    d="M0.5 419.5V150A149.5 149.5 0 0 1 299.5 150V419.5Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    vectorEffect="non-scaling-stroke"
-                    data-draw
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={archDrawn ? { pathLength: 1, opacity: 0.85 } : { pathLength: 0, opacity: 0 }}
-                    transition={{ duration: 2.6, delay: 1.1, ease: [0.65, 0, 0.35, 1] }}
-                  />
-                </svg>
-              </motion.div>
-              {/* the photo rises into its arch from the base, settling from a slow zoom */}
-              <motion.div
-                className="relative overflow-hidden rounded-t-full group shadow-elegant"
-                initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-                animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                transition={{ duration: 1.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              >
+            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-7 sm:gap-10 pt-16 sm:pt-20 lg:pt-12">
+              <LivingMark drawn={archDrawn} className="w-[52%] max-w-[210px] shrink-0 sm:max-w-[250px] lg:max-w-[272px] ml-5 sm:ml-7">
                 <motion.img
                   src={heroImg}
                   fetchPriority="high"
@@ -443,27 +407,19 @@ function Landing() {
                   alt={tr("عروس في إطلالة سينمائية")}
                   width={598}
                   height={1420}
-                  initial={{ scale: 1.18 }}
+                  initial={{ scale: 1.12 }}
                   animate={{ scale: 1 }}
                   transition={{ duration: 2.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="w-full aspect-[3/4.2] object-cover object-top will-change-transform"
+                  className="h-full w-full object-cover object-top will-change-transform"
                 />
-                <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/40 to-transparent" />
+              </LivingMark>
+              {/* the price stands in the light */}
+              <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative pb-5 sm:pb-8 max-w-[170px]">
+                <div className="text-xs text-muted-foreground">{tr("سعر فوري")}</div>
+                <div className="mt-1 font-serif text-4xl tabular-nums">~<CountTo onMount locale="en" from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
+                <div className="text-xs text-muted-foreground leading-relaxed mt-2">{tr("مثال: 4 ساعات تصوير و50 صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
               </motion.div>
-              <span aria-hidden className="hidden lg:block absolute top-1/2 -end-24 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif text-sm tracking-[0.15em] text-muted-foreground" dir="ltr">
-                <TypeIn onMount text="est. 2026 — Irbid" delay={1.4} />
-              </span>
-              <motion.div
-                className="absolute -bottom-8 -start-4 sm:-start-12 bg-card border border-gold/25 will-change-transform rounded-xl p-5 shadow-soft max-w-[250px]"
-              >
-                <div className="flex items-center justify-between mb-1.5 gap-3">
-                  <div className="text-xs text-muted-foreground">{tr("سعر فوري")}</div>
-                  <span className="text-[11px] text-gold border border-gold/30 px-1.5 py-0.5 rounded-full">{tr("مثال تقديري")}</span>
-                </div>
-                <div className="font-serif text-3xl tabular-nums">~<CountTo onMount from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
-                <div className="text-xs text-muted-foreground leading-relaxed mt-1">{tr("٤ ساعات تصوير و٥٠ صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
-              </motion.div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -478,62 +434,51 @@ function Landing() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <div className="grid gap-10 lg:grid-cols-12 items-end mb-6 sm:mb-10">
-            <div className="lg:col-span-5">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4 lg:pt-16">
               <div className="eyebrow mb-3">{tr("ابدأ من هنا")}</div>
               <h2 className="font-serif text-4xl sm:text-5xl">{tr("من أنت؟")}</h2>
+              <p className="mt-5 hidden sm:block text-muted-foreground leading-loose max-w-xs">
+                {tr("العروس والمصوّرة تتابعان الحجز من المكان نفسه، من تصفّح المعرض حتى استلام الصور.")}
+              </p>
             </div>
-            <p className="hidden sm:block lg:col-span-6 lg:col-start-7 text-muted-foreground leading-loose max-w-md">
-              {tr("العروس والمصوّرة تتابعان الحجز من المكان نفسه، من تصفّح المعرض حتى استلام الصور.")}
-            </p>
-          </div>
-          {/* على الهاتف: زرّان صغيران بدل البطاقتين الكبيرتين */}
-          <div className="grid grid-cols-2 gap-3 sm:hidden">
-            <Link to="/search" className="flex flex-col gap-1 rounded-xl border border-border bg-card p-4">
-              <span className="text-[11px] text-muted-foreground">{tr("للعملاء")}</span>
-              <span className="font-serif text-lg leading-snug">{tr("العروس وأهل الزفاف")}</span>
-              <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs text-gold">{tr("ابحثي عن مصوّرة")} <ArrowLeft className="h-3.5 w-3.5" /></span>
-            </Link>
-            <Link to={!authLoading && !isPhotographer ? "/photographers/join" : "/dashboard"} className="flex flex-col gap-1 rounded-xl bg-charcoal p-4 text-ivory">
-              <span className="text-[11px] text-ivory/60">{tr("للمصوّرين")}</span>
-              <span className="font-serif text-lg leading-snug">{!authLoading && !isPhotographer ? tr("مصوّرة محترفة") : tr("حسابك جاهز")}</span>
-              <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs text-gold">{!authLoading && !isPhotographer ? tr("انضمي إلى المنصة") : tr("افتحي لوحة التحكم")} <ArrowLeft className="h-3.5 w-3.5" /></span>
-            </Link>
-          </div>
-          <div className="hidden sm:grid gap-6 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <RoleCard
+            <motion.div variants={fadeUp} className="grid grid-cols-2 items-start gap-5 sm:gap-10 lg:col-span-7 lg:col-start-6">
+              <DoorLink
+                to="/search"
+                img={doorBride}
+                eyebrow={tr("للعملاء")}
                 title={tr("العروس وأهل الزفاف")}
                 desc={tr("قارني بين المصوّرات واعرفي من المتاحة في تاريخ عرسكِ.")}
                 cta={tr("ابحثي عن مصوّرة")}
-                href="/search"
               />
-            </div>
-            <div className="md:col-span-7 md:mt-12">
-              {!authLoading && !isPhotographer ? (
-                <RoleCard
-                  title={tr("مصوّرة محترفة")}
-                  desc={tr("اكتبي باقاتكِ وأسعاركِ واربطي تقويم Google، فلا تصلكِ طلبات إلا على أيامكِ المتاحة.")}
-                  cta={tr("انضمي إلى المنصة")}
-                  href="/photographers/join"
-                  highlight
-                />
-              ) : (
-                <RoleCard
-                  title={tr("حسابك جاهز")}
-                  desc={tr("الباقات والحجوزات والاشتراك تجدينها في لوحة التحكم.")}
-                  cta={tr("افتحي لوحة التحكم")}
-                  href="/dashboard"
-                  highlight
-                />
-              )}
-            </div>
+              <div className="lg:mt-16">
+                {!authLoading && !isPhotographer ? (
+                  <DoorLink
+                    to="/photographers/join"
+                    img={doorPhotographer}
+                    eyebrow={tr("للمصوّرين")}
+                    title={tr("مصوّرة محترفة")}
+                    desc={tr("اكتبي باقاتكِ وأسعاركِ واربطي تقويم Google، فلا تصلكِ طلبات إلا على أيامكِ المتاحة.")}
+                    cta={tr("انضمي إلى المنصة")}
+                  />
+                ) : (
+                  <DoorLink
+                    to="/dashboard"
+                    img={doorPhotographer}
+                    eyebrow={tr("للمصوّرين")}
+                    title={tr("حسابك جاهز")}
+                    desc={tr("الباقات والحجوزات والاشتراك تجدينها في لوحة التحكم.")}
+                    cta={tr("افتحي لوحة التحكم")}
+                  />
+                )}
+              </div>
+            </motion.div>
           </div>
         </motion.section>
         </ScrollReveal>
       )}
 
-      {/* How — editorial numbered list with a sticky heading */}
+      {/* How: steps on one thread of light, with a sticky heading */}
       <ScrollReveal delay={0.1}>
       <motion.section
         id="how"
@@ -551,13 +496,17 @@ function Landing() {
               <p className="hidden sm:block text-muted-foreground leading-loose max-w-xs">{tr("التفاصيل التي كانت تضيع بين رسائل الواتساب تُكتب الآن في الحجز نفسه.")}</p>
             </div>
           </div>
-          <ol className="lg:col-span-7 lg:col-start-6">
-            <Feature n="01" icon={MessageSquareOff} title={tr("نموذج واحد")} desc={tr("تكتب العروس المكان والوقت ونوع التصوير مرة واحدة، وتقرؤها المصوّرة جاهزة.")} />
-            <Feature n="02" icon={Calendar} title={tr("تقويم متزامن")} desc={tr("الحجوزات تظهر في Google Calendar، والأيام المحجوزة تُغلق تلقائياً على صفحة المصوّرة.")} />
-            <Feature n="03" icon={Receipt} title={tr("سعر فوري")} desc={tr("السعر يُحسب أمامكِ مع الإضافات وأجرة المسافة بالكيلومتر.")} />
-            <Feature last n="04" icon={ShieldCheck} title={tr("إيصال العربون")} desc={tr("تحوّل العروس العربون للمصوّرة مباشرة وترفع الإيصال، والمصوّرة تؤكّد الاستلام.")} />
-          </ol>
-          <Link to="/guide" className="sm:hidden -mt-2 inline-flex items-center gap-1.5 justify-self-start text-sm text-gold">{tr("التفاصيل خطوة بخطوة")} <ArrowLeft className="h-4 w-4" /></Link>
+          <div className="lg:col-span-7 lg:col-start-6">
+            <LightSteps
+              steps={[
+                { title: tr("نموذج واحد"), desc: tr("تكتب العروس المكان والوقت ونوع التصوير مرة واحدة، وتقرؤها المصوّرة جاهزة.") },
+                { title: tr("تقويم متزامن"), desc: tr("الحجوزات تظهر في Google Calendar، والأيام المحجوزة تُغلق تلقائياً على صفحة المصوّرة.") },
+                { title: tr("سعر فوري"), desc: tr("السعر يُحسب أمامكِ مع الإضافات وأجرة المسافة بالكيلومتر.") },
+                { title: tr("إيصال العربون"), desc: tr("تحوّل العروس العربون للمصوّرة مباشرة وترفع الإيصال، والمصوّرة تؤكّد الاستلام.") },
+              ]}
+            />
+          </div>
+          <Link to="/guide" className="sm:hidden inline-flex items-center gap-1.5 justify-self-start text-sm text-gold">{tr("التفاصيل خطوة بخطوة")} <ArrowLeft className="h-4 w-4" /></Link>
         </div>
       </motion.section>
       </ScrollReveal>
@@ -669,6 +618,17 @@ function Landing() {
         </ScrollReveal>
       )}
 
+      {!authLoading && !authed && (
+        <OpenDoor title={tr("ليومٍ لا يتكرّر.")}>
+          <Link
+            to={forBride ? "/search" : "/photographers/join"}
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]"
+          >
+            {forBride ? tr("ابحثي عن مصوّرة") : tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
+          </Link>
+        </OpenDoor>
+      )}
+
       <Footer />
       </div>
     </>
@@ -681,54 +641,6 @@ function Quote({ name, text }: { name: string; text: string }) {
       <blockquote className="text-sm leading-loose text-ivory/80">{tx(text)}</blockquote>
       <figcaption className="mt-4 font-script text-lg text-gold">{tx(name)}</figcaption>
     </motion.figure>
-  );
-}
-
-function RoleCard({ title, desc, cta, href, highlight }: { title: string; desc: string; cta: string; href: string; highlight?: boolean }) {
-  return (
-    <motion.div variants={fadeUp} className="h-full">
-      <Link
-        to={href}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-xl p-8 sm:p-10 transition duration-500 hover:shadow-elegant ${
-          highlight ? "bg-charcoal text-ivory" : "bg-card border border-border"
-        }`}
-      >
-        <div className={`eyebrow mb-6 ${highlight ? "" : "!text-muted-foreground"}`}>
-          {highlight ? tr("للمصوّرين") : tr("للعملاء")}
-        </div>
-        <h3 className="font-serif text-3xl mb-3">{tx(title)}</h3>
-        <p className={`text-sm leading-loose mb-10 max-w-sm ${highlight ? "text-ivory/70" : "text-muted-foreground"}`}>{tx(desc)}</p>
-        <div className="mt-auto inline-flex items-center gap-2 text-sm self-start border-b border-current/40 pb-1 transition-all duration-300 group-hover:gap-3 group-hover:border-gold group-hover:text-gold">
-          {tx(cta)} <ArrowLeft className="h-4 w-4" />
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
-
-function Feature({ n, icon: Icon, title, desc, last }: { n: string; icon: typeof Calendar; title: string; desc: string; last?: boolean }) {
-  return (
-    <motion.li variants={fadeUp} className="group relative grid grid-cols-[auto_1fr_auto] items-center sm:items-start gap-4 sm:gap-6 py-4 sm:py-8">
-      {/* row rules draw in from the reading start as each row arrives */}
-      <DrawRule className="absolute inset-x-0 top-0 h-px bg-border" duration={1.3} />
-      {last && <DrawRule className="absolute inset-x-0 bottom-0 h-px bg-border" duration={1.3} delay={0.25} />}
-      <motion.span
-        className="font-serif text-2xl sm:text-4xl text-gold tabular-nums leading-none sm:pt-1 transition-colors group-hover:text-gold"
-        dir="ltr"
-        initial={{ opacity: 0.15 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 1 }}
-        transition={{ duration: 1.2, delay: 0.2, ease: EASE_OUT }}
-      >
-        {tx(n)}
-      </motion.span>
-      <div>
-        <h3 className="font-serif text-xl sm:text-2xl sm:mb-2">{tx(title)}</h3>
-        {/* الوصف للشاشات الكبيرة فقط؛ الهاتف يكتفي بالعنوان ورابط الدليل */}
-        <p className="hidden sm:block text-muted-foreground leading-loose max-w-md">{tx(desc)}</p>
-      </div>
-      <span className="sm:mt-2"><DrawIcon delay={0.35}><Icon className="h-5 w-5 text-muted-foreground/50 transition-colors group-hover:text-gold" strokeWidth={1.25} /></DrawIcon></span>
-    </motion.li>
   );
 }
 
