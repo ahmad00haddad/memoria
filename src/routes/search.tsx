@@ -521,7 +521,7 @@ function SearchPage() {
                       key={r}
                       type="button"
                       onClick={() => setMinRating(r)}
-                      className={`elastic-press relative inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${minRating === r ? "text-ivory border-charcoal dark:text-charcoal dark:border-gold" : "border-border bg-card hover:bg-secondary"}`}
+                      className={`elastic-press relative inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-md border transition ${minRating === r ? "text-ivory border-charcoal dark:text-charcoal dark:border-gold dark:[&_svg]:fill-charcoal dark:[&_svg]:text-charcoal" : "border-border bg-card hover:bg-secondary"}`}
                     >
                       {minRating === r && <motion.span layoutId="rating-pill" transition={{ type: "spring", stiffness: 520, damping: 24 }} className="absolute -inset-px rounded-md bg-charcoal dark:bg-gold" />}
                       <span className="relative inline-flex items-center gap-1">{r === 0 ? tr("الكل") : (<><Star className="h-3 w-3 fill-gold text-gold" />{tx(r)}+</>)}</span>

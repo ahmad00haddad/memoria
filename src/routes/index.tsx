@@ -318,7 +318,7 @@ function Landing() {
                 className="font-serif text-[2.4rem] sm:text-7xl lg:text-[5.6rem] !leading-[1.25]"
               >
                 {forBride ? tr("من أول بحث") : tr("رابط واحد")}
-                <span className="block font-script text-gold mt-1 sm:mt-3">
+                <span className="block font-script text-gold mt-1 sm:mt-3 lg:text-[0.85em]">
                   {forBride ? tr("حتى تستلمي صوركِ") : tr("للحجز والعربون")}
                 </span>
               </motion.h1>
@@ -457,7 +457,7 @@ function Landing() {
                 />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/40 to-transparent" />
               </motion.div>
-              <span aria-hidden className="hidden lg:block absolute top-1/2 -end-14 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif text-sm tracking-[0.15em] text-muted-foreground" dir="ltr">
+              <span aria-hidden className="hidden lg:block absolute top-1/2 -end-24 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif text-sm tracking-[0.15em] text-muted-foreground" dir="ltr">
                 <TypeIn onMount text="est. 2026 — Irbid" delay={1.4} />
               </span>
               <motion.div
