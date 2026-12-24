@@ -124,12 +124,12 @@ function ReviewRow({
       </span>
       <div className="flex gap-2">
         {onApprove && (
-          <button onClick={onApprove} className="bg-emerald-600 text-white px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
+          <button onClick={onApprove} className="bg-emerald-700 text-white px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
             <Check className="h-3.5 w-3.5" />{" "}{t("نشر")}
           </button>
         )}
         {onReject && (
-          <button onClick={onReject} className="bg-destructive text-destructive-foreground px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
+          <button onClick={onReject} className="bg-destructive text-destructive-foreground dark:text-charcoal px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
             <X className="h-3.5 w-3.5" /> {r.is_published ? t("إخفاء") : t("رفض")}
           </button>
         )}

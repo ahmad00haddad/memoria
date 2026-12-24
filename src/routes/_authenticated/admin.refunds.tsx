@@ -124,7 +124,7 @@ function AdminRefundsPage() {
                     </p>
                     <p>
                       <span className="text-muted-foreground">{t("مبلغ الاسترداد:")}</span>{" "}
-                      <span className="font-semibold text-amber-700">
+                      <span className="font-semibold text-amber-800 dark:text-amber-300">
                         {t("{0} دينار", [Number(b.refund_amount || 0).toFixed(3)])}</span>
                       {b.deposit_amount && (
                         <span className="text-xs text-muted-foreground ms-2">{t("(من إجمالي عربون: {0})", [Number(b.deposit_amount).toFixed(3)])}</span>
@@ -162,7 +162,7 @@ function AdminRefundsPage() {
                   <button
                     onClick={() => handleProcess(b.id, Number(b.refund_amount || 0))}
                     disabled={processing === b.id}
-                    className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2.5 rounded-sm text-sm font-medium transition disabled:opacity-50 flex items-center gap-2 justify-center"
+                    className="bg-amber-700 hover:bg-amber-800 text-white px-4 py-2.5 rounded-sm text-sm font-medium transition disabled:opacity-50 flex items-center gap-2 justify-center"
                   >
                     {processing === b.id ? (
                       <><RefreshCw className="h-4 w-4 animate-spin" />{" "}{t("جاري المعالجة…")}</>

@@ -203,7 +203,7 @@ function AdminSubs() {
               <button
                 onClick={submitApprove}
                 disabled={approving}
-                className="flex-1 bg-emerald-600 text-white py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                className="flex-1 bg-emerald-700 text-white py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
               >
                 {approving ? <><RefreshCw className="h-4 w-4 animate-spin" />{" "}{t("جاري التفعيل…")}</> : <><Check className="h-4 w-4" />{" "}{t("تفعيل الاشتراك")}</>}
               </button>
@@ -242,7 +242,7 @@ function AdminSubs() {
               <button
                 onClick={submitReject}
                 disabled={rejecting || !rejectReason.trim()}
-                className="flex-1 bg-destructive text-destructive-foreground py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                className="flex-1 bg-destructive text-destructive-foreground dark:text-charcoal py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
               >
                 {rejecting ? <><RefreshCw className="h-4 w-4 animate-spin" />{" "}{t("جاري الرفض…")}</> : <><X className="h-4 w-4" />{" "}{t("رفض الدفعة")}</>}
               </button>
@@ -290,7 +290,7 @@ function PaymentCard({
           <div className="text-xs text-muted-foreground">{t("PayTabs: صفحة دفع لم تكتمل — يُحسم تلقائياً، لا تعتمدها يدوياً")}</div>
         )}
         {r.method === "zbooni" && r.status === "pending" && (
-          <div className={`text-xs ${r.payer_confirmed_at ? "text-emerald-600" : "text-muted-foreground"}`}>
+          <div className={`text-xs ${r.payer_confirmed_at ? "text-emerald-800 dark:text-emerald-300" : "text-muted-foreground"}`}>
             {r.payer_confirmed_at ? t("أكّدت الدفع {0}", [new Date(r.payer_confirmed_at).toLocaleString(locale("ar-JO"))]) : t("فتحت صفحة الدفع ولم تؤكّد بعد")}
           </div>
         )}
@@ -307,10 +307,10 @@ function PaymentCard({
       </span>
       {onApprove && (
         <div className="flex gap-2">
-          <button onClick={onApprove} className="bg-emerald-600 text-white px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
+          <button onClick={onApprove} className="bg-emerald-700 text-white px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
             <Check className="h-3.5 w-3.5" />{" "}{t("اعتماد")}
           </button>
-          <button onClick={onReject} className="bg-destructive text-destructive-foreground px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
+          <button onClick={onReject} className="bg-destructive text-destructive-foreground dark:text-charcoal px-3 py-2 rounded-sm text-xs inline-flex items-center gap-1 hover:opacity-90">
             <X className="h-3.5 w-3.5" />{" "}{t("رفض")}
           </button>
         </div>

@@ -66,7 +66,7 @@ function AdminDashboard() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <StatCard label={t("إجمالي المصوّرات")} value={s.photographers.total} icon={<Users className="h-5 w-5 text-gold" />} to="/admin/photographers" color="gold" />
           <StatCard label={t("منشورات")} value={s.photographers.published} icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" />} to="/admin/photographers" color="emerald" />
-          <StatCard label={t("موثّقات")} value={s.photographers.verified} icon={<Award className="h-5 w-5 text-blue-600" />} to="/admin/photographers" color="blue" />
+          <StatCard label={t("موثّقات")} value={s.photographers.verified} icon={<Award className="h-5 w-5 text-gold" />} to="/admin/photographers" color="blue" />
         </div>
       </section>
 
@@ -86,7 +86,7 @@ function AdminDashboard() {
         <h2 className="font-serif text-lg mb-3 text-muted-foreground uppercase tracking-widest text-xs">{t("المالية والاشتراكات")}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <RevenueCard label={t("إجمالي الإيرادات")} value={`${s.payments.totalRevenue.toLocaleString(locale("ar-JO"))} JD`} icon={<TrendingUp className="h-5 w-5 text-emerald-600" />} to="/admin/subscriptions" />
-          <RevenueCard label={t("إجمالي العربون")} value={`${s.payments.totalDeposits.toLocaleString(locale("ar-JO"))} JD`} icon={<BarChart3 className="h-5 w-5 text-blue-600" />} to="/admin/subscriptions" />
+          <RevenueCard label={t("إجمالي العربون")} value={`${s.payments.totalDeposits.toLocaleString(locale("ar-JO"))} JD`} icon={<BarChart3 className="h-5 w-5 text-gold" />} to="/admin/subscriptions" />
           <StatCard label={t("اشتراكات نشطة")} value={s.payments.activeSubscriptions} icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" />} to="/admin/subscriptions" color="emerald" />
           <StatCard label={t("دفعات قيد المراجعة")} value={s.payments.pendingCount} icon={<AlertCircle className="h-5 w-5 text-amber-600" />} to="/admin/subscriptions" color="amber" badge={s.payments.pendingCount > 0} />
         </div>
@@ -172,7 +172,7 @@ function QuickLink({ to, label, desc, icon, badge }: { to: string; label: string
       className="relative rounded-sm border border-border bg-card p-4 hover:border-gold/60 hover:shadow-soft transition flex items-start gap-3"
     >
       {!!badge && (
-        <span className="absolute top-3 start-3 bg-destructive text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+        <span className="absolute top-3 start-3 bg-destructive text-destructive-foreground dark:text-charcoal text-[10px] font-bold px-1.5 py-0.5 rounded-full">
           {tx(badge)}
         </span>
       )}

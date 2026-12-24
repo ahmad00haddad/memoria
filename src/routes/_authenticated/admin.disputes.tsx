@@ -189,7 +189,7 @@ function AdminDisputesPage() {
                     onClick={() => setResolutionStatus("resolved")}
                     className={`flex-1 py-2 text-xs border rounded-sm ${
                       resolutionStatus === "resolved"
-                        ? "border-emerald-500 bg-emerald-50/50 text-emerald-700"
+                        ? "border-emerald-500 bg-emerald-50/50 text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300"
                         : "border-border hover:bg-secondary"
                     }`}
                   >

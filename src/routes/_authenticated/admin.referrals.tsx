@@ -104,7 +104,7 @@ function AdminReferrals() {
                     </td>
                     <td className="px-4 py-3">
                       {r.reward_granted ? (
-                        <span className="text-emerald-600 text-xs font-medium">{t("✓ نعم")}</span>
+                        <span className="text-emerald-800 dark:text-emerald-300 text-xs font-medium">{t("✓ نعم")}</span>
                       ) : (
                         <span className="text-muted-foreground text-xs">{t("لا")}</span>
                       )}

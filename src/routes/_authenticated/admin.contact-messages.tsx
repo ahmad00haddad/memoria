@@ -160,7 +160,7 @@ function AdminContactMessages() {
                 </button>
                 <button
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "spam", admin_notes: notes })}
-                  className="flex items-center gap-1.5 rounded-md border border-red-200 text-red-600 px-3 py-1.5 text-xs hover:bg-red-50"
+                  className="flex items-center gap-1.5 rounded-md border border-red-200 text-red-800 dark:text-red-300 px-3 py-1.5 text-xs hover:bg-red-50 dark:hover:bg-red-950/30"
                 >
                   <AlertCircle className="h-3.5 w-3.5" />{" "}{t("سبام")}
                 </button>
