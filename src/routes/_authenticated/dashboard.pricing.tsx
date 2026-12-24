@@ -241,10 +241,10 @@ function PricingMgr() {
         <Header />
         <section className="container-editorial py-12 max-w-3xl">
           <BackToDashboard />
-          <div className="rounded-sm border border-destructive/30 bg-card p-6 shadow-soft mt-4">
+          <div className="rounded-xl border border-destructive/30 bg-card p-6 shadow-soft mt-4">
             <h1 className="font-serif text-3xl mb-2">{t("تعذّر فتح صفحة الأسعار")}</h1>
             <p className="text-sm text-muted-foreground mb-4">{friendlyError(loadError)}</p>
-            <button onClick={() => window.location.reload()} className="bg-charcoal text-ivory px-5 py-2 rounded-sm hover:opacity-90 active:scale-95 transition-transform duration-200">{t("إعادة المحاولة")}</button>
+            <button onClick={() => window.location.reload()} className="bg-charcoal text-ivory px-5 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">{t("إعادة المحاولة")}</button>
           </div>
         </section>
         <Footer />
@@ -263,7 +263,7 @@ function PricingMgr() {
           <BasicLimitNote used={rules.filter((r) => r.id && r.package !== "addon").length} max={BASIC_LIMITS.packages} what={t("باقات")} />
         )}
         {isBasic && rules.filter((r) => r.package !== "addon" && r.is_visible !== false).length > BASIC_LIMITS.packages && (
-          <div className="mb-6 rounded-2xl border border-amber-400/60 bg-amber-50/50 p-4 text-sm dark:border-amber-800/60 dark:bg-amber-950/20">
+          <div className="mb-6 rounded-xl border border-amber-400/60 bg-amber-50/50 p-4 text-sm dark:border-amber-800/60 dark:bg-amber-950/20">
             <strong className="block">{t("بعد انتهاء الاشتراك تظهر {0} باقات فقط للعرائس", [BASIC_LIMITS.packages])}</strong>
             {g(t("عندكِ باقات أكثر من الحد. اختاري أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندكِ. لو ما اخترتِ، تظهر الأرخص.", [BASIC_LIMITS.packages]), t("عندك باقات أكثر من الحد. اختر أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندك. لو ما اخترت، تظهر الأرخص.", [BASIC_LIMITS.packages]))}
           </div>
@@ -273,8 +273,7 @@ function PricingMgr() {
         )}
 
         {rules.length === 0 && (
-            <div className="rounded-sm border border-gold/40 bg-gold/5 p-6 shadow-soft mb-6 relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer pointer-events-none" />
+            <div className="rounded-xl border border-gold/40 bg-gold/5 p-6 shadow-soft mb-6 relative overflow-hidden">
               <h2 className="font-serif text-2xl mb-2 flex items-center gap-2">
                 <Lightbulb className="h-6 w-6 text-gold" />
                 {g(t("هل أنتِ مستعجلة؟"), t("هل أنت مستعجل؟"))}
@@ -284,28 +283,28 @@ function PricingMgr() {
               </p>
               <button 
                 onClick={injectMarketTemplates}
-                className="bg-gold text-charcoal px-6 py-2.5 rounded-sm hover:shadow-elegant hover:-translate-y-0.5 active:scale-95 transition duration-300 font-medium"
+                className="border border-gold/60 text-foreground px-6 py-2.5 rounded-full hover:bg-gold/15 active:scale-95 transition duration-300 font-medium"
               >
                 {t("استخدام الباقات القياسية الآن 🪄")}
               </button>
             </div>
           )}
           {rules.length === 0 && false && (
-          <div className="rounded-sm border border-border bg-card p-6 shadow-soft mb-6">
+          <div className="rounded-xl border border-border bg-card p-6 shadow-soft mb-6">
             <h2 className="font-serif text-2xl mb-2">{g(t("ابدئي بأول باقة"), t("ابدأ بأول باقة"))}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               {g(t("العميل لن يستطيع فهم خدمتك أو الحجز بشكل واضح إذا لم يجد باقات جاهزة. أضيفي على الأقل باقة تصوير وباقة يوم كامل، ثم احفظيها لتظهر مباشرة في ملفك العام."), t("العميل لن يستطيع فهم خدمتك أو الحجز بشكل واضح إذا لم يجد باقات جاهزة. أضف على الأقل باقة تصوير وباقة يوم كامل، ثم احفظها لتظهر مباشرة في ملفك العام."))}
             </p>
             <div className="grid gap-3 md:grid-cols-3 text-sm">
-              <div className="rounded-sm border border-border bg-background p-4">
+              <div className="rounded-xl border border-border bg-background p-4">
                 <div className="font-medium mb-1">{t("تصوير 4 ساعات")}</div>
                 <div className="text-muted-foreground">{t("مناسب للحفلات القصيرة أو الخطبة.")}</div>
               </div>
-              <div className="rounded-sm border border-border bg-background p-4">
+              <div className="rounded-xl border border-border bg-background p-4">
                 <div className="font-medium mb-1">{t("يوم زفاف كامل")}</div>
                 <div className="text-muted-foreground">{t("من التحضيرات حتى نهاية الحفل.")}</div>
               </div>
-              <div className="rounded-sm border border-border bg-background p-4">
+              <div className="rounded-xl border border-border bg-background p-4">
                 <div className="font-medium mb-1">{t("إضافة فيديو أو ألبوم")}</div>
                 <div className="text-muted-foreground">{t("خيار إضافي يرفع قيمة الطلب.")}</div>
               </div>
@@ -313,7 +312,7 @@ function PricingMgr() {
           </div>
         )}
 
-        <button data-tour="add-package" onClick={add} className="mb-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-base font-medium text-charcoal shadow-elegant transition hover:opacity-90 active:scale-[0.98]">
+        <button data-tour="add-package" onClick={add} className="mb-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-base font-medium text-charcoal transition hover:opacity-90 active:scale-[0.98]">
           <Plus className="h-5 w-5" />
           {t("إضافة باقة جديدة")}
         </button>
@@ -336,14 +335,14 @@ function PricingMgr() {
                   layout
                   type="button"
                   onClick={() => setOpenKey(k)}
-                  className="flex w-full min-w-0 items-center gap-3 rounded-2xl bg-card p-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
+                  className="flex w-full min-w-0 items-center gap-3 rounded-xl bg-card p-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="truncate font-serif text-lg">{r.label ? tx(r.label) : t("باقة بلا اسم")}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                       <span>{svc} · {kind}</span>
                       {r.is_visible === false && <span>· {t("مخفية")}</span>}
-                      {incomplete && <span className="text-amber-600">· {t("ناقصة")}</span>}
+                      {incomplete && <span className="text-amber-800 dark:text-amber-300">· {t("ناقصة")}</span>}
                     </div>
                   </div>
                   <div className="shrink-0 font-serif text-xl tabular-nums">{price} <span className="text-xs">{t("د.أ")}</span></div>
@@ -359,7 +358,7 @@ function PricingMgr() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative min-w-0 rounded-2xl bg-card p-5 ring-1 ring-gold/40 transition-shadow sm:p-6"
+              className="group relative min-w-0 rounded-xl bg-card p-5 ring-1 ring-gold/40 transition-shadow sm:p-6"
             >
               {r.id && rules.length > 2 && (
                 <button type="button" onClick={() => setOpenKey(null)} className="mb-3 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
@@ -390,22 +389,22 @@ function PricingMgr() {
               </div>
 
               <label className="block text-xs text-muted-foreground mb-1">{t("اسم الباقة")}</label>
-              <input placeholder={t("مثال: باقة ٤ ساعات")} value={r.label} onChange={(e) => upd(i, "label", e.target.value)} className="w-full bg-transparent font-serif text-2xl border-b border-border pb-2 mb-3 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground/80" />
-              {!isShort(k) && <input maxLength={120} aria-label={t("وصف قصير تحت الاسم")} placeholder={t("سطر قصير تحت الاسم، مثال: مثالية للحفلات العائلية الأنيقة")} value={r.subtitle ?? ""} onChange={(e) => upd(i, "subtitle", e.target.value)} className="w-full bg-transparent text-sm text-muted-foreground border-b border-border/60 pb-2 mb-5 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground/80" />}
+              <input placeholder={t("مثال: باقة ٤ ساعات")} value={r.label} onChange={(e) => upd(i, "label", e.target.value)} className="w-full bg-transparent font-serif text-2xl border-b border-border pb-2 mb-3 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground" />
+              {!isShort(k) && <input maxLength={120} aria-label={t("وصف قصير تحت الاسم")} placeholder={t("سطر قصير تحت الاسم، مثال: مثالية للحفلات العائلية الأنيقة")} value={r.subtitle ?? ""} onChange={(e) => upd(i, "subtitle", e.target.value)} className="w-full bg-transparent text-sm text-muted-foreground border-b border-border/60 pb-2 mb-5 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground" />}
 
               <div className="grid grid-cols-2 gap-4 mb-5">
                 <div>
                   <label className="block text-xs text-muted-foreground mb-1">{t("السعر (د.أ)")}</label>
                   <input type="number" min="0" inputMode="decimal" placeholder="0" value={r.price} onChange={(e) => upd(i, "price", e.target.value)} className={`w-full bg-transparent font-serif text-3xl tabular-nums border-b pb-1 outline-none transition-colors focus:border-gold ${odd ? "border-amber-500" : "border-border"}`} />
                   {odd ? (
-                    <span className="mt-1 block text-[11px] text-amber-700 dark:text-amber-400">{t("هل السعر صحيح؟")}</span>
+                    <span className="mt-1 block text-[11px] text-amber-800 dark:text-amber-300">{t("هل السعر صحيح؟")}</span>
                   ) : r.package !== "addon" && price > 0 ? (
                     <span className="mt-1 block text-[11px] text-muted-foreground tabular-nums">{t("العربون {0} د.أ", [dep])}</span>
                   ) : null}
                 </div>
                 {!isShort(k) && <div>
                   <label className="block text-xs text-muted-foreground mb-1">{t("سعر الصورة الإضافية")}</label>
-                  <input type="number" min="0" inputMode="decimal" placeholder={t("اختياري")} value={r.per_photo_price ?? ""} onChange={(e) => upd(i, "per_photo_price", e.target.value)} className="w-full bg-transparent font-serif text-3xl tabular-nums border-b border-border pb-1 outline-none transition-colors focus:border-gold placeholder:text-base placeholder:font-sans placeholder:text-muted-foreground/80" />
+                  <input type="number" min="0" inputMode="decimal" placeholder={t("اختياري")} value={r.per_photo_price ?? ""} onChange={(e) => upd(i, "per_photo_price", e.target.value)} className="w-full bg-transparent font-serif text-3xl tabular-nums border-b border-border pb-1 outline-none transition-colors focus:border-gold placeholder:text-base placeholder:font-sans placeholder:text-muted-foreground" />
                 </div>}
               </div>
 
@@ -424,8 +423,8 @@ function PricingMgr() {
                   </label>
                   {r.allow_negotiation && (
                     <div className="mt-2 ps-6">
-                      <label className="block text-xs text-muted-foreground mb-1">{t("أقل سعر تقبلينه (د.أ)")}{" "}<span className="text-muted-foreground/70">{t("— اختياري، لا تراه العروس. بدونه يُقبل أي سعر أقل من المعلن لتقرّري أنتِ.")}</span></label>
-                      <input type="number" min="0" inputMode="decimal" placeholder={t("اختياري")} value={r.min_offer_price ?? ""} onChange={(e) => upd(i, "min_offer_price", e.target.value)} className="w-40 bg-transparent font-serif text-2xl tabular-nums border-b border-border pb-1 outline-none focus:border-gold placeholder:text-base placeholder:font-sans placeholder:text-muted-foreground/80" />
+                      <label className="block text-xs text-muted-foreground mb-1">{t("أقل سعر تقبلينه (د.أ)")}{" "}<span className="text-muted-foreground">{t("— اختياري، لا تراه العروس. بدونه يُقبل أي سعر أقل من المعلن لتقرّري أنتِ.")}</span></label>
+                      <input type="number" min="0" inputMode="decimal" placeholder={t("اختياري")} value={r.min_offer_price ?? ""} onChange={(e) => upd(i, "min_offer_price", e.target.value)} className="w-40 bg-transparent font-serif text-2xl tabular-nums border-b border-border pb-1 outline-none focus:border-gold placeholder:text-base placeholder:font-sans placeholder:text-muted-foreground" />
                     </div>
                   )}
                 </div>
@@ -438,18 +437,18 @@ function PricingMgr() {
                   {g(t("+ أضيفي وصفاً وميزات (اختياري)"), t("+ أضف وصفاً وميزات (اختياري)"))}
                 </button>
               ) : (<>
-              <label className="block text-xs text-muted-foreground mb-1">{t("ماذا تشمل الباقة؟")}{" "}<span className="text-muted-foreground/70">{t("— ميزة في كل سطر، والأرقام تظهر بالخط العريض تلقائياً")}</span></label>
+              <label className="block text-xs text-muted-foreground mb-1">{t("ماذا تشمل الباقة؟")}{" "}<span className="text-muted-foreground">{t("— ميزة في كل سطر، والأرقام تظهر بالخط العريض تلقائياً")}</span></label>
               <FeatureEditor value={r.description ?? ""} onChange={(v) => upd(i, "description", v)} />
 
-              <label className="block text-xs text-muted-foreground mt-5 mb-1">{t("نص زر الحجز")}{" "}<span className="text-muted-foreground/70">{t("(اختياري)")}</span></label>
-              <input maxLength={40} placeholder={t("احجزي هذه الباقة")} value={r.cta_label ?? ""} onChange={(e) => upd(i, "cta_label", e.target.value)} className="w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground/80" />
+              <label className="block text-xs text-muted-foreground mt-5 mb-1">{t("نص زر الحجز")}{" "}<span className="text-muted-foreground">{t("(اختياري)")}</span></label>
+              <input maxLength={40} placeholder={t("احجزي هذه الباقة")} value={r.cta_label ?? ""} onChange={(e) => upd(i, "cta_label", e.target.value)} className="w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground" />
               </>)}
             </motion.div>
             );
           })}
           </AnimatePresence>
 
-          <button onClick={add} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border text-muted-foreground transition-colors hover:border-gold/60 hover:text-gold">
+          <button onClick={add} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border text-muted-foreground transition-colors hover:border-gold/60 hover:text-gold">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-secondary"><Plus className="h-5 w-5" /></span>
             <span className="text-sm">{t("إضافة باقة جديدة")}</span>
           </button>
@@ -487,7 +486,7 @@ function FeatureEditor({ value, onChange }: { value: string; onChange: (v: strin
             <input value={f.text} maxLength={90} placeholder={t("مثال: تغطية 6 ساعات")}
               onChange={(e) => set(i, { text: e.target.value.replace(/^[★⚡]\s*/, "") })}
               onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); insertAfter(i); } }}
-              className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted-foreground/80" />
+              className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none placeholder:text-muted-foreground" />
             {rows.length > 1 && (
               <button type="button" aria-label={t("حذف الميزة")} onClick={() => commit(rows.filter((_, j) => j !== i))}
                 className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-destructive">
@@ -500,7 +499,7 @@ function FeatureEditor({ value, onChange }: { value: string; onChange: (v: strin
       <button type="button" onClick={() => setRows([...rows, { kind: "regular", text: "" }])} className="inline-flex items-center gap-1.5 px-2 py-1 text-xs text-muted-foreground hover:text-gold">
         <Plus className="h-3.5 w-3.5" />{" "}{t("إضافة ميزة")}
       </button>
-      <p className="px-2 text-[11px] text-muted-foreground/80">{g(t("اضغطي الأيقونة لتغيير نوع الميزة: ✓ عادية · ★ حصرية · ⚡ تسليم سريع"), t("اضغط الأيقونة لتغيير نوع الميزة: ✓ عادية · ★ حصرية · ⚡ تسليم سريع"))}</p>
+      <p className="px-2 text-[11px] text-muted-foreground">{g(t("اضغطي الأيقونة لتغيير نوع الميزة: ✓ عادية · ★ حصرية · ⚡ تسليم سريع"), t("اضغط الأيقونة لتغيير نوع الميزة: ✓ عادية · ★ حصرية · ⚡ تسليم سريع"))}</p>
     </div>
   );
 }
@@ -509,7 +508,7 @@ function FeatureEditor({ value, onChange }: { value: string; onChange: (v: strin
 // تثقل التعبئة. مدة التسليم اختيارية لكل باقة (والمعدّل الفعلي من تسليماتها يظهر كما هو).
 function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) => void }) {
   const video = r.service === "cinematic_video";
-  const box = "w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm tabular-nums outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground/80";
+  const box = "w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm tabular-nums outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground";
   // دالة لا مكوّن: مكوّن داخلي يُعاد إنشاؤه مع كل رسم فيفقد الحقل التركيز بعد كل حرف
   const num = (k: keyof Rule, label: string, ph: string) => (
     <label key={String(k)} className="block">
@@ -528,7 +527,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
   };
   return (
     <div className="mb-5 space-y-3">
-      <label className={`block rounded-2xl border p-4 ${r.shooter ? "border-border" : "border-amber-400/70 bg-amber-50/40 dark:border-amber-800/60 dark:bg-amber-950/10"}`}>
+      <label className={`block rounded-xl border p-4 ${r.shooter ? "border-border" : "border-amber-400/70 bg-amber-50/40 dark:border-amber-800/60 dark:bg-amber-950/10"}`}>
         <span className="mb-1 block text-sm font-medium">{t("من يصوّر فعلياً؟ *")}</span>
         <span className="mb-2 block text-xs text-muted-foreground">{g(t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."), t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."))}</span>
         <select value={r.shooter ?? ""} onChange={(e) => set("shooter", e.target.value || null)} className={box}>
@@ -548,7 +547,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
         )}
       </label>
 
-      <details className="group rounded-2xl border border-border p-4" open={optionalFilled}>
+      <details className="group rounded-xl border border-border p-4" open={optionalFilled}>
         <summary className="cursor-pointer list-none text-sm">
           {t("تفاصيل إضافية")}{" "}<span className="text-xs text-muted-foreground">{t("(اختياري — اكتبي ما يناسبكِ فقط)")}</span>
         </summary>
@@ -569,7 +568,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
               {t("أعدّل وأسلّم كل الصور الجيدة بعد الفرز")}
             </label>
             {r.all_good_edited && (
-              <p className={`mt-1 ps-6 text-[11px] ${numOrNull(r.deliverable_count) ? "text-muted-foreground" : "text-amber-700 dark:text-amber-400"}`}>
+              <p className={`mt-1 ps-6 text-[11px] ${numOrNull(r.deliverable_count) ? "text-muted-foreground" : "text-amber-800 dark:text-amber-300"}`}>
                 {numOrNull(r.deliverable_count)
                   ? t("ستظهر للعروس: «{0} صورة معدّلة على الأقل، وكل الصور الجيدة بعد الفرز».", [numOrNull(r.deliverable_count)!])
                   : g(t("نقترح كتابة «عدد الصور المعدّلة» أعلاه كحدّ أدنى مضمون، حتى تعرف العروس ما ينتظرها."), t("نقترح كتابة «عدد الصور المعدّلة» أعلاه كحدّ أدنى مضمون، حتى تعرف العروس ما ينتظرها."))}
@@ -589,7 +588,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
         </label>
         {hasVideo && (
           <div className="mt-3">
-            <span className="mb-1.5 block text-xs text-muted-foreground">{t("نوع فيديو التسليم")}{" "}<span className="text-muted-foreground/70">{t("(اختياري — يساعد العرائس في البحث)")}</span></span>
+            <span className="mb-1.5 block text-xs text-muted-foreground">{t("نوع فيديو التسليم")}{" "}<span className="text-muted-foreground">{t("(اختياري — يساعد العرائس في البحث)")}</span></span>
             <div className="flex flex-wrap gap-1.5">
               {VIDEO_TYPES.map((v) => {
                 const on = (r.video_types ?? []).includes(v);
@@ -635,7 +634,7 @@ function CityPicker({ r, homeCity, set }: { r: Rule; homeCity: string | null; se
     );
   }
   return (
-    <div className="mb-4 rounded-2xl border border-border p-4">
+    <div className="mb-4 rounded-xl border border-border p-4">
       <span className="mb-1 block text-sm">{t("متاحة في")}</span>
       <span className="mb-2 block text-[11px] text-muted-foreground">{g(t("لو عندكِ أسعار مختلفة لكل مدينة. بدون اختيار = كل المدن. الباقات غير المحدّدة تظهر في كل المدن."), t("لو عندك أسعار مختلفة لكل مدينة. بدون اختيار = كل المدن. الباقات غير المحدّدة تظهر في كل المدن."))}</span>
       <div className="flex flex-wrap gap-1.5">
