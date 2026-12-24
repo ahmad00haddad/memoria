@@ -54,8 +54,8 @@ export const Route = createFileRoute("/api/public/ical/$token")({
 
         const stamp = `${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`;
         const lines = [
-          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Memoria//AR//", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-          `X-WR-CALNAME:${esc(`Memoria - ${profile.display_name ?? ""}`)}`,
+          "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Halesse//AR//", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+          `X-WR-CALNAME:${esc(`Halesse - ${profile.display_name ?? ""}`)}`,
           "X-WR-TIMEZONE:Asia/Amman",
           // تلميح لتطبيقات التقويم بتحديث الاشتراك كل ساعة (Apple/Outlook تحترمه؛ Google يحدّث وفق جدوله)
           "REFRESH-INTERVAL;VALUE=DURATION:PT1H",

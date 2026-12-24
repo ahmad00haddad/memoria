@@ -64,7 +64,7 @@ function RecapPage() {
       const blob = await makeImage();
       const file = new File([blob], `memoria-${r.year}.png`, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: t("سنتي {0} مع Memoria", [r.year]) });
+        await navigator.share({ files: [file], title: t("سنتي {0} مع Halesse", [r.year]) });
       } else {
         download(blob, r.year);
         toast.success(g(t("حُفظت الصورة — ارفعيها كستوري على إنستغرام"), t("حُفظت الصورة — ارفعها كستوري على إنستغرام")));
@@ -212,7 +212,7 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
 
   ctx.fillStyle = gold;
   ctx.font = `500 44px ${serif}`;
-  ctx.fillText(t("Memoria · ميموريا"), W / 2, H - 170);
+  ctx.fillText(t("Halesse · هالِس"), W / 2, H - 170);
   if (r.username) {
     ctx.fillStyle = muted;
     ctx.direction = "ltr";

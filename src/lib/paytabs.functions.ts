@@ -65,10 +65,10 @@ export const startPayTabsSubscription = createServerFn({ method: "POST" })
         cartId: row.id,
         amount: plan.jod,
         currency: "JOD",
-        description: `Memoria ${plan.name} — ${plan.months === 12 ? t("اشتراك سنوي") : t("اشتراك شهري")}`,
+        description: `Halesse ${plan.name} — ${plan.months === 12 ? t("اشتراك سنوي") : t("اشتراك شهري")}`,
         callbackUrl: `${base}/api/public/hooks/paytabs`,
         returnUrl: `${base}/api/public/hooks/paytabs`,
-        customer: { name: (prof as any)?.display_name || (prof as any)?.username || "Memoria", email },
+        customer: { name: (prof as any)?.display_name || (prof as any)?.username || "Halesse", email },
       });
       // نحفظ tran_ref لنتمكن من مطابقة الدفعة لاحقاً حتى لو فُقد الإشعار.
       if (tranRef) {

@@ -6,7 +6,7 @@ import { SITE_URL } from "@/content/site-url";
 import { t, tx } from "@/i18n";
 
 const URL = `${SITE_URL}/blog`;
-const TITLE = "مدوّنة Memoria — نصائح لتصوير الأعراس والمناسبات";
+const TITLE = "مدوّنة Halesse — نصائح لتصوير الأعراس والمناسبات";
 const DESC = "مقالات عملية تساعدك على اختيار مصوّرة الأعراس وتجهيز يوم المناسبة وفهم تكلفة التصوير في الأردن.";
 
 export const Route = createFileRoute("/blog/")({
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/blog/")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Memoria", item: SITE_URL },
+            { "@type": "ListItem", position: 1, name: "Halesse", item: SITE_URL },
             { "@type": "ListItem", position: 2, name: t("المدوّنة"), item: URL },
           ],
         }),

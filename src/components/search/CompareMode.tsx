@@ -50,7 +50,7 @@ const CRITERIA: Criterion[] = [
         <span className="text-muted-foreground">{t("لا تقييمات بعد")}</span>
       ) },
   { label: "عدد المراجعات", score: (d) => d.review_count || null, better: "high", cell: (d) => d.review_count || "—" },
-  { label: "حجوزات مكتملة عبر ميموريا", score: (d) => d.completed_count || null, better: "high", cell: (d) => d.completed_count || "—" },
+  { label: "حجوزات مكتملة عبر هالِس", score: (d) => d.completed_count || null, better: "high", cell: (d) => d.completed_count || "—" },
   { label: "التوثيق", score: (d) => (d.verified ? 1 : 0), better: "high",
     cell: (d) =>
       d.verified ? (
@@ -58,7 +58,7 @@ const CRITERIA: Criterion[] = [
       ) : (
         <span className="text-muted-foreground">{t("غير موثّقة")}</span>
       ) },
-  { label: "على ميموريا منذ",
+  { label: "على هالِس منذ",
     cell: (d) => (d.member_since ? new Date(d.member_since).toLocaleDateString(locale("ar-JO"), { month: "long", year: "numeric" }) : "—") },
 ];
 
@@ -173,7 +173,7 @@ function CompareTable({ usernames, onRemove }: { usernames: string[]; onRemove: 
         </table>
       </div>
       <p className="text-xs text-muted-foreground">
-        {t("«الأفضل» يُحسب من بيانات المصوّرات على ميموريا فقط. التقييمات والحجوزات المكتملة تأتي من حجوزات حقيقية عبر المنصّة.")}
+        {t("«الأفضل» يُحسب من بيانات المصوّرات على هالِس فقط. التقييمات والحجوزات المكتملة تأتي من حجوزات حقيقية عبر المنصّة.")}
       </p>
     </div>
   );

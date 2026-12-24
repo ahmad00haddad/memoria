@@ -13,9 +13,9 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/offer/$token")({
   head: () => ({
     meta: [
-      { title: t("عرض السعر — ميموريا") },
+      { title: t("عرض السعر — هالِس") },
       { name: "description", content: t("تابعي حالة عرض السعر الذي أرسلتِه للمصوّرة.") },
-      { property: "og:title", content: t("عرض السعر — ميموريا") },
+      { property: "og:title", content: t("عرض السعر — هالِس") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

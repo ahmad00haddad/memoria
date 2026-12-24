@@ -12,9 +12,9 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: t("تواصلي معنا — Memoria · ميموريا") },
-      { name: "description", content: t("فريق ميموريا هنا للمساعدة في الحجوزات، الاشتراكات، والاستفسارات. أرسلي رسالتك وسنردّ خلال يومي عمل.") },
-      { property: "og:title", content: t("تواصلي معنا — Memoria · ميموريا") },
+      { title: t("تواصلي معنا — Halesse · هالِس") },
+      { name: "description", content: t("فريق هالِس هنا للمساعدة في الحجوزات، الاشتراكات، والاستفسارات. أرسلي رسالتك وسنردّ خلال يومي عمل.") },
+      { property: "og:title", content: t("تواصلي معنا — Halesse · هالِس") },
       { property: "og:description", content: t("بريد الدعم، ساعات الرد، ونموذج تواصل سريع.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/contact" },
     ],
@@ -53,7 +53,7 @@ function ContactPage() {
       console.error("[contact] failed to save message:", err);
       if (String(err?.message ?? "").includes("محاولات كثيرة")) { toast.error(String(err.message)); return; }
       // Fallback: open mailto if DB fails
-      const subject = encodeURIComponent(t("[ميموريا] رسالة من {0}", [name]));
+      const subject = encodeURIComponent(t("[هالِس] رسالة من {0}", [name]));
       const body = encodeURIComponent(t("الاسم: {0} البريد: {1} الهاتف: {2} {3}", [name, email, phone || "—", message]));
       window.location.href = `mailto:ahmad000haddad@gmail.com?subject=${subject}&body=${body}`;
       toast.error(t("حدث خطأ — تم فتح بريدك كبديل."));

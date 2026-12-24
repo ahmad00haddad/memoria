@@ -15,8 +15,8 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: t("تسجيل الدخول — Memoria · ميموريا") },
-      { name: "description", content: t("سجّلي الدخول إلى حساب Memoria لإدارة حجوزاتك، ملفك الشخصي، وباقاتك.") },
+      { title: t("تسجيل الدخول — Halesse · هالِس") },
+      { name: "description", content: t("سجّلي الدخول إلى حساب Halesse لإدارة حجوزاتك، ملفك الشخصي، وباقاتك.") },
       { name: "robots", content: "noindex" },
     ],
   }),

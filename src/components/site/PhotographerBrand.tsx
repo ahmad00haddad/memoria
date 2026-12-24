@@ -5,7 +5,7 @@ import { useAuthState } from "@/hooks/use-auth-state";
 import { SUPPORT_WHATSAPP_URL } from "@/lib/support";
 import { t, tx } from "@/i18n";
 
-// صفحة المصوّرة علامتها هي: اسمها في الأعلى والأسفل، وMemoria سطر صغير.
+// صفحة المصوّرة علامتها هي: اسمها في الأعلى والأسفل، وHalesse سطر صغير.
 export function PhotographerHeader({ name, avatar }: { name: string; avatar?: string | null }) {
   const { isPhotographer } = useAuthState();
   return (
@@ -17,7 +17,7 @@ export function PhotographerHeader({ name, avatar }: { name: string; avatar?: st
         </a>
         <div className="ms-auto flex shrink-0 items-center gap-2">
           {isPhotographer && <Link to="/dashboard" className="px-2 text-sm hover:text-gold">{t("لوحتي")}</Link>}
-          <Link to="/" className="px-2 text-xs text-muted-foreground hover:text-gold">{t("عبر Memoria")}</Link>
+          <Link to="/" className="px-2 text-xs text-muted-foreground hover:text-gold">{t("عبر Halesse")}</Link>
           <LangToggle />
           <ThemeToggle />
         </div>
@@ -32,9 +32,9 @@ export function PhotographerFooter({ name }: { name: string }) {
     <footer className="mt-12 border-t border-border/60 py-10 text-center text-xs text-muted-foreground sm:mt-20">
       <div className="container-editorial">
         <div className="mb-3 font-serif text-2xl text-foreground">{tx(name)}</div>
-        <p className="mx-auto max-w-xl leading-relaxed">{t("الاتفاق والدفع والتسليم بينكِ وبين {0} مباشرة. Memoria أداة حجز فقط، وليست طرفاً في الاتفاق.", [name])}</p>
+        <p className="mx-auto max-w-xl leading-relaxed">{t("الاتفاق والدفع والتسليم بينكِ وبين {0} مباشرة. Halesse أداة حجز فقط، وليست طرفاً في الاتفاق.", [name])}</p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3">
-          <Link to="/" className={link}>{t("صفحة الحجز عبر Memoria")}</Link>
+          <Link to="/" className={link}>{t("صفحة الحجز عبر Halesse")}</Link>
           <Link to="/terms" className={link}>{t("الشروط والأحكام")}</Link>
           <Link to="/privacy" className={link}>{t("سياسة الخصوصية")}</Link>
           <Link to="/refund-policy" className={link}>{t("سياسة الإلغاء والاسترداد")}</Link>

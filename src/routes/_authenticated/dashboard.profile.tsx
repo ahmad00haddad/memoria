@@ -476,7 +476,7 @@ function ProfilePage() {
               return (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    {g(tr("التوثيق يعني أن فريق ميموريا راجع ملفكِ وتأكّد أن الأعمال والهوية حقيقية. الموثّقات يحصلن على شارة"), tr("التوثيق يعني أن فريق ميموريا راجع ملفك وتأكّد أن الأعمال والهوية حقيقية. الموثّقات يحصلن على شارة"))}
+                    {g(tr("التوثيق يعني أن فريق هالِس راجع ملفكِ وتأكّد أن الأعمال والهوية حقيقية. الموثّقات يحصلن على شارة"), tr("التوثيق يعني أن فريق هالِس راجع ملفك وتأكّد أن الأعمال والهوية حقيقية. الموثّقات يحصلن على شارة"))}
                     <span className="mx-1 font-medium text-foreground">{tr("✓ موثّقة")}</span>
                     {tr("على الملف وفي نتائج البحث والمقارنة، ويظهرن عند تفعيل فلتر «الموثّقات فقط».")}
                   </p>
@@ -545,7 +545,7 @@ function ProfilePage() {
                 { key: "review_new", label: tr("تقييم جديد") },
                 { key: "subscription_expiring", label: tr("اشتراك ينتهي قريباً") },
                 { key: "event_reminder", label: tr("تذكير قبل المناسبة") },
-                { key: "marketing", label: tr("عروض وأخبار ميموريا") },
+                { key: "marketing", label: tr("عروض وأخبار هالِس") },
               ].map((pref) => {
                 const prefs = p.notification_preferences ?? {};
                 const enabled = prefs[pref.key] !== false;

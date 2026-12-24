@@ -115,7 +115,7 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
           </li>
           <li className="flex gap-3">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">2</span>
-            <div>{t("بتفتح محادثة «Memoria ميموريا» — اضغطي زر")}{" "}<b>START</b>{" "}{t("(أو «ابدأ») أسفل الشاشة")}</div>
+            <div>{t("بتفتح محادثة «Halesse هالِس» — اضغطي زر")}{" "}<b>START</b>{" "}{t("(أو «ابدأ») أسفل الشاشة")}</div>
           </li>
           <li className="flex gap-3">
             <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">3</span>

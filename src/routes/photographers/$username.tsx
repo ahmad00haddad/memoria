@@ -95,14 +95,14 @@ export const Route = createFileRoute("/photographers/$username")({
     // النبذة القصيرة وحدها لا تكفي كوصف؛ نكمّلها بالمدينة وأقل سعر
     const bio = (p?.bio || "").replace(/\s+/g, " ").trim();
     const auto = minPrice
-      ? tr("{0}، {1}{2}. باقات تبدأ من {3} د.أ. شاهدي الأعمال والأسعار واطلبي موعدكِ عبر Memoria.", [name, role, city, minPrice])
-      : tr("استعرضي أعمال وأسعار {0}{1} واحجزي موعدكِ مباشرة عبر Memoria.", [name, city]);
+      ? tr("{0}، {1}{2}. باقات تبدأ من {3} د.أ. شاهدي الأعمال والأسعار واطلبي موعدكِ عبر Halesse.", [name, role, city, minPrice])
+      : tr("استعرضي أعمال وأسعار {0}{1} واحجزي موعدكِ مباشرة عبر Halesse.", [name, city]);
     const desc = bio.length >= 80 ? bio.slice(0, 155) : (bio ? `${bio}. ${auto}` : auto).slice(0, 160);
     const rawImage = p?.cover_url || p?.avatar_url || undefined;
     const image = rawImage && rawImage.startsWith("/") ? `https://memoria-production.ahmad000haddad.workers.dev${rawImage}` : rawImage;
     const url = `https://memoria-production.ahmad000haddad.workers.dev/photographers/${params.username}`;
     const meta: Array<Record<string, string>> = [
-      { title: tr("{0} — {1}{2} | Memoria", [name, role, city]) },
+      { title: tr("{0} — {1}{2} | Halesse", [name, role, city]) },
       { name: "description", content: desc },
       { property: "og:title", content: tr("{0} — {1}{2}", [name, role, city]) },
       { property: "og:description", content: desc },
@@ -716,7 +716,7 @@ function PhotographerPage() {
           ) : (
             <div className="rounded-sm border border-border bg-card p-8 text-center">
               <h2 className="font-serif text-2xl mb-2">{tr("الحجز غير متاح حالياً")}</h2>
-              <p className="text-sm text-muted-foreground leading-loose mb-5">{pg(profile?.gender, tr("هذه المصوّرة لا تستقبل طلبات حجز جديدة عبر ميموريا في الوقت الحالي."), tr("هذا المصوّر لا يستقبل طلبات حجز جديدة عبر ميموريا في الوقت الحالي."))}</p>
+              <p className="text-sm text-muted-foreground leading-loose mb-5">{pg(profile?.gender, tr("هذه المصوّرة لا تستقبل طلبات حجز جديدة عبر هالِس في الوقت الحالي."), tr("هذا المصوّر لا يستقبل طلبات حجز جديدة عبر هالِس في الوقت الحالي."))}</p>
               <Link to="/search" className="inline-block bg-charcoal text-ivory px-5 py-2 rounded-sm text-sm">{tr("ابحثي عن مصوّرة متاحة")}</Link>
             </div>
           )}
@@ -1231,7 +1231,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
               className="elastic-press inline-flex items-center gap-2 rounded-sm bg-charcoal text-ivory px-4 py-2 text-sm">
               {copied ? <><CheckCircle2 className="elastic-pop h-4 w-4" />{" "}{tr("تم النسخ")}</> : <><ClipboardCopy className="h-4 w-4" />{" "}{tr("نسخ الرابط")}</>}
             </button>
-            <a href={`https://wa.me/?text=${encodeURIComponent(tr("رابط تتبّع حجزي في ميموريا:") + fullUrl)}`} target="_blank" rel="noopener noreferrer"
+            <a href={`https://wa.me/?text=${encodeURIComponent(tr("رابط تتبّع حجزي في هالِس:") + fullUrl)}`} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2 text-sm hover:bg-secondary">
               <MessageCircle className="h-4 w-4" />{" "}{tr("أرسليه لنفسك على واتساب")}
             </a>
@@ -1571,7 +1571,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-gold" />
           <span>
             {tr("أوافق على")}{" "}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{" "}{tr("و")}
-            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن الاتفاق بيني وبين مقدّم الخدمة مباشرة وMemoria ليست طرفاً فيه، وبأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
+            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن الاتفاق بيني وبين مقدّم الخدمة مباشرة وHalesse ليست طرفاً فيه، وبأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
           </span>
         </label>
       </motion.div>

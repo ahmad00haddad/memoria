@@ -161,7 +161,7 @@ export const addAddendum = createServerFn({ method: "POST" })
     // السقف للزيادات فقط؛ التخفيض لا يُحسب عليه
     const sum = open.reduce((s, x) => s + Math.max(0, Number(x.amount || 0)), 0) + Math.max(0, data.amount);
     if (data.amount > 0 && sum > cap) {
-      throw new Error(tr("مجموع الملاحق على هذا الحجز لا يتجاوز {0} د.أ (نصف سعر الباقة). للمبالغ الأكبر تواصلي مع فريق ميموريا.", [Math.round(cap)]));
+      throw new Error(tr("مجموع الملاحق على هذا الحجز لا يتجاوز {0} د.أ (نصف سعر الباقة). للمبالغ الأكبر تواصلي مع فريق هالِس.", [Math.round(cap)]));
     }
     const { error } = await (supabaseAdmin as any).from("booking_addenda")
       .insert({ booking_id: bk.id, description: data.description, amount: data.amount, kind: data.kind, ...data.extra });

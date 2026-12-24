@@ -55,7 +55,7 @@ export const sendTelegramTest = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { sendTelegramToPhotographer } = await import("@/lib/telegram.server");
-    const ok = await sendTelegramToPhotographer(context.userId, "✅ رسالة تجربة من ميموريا. هيك رح توصلك إشعارات الحجوزات.");
+    const ok = await sendTelegramToPhotographer(context.userId, "✅ رسالة تجربة من هالِس. هيك رح توصلك إشعارات الحجوزات.");
     if (!ok) throw new Error(t("تعذّر الإرسال — أعيدي ربط تيليغرام"));
     return { ok: true };
   });

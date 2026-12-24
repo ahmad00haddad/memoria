@@ -10,9 +10,9 @@ import { useState } from "react";
 export const Route = createFileRoute("/for-photographers")({
   head: () => ({
     meta: [
-      { title: t("للمصوّرات — انضمي إلى Memoria | إدارة كاملة لأعمال التصوير") },
+      { title: t("للمصوّرات — انضمي إلى Halesse | إدارة كاملة لأعمال التصوير") },
       { name: "description", content: t("صفحة عامة احترافية، نظام حجوزات، عقود رقمية، تذكيرات تلقائية، قوالب واتساب جاهزة، تقارير مالية، ومزامنة Google Calendar — كل ما تحتاجينه لإدارة استوديوك من مكان واحد.") },
-      { property: "og:title", content: t("للمصوّرات — انضمي إلى Memoria") },
+      { property: "og:title", content: t("للمصوّرات — انضمي إلى Halesse") },
       { property: "og:description", content: t("نظام إدارة كامل لأعمال مصوّرات الأعراس.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/for-photographers" }],
@@ -55,7 +55,7 @@ function ForPhotographersPage() {
             <RevealWords lines={[t("إدارة كاملة لاستوديوكِ"), t("من مكان واحد")]} />
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {t("Memoria ليست فقط منصّة عرض — بل نظام إدارة متكامل صُمّم خصيصاً لمصوّرات الأعراس في الأردن. حجوزات، عقود، عرابين، تسليم صور، تقارير، وقوالب واتساب — كل ذلك بالعربية ومن هاتفكِ.")}
+            {t("Halesse ليست فقط منصّة عرض — بل نظام إدارة متكامل صُمّم خصيصاً لمصوّرات الأعراس في الأردن. حجوزات، عقود، عرابين، تسليم صور، تقارير، وقوالب واتساب — كل ذلك بالعربية ومن هاتفكِ.")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {authed && isPhotographer ? (

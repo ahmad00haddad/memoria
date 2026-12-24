@@ -8,12 +8,12 @@ type Props = { variant?: "pill" | "icon"; className?: string; gender?: string | 
 const POINTS_F = [
   "هوية المصوّرة مطابقة لوثيقة رسمية",
   "أعمالها الظاهرة في الملف تعود لها فعلاً",
-  "تمت مراجعة الملف يدوياً من فريق ميموريا",
+  "تمت مراجعة الملف يدوياً من فريق هالِس",
 ];
 const POINTS_M = [
   "هوية المصوّر مطابقة لوثيقة رسمية",
   "أعماله الظاهرة في الملف تعود له فعلاً",
-  "تمت مراجعة الملف يدوياً من فريق ميموريا",
+  "تمت مراجعة الملف يدوياً من فريق هالِس",
 ];
 
 export function VerifiedBadge({ variant = "pill", className = "", gender }: Props) {
@@ -22,7 +22,7 @@ export function VerifiedBadge({ variant = "pill", className = "", gender }: Prop
   // داخل بطاقات قابلة للنقر (رابط) لا نضع زراً، فقط أيقونة مع تلميح.
   if (variant === "icon") {
     return (
-      <span className={`inline-flex shrink-0 ${className}`} title={m ? t("مصوّر موثّق من ميموريا") : t("مصوّرة موثّقة من ميموريا")} role="img" aria-label={m ? t("مصوّر موثّق") : t("مصوّرة موثّقة")}>
+      <span className={`inline-flex shrink-0 ${className}`} title={m ? t("مصوّر موثّق من هالِس") : t("مصوّرة موثّقة من هالِس")} role="img" aria-label={m ? t("مصوّر موثّق") : t("مصوّرة موثّقة")}>
         <BadgeCheck className="h-5 w-5 text-sky-400" />
       </span>
     );
@@ -32,11 +32,11 @@ export function VerifiedBadge({ variant = "pill", className = "", gender }: Prop
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={m ? t("مصوّر موثّق من ميموريا، اضغطي لمعرفة المعنى") : t("مصوّرة موثّقة من ميموريا، اضغطي لمعرفة المعنى")}
+          aria-label={m ? t("مصوّر موثّق من هالِس، اضغطي لمعرفة المعنى") : t("مصوّرة موثّقة من هالِس، اضغطي لمعرفة المعنى")}
           className={`inline-flex items-center gap-1.5 rounded-full border border-sky-400/60 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-200 ${className}`}
         >
           <BadgeCheck className="h-4 w-4 text-sky-400" />
-          {m ? t("مصوّر موثّق من ميموريا") : t("مصوّرة موثّقة من ميموريا")}
+          {m ? t("مصوّر موثّق من هالِس") : t("مصوّرة موثّقة من هالِس")}
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-72 text-sm" dir={dirOf(getLang())}>

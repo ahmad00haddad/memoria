@@ -2,7 +2,7 @@
 // Google Calendar — ربط مباشر عبر OAuth (بديل رابط iCal السرّي).
 // ----------------------------------------------------------------------------
 // - القراءة: FreeBusy (calendar.freebusy) — أوقات الانشغال فقط، بدون عناوين أو تفاصيل.
-// - الكتابة: تقويم ثانوي «Memoria» ننشئه نحن (calendar.app.created)، نكتب فيه
+// - الكتابة: تقويم ثانوي «Halesse» ننشئه نحن (calendar.app.created)، نكتب فيه
 //   الحجوزات فوراً عند أي تغيير (Webhook من قاعدة البيانات) وكل 30 دقيقة احتياطاً.
 // - refresh_token محفوظ في google_calendar_links (RLS بلا سياسات = service role فقط).
 // ============================================================================
@@ -115,7 +115,7 @@ async function setLinkStatus(userId: string, fields: Record<string, unknown>) {
   await supabaseAdmin.from("google_calendar_links" as any).update(fields).eq("user_id", userId);
 }
 
-/** يحفظ الربط بعد الرجوع من Google وينشئ تقويم «Memoria». */
+/** يحفظ الربط بعد الرجوع من Google وينشئ تقويم «Halesse». */
 export async function saveLink(userId: string, tokens: { refresh_token?: string; id_token?: string; access_token: string }) {
   if (!tokens.refresh_token) throw new Error("لم يُرسل Google صلاحية دائمة — أعيدي المحاولة");
   let email: string | null = null;
@@ -124,7 +124,7 @@ export async function saveLink(userId: string, tokens: { refresh_token?: string;
   } catch { /* ignore */ }
   const cal = await gapi(tokens.access_token, "/calendars", {
     method: "POST",
-    body: JSON.stringify({ summary: "Memoria — الحجوزات", timeZone: TZ, description: "حجوزات ميموريا (تُحدَّث تلقائياً)" }),
+    body: JSON.stringify({ summary: "Halesse — الحجوزات", timeZone: TZ, description: "حجوزات هالِس (تُحدَّث تلقائياً)" }),
   });
   const { error } = await supabaseAdmin.from("google_calendar_links" as any).upsert({
     user_id: userId,
@@ -175,7 +175,7 @@ async function busyDays(token: string): Promise<string[]> {
   return [...days].filter((d) => d >= today);
 }
 
-// ---------- الكتابة: الحجوزات إلى تقويم «Memoria» ----------
+// ---------- الكتابة: الحجوزات إلى تقويم «Halesse» ----------
 // معرّف حدث ثابت لكل حجز (Google يقبل a-v و0-9) — PUT يحدّث بدل التكرار.
 const eventId = (bookingId: string) => `mem${bookingId.replace(/-/g, "")}`;
 const STATUS_AR: Record<string, string> = { pending_deposit: "بانتظار العربون", confirmed: "مؤكَّد", completed: "مكتمل" };
@@ -204,7 +204,7 @@ export async function pushBookings(userId: string, token: string, calendarId: st
         id,
         summary: `${b.client_name} — ${STATUS_AR[b.status] ?? b.status}`,
         location: b.venue_name ?? "",
-        description: `حجز ميموريا\n${appUrl()}/dashboard/bookings/${b.id}`,
+        description: `حجز هالِس\n${appUrl()}/dashboard/bookings/${b.id}`,
         start: { dateTime: `${b.event_date}T${b.start_time.slice(0, 8)}`, timeZone: TZ },
         end: { dateTime: `${b.end_time <= b.start_time ? nextDay(b.event_date) : b.event_date}T${b.end_time.slice(0, 8)}`, timeZone: TZ },
         colorId: b.status === "pending_deposit" ? "5" : "10",

@@ -166,7 +166,7 @@ export function Header() {
         <Link to="/" className="elastic-press-soft flex items-center gap-2 group">
           <img src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 transition-transform duration-700 ease-out group-hover:rotate-[25deg] group-hover:scale-105" />
           <div className="leading-tight">
-            <div className="font-serif text-lg tracking-wide">Memoria <span className="text-muted-foreground text-sm">{t("ميموريا")}</span></div>
+            <div className="font-serif text-lg tracking-wide">Halesse <span className="text-muted-foreground text-sm">{t("هالِس")}</span></div>
             <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{t("ذاكرة يومكِ · الأردن")}</div>
           </div>
         </Link>

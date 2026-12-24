@@ -39,7 +39,7 @@ export function VerifyBookingPanel({ token, verify, onVerified, onRecheck }: {
   const [sending, setSending] = useState(false);
 
   const waHref = verify.whatsapp_number && verify.whatsapp_code
-    ? `https://wa.me/${verify.whatsapp_number}?text=${encodeURIComponent(t("رمز تأكيد حجزي في ميموريا: {0}", [verify.whatsapp_code]))}`
+    ? `https://wa.me/${verify.whatsapp_number}?text=${encodeURIComponent(t("رمز تأكيد حجزي في هالِس: {0}", [verify.whatsapp_code]))}`
     : null;
 
   const submitCode = async () => {

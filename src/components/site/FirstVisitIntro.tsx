@@ -59,7 +59,7 @@ const SCATTER = FACETS.map((_, i) => ({
 
 const BG = "#1A1513";
 const ARCH = "M0 140V50A50 50 0 0 1 100 50V140Z"; // 100×140 arch, centred below
-const LETTERS = "MEMORIA".split("");
+const LETTERS = "HALESSE".split("");
 const REVEAL_AT = 2900;
 const DONE_AT = 4100;
 
@@ -220,7 +220,7 @@ export function FirstVisitIntro({ onReveal }: { onReveal: () => void }) {
             animate={{ opacity: 1, y: 0, letterSpacing: "0em" }}
             transition={{ duration: 0.8, delay: 2.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            {tr("ميموريا")}
+            {tr("هالِس")}
           </motion.div>
         </div>
       </motion.div>

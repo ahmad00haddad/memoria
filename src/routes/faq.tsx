@@ -9,9 +9,9 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: t("الأسئلة الشائعة — Memoria · ميموريا") },
-      { name: "description", content: t("إجابات لأكثر الأسئلة شيوعاً حول الحجز، الدفع، الإلغاء، التقييمات، والاشتراكات على منصّة ميموريا.") },
-      { property: "og:title", content: t("الأسئلة الشائعة — Memoria") },
+      { title: t("الأسئلة الشائعة — Halesse · هالِس") },
+      { name: "description", content: t("إجابات لأكثر الأسئلة شيوعاً حول الحجز، الدفع، الإلغاء، التقييمات، والاشتراكات على منصّة هالِس.") },
+      { property: "og:title", content: t("الأسئلة الشائعة — Halesse") },
       { property: "og:description", content: t("كل ما تحتاجين معرفته قبل الحجز أو الانضمام.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/faq" },
     ],

@@ -8,10 +8,10 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: t("من نحن — Memoria · ميموريا") },
-      { name: "description", content: t("ميموريا منصّة أردنية متخصّصة في تنظيم حجوزات مصوّرات الأعراس. تعرّفي على قصّتنا، رؤيتنا، والكيان الذي يقف خلف المنصّة.") },
-      { property: "og:title", content: t("من نحن — Memoria · ميموريا") },
-      { property: "og:description", content: t("قصّة ميموريا: لماذا بدأنا، وما الذي نؤمن به.") },
+      { title: t("من نحن — Halesse · هالِس") },
+      { name: "description", content: t("هالِس منصّة أردنية متخصّصة في تنظيم حجوزات مصوّرات الأعراس. تعرّفي على قصّتنا، رؤيتنا، والكيان الذي يقف خلف المنصّة.") },
+      { property: "og:title", content: t("من نحن — Halesse · هالِس") },
+      { property: "og:description", content: t("قصّة هالِس: لماذا بدأنا، وما الذي نؤمن به.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/about" },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/about" }],
@@ -27,7 +27,7 @@ function AboutPage() {
         <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("من نحن")}</div>
         <h1 className="font-serif text-4xl sm:text-5xl mb-4 sm:mb-6"><RevealWords lines={[t("ذاكرة يومكِ، تُحفظ بأمان.")]} /></h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed sm:leading-loose mb-8 sm:mb-12">
-          {t("ميموريا منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
+          {t("هالِس منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
         </p>
 
         <section className="space-y-7 sm:space-y-10">

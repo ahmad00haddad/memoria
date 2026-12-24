@@ -17,9 +17,9 @@ import { ChevronDown } from "lucide-react";
 export const Route = createFileRoute("/guide")({
   head: () => ({
     meta: [
-      { title: t("كيف يعمل الموقع — رحلة العروس والمصوّرة | Memoria") },
+      { title: t("كيف يعمل الموقع — رحلة العروس والمصوّرة | Halesse") },
       { name: "description", content: t("رحلة العروس من البحث عن مصوّرة حتى استلام الصور، ورحلة المصوّرة من التسجيل حتى تنظيم الحجوزات.") },
-      { property: "og:title", content: t("كيف يعمل Memoria — رحلتك خطوة بخطوة") },
+      { property: "og:title", content: t("كيف يعمل Halesse — رحلتك خطوة بخطوة") },
       { property: "og:description", content: t("دليل لكل خطوة في المنصّة: للعروس وللمصوّرة.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/guide" }],
@@ -169,7 +169,7 @@ function GuidePage() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              Memoria
+              Halesse
             </motion.span>{t("؟")}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
@@ -243,7 +243,7 @@ function GuidePage() {
         <div className="mb-8 text-center">
           <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
             <TrendingUp className="h-3.5 w-3.5" />
-            {t("لماذا Memoria أفضل؟")}
+            {t("لماذا Halesse أفضل؟")}
           </div>
           <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
             {t("الفرق بيننا وبين")}{" "}<span className="text-primary">{t("إنستغرام")}</span>{" "}{t("و")}<span className="text-primary">{t("واتساب")}</span>
@@ -269,7 +269,7 @@ function GuidePage() {
           {/* Header row */}
           <div className="grid grid-cols-3 border-b bg-muted/40 text-sm font-semibold text-foreground">
             <div className="border-e px-4 py-3 text-center sm:py-4">{t("النقطة")}</div>
-            <div className="border-e px-4 py-3 text-center sm:py-4">Memoria</div>
+            <div className="border-e px-4 py-3 text-center sm:py-4">Halesse</div>
             <div className="px-4 py-3 text-center sm:py-4">{t("إنستغرام / واتساب")}</div>
           </div>
 

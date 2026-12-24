@@ -14,7 +14,7 @@ for (const [k, v] of Object.entries(en)) {
     /[؀-ۿ]/.test(v) ? "arabic" :
     ph(k) !== ph(v) ? "placeholders" :
     words.length >= 6 && words.filter((w) => /^[A-Z]/.test(w)).length / words.length > 0.75 ? "title-case" :
-    /Memoria\W+Memoria/.test(v) ? "double-brand" :
+    /Halesse\W+Halesse/.test(v) ? "double-brand" :
     k.length > 20 && (v.length < k.length * 0.35 || v.length > k.length * 3.5) ? "length" :
     null;
   if (why && v !== "") suspect.push([why, k, v]);
