@@ -97,6 +97,11 @@ function SearchPage() {
     try {
       const sp = new URLSearchParams(window.location.search);
       const c = sp.get("city"); const d = sp.get("date");
+      const text = sp.get("q")?.trim().slice(0, 80);
+      const price = (k: string) => { const v = sp.get(k) ?? ""; return /^\d{1,6}(\.\d{1,2})?$/.test(v) ? v : ""; };
+      if (text) setQ(text);
+      if (price("minPrice")) setMinPrice(price("minPrice"));
+      if (price("maxPrice")) setMaxPrice(price("maxPrice"));
       if (c) setCity(c);
       if (d && d >= jordanToday()) setDate(d);
     } catch { /* ignore */ }

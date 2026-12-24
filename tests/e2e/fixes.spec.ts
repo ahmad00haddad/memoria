@@ -40,6 +40,22 @@ test.describe("dashboard", () => {
 
 });
 
+test("search reads q, minPrice and maxPrice from the address", async ({ page }) => {
+  const card = page.locator(`a[href*="/photographers/${FIXED}"]`).first();
+  await open(page, `/search?q=${FIXED}&minPrice=50&maxPrice=150`);
+  await expect(page.getByLabel("كلمات مفتاحية للبحث")).toHaveValue(FIXED);
+  await expect(page.getByLabel("الحد الأدنى للسعر").first()).toHaveValue("50");
+  await expect(page.getByLabel("الحد الأعلى للسعر").first()).toHaveValue("150");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await open(page, `/search?q=${FIXED}&minPrice=101`); // أرخص باقة أساسية 100
+  await expect(card).toHaveCount(0, { timeout: 30_000 });
+  await open(page, `/search?q=${FIXED}&minPrice=-5&maxPrice=1e3x`);
+  await expect(page.getByLabel("كلمات مفتاحية للبحث")).toHaveValue(FIXED);
+  await expect(page.getByLabel("الحد الأدنى للسعر").first()).toHaveValue("");
+  await expect(page.getByLabel("الحد الأعلى للسعر").first()).toHaveValue("");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+});
+
 test("home page in English by address has no hydration mismatch", async ({ page }) => {
   await open(page, "/?lang=en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
