@@ -18,6 +18,8 @@ export const THEMES = {
   velvet: { label: "مخمل عنّابي", h: 12, c: 0.03, accent: "champagne", mode: "dark" },
   navy: { label: "كحلي ملكي", h: 262, c: 0.028, accent: "champagne", mode: "dark" },
   ink: { label: "حبر وفضّة", h: 250, c: 0.006, accent: "silver", mode: "dark" },
+  // هوية الموقع: عاجي دافي وطيني، والغلاف إسبريسو. اختياري، وبآخر القائمة حتى ما يتغيّر ترتيب الباقي
+  halesse: { label: "هالِس", h: 60, c: 0.01, accent: "clay", mode: "light" },
 } as const;
 
 // لمسات منتقاة: L للوضع الفاتح (نص على ورق فاتح)، والداكن يُرفع تلقائياً
@@ -32,6 +34,7 @@ export const ACCENTS = {
   sapphire: { label: "ياقوتي", l: 0.5, c: 0.1, h: 258 },
   silver: { label: "فضّي", l: 0.55, c: 0.02, h: 250 },
   graphite: { label: "فحمي", l: 0.36, c: 0.01, h: 60 },
+  clay: { label: "طيني", l: 0.55, c: 0.052, h: 56 },
 } as const;
 
 // أزواج خطوط: عنوان + نص، عربي وإنجليزي (كلها قائمة في styles.css)
@@ -260,6 +263,7 @@ export function applyPageTheme(s: PageSettings): () => void {
 }
 
 // ── اقتراح من صورة الغلاف ───────────────────────────────────────────────
+// ثيم هالِس ولونه بينختاروا باليد بس، فالاقتراحات بتضل زي ما كانت.
 /** يقرأ الصبغة الغالبة في صورة ويقترح ثيماً ولمسة قريبين منها. */
 export async function suggestFromImage(url: string): Promise<{ theme: PageSettings["theme"]; accent: PageSettings["accent"] } | null> {
   try {
@@ -293,9 +297,9 @@ export async function suggestFromImage(url: string): Promise<{ theme: PageSettin
     const dist = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
     const dark = avgLight < 0.38;
     if (strength < 0.02) return { theme: dark ? "ink" : "film", accent: dark ? "silver" : "graphite" };
-    const themes = keysOf(THEMES).filter((k) => (THEMES[k].mode === "dark") === dark && THEMES[k].c > 0.008);
+    const themes = keysOf(THEMES).filter((k) => (THEMES[k].mode === "dark") === dark && THEMES[k].c > 0.008 && k !== "halesse");
     const theme = themes.reduce((best, k) => (dist(THEMES[k].h, okH) < dist(THEMES[best].h, okH) ? k : best), themes[0]);
-    const accents = keysOf(ACCENTS).filter((k) => ACCENTS[k].c > 0.03);
+    const accents = keysOf(ACCENTS).filter((k) => ACCENTS[k].c > 0.03 && k !== "clay");
     const accent = accents.reduce((best, k) => (dist(ACCENTS[k].h, okH) < dist(ACCENTS[best].h, okH) ? k : best), accents[0]);
     return { theme, accent };
   } catch {
