@@ -12,8 +12,10 @@ describe("default WhatsApp templates", () => {
     expect(versions.at(-1)).not.toContain("EliteCapture");
     expect(versions.at(-1)).toContain("تحديث من ميموريا بخصوص حجزك");
   });
-  it("nothing else in the function changed", () => {
-    expect(versions.at(-1)).toBe(versions.at(-2)!.replace("EliteCapture", "ميموريا"));
+  it("only the name and the restored owner check differ", () => {
+    const guard = /  --[^\n]*\n  IF _photographer_id IS DISTINCT FROM auth\.uid\(\) AND NOT public\.has_role\(auth\.uid\(\), 'admin'\) THEN\n    RAISE EXCEPTION 'forbidden';\n  END IF;\n\n?/;
+    expect(versions.at(-1)).toMatch(guard); // لا قوالب في حساب شخص آخر
+    expect(versions.at(-1)!.replace(guard, "")).toBe(versions.at(-2)!.replace("EliteCapture", "ميموريا"));
   });
   it("saved templates are corrected only on an exact match", () => {
     const sql = read(files.find((f) => f.includes("whatsapp_general_template_name"))!);

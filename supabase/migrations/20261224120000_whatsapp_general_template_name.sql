@@ -1,5 +1,5 @@
 -- قالب «رسالة عامة» كان يذكر اسماً قديماً للموقع (EliteCapture).
--- 1) الدالة التي تنشئ القوالب الافتراضية: نسخة 20260623140000 نفسها، تغيّر فيها الاسم وثُبّت search_path فقط.
+-- 1) الدالة التي تنشئ القوالب الافتراضية: نسخة 20260623140000 نفسها، تغيّر فيها الاسم، وثُبّت search_path، وعاد فحص صاحب الحساب.
 --    CREATE OR REPLACE يُبقي الصلاحيات كما هي.
 BEGIN;
 
@@ -10,6 +10,11 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
+  -- نسخة 20260623140000 أسقطت هذا الفحص: بدونه ينشئ أي مستخدم مسجّل قوالب في حساب غيره
+  IF _photographer_id IS DISTINCT FROM auth.uid() AND NOT public.has_role(auth.uid(), 'admin') THEN
+    RAISE EXCEPTION 'forbidden';
+  END IF;
+
   -- welcome
   INSERT INTO whatsapp_templates (photographer_id, name, category, body, sort_order)
   SELECT _photographer_id,
