@@ -172,3 +172,21 @@ test("home page in English by address has no hydration mismatch", async ({ page 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await page.waitForTimeout(1500);
 });
+
+test("onboarding: Enter on a refund option chooses it", async ({ page }) => {
+  const p = await newPhotographer("enter");
+  await login(page, p.email, p.password);
+  must(await db.from("profiles").update({ onboarding_completed_at: null, onboarding_step: 3 }).eq("id", p.id));
+  await open(page, "/onboarding");
+  const full = page.locator("[role=radio]", { hasText: "يُرجَع كاملاً" });
+  await expect(full).toHaveAttribute("aria-checked", "false", { timeout: 30_000 });
+  await page.getByPlaceholder("مثلاً: البنك العربي").fill("بنك الاختبار"); // الخطوة مكتملة، فلا شيء يمنع الانتقال
+  await full.focus();
+  await page.keyboard.press("Enter");
+  await expect(full).toHaveAttribute("aria-checked", "true");
+  await page.waitForTimeout(800);
+  await expect(full).toBeVisible();
+  // من حقل الكتابة: Enter ما زال ينقل للخطوة التالية
+  await page.getByPlaceholder("+9627XXXXXXXX").press("Enter");
+  await expect(full).toHaveCount(0);
+});
