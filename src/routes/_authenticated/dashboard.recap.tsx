@@ -64,7 +64,7 @@ function RecapPage() {
       const blob = await makeImage();
       const file = new File([blob], `memoria-${r.year}.png`, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: t("سنتي {0} مع Halesse", [r.year]) });
+        await navigator.share({ files: [file], title: t("سنتي {0} مع هالِس", [r.year]) });
       } else {
         download(blob, r.year);
         toast.success(g(t("حُفظت الصورة — ارفعيها كستوري على إنستغرام"), t("حُفظت الصورة — ارفعها كستوري على إنستغرام")));

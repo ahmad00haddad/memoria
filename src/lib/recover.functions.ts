@@ -62,7 +62,7 @@ export const recoverTrackingLinks = createServerFn({ method: "POST" })
       return t("- حجزك مع {0} بتاريخ {1}: {2}/track/{3}", [pName, b.event_date, base, b.client_tracking_token]);
     }).join("\n\n");
 
-    const emailHtml = t("<div dir=\"rtl\" style=\"font-family: sans-serif;\"> <h2>مرحباً {0}،</h2> <p>طلبتم استرداد روابط التتبع لحجوزاتكم النشطة على منصة Halesse.</p> <p>إليكم روابط الحجوزات الخاصة بكم:</p> <pre style=\"background: #f4f4f5; padding: 16px; border-radius: 8px;\">{1}</pre> <p>نتمنى لكم مناسبة سعيدة!</p> </div>", [bookings[0].client_name, linksList]);
+    const emailHtml = t("<div dir=\"rtl\" style=\"font-family: sans-serif;\"> <h2>مرحباً {0}،</h2> <p>طلبتم استرداد روابط التتبع لحجوزاتكم النشطة على منصة هالِس.</p> <p>إليكم روابط الحجوزات الخاصة بكم:</p> <pre style=\"background: #f4f4f5; padding: 16px; border-radius: 8px;\">{1}</pre> <p>نتمنى لكم مناسبة سعيدة!</p> </div>", [bookings[0].client_name, linksList]);
 
     // 1. أرسل بريداً إذا كان البريد متوفراً وطابق البحث
     const clientEmail = bookings[0].client_email;

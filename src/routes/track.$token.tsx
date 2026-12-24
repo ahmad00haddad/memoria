@@ -8,6 +8,7 @@ import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { Header } from "@/components/site/Header";
 import { VerifyBookingPanel } from "@/components/VerifyBookingPanel";
 import { Footer } from "@/components/site/Footer";
+import { CardLight } from "@/components/site/DoorScene";
 import { useServerFn } from "@tanstack/react-start";
 import {
   getBookingByToken,
@@ -423,7 +424,8 @@ function TrackingPage() {
             return { title: t("اكتمل حجزك"), body: t("شكراً لثقتك. رأيك يساعد عرائس أخريات."), cta: t(PM ? "قيّمي المصوّر" : "قيّمي المصوّرة"), target: "review-step" };
           })();
           return (
-            <div className="mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory isolate dark:bg-card dark:text-foreground dark:ring-1 dark:ring-border">
+            <div className="relative mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory isolate dark:bg-card dark:text-foreground dark:ring-1 dark:ring-border">
+              <CardLight />
               <div className="relative z-10 p-5 sm:p-8">
                 <div className="mb-2 text-xs ltr:tracking-wide text-gold">{t("أنتِ هنا")}</div>
                 <h2 className="font-serif text-2xl sm:text-3xl leading-tight text-balance">{tx(here.title)}</h2>
@@ -1124,7 +1126,7 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
               <div className="text-[10px] opacity-70 mb-1 flex items-center gap-1.5">
                 <span>{mine ? clientName : (m.sender_name || (PM ? t("المصوّر") : t("المصوّرة")))} · {new Date(m.created_at).toLocaleString(locale("ar-JO"))}</span>
                 {mine && (
-                  <span className={m.read_at ? "text-blue-300" : "text-ivory/90"} title={m.read_at ? t("مقروءة") : t("مرسلة")}>✓✓</span>
+                  <span className={m.read_at ? "text-gold" : "text-ivory/90"} title={m.read_at ? t("مقروءة") : t("مرسلة")}>✓✓</span>
                 )}
               </div>
               <div className="text-sm whitespace-pre-wrap">{tx(m.body)}</div>

@@ -82,7 +82,7 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
         const inner = (
           <>
             <div className="flex items-start justify-between gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-secondary text-foreground/70 transition duration-300 group-hover:-translate-y-0.5 group-hover:text-gold [&_svg]:h-[18px] [&_svg]:w-[18px]">
+              <span className="grid h-12 w-9 place-items-center rounded-t-full bg-secondary pt-1.5 text-foreground/70 transition duration-300 group-hover:-translate-y-0.5 group-hover:text-gold [&_svg]:h-[18px] [&_svg]:w-[18px]">
                 {tx(t.icon)}
               </span>
               {t.badge ? (

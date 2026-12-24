@@ -171,7 +171,7 @@ function CalendarPage() {
     setAutoSync(val);
     const { error } = await supabase.from("photographer_private").upsert({ user_id: uid, external_ical_url: icalUrl || null, external_ical_auto_sync: val }, { onConflict: "user_id" });
     if (error) { setAutoSync(!val); return toast.error(error.message); }
-    toast.success(val ? t("تم تفعيل المزامنة التلقائية كل ٣٠ دقيقة") : t("تم إيقاف المزامنة التلقائية"));
+    toast.success(val ? t("تم تفعيل المزامنة التلقائية كل 30 دقيقة") : t("تم إيقاف المزامنة التلقائية"));
   };
 
   const exportUrl = exportToken ? `${typeof window !== "undefined" ? window.location.origin : ""}/api/public/ical/${exportToken}` : "";
@@ -294,10 +294,10 @@ function CalendarPage() {
           <div className="rounded-xl border border-border p-5 mb-5 bg-background/50">
             <div className="flex items-center gap-2 mb-1">
               <Download className="h-5 w-5 text-gold" />
-              <h3 className="font-serif text-lg">{t("١. إظهار حجوزاتي في تقويم الهاتف")}</h3>
+              <h3 className="font-serif text-lg">{t("1. إظهار حجوزاتي في تقويم الهاتف")}</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              {g(t("نقرة واحدة واختاري تطبيقكِ. الحجوزات والأيام المحجوبة تظهر كتقويم «Halesse» منفصل للقراءة فقط."), t("نقرة واحدة واختر تطبيقك. الحجوزات والأيام المحجوبة تظهر كتقويم «Halesse» منفصل للقراءة فقط."))}
+              {g(t("نقرة واحدة واختاري تطبيقكِ. الحجوزات والأيام المحجوبة تظهر كتقويم «هالِس» منفصل للقراءة فقط."), t("نقرة واحدة واختر تطبيقك. الحجوزات والأيام المحجوبة تظهر كتقويم «هالِس» منفصل للقراءة فقط."))}
             </p>
             <div className="grid gap-2 sm:grid-cols-3">
               <a href={googleSubscribeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-charcoal px-4 text-sm text-ivory hover:opacity-90 active:scale-95 transition dark:bg-gold dark:text-charcoal">
@@ -324,10 +324,10 @@ function CalendarPage() {
           <div className="rounded-xl border-2 border-gold/40 p-5 bg-gold/5">
             <div className="flex items-center gap-2 mb-1">
               <RefreshCcw className="h-5 w-5 text-gold" />
-              <h3 className="font-serif text-lg">{t("٢. منع الحجز في أيامي المشغولة على Google")}</h3>
+              <h3 className="font-serif text-lg">{t("2. منع الحجز في أيامي المشغولة على Google")}</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-3 leading-relaxed">
-              {g(t("نقرأ تقويم Google الخاص بكِ كل ٣٠ دقيقة ونحجب الأيام التي فيها مواعيد، فلا تحجزها عروس بالخطأ. المواعيد المعلَّمة «متاح» في Google لا تُحجب."), t("نقرأ تقويم Google الخاص بك كل ٣٠ دقيقة ونحجب الأيام التي فيها مواعيد، فلا تحجزها عروس بالخطأ. المواعيد المعلَّمة «متاح» في Google لا تُحجب."))}
+              {g(t("نقرأ تقويم Google الخاص بكِ كل 30 دقيقة ونحجب الأيام التي فيها مواعيد، فلا تحجزها عروس بالخطأ. المواعيد المعلَّمة «متاح» في Google لا تُحجب."), t("نقرأ تقويم Google الخاص بك كل 30 دقيقة ونحجب الأيام التي فيها مواعيد، فلا تحجزها عروس بالخطأ. المواعيد المعلَّمة «متاح» في Google لا تُحجب."))}
             </p>
             <ol className="mb-3 space-y-1 text-xs text-muted-foreground list-decimal ps-5">
               <li>
@@ -364,7 +364,7 @@ function CalendarPage() {
                   </>
                 )}
                 <label className="mt-3 flex items-center justify-between gap-3 text-xs">
-                  <span>{t("المزامنة التلقائية كل ٣٠ دقيقة")}</span>
+                  <span>{t("المزامنة التلقائية كل 30 دقيقة")}</span>
                   <button
                     type="button"
                     role="switch"

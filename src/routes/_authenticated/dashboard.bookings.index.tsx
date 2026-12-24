@@ -38,7 +38,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 const STATUS_COLORS: Record<string, string> = {
   pending_deposit: "bg-amber-500/10 text-amber-800 dark:text-amber-300",
-  quote: "bg-blue-500/10 text-blue-800 dark:text-blue-300",
+  quote: "bg-secondary text-foreground",
   confirmed: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
   cancelled: "bg-red-500/10 text-red-800 dark:text-red-300",
   completed: "bg-gold/10 text-gold",
@@ -219,7 +219,7 @@ function BookingsList() {
     const asc = (a: any, b: any) => +new Date(a.event_date) - +new Date(b.event_date);
     return [
       { key: "needs", title: t("تحتاج ردّك"), items: needs.sort(asc) },
-      { key: "week", title: t("خلال ٧ أيام"), items: week.sort(asc) },
+      { key: "week", title: t("خلال 7 أيام"), items: week.sort(asc) },
       { key: "later", title: t("لاحقاً"), items: later.sort(asc) },
       { key: "past", title: t("سابقة"), items: past.sort((a, b) => -asc(a, b)) },
     ].filter((g) => g.items.length > 0);

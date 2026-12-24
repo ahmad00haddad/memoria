@@ -23,7 +23,7 @@ const PhotographerCommandPalette = lazy(() => import("@/components/CommandPalett
 import { LazyMotion, domAnimation, motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 const PwaInstallPrompt = lazy(() => import("@/components/site/PwaInstallPrompt").then((m) => ({ default: m.PwaInstallPrompt })));
-import { BrideGame } from "@/components/site/BrideGame";
+const BrideGame = lazy(() => import("@/components/site/BrideGame").then((m) => ({ default: m.BrideGame })));
 import { ClientTour } from "@/components/ClientTour";
 const PhotographerTour = lazy(() => import("@/components/PhotographerTour").then((m) => ({ default: m.PhotographerTour })));
 import { IntroContext, markIntroSeen, readIntro } from "@/lib/intro";
@@ -31,29 +31,41 @@ import { FirstVisitIntro } from "@/components/site/FirstVisitIntro";
 import { getLang, dirOf, LANG_COOKIE } from "@/i18n";
 import { t as tr } from "@/i18n";
 
+/** The mark drawn small and still: these two pages must work even when nothing else loads. */
+function DoorMark() {
+  return (
+    <svg viewBox="0 0 120 96" aria-hidden className="mx-auto h-24 text-foreground">
+      <path d="M58 52C59 74 84 92 120 95H58Z" fill="#C9AC92" fillOpacity="0.45" />
+      <path d="M18 95V46a20 20 0 0 1 40 0v49Z" fill="#C9AC92" />
+      <path d="M10 2v93M10 46a28 28 0 0 1 56 0v10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={dirOf(getLang())}>
       <div className="max-w-md text-center">
-        <h1 className="font-serif text-7xl font-bold text-foreground">{tr("٤٠٤")}</h1>
+        <DoorMark />
+        <h1 className="mt-6 font-serif text-5xl text-foreground tabular-nums">404</h1>
         <h2 className="mt-4 font-serif text-2xl text-foreground">{tr("الصفحة غير موجودة")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           {tr("الصفحة التي تبحثين عنها غير موجودة أو تم نقلها.")}
         </p>
         <div className="mt-6">
           <p className="mb-3 text-xs text-muted-foreground">{tr("العبي بينما نلاقي الصفحة")}</p>
-          <BrideGame />
+          <Suspense fallback={null}><BrideGame /></Suspense>
         </div>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-sm bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm text-primary-foreground transition hover:opacity-90"
           >
             {tr("العودة للرئيسية")}
           </Link>
           <Link
             to="/search"
-            className="inline-flex items-center justify-center rounded-sm border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-6 py-2.5 text-sm text-foreground transition-colors hover:bg-accent"
           >
             {tr("ابحثي عن مصوّرة")}
           </Link>
@@ -72,7 +84,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={dirOf(getLang())}>
       <div className="max-w-md text-center">
-        <h1 className="font-serif text-2xl text-foreground">
+        <DoorMark />
+        <h1 className="mt-6 font-serif text-2xl text-foreground">
           {tr("تعذّر تحميل هذه الصفحة")}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -84,13 +97,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-sm bg-charcoal px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:opacity-90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2.5 text-sm text-primary-foreground transition hover:opacity-90"
           >
             {tr("إعادة المحاولة")}
           </button>
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-sm border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-border bg-background px-6 py-2.5 text-sm text-foreground transition-colors hover:bg-accent"
           >
             {tr("الرئيسية")}
           </Link>

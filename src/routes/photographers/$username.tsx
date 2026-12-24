@@ -95,8 +95,8 @@ export const Route = createFileRoute("/photographers/$username")({
     // النبذة القصيرة وحدها لا تكفي كوصف؛ نكمّلها بالمدينة وأقل سعر
     const bio = (p?.bio || "").replace(/\s+/g, " ").trim();
     const auto = minPrice
-      ? tr("{0}، {1}{2}. باقات تبدأ من {3} د.أ. شاهدي الأعمال والأسعار واطلبي موعدكِ عبر Halesse.", [name, role, city, minPrice])
-      : tr("استعرضي أعمال وأسعار {0}{1} واحجزي موعدكِ مباشرة عبر Halesse.", [name, city]);
+      ? tr("{0}، {1}{2}. باقات تبدأ من {3} د.أ. شاهدي الأعمال والأسعار واطلبي موعدكِ عبر هالِس.", [name, role, city, minPrice])
+      : tr("استعرضي أعمال وأسعار {0}{1} واحجزي موعدكِ مباشرة عبر هالِس.", [name, city]);
     const desc = bio.length >= 80 ? bio.slice(0, 155) : (bio ? `${bio}. ${auto}` : auto).slice(0, 160);
     const rawImage = p?.cover_url || p?.avatar_url || undefined;
     const image = rawImage && rawImage.startsWith("/") ? `https://memoria-production.ahmad000haddad.workers.dev${rawImage}` : rawImage;
@@ -489,7 +489,7 @@ function PhotographerPage() {
         {/* Top meta strip: ISSUE / DATE / FEATURE — like a magazine masthead */}
         <div className="container-editorial pt-8 pb-4 border-b border-ivory/10 hidden sm:flex flex-wrap items-center gap-x-8 gap-y-2 text-[11px] uppercase tracking-[0.35em] opacity-70">
           <span dir="ltr" className="normal-case tracking-[0.15em]">@{profile.username}</span>
-          <span className="hidden sm:inline">{new Date().toLocaleDateString(locale("ar-JO"), { year: "numeric", month: "long" })}</span>
+          <span className="hidden sm:inline">{new Date().toLocaleDateString(locale("ar-JO-u-nu-arab"), { year: "numeric", month: "long" })}</span>
           <span className="ms-auto inline-flex items-center gap-2">
             <span className="relative inline-flex h-1.5 w-1.5">
               <span aria-hidden className="absolute inset-0 rounded-full bg-gold opacity-60 animate-ping opacity-0 [animation-duration:1.6s] [animation-iteration-count:2] [animation-delay:0.8s]" />
@@ -681,8 +681,8 @@ function PhotographerPage() {
                   {/* word joiners keep a range like "3–4" on one line */}
                   <h3 className="font-serif text-2xl mb-1">{tx(p.label).replace(/(\d)\s*([–-])\s*(\d)/g, "$1⁠$2⁠$3")}</h3>
                   {p.subtitle && <p className="text-sm text-muted-foreground">{tx(p.subtitle)}</p>}
-                  <div className="font-serif text-3xl text-gold my-4"><span key={cityPicked ? `${cityTab}-${p.price}` : "init"} className={cityPicked ? "elastic-bump" : ""}>{Number(p.price).toLocaleString(locale("ar-JO"))}</span> <span className="text-sm">{tr("د.أ")}</span></div>
-                  <PackageFacts d={p} compact gender={profile.gender} className="mb-4 border-y border-border/60 py-3" />
+                  <div className="font-serif text-3xl text-gold my-4"><span key={cityPicked ? `${cityTab}-${p.price}` : "init"} className={cityPicked ? "elastic-bump" : ""}>{Number(p.price).toLocaleString(locale("ar-JO-u-nu-arab"))}</span> <span className="text-sm">{tr("د.أ")}</span></div>
+                  <PackageFacts arabicDigits d={p} compact gender={profile.gender} className="mb-4 border-y border-border/60 py-3" />
                   {features.length > 0 && (
                     <PackageFeatureList count={features.length}>
                       {features.map((ft, i) => (
@@ -835,10 +835,10 @@ function ProgressiveImage({ src, alt, className }: { src: string, alt?: string, 
 function TrustBadges({ profile, completedCount, unavailCount, responseHours, deliveryDays }: { profile: Profile; completedCount: number; unavailCount: number; responseHours: number | null; deliveryDays?: number | null }) {
   const joined = profile.created_at ? new Date(profile.created_at) : null;
   const joinedLabel = joined
-    ? joined.toLocaleDateString(locale("ar-JO"), { month: "long", year: "numeric" })
+    ? joined.toLocaleDateString(locale("ar-JO-u-nu-arab"), { month: "long", year: "numeric" })
     : "—";
   const depositLabel = profile.fixed_deposit
-    ? tr("{0} د.أ", [Number(profile.fixed_deposit).toLocaleString(locale("ar-JO"))])
+    ? tr("{0} د.أ", [Number(profile.fixed_deposit).toLocaleString(locale("ar-JO-u-nu-arab"))])
     : `${profile.deposit_percent || 25}%`;
   const items = [
     deliveryDays != null
@@ -1149,7 +1149,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
     if (!normalizePhone(f.client_phone)) return toast.error(PHONE_HINT);
     if (!isEmail(f.client_email)) return toast.error(EMAIL_HINT);
     if (!Number.isFinite(price) || price <= 0 || price >= listed) {
-      return toast.error(tr("اقترحي سعراً أقل من السعر المعلن ({0} د.أ)", [listed.toLocaleString(locale("ar-JO"))]));
+      return toast.error(tr("اقترحي سعراً أقل من السعر المعلن ({0} د.أ)", [listed.toLocaleString(locale("ar-JO-u-nu-arab"))]));
     }
     if (sessionMinutes(f.start_time, f.end_time) <= 0) return toast.error(tr("وقت الانتهاء يجب أن يكون بعد وقت البداية"));
     if (isBlocked) return toast.error(tr("هذا اليوم غير متاح، الرجاء اختيار يوم آخر"));
@@ -1265,8 +1265,8 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           {profile.is_demo
             ? <p className="text-sm">{tr("هذا حساب تجريبي، لذلك لا يوجد تحويل للعربون. يمكنك فتح صفحة تتبع الحجز لترى كيف تبدو.")}</p>
             : <p className="text-sm">{profile.gender === "male"
-                ? tr("انتظري موافقة المصوّر خلال {0} ساعة — يصلكِ إشعار. لا تحوّلي أي مبلغ قبل موافقته؛ بعدها تظهر لكِ طرق دفع العربون ({1} د.أ) في صفحة المتابعة.", [apprH, deposit.toLocaleString(locale("ar-JO"))])
-                : tr("انتظري موافقة المصوّرة خلال {0} ساعة — يصلكِ إشعار. لا تحوّلي أي مبلغ قبل موافقتها؛ بعدها تظهر لكِ طرق دفع العربون ({1} د.أ) في صفحة المتابعة.", [apprH, deposit.toLocaleString(locale("ar-JO"))])}</p>}
+                ? tr("انتظري موافقة المصوّر خلال {0} ساعة — يصلكِ إشعار. لا تحوّلي أي مبلغ قبل موافقته؛ بعدها تظهر لكِ طرق دفع العربون ({1} د.أ) في صفحة المتابعة.", [apprH, deposit.toLocaleString(locale("ar-JO-u-nu-arab"))])
+                : tr("انتظري موافقة المصوّرة خلال {0} ساعة — يصلكِ إشعار. لا تحوّلي أي مبلغ قبل موافقتها؛ بعدها تظهر لكِ طرق دفع العربون ({1} د.أ) في صفحة المتابعة.", [apprH, deposit.toLocaleString(locale("ar-JO-u-nu-arab"))])}</p>}
         </div>
         <div className="flex flex-col sm:flex-row gap-2">
           <button onClick={() => navigate({ to: trackUrl })}
@@ -1425,7 +1425,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
               <span className="min-w-0 text-sm">
                 <Check className="me-1.5 inline h-4 w-4 text-gold" />
                 <span className="font-medium">{tx(selected.label)}</span>
-                <span className="text-muted-foreground"> · {Number(selected.price).toLocaleString(locale("ar-JO"))} {tr("د.أ")}</span>
+                <span className="text-muted-foreground"> · {Number(selected.price).toLocaleString(locale("ar-JO-u-nu-arab"))} {tr("د.أ")}</span>
               </span>
               <button type="button" onClick={() => setPkgListOpen(true)} className="shrink-0 text-xs underline underline-offset-4 hover:text-gold">{tr("تغيير")}</button>
             </div>
@@ -1444,7 +1444,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
                       <span className="truncate">{tx(r.label)}</span>
                       {!fits && <span className="shrink-0 text-[11px] text-destructive">{tr("لا يتّسع وقتها في هذا اليوم")}</span>}
                     </span>
-                    <span className="relative shrink-0 tabular-nums">{Number(r.price).toLocaleString(locale("ar-JO"))} <span className="text-xs text-muted-foreground">{tr("د.أ")}</span></span>
+                    <span className="relative shrink-0 tabular-nums">{Number(r.price).toLocaleString(locale("ar-JO-u-nu-arab"))} <span className="text-xs text-muted-foreground">{tr("د.أ")}</span></span>
                   </button>
                 );
               })}
@@ -1484,7 +1484,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="font-medium truncate">{tx(a.label)}</div>
-                        <div className="text-xs text-muted-foreground">{tr("{0} د.أ", [Number(a.price).toLocaleString(locale("ar-JO"))])}</div>
+                        <div className="text-xs text-muted-foreground">{tr("{0} د.أ", [Number(a.price).toLocaleString(locale("ar-JO-u-nu-arab"))])}</div>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
                         <button type="button" onClick={() => setAddonQty({ ...addonQty, [a.id]: Math.max(0, qty - 1) })}
@@ -1548,21 +1548,21 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           >
             <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-1">{tr("ملخّص الطلب")}</div>
             <div className="flex justify-between text-muted-foreground"><span>{tr("التاريخ")}</span><span>{selectedDateObj ? format(selectedDateObj, "d MMMM yyyy", { locale: ar }) : "—"}</span></div>
-            <div className="flex justify-between"><span>{tx(selected.label)}</span><span>{tr("{0} د.أ", [basePrice.toLocaleString(locale("ar-JO"))])}</span></div>
+            <div className="flex justify-between"><span>{tx(selected.label)}</span><span>{tr("{0} د.أ", [basePrice.toLocaleString(locale("ar-JO-u-nu-arab"))])}</span></div>
             {selectedAddons.map((x) => (
               <div key={x.rule.id} className="flex justify-between text-muted-foreground">
                 <span>{tx(x.rule.label)} × {tx(x.qty)}</span>
-                <span>{tr("{0} د.أ", [(Number(x.rule.price) * x.qty).toLocaleString(locale("ar-JO"))])}</span>
+                <span>{tr("{0} د.أ", [(Number(x.rule.price) * x.qty).toLocaleString(locale("ar-JO-u-nu-arab"))])}</span>
               </div>
             ))}
-            <div className="flex justify-between border-t border-border pt-1.5 mt-1"><span className="font-semibold">{tr("المجموع")}</span><span key={total} className="elastic-bump font-semibold">{tr("{0} د.أ", [total.toLocaleString(locale("ar-JO"))])}</span></div>
-            <div className="flex justify-between text-gold"><span>{tr("العربون المطلوب")} <Term k="deposit" /></span><span className="font-semibold">{tr("{0} د.أ", [deposit.toLocaleString(locale("ar-JO"))])}</span></div>
+            <div className="flex justify-between border-t border-border pt-1.5 mt-1"><span className="font-semibold">{tr("المجموع")}</span><span key={total} className="elastic-bump font-semibold">{tr("{0} د.أ", [total.toLocaleString(locale("ar-JO-u-nu-arab"))])}</span></div>
+            <div className="flex justify-between text-gold"><span>{tr("العربون المطلوب")} <Term k="deposit" /></span><span className="font-semibold">{tr("{0} د.أ", [deposit.toLocaleString(locale("ar-JO-u-nu-arab"))])}</span></div>
           </motion.div>
         )}
         {selected && hasFacts(selected) && (
           <div className="sm:col-span-2 rounded-sm border border-border p-3">
             <div className="mb-2 text-sm font-medium">{tr("ما يشمله طلبكِ — {0}", [selected.label])}</div>
-            <PackageFacts d={selected} compact gender={profile.gender} />
+            <PackageFacts arabicDigits d={selected} compact gender={profile.gender} />
             <p className="mt-2 text-[11px] text-muted-foreground">{pg(profile?.gender, tr("نحفظ هذه التفاصيل مع حجزكِ كما هي الآن، حتى لو عدّلت المصوّرة باقتها لاحقاً."), tr("نحفظ هذه التفاصيل مع حجزكِ كما هي الآن، حتى لو عدّل المصوّر باقته لاحقاً."))}</p>
           </div>
         )}
@@ -1571,7 +1571,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-gold" />
           <span>
             {tr("أوافق على")}{" "}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{" "}{tr("و")}
-            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن الاتفاق بيني وبين مقدّم الخدمة مباشرة وHalesse ليست طرفاً فيه، وبأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
+            <Link to="/terms" className="text-gold underline">{" "}{tr("الشروط والأحكام")}</Link>{tr("، وأقرّ بأن الاتفاق بيني وبين مقدّم الخدمة مباشرة وهالِس ليست طرفاً فيه، وبأن بياناتي ستُستخدم لمعالجة هذا الحجز فقط.")}
           </span>
         </label>
       </motion.div>
@@ -1612,7 +1612,7 @@ function SimpleBookingForm({ profile, pricing, blockedDates, bookedSlots, multiP
           ) : (
             <div className="rounded-sm border border-border bg-secondary/40 p-4 space-y-3 text-sm">
               <div className="font-medium">{tr("اقترحي سعراً")}</div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{tr("السعر المعلن لباقة «{0}»: {1} د.أ. نستخدم الاسم والهاتف والإيميل والتاريخ والوقت التي ملأتِها. لن يُحجز الموعد إلا بعد موافقة المصوّرة.", [selected.label, Number(selected.price).toLocaleString(locale("ar-JO"))])}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{tr("السعر المعلن لباقة «{0}»: {1} د.أ. نستخدم الاسم والهاتف والإيميل والتاريخ والوقت التي ملأتِها. لن يُحجز الموعد إلا بعد موافقة المصوّرة.", [selected.label, Number(selected.price).toLocaleString(locale("ar-JO-u-nu-arab"))])}</p>
               <Field label={tr("السعر المقترح (د.أ)")} type="number" v={offerPrice} on={setOfferPrice} />
               <div className="flex gap-2">
                 <button type="button" onClick={sendOffer} disabled={offerSending} className="flex-1 bg-charcoal text-ivory py-2.5 rounded-sm disabled:opacity-60 inline-flex items-center justify-center gap-2">
@@ -1708,7 +1708,7 @@ function DepositCard({ profile, cliqAlias, bankInfo }: { profile: Profile; cliqA
       <h3 className="font-serif text-2xl mb-5">{tr("معلومات العربون")}</h3>
       <div className="space-y-4 text-sm">
         {profile.fixed_deposit ? (
-          <Row label={tr("مبلغ العربون")} value={tr("{0} د.أ", [Number(profile.fixed_deposit).toLocaleString(locale("ar-JO"))])} />
+          <Row label={tr("مبلغ العربون")} value={tr("{0} د.أ", [Number(profile.fixed_deposit).toLocaleString(locale("ar-JO-u-nu-arab"))])} />
         ) : (
           <Row label={tr("نسبة العربون")} value={`${profile.deposit_percent}%`} />
         )}
@@ -1800,7 +1800,7 @@ function SeoPreview({ seo }: { seo: any }) {
               {seo.packages.map((x: any, i: number) => (
                 <li key={i} className="flex justify-between gap-4 px-4 py-3 text-sm">
                   <span>{tx(x.label)}</span>
-                  <span className="tabular-nums">{tr("{0} د.أ", [x.price.toLocaleString(locale("ar-JO"))])}</span>
+                  <span className="tabular-nums">{tr("{0} د.أ", [x.price.toLocaleString(locale("ar-JO-u-nu-arab"))])}</span>
                 </li>
               ))}
             </ul>

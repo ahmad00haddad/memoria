@@ -88,8 +88,8 @@ export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
         <>
           <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
             {g(
-              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمكِ، وتظهر حجوزاتكِ فوراً في تقويم «Halesse» على هاتفكِ. لا نرى عناوين مواعيدكِ — فقط إن كان الوقت مشغولاً."),
-              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمك، وتظهر حجوزاتك فوراً في تقويم «Halesse» على هاتفك. لا نرى عناوين مواعيدك — فقط إن كان الوقت مشغولاً."),
+              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمكِ، وتظهر حجوزاتكِ فوراً في تقويم «هالِس» على هاتفكِ. لا نرى عناوين مواعيدكِ — فقط إن كان الوقت مشغولاً."),
+              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمك، وتظهر حجوزاتك فوراً في تقويم «هالِس» على هاتفك. لا نرى عناوين مواعيدك — فقط إن كان الوقت مشغولاً."),
             )}
           </p>
           <button onClick={start} disabled={busy} className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm text-ivory disabled:opacity-60 active:scale-95 transition dark:bg-gold dark:text-charcoal">
@@ -109,7 +109,7 @@ export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
               <div className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
                 {typeof s.busyDays === "number" && <>{t("{0} يوماً مشغولاً محجوباً ·", [s.busyDays])}{" "}</>}
                 {s.lastSyncAt ? t("آخر مزامنة {0}", [new Date(s.lastSyncAt).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })]) : t("بانتظار أول مزامنة")}
-                {" "}{t("· الحجوزات تُكتب فوراً، والانشغال يُقرأ كل ٣٠ دقيقة")}
+                {" "}{t("· الحجوزات تُكتب فوراً، والانشغال يُقرأ كل 30 دقيقة")}
               </div>
             </>
           )}

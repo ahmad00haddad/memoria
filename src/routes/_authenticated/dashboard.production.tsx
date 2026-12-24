@@ -334,7 +334,7 @@ function ProductionBoard() {
         <div className="mt-2 mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="font-serif text-4xl mb-1">{tr("متابعة الإنتاج")}</h1>
-            <p className="text-sm text-muted-foreground">{tr("مرتّبة حسب أقرب موعد تسليم. كل نقلة لها زر تراجع لمدة ٥ ثوانٍ.")}</p>
+            <p className="text-sm text-muted-foreground">{tr("مرتّبة حسب أقرب موعد تسليم. كل نقلة لها زر تراجع لمدة 5 ثوانٍ.")}</p>
           </div>
           {overdueCount > 0 && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-destructive/10 px-3 py-1 text-xs text-destructive">

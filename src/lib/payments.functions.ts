@@ -161,7 +161,7 @@ export const createSubscriptionCheckout = createServerFn({ method: "POST" })
       months: data.months,
       amount,
       currency,
-      description: t("اشتراك Halesse — {0} {1}", [data.months, data.months === 1 ? "شهر" : "أشهر"]),
+      description: t("اشتراك هالِس — {0} {1}", [data.months, data.months === 1 ? "شهر" : "أشهر"]),
       success_url: `${base}/dashboard/subscription?payment=success`,
       cancel_url: `${base}/dashboard/subscription?payment=cancelled`,
     });

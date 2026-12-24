@@ -3,6 +3,7 @@ import { g } from "@/hooks/use-gender";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, CheckCircle2, ChevronDown, Sparkles } from "lucide-react";
+import { CardLight } from "@/components/site/DoorScene";
 import type { FocusItem } from "./focus";
 import { t, tx } from "@/i18n";
 
@@ -46,6 +47,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="relative overflow-hidden rounded-xl bg-charcoal text-ivory p-6 sm:p-8 grain-overlay dark:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--gold)_16%,var(--card)),var(--card)_70%)] dark:text-foreground dark:ring-1 dark:ring-gold/30"
           >
+            <CardLight />
             <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <div className="mb-2 flex items-center gap-2 text-xs tracking-wide rtl:tracking-normal text-gold">

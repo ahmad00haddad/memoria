@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 const arDate = (d?: string | null) => {
   if (!d) return "";
   const x = new Date(`${String(d).slice(0, 10)}T00:00:00Z`);
-  return isNaN(x.getTime()) ? String(d) : x.toLocaleDateString("ar-JO", { day: "numeric", month: "long", timeZone: "UTC" });
+  return isNaN(x.getTime()) ? String(d) : x.toLocaleDateString("ar-JO-u-nu-latn", { day: "numeric", month: "long", timeZone: "UTC" });
 };
 
 
@@ -407,7 +407,7 @@ export const Route = createFileRoute("/api/public/hooks/email-reminders")({
             const base = process.env.PUBLIC_APP_URL || "https://memoria-production.ahmad000haddad.workers.dev";
             const r = await sendEmail({
               to: email,
-              subject: "انتهى اشتراكك في Halesse — جدّد الآن",
+              subject: "انتهى اشتراكك في هالِس — جدّد الآن",
               html: `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"></head>
 <body style="margin:0;background:#FAF7F2;font-family:Tahoma,Arial,sans-serif;color:#2E2622;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;padding:32px 12px;">
@@ -417,7 +417,7 @@ export const Route = createFileRoute("/api/public/hooks/email-reminders")({
         <tr><td style="padding:28px;">
           <h1 style="font-size:20px;margin:0 0 16px;">انتهى اشتراكك ⏰</h1>
           <p>مرحباً ${name},</p>
-          <p>للأسف انتهى اشتراكك في Halesse اليوم. تم إخفاء ملفك الشخصي مؤقتاً من نتائج البحث.</p>
+          <p>للأسف انتهى اشتراكك في هالِس اليوم. تم إخفاء ملفك الشخصي مؤقتاً من نتائج البحث.</p>
           <p>لاستعادة ظهورك وحجوزاتك، جدّد اشتراكك الآن:</p>
           <div style="margin-top:24px;text-align:center;">
             <a href="${base}/dashboard/subscription" style="display:inline-block;background:#2E2622;color:#FAF7F2;text-decoration:none;padding:14px 32px;border-radius:24px;font-size:15px;font-weight:600;">تجديد الاشتراك</a>
@@ -425,7 +425,7 @@ export const Route = createFileRoute("/api/public/hooks/email-reminders")({
           <p style="margin-top:20px;font-size:13px;color:#735643;">إن كان لديك أي استفسار، تواصل معنا عبر البريد الإلكتروني.</p>
         </td></tr>
         <tr><td style="padding:16px 28px;background:#FAF7F2;border-top:1px solid #F3EAE2;font-size:11px;color:#735643;text-align:center;">
-          هذه رسالة آلية من Halesse — لا داعي للرد عليها مباشرة.
+          هذه رسالة آلية من هالِس — لا داعي للرد عليها مباشرة.
         </td></tr>
       </table>
     </td></tr>

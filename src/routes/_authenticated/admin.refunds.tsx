@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { processDepositRefund } from "@/lib/payments.functions";
 import { useConfirm } from "@/components/ui/confirm-dialog";
-import { RefreshCw, CheckCircle2, Clock, DollarSign, AlertTriangle } from "lucide-react";
+import { RefreshCw, CheckCircle2, Clock, Banknote, AlertTriangle } from "lucide-react";
 import { locale } from "@/i18n";
 import { t, tx } from "@/i18n";
 
@@ -77,7 +77,7 @@ function AdminRefundsPage() {
     <section>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
-          <DollarSign className="h-6 w-6 text-amber-600" />
+          <Banknote className="h-6 w-6 text-amber-600" />
           <h2 className="font-serif text-2xl">{t("طلبات استرداد العربون")}</h2>
           {refunds.length > 0 && (
             <span className="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-bold">
@@ -167,7 +167,7 @@ function AdminRefundsPage() {
                     {processing === b.id ? (
                       <><RefreshCw className="h-4 w-4 animate-spin" />{" "}{t("جاري المعالجة…")}</>
                     ) : (
-                      <><DollarSign className="h-4 w-4" />{" "}{t("معالجة الاسترداد")}</>
+                      <><Banknote className="h-4 w-4" />{" "}{t("معالجة الاسترداد")}</>
                     )}
                   </button>
                   {b.cancelled_at && (

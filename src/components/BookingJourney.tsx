@@ -5,7 +5,7 @@ import { Term } from "@/components/Term";
 // الترتيب يطابق مسار الموافقة: طلب ← تأكيد الرقم ← موافقة (24 س) ← عربون (48 س) ← العرس ← المتبقي ← التسليم.
 export function BookingJourney({ deposit, remaining, gender, approvalHours = 24 }: { deposit: number; remaining: number; gender?: string | null; approvalHours?: number }) {
   const m = gender === "male";
-  const n = (v: number) => v.toLocaleString(locale("ar-JO"));
+  const n = (v: number) => v.toLocaleString(locale("ar-JO-u-nu-arab"));
   const steps = [
     tr("ترسلين الطلب الآن، ولا تدفعين شيئاً."),
     tr("تؤكّدين رقمكِ برسالة واتساب أو برمز يصلكِ على الإيميل."),
@@ -28,7 +28,7 @@ export function BookingJourney({ deposit, remaining, gender, approvalHours = 24 
         {steps.map((s, i) => (
           <li key={i} className="flex gap-3">
             <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] ${i === 0 ? "bg-gold text-charcoal" : "bg-secondary text-muted-foreground"}`}>
-              {(i + 1).toLocaleString(locale("ar-JO"))}
+              {(i + 1).toLocaleString(locale("ar-JO-u-nu-arab"))}
             </span>
             <span className={i === 0 ? "font-medium" : "text-muted-foreground"}>{s}</span>
           </li>

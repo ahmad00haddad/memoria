@@ -134,7 +134,7 @@ export function RiseImg({ className = "", delay = 0, ...img }: React.ImgHTMLAttr
 // اللغة تُقرأ وقت الرسم لا وقت تحميل الملف: الخادم يحمّله مرة واحدة لكل الزوّار
 const numFmt = new Map<string, Intl.NumberFormat>();
 const siteNum = () => {
-  const l = locale("ar-EG");
+  const l = locale("ar-EG-u-nu-arab");
   if (!numFmt.has(l)) numFmt.set(l, new Intl.NumberFormat(l));
   return numFmt.get(l)!;
 };

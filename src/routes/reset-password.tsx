@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { passwordStrength } from "@/lib/form-hints";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/site/Header";
+import { LightDoor } from "@/components/site/DoorScene";
 import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -51,8 +52,9 @@ function ResetPasswordPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="container-editorial py-16 max-w-md">
+      <div className="container-editorial py-12 max-w-md">
         <div className="text-center mb-8">
+          <LightDoor className="mx-auto mb-6 w-11" />
           <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("استعادة الوصول")}</div>
           <h1 className="font-serif text-4xl">{t("إعادة تعيين كلمة المرور")}</h1>
         </div>

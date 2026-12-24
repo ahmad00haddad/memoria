@@ -3,6 +3,7 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { Header } from "@/components/site/Header";
+import { LightDoor } from "@/components/site/DoorScene";
 import { Footer } from "@/components/site/Footer";
 import { toast } from "sonner";
 import { recoverTrackingLinks } from "@/lib/recover.functions";
@@ -52,8 +53,9 @@ function RecoverPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="container-editorial py-16 max-w-md">
+      <div className="container-editorial py-12 max-w-md">
         <div className="text-center mb-8">
+          <LightDoor className="mx-auto mb-6 w-11" />
           <div className="text-xs uppercase ltr:tracking-[0.2em] text-gold mb-2">{t("استرداد الحجز")}</div>
           <h1 className="font-serif text-4xl">{t("أضعتِ رابط التتبع؟")}</h1>
           <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
@@ -67,7 +69,7 @@ function RecoverPage() {
             <p className="text-sm text-emerald-800 dark:text-emerald-300">
               {t("إذا كان هذا الحساب مسجلاً لدينا ويحتوي على حجوزات نشطة، ستصلك رسالة قريباً تحتوي على روابط التتبع الخاصة بك.")}
             </p>
-            <Link to="/" className="inline-block w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 mt-4 text-sm">
+            <Link to="/" className="inline-block w-full bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90 mt-4 text-sm">
               {t("العودة للرئيسية")}
             </Link>
           </div>
@@ -86,7 +88,7 @@ function RecoverPage() {
             
             {err && <p className="text-sm text-destructive">{friendlyError(err)}</p>}
             
-            <button disabled={loading} className="w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 disabled:opacity-60">
+            <button disabled={loading} className="w-full bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90 disabled:opacity-60">
               {loading ? t("جاري الإرسال…") : t("أرسل لي روابط التتبع")}
             </button>
             

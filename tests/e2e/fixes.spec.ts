@@ -46,7 +46,7 @@ test.describe("dashboard", () => {
     await expect(card).toContainText("ناقصة", { timeout: 30_000 });
     await expect(card).toContainText("تُحفظ التعديلات بعد اختيار «من يصوّر»");
     await card.click();
-    await page.getByPlaceholder("مثال: باقة ٤ ساعات").fill("جلسة معدّلة");
+    await page.getByPlaceholder("مثال: باقة 4 ساعات").fill("جلسة معدّلة");
     await expect(page.locator("label", { hasText: "من يصوّر فعلياً؟" }).getByText("تُحفظ التعديلات بعد اختيار «من يصوّر»")).toBeVisible();
     await page.waitForTimeout(4000);
     expect(await label()).toBe("جلسة اختبار ساعتان"); // قاعدة الحفظ كما هي
@@ -149,7 +149,7 @@ test.describe("bride gallery", () => {
     await open(page, `/track/${b.track}`);
     await pay(page).first().click();
     await expect(page.locator("#balance-step")).toBeInViewport({ timeout: 10_000 });
-    await expect(page.locator("#balance-step")).toContainText("باقي المبلغ: ٧٥");
+    await expect(page.locator("#balance-step")).toContainText("باقي المبلغ: 75");
   });
 
   test("on a phone the pay button is clear of the tab bar", async ({ page }) => {

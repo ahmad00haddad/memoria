@@ -100,6 +100,7 @@ export function tx<T>(v: T): T {
 }
 
 /** Locale for dates/numbers: the Arabic one passed in, or English (Latin digits). */
+/** Arabic text with Latin digits everywhere. Photographers' own pages ask for "ar-JO-u-nu-arab": their look is theirs. */
 export function locale(ar = "ar-JO") {
-  return getLang() === "ar" ? ar : "en-GB";
+  return getLang() === "ar" ? (ar.includes("-u-") ? ar : `${ar}-u-nu-latn`) : "en-GB";
 }

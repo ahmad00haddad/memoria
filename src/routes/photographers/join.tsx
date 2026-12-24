@@ -109,7 +109,7 @@ function JoinPage() {
         ? tr("اسم المستخدم يجب أن يكون بالإنجليزية فقط (a-z, 0-9, _).")
         : tr("اسم المستخدم يجب أن يكون 3 أحرف على الأقل."));
     }
-    const reserved = new Set(["admin", "dashboard", "login", "logout", "auth", "api", "search", "guide", "track", "review", "contracts", "notifications", "photographers", "settings", "profile", "support"]);
+    const reserved = new Set(["admin", "dashboard", "login", "logout", "auth", "api", "search", "guide", "track", "review", "contracts", "notifications", "photographers", "settings", "profile", "support", "halesse", "hales", "halis", "memoria"]);
     if (reserved.has(username)) {
       return fail(tr("اسم المستخدم محجوز، الرجاء اختيار اسم آخر."));
     }

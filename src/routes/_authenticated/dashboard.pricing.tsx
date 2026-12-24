@@ -108,7 +108,7 @@ function PricingMgr() {
       { service: "photo_video", package: "full_day", label: t("باقة VIP (تصوير + فيديو)"), price: 400, per_photo_price: 0, subtitle: t("التجربة المتكاملة صوراً وفيديو"), description: t("تغطية فريقين تصوير فيديو سينمائي ألبوم حراري فاخر") }
     ];
     setRules([...rules, ...withKeys(templates)]);
-    toast.success(g(t("أضفنا ٣ باقات مقترحة — عدّلي الأسعار واختاري «من يصوّر»، وتُحفظ تلقائياً."), t("أضفنا ٣ باقات مقترحة — عدّل الأسعار واختر «من يصوّر»، وتُحفظ تلقائياً.")));
+    toast.success(g(t("أضفنا 3 باقات مقترحة — عدّلي الأسعار واختاري «من يصوّر»، وتُحفظ تلقائياً."), t("أضفنا 3 باقات مقترحة — عدّل الأسعار واختر «من يصوّر»، وتُحفظ تلقائياً.")));
   };
 
   const add = () => {
@@ -389,7 +389,7 @@ function PricingMgr() {
               </div>
 
               <label className="block text-xs text-muted-foreground mb-1">{t("اسم الباقة")}</label>
-              <input placeholder={t("مثال: باقة ٤ ساعات")} value={r.label} onChange={(e) => upd(i, "label", e.target.value)} className="w-full bg-transparent font-serif text-2xl border-b border-border pb-2 mb-3 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground" />
+              <input placeholder={t("مثال: باقة 4 ساعات")} value={r.label} onChange={(e) => upd(i, "label", e.target.value)} className="w-full bg-transparent font-serif text-2xl border-b border-border pb-2 mb-3 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground" />
               {!isShort(k) && <input maxLength={120} aria-label={t("وصف قصير تحت الاسم")} placeholder={t("سطر قصير تحت الاسم، مثال: مثالية للحفلات العائلية الأنيقة")} value={r.subtitle ?? ""} onChange={(e) => upd(i, "subtitle", e.target.value)} className="w-full bg-transparent text-sm text-muted-foreground border-b border-border/60 pb-2 mb-5 outline-none transition-colors focus:border-gold placeholder:text-muted-foreground" />}
 
               <div className="grid grid-cols-2 gap-4 mb-5">

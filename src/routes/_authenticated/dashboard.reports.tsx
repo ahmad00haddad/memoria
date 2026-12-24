@@ -12,7 +12,7 @@ import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { PremiumLock, useSubscriptionLock } from "@/components/ui/PremiumLock";
 import { useServerFn } from "@tanstack/react-start";
-import { DollarSign, TrendingUp, Wallet, Clock, CheckCircle2, Download } from "lucide-react";
+import { Banknote, TrendingUp, Wallet, Clock, CheckCircle2, Download } from "lucide-react";
 import { getReportStats, type ReportStats } from "@/lib/reports.functions";
 import { computeReportStats } from "@/lib/report-stats";
 import { t, tx } from "@/i18n";
@@ -109,7 +109,7 @@ function ReportsPage() {
 
   const peak = Math.max(1, ...stats.monthly.map((x) => x.revenue));
   const best = stats.monthly.reduce((a, m) => (m.revenue > a.revenue ? m : a), stats.monthly[0] ?? { label: "", revenue: 0, count: 0 });
-  const RANGES = [["30", t("٣٠ يوماً")], ["90", t("٣ أشهر")], ["365", t("سنة")], ["all", t("الكل")]] as const;
+  const RANGES = [["30", t("30 يوماً")], ["90", t("3 أشهر")], ["365", t("سنة")], ["all", t("الكل")]] as const;
 
   return (
     <div className="min-h-screen bg-background">
@@ -148,7 +148,7 @@ function ReportsPage() {
         {/* ٤ أرقام أساسية، والباقي عند الطلب */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
           <Stat
-            icon={<DollarSign className="h-5 w-5 text-gold" />}
+            icon={<Banknote className="h-5 w-5 text-gold" />}
             label={t("هذا الشهر")}
             value={t("{0} د.أ", [stats.thisMonthRevenue.toFixed(0)])}
             sub={stats.revenueGrowth !== null
@@ -164,10 +164,10 @@ function ReportsPage() {
           {showMore && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ height: { type: "spring", stiffness: 320, damping: 30 }, opacity: { duration: 0.2 } }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1 pb-3">
-                <Stat icon={<DollarSign className="h-5 w-5 text-gold" />} label={t("إجمالي الإيرادات")} value={t("{0} د.أ", [stats.totalRevenue.toFixed(0)])} sub={t("{0} حجزاً", [stats.count])} />
+                <Stat icon={<Banknote className="h-5 w-5 text-gold" />} label={t("إجمالي الإيرادات")} value={t("{0} د.أ", [stats.totalRevenue.toFixed(0)])} sub={t("{0} حجزاً", [stats.count])} />
                 <Stat icon={<CheckCircle2 className="h-5 w-5 text-gold" />} label={t("مكتمل ومحصّل")} value={t("{0} د.أ", [stats.completedRevenue.toFixed(0)])} />
                 <Stat icon={<CheckCircle2 className="h-5 w-5 text-gold" />} label={t("الخدمة الأكثر طلباً")} value={stats.topService === "photography" ? t("تصوير") : stats.topService === "cinematic_video" ? t("فيديو") : stats.topService ?? "—"} />
-                <Stat icon={<DollarSign className="h-5 w-5 text-gold" />} label={t("متوسط قيمة الحجز")} value={t("{0} د.أ", [(stats.avgTicket || 0).toFixed(0)])} />
+                <Stat icon={<Banknote className="h-5 w-5 text-gold" />} label={t("متوسط قيمة الحجز")} value={t("{0} د.أ", [(stats.avgTicket || 0).toFixed(0)])} />
               </div>
             </motion.div>
           )}
@@ -179,7 +179,7 @@ function ReportsPage() {
         {/* الإيرادات الشهرية */}
         <div className="rounded-xl border border-border bg-card p-6 mb-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-            <h2 className="font-serif text-2xl flex items-center gap-2"><Wallet className="h-5 w-5 text-gold" />{" "}{t("آخر ١٢ شهراً")}</h2>
+            <h2 className="font-serif text-2xl flex items-center gap-2"><Wallet className="h-5 w-5 text-gold" />{" "}{t("آخر 12 شهراً")}</h2>
             {best && best.revenue > 0 && <span className="text-xs text-muted-foreground">{t("أفضل شهر:")}{" "}<strong className="text-foreground">{tx(best.label)}</strong>{" "}{t("بـ {0} د.أ", [best.revenue.toFixed(0)])}</span>}
           </div>
           <div className="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-48">

@@ -92,7 +92,7 @@ export function LivePhonePreview({ p }: { p: any }) {
               {mains.slice(0, 3).map((pk) => (
                 <div key={pk.id} className="flex items-center justify-between gap-2 rounded-sm border border-border bg-card px-3 py-2">
                   <span className="text-[11px] font-medium truncate">{tx(pk.label)}</span>
-                  <span className="shrink-0 font-serif text-sm text-gold">{tr("{0} د.أ", [Number(pk.price).toLocaleString(locale("ar-JO"))])}</span>
+                  <span className="shrink-0 font-serif text-sm text-gold">{tr("{0} د.أ", [Number(pk.price).toLocaleString(locale("ar-JO-u-nu-arab"))])}</span>
                 </div>
               ))}
               {mains.length > 3 && <div className="text-center text-[10px] text-muted-foreground">{tr("+ {0} باقات أخرى", [mains.length - 3])}</div>}

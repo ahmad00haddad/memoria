@@ -62,7 +62,7 @@ function OffersPage() {
         <div className="mb-4"><BackToDashboard /></div>
         <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">{t("عروض الأسعار")}</div>
         <h1 className="font-serif text-4xl mb-2">{t("عروض العرائس")}</h1>
-        <p className="text-sm text-muted-foreground mb-8">{t("لا يُحجز الموعد قبل قبولك. عند القبول يُنشأ الحجز بالسعر المعروض ويصل العروس رابط التتبّع. العرض صالح ٣ أيام.")}</p>
+        <p className="text-sm text-muted-foreground mb-8">{t("لا يُحجز الموعد قبل قبولك. عند القبول يُنشأ الحجز بالسعر المعروض ويصل العروس رابط التتبّع. العرض صالح 3 أيام.")}</p>
 
         {sorted.length === 0 && <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">{t("لا توجد عروض بعد.")}{" "}{t("العرض هو سعر تقترحه عروس أقل من سعر باقتك. يظهر هنا لتقبليه أو ترفضيه، ولا يُحجز شيء قبل موافقتك.")}</div>}
 

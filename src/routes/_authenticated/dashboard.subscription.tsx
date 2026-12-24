@@ -237,7 +237,7 @@ function SubscriptionPage() {
 
         {isActive && !showPayment && (
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
-            <span>{g(t("نذكّركِ هنا قبل الانتهاء بـ ٧ أيام. لا شيء مطلوب منكِ الآن."), t("نذكّرك هنا قبل الانتهاء بـ ٧ أيام. لا شيء مطلوب منك الآن."))}</span>
+            <span>{g(t("نذكّركِ هنا قبل الانتهاء بـ 7 أيام. لا شيء مطلوب منكِ الآن."), t("نذكّرك هنا قبل الانتهاء بـ 7 أيام. لا شيء مطلوب منك الآن."))}</span>
             <button onClick={() => setPayEarly(true)} className="rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{g(t("ادفعي مبكراً"), t("ادفع مبكراً"))}</button>
           </div>
         )}
@@ -422,7 +422,7 @@ function ZbooniPayCard({ planName, planLabel, amount, starting, onPay }: {
       </div>
       <ol className="text-sm space-y-1.5 text-muted-foreground mb-5 list-decimal list-inside">
         <li>{g(t("اضغطي الزر لفتح صفحة باقة"), t("اضغط الزر لفتح صفحة باقة"))} <span className="text-foreground font-semibold">{tx(planName)}</span>{" "}{t("({0}) على زبوني.", [planLabel])}</li>
-        <li>{g(t("ادفعي"), t("ادفع"))} <span className="text-foreground font-semibold">{t("{0} د.أ", [amount])}</span>{" "}{t("بنفس بريدك المسجّل في Halesse.")}</li>
+        <li>{g(t("ادفعي"), t("ادفع"))} <span className="text-foreground font-semibold">{t("{0} د.أ", [amount])}</span>{" "}{t("بنفس بريدك المسجّل في هالِس.")}</li>
         <li>{g(t("ارجعي هنا واضغطي «نعم، دفعت»."), t("ارجع هنا واضغط «نعم، دفعت»."))}</li>
       </ol>
       <button

@@ -15,7 +15,7 @@ import { deferOnboarding, markOnboardingDone } from "@/lib/onboarding-gate";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { toast } from "sonner";
-import { CheckCircle2, ArrowLeft, ArrowRight, Camera, DollarSign, Wallet, Eye, Sparkles, Loader2, Upload, Pencil } from "lucide-react";
+import { CheckCircle2, ArrowLeft, ArrowRight, Camera, Banknote, Wallet, Eye, Sparkles, Loader2, Upload, Pencil } from "lucide-react";
 import { t as tr, tx } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
@@ -49,15 +49,15 @@ type Form = {
 
 const CITIES = ["عمّان", "إربد", "الزرقاء", "العقبة", "السلط", "مادبا"];
 const PKG_TEMPLATES = [
-  { label: "تغطية ٤ ساعات", price: "150", type: "hourly" as const },
+  { label: "تغطية 4 ساعات", price: "150", type: "hourly" as const },
   { label: "يوم زفاف كامل", price: "250", type: "full_day" as const },
   { label: "جلسة خطوبة", price: "100", type: "hourly" as const },
 ];
 
 const STEPS_ = () => [
-  { icon: Sparkles, title: g(tr("مرحباً بكِ في Halesse"), tr("مرحباً بك في Halesse")), desc: tr("٤ خطوات قصيرة تستغرق أقل من ٥ دقائق — بعدها ملفك جاهز لاستقبال أول حجز.") },
+  { icon: Sparkles, title: g(tr("مرحباً بكِ في هالِس"), tr("مرحباً بك في هالِس")), desc: tr("4 خطوات قصيرة تستغرق أقل من 5 دقائق — بعدها ملفك جاهز لاستقبال أول حجز.") },
   { icon: Camera, title: tr("معلوماتك الأساسية"), desc: g(tr("الاسم الذي يراه العميل، اسم المستخدم للرابط، والمدينة. بعد هذه الخطوة يكون لديك رابط ملف خاص بكِ."), tr("الاسم الذي يراه العميل، اسم المستخدم للرابط، والمدينة. بعد هذه الخطوة يكون لديك رابط ملف خاص بك.")) },
-  { icon: DollarSign, title: tr("أول باقة أسعار"), desc: g(tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لكِ باب الحجوزات."), tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لك باب الحجوزات.")) },
+  { icon: Banknote, title: tr("أول باقة أسعار"), desc: g(tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لكِ باب الحجوزات."), tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لك باب الحجوزات.")) },
   { icon: Wallet, title: tr("الدفع والعربون"), desc: tr("أين تستلمين العربون، وماذا يحدث له إذا ألغت العروس.") },
   { icon: Eye, title: tr("نشر ملفك"), desc: g(tr("راجعي البيانات ثم انشري بنقرة — يمكنك تحديث كل شيء لاحقاً من لوحة التحكم."), tr("راجع البيانات ثم انشر بنقرة — يمكنك تحديث كل شيء لاحقاً من لوحة التحكم.")) },
 ];
@@ -137,7 +137,7 @@ function Onboarding() {
     if (step === 1) {
       const uname = f.username.trim().toLowerCase();
       if (!f.display_name.trim()) return g(tr("أدخلي الاسم الذي سيظهر للعميل."), tr("أدخل الاسم الذي سيظهر للعميل."));
-      if (uname.length < 3 || !/^[a-z0-9_]+$/.test(uname)) return tr("اسم الرابط: ٣ أحرف إنجليزية أو أرقام على الأقل، بدون مسافات.");
+      if (uname.length < 3 || !/^[a-z0-9_]+$/.test(uname)) return tr("اسم الرابط: 3 أحرف إنجليزية أو أرقام على الأقل، بدون مسافات.");
       if (!f.city.trim()) return g(tr("اختاري المدينة الأساسية."), tr("اختر المدينة الأساسية."));
       if (f.avatar_url.trim() && !/^https?:\/\/.+/i.test(f.avatar_url.trim())) {
         return tr("رابط الصورة يجب أن يبدأ بـ http:// أو https://");
@@ -328,7 +328,7 @@ function Onboarding() {
           transition={{ duration: 0.22 }}
         >
           <div className="flex items-start gap-4 mb-6">
-            <div className="grid h-12 w-12 place-items-center rounded-full bg-gold/15 shrink-0">
+            <div className="grid h-[62px] w-[45px] place-items-center rounded-t-full bg-secondary pt-2 shrink-0">
               <Icon className="h-6 w-6 text-gold" />
             </div>
             <div>
@@ -342,7 +342,7 @@ function Onboarding() {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 text-xs bg-gold/10 text-gold border border-gold/20 rounded-full px-3 py-1.5 mb-2">
                 <Sparkles className="h-3.5 w-3.5" />
-                {tr("تستغرق أقل من ٥ دقائق")}
+                {tr("تستغرق أقل من 5 دقائق")}
               </div>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 {[tr("اسمك ورابط صفحتك"), tr("أول باقة أسعار لتفعيل الحجوزات"), tr("بيانات الدفع — آمنة ومخفية عن الزوار"), tr("نشر ملفك بنقرة واحدة")].map((t) => (
@@ -430,7 +430,7 @@ function Onboarding() {
                 <input type="number" min={0} value={f.pkg_price} onChange={(e) => upd("pkg_price", e.target.value)} className={inputCx} placeholder="100" dir="ltr" />
               </Field>
               {Number(f.pkg_price) > 0 && (
-                <p className="text-xs text-muted-foreground tabular-nums">{tr("العربون الافتراضي ٢٥٪ = {0} د.أ — تغيّرينه لاحقاً من ملفك.", [Math.round(Number(f.pkg_price) * 0.25)])}</p>
+                <p className="text-xs text-muted-foreground tabular-nums">{tr("العربون الافتراضي 25٪ = {0} د.أ — تغيّرينه لاحقاً من ملفك.", [Math.round(Number(f.pkg_price) * 0.25)])}</p>
               )}
               <Field label={tr("من يصوّر فعلياً؟ *")}>
                 <select value={f.pkg_shooter} onChange={(e) => upd("pkg_shooter", e.target.value as any)} className={inputCx}>

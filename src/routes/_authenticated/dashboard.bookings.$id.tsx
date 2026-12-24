@@ -8,7 +8,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { CheckCircle2, XCircle, ScrollText, Copy, Clock, Lock, EyeOff, Eye, BadgeDollarSign, Camera, Image as ImageIcon, Edit3, Send, Upload, Trash2, ImagePlus, Star, Info, MoreHorizontal, ArrowLeft, ArrowRight, MessageSquare, ListChecks, LayoutGrid, Lightbulb, X, ChevronDown } from "lucide-react";
+import { CheckCircle2, XCircle, ScrollText, Copy, Clock, Lock, EyeOff, Eye, Banknote, Camera, Image as ImageIcon, Edit3, Send, Upload, Trash2, ImagePlus, Star, Info, MoreHorizontal, ArrowLeft, ArrowRight, MessageSquare, ListChecks, LayoutGrid, Lightbulb, X, ChevronDown } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { ensureGallery, addGalleryPhoto, deleteGalleryPhoto, updateGallery, getGalleryForPhotographer } from "@/lib/gallery.functions";
 import { buildClientWhatsAppMessage } from "@/components/dashboard/ManualBookingSheet";
@@ -534,7 +534,7 @@ function BookingDetail() {
       return { title: tr("المرحلة الحالية: {0}", [label]), detail: b.delivery_due_at ? tr("التسليم {0}", [relativeDay(daysFromToday(b.delivery_due_at))]) : g(tr("حدّثي المرحلة لتعرف العميلة أين وصلت صورها"), tr("حدّث المرحلة لتعرف العميلة أين وصلت صورها")), cta: g(tr("حدّثي الإنتاج"), tr("حدّث الإنتاج")), icon: <Edit3 className="h-4 w-4" />, run: () => setTab("production") };
     }
     if (!b.final_paid_at && Number(b.total_price) - Number(b.deposit_amount || 0) > 0) {
-      return { title: tr("سُلّمت الصور — الدفعة النهائية لم تصل"), detail: tr("المتبقي {0} د.أ", [Number(b.total_price) - Number(b.deposit_amount || 0)]), cta: g(tr("سجّلي استلام الدفعة"), tr("سجّل استلام الدفعة")), icon: <BadgeDollarSign className="h-4 w-4" />, run: markFinalPaid, busy: actionLoading === "final" };
+      return { title: tr("سُلّمت الصور — الدفعة النهائية لم تصل"), detail: tr("المتبقي {0} د.أ", [Number(b.total_price) - Number(b.deposit_amount || 0)]), cta: g(tr("سجّلي استلام الدفعة"), tr("سجّل استلام الدفعة")), icon: <Banknote className="h-4 w-4" />, run: markFinalPaid, busy: actionLoading === "final" };
     }
     return { title: tr("اكتمل الحجز"), detail: tr("رأي العميلة يساعد العرائس الأخريات على اختيارك"), cta: g(tr("اطلبي تقييماً"), tr("اطلب تقييماً")), icon: <Star className="h-4 w-4" />, run: () => openWhatsApp(tr("مرحباً {0} 🤍 أتمنى أن تكون الصور قد نالت إعجابك! يسعدني سماع رأيك هنا: {1}/review/{2} شكراً لكِ!", [b.client_name, origin, b.client_tracking_token])) };
   }, [b, actionLoading, trackUrl, approvalHours]);
@@ -832,7 +832,7 @@ function BookingDetail() {
                     {b.final_paid_at && <div className="text-xs text-emerald-800 dark:text-emerald-300">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
                     {!b.final_paid_at && remaining > 0 && (b.status === "confirmed" || b.status === "completed") && (
                       <button onClick={markFinalPaid} disabled={actionLoading === "final"} className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-gold/50 hover:text-gold transition-colors active:scale-95 disabled:opacity-60">
-                        <BadgeDollarSign className="h-4 w-4" />{" "}{tr("تسجيل استلام المتبقي (تحويل أو كاش)")}
+                        <Banknote className="h-4 w-4" />{" "}{tr("تسجيل استلام المتبقي (تحويل أو كاش)")}
                       </button>
                     )}
                   </div>
@@ -1459,7 +1459,7 @@ function GalleryPanel({ bookingId, clientToken, b }: { bookingId: string; client
 
           {visible.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-              {b.status === "completed" ? g(tr("الحجز مكتمل والمعرض فارغ — العميلة تنتظر صورها. ارفعي دفعة أولى لتشويقها."), tr("الحجز مكتمل والمعرض فارغ — العميلة تنتظر صورها. ارفع دفعة أولى لتشويقها.")) : tr("لم تُرفع صور بعد. يقبل المعرض حتى ٣٠ صورة في كل مرة.")}
+              {b.status === "completed" ? g(tr("الحجز مكتمل والمعرض فارغ — العميلة تنتظر صورها. ارفعي دفعة أولى لتشويقها."), tr("الحجز مكتمل والمعرض فارغ — العميلة تنتظر صورها. ارفع دفعة أولى لتشويقها.")) : tr("لم تُرفع صور بعد. يقبل المعرض حتى 30 صورة في كل مرة.")}
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">

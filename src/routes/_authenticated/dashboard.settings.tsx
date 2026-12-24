@@ -327,7 +327,7 @@ function SettingsPage() {
             {tab === "page" && (<>
             <Block icon={<Megaphone />} title={tr("نصوص قصيرة")} hint={g(tr("نص عادي فقط، بدون روابط. اتركيه فارغاً لاستخدام النص الافتراضي."), tr("نص عادي فقط، بدون روابط. اتركه فارغاً لاستخدام النص الافتراضي."))}>
               <TextField label={tr("عبارة بطاقة الغلاف")} placeholder={tr("«كل صورة قصة، وكل قصة تستحق الفخامة»")} value={s.hero_quote} max={QUOTE_MAX} onChange={(v) => set("hero_quote", v)} />
-              <TextField className="mt-4" label={tr("شريط إعلان أعلى الصفحة")} placeholder={tr("مثال: مواعيد صيف ٢٠٢٧ متاحة الآن")} value={s.announcement} max={ANNOUNCE_MAX} onChange={(v) => set("announcement", v)} />
+              <TextField className="mt-4" label={tr("شريط إعلان أعلى الصفحة")} placeholder={tr("مثال: مواعيد صيف 2027 متاحة الآن")} value={s.announcement} max={ANNOUNCE_MAX} onChange={(v) => set("announcement", v)} />
             </Block>
 
             <Block icon={<Languages />} title={tr("لغة الصفحة")} hint={tr("اللغة التي تفتح بها صفحتك لأول مرة. الزائرة تستطيع التبديل دائماً من الزر في الأعلى.")}>

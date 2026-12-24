@@ -64,7 +64,7 @@ export const sendGalleryDeliveredEmail = createServerFn({ method: "POST" })
           ${reviewUrl ? `<p style="margin-top:20px;padding:16px;background:#FAF7F2;border-radius:12px;font-size:13px;">نتمنى أنك راضية عن التجربة! <a href="${reviewUrl}" style="color:#8A6A54;font-weight:600;">اتركي تقييمك هنا</a> — رأيك يساعد العرائس الأخريات.</p>` : ''}
         </td></tr>
         <tr><td style="padding:16px 28px;background:#FAF7F2;border-top:1px solid #F3EAE2;font-size:11px;color:#735643;text-align:center;">
-          رسالة آلية من Halesse — لا داعي للرد مباشرة.
+          رسالة آلية من هالِس — لا داعي للرد مباشرة.
         </td></tr>
       </table>
     </td></tr>

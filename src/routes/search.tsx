@@ -7,6 +7,7 @@ import { Search, MapPin, Star, X, SlidersHorizontal, BadgeCheck, Heart } from "l
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorHead } from "@/components/site/DoorScene";
 import { GridSkeleton } from "@/components/ui/loading";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -235,14 +236,12 @@ function SearchPage() {
             <p className="font-serif text-3xl font-medium">{tr("البحث")}</p>
           </div>
 
-          <div className="hidden sm:block text-center mb-6 md:mb-8">
-            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("دليل المصوّرات")}</div>
-            <h1 className="font-serif text-3xl md:text-4xl">{tr("اعثري على مصوّرة عرسك")}</h1>
-            <p className="text-sm text-muted-foreground mt-2">
+          <div className="hidden sm:block">
+            <DoorHead eyebrow={tr("دليل المصوّرات")} title={tr("اعثري على مصوّرة عرسك")}>
             {results.length > 0
               ? tr("{0} مصوّرة متاحة{1}", [displayResults.length, hasFilters ? " ضمن فلترك" : ""])
               : tr("أدخلي مدينتك أو ميزانيتك أو تاريخ حفلك لنُريك المصوّرات المتاحات.")}
-            </p>
+            </DoorHead>
           </div>
 
         {/* Filters */}

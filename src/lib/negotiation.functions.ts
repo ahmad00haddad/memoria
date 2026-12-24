@@ -183,7 +183,7 @@ export const submitPriceOffer = createServerFn({ method: "POST" })
         const t = tplOfferEmail({
           title: tr("عرض سعر جديد 💬"),
           subject: tr("عرض سعر جديد من {0}", [data.client_name]),
-          body: tr("<p>{0} تقترح <strong>{1} د.أ</strong> بدل {2} د.أ لباقة <strong>{3}</strong> بتاريخ {4}.</p><p>لن يُحجز الموعد قبل موافقتك. العرض صالح ٣ أيام.</p>", [esc(data.client_name), data.offered_price, listed, esc(rule.label), esc(data.event_date)]),
+          body: tr("<p>{0} تقترح <strong>{1} د.أ</strong> بدل {2} د.أ لباقة <strong>{3}</strong> بتاريخ {4}.</p><p>لن يُحجز الموعد قبل موافقتك. العرض صالح 3 أيام.</p>", [esc(data.client_name), data.offered_price, listed, esc(rule.label), esc(data.event_date)]),
           label: tr("مراجعة العرض"),
           url: `${appBase()}/dashboard/offers`,
         });

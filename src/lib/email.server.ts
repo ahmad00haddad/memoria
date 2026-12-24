@@ -117,7 +117,7 @@ export function emailHeader() {
   return `<tr><td style="padding:22px 28px;border-bottom:1px solid #F3EAE2;">
             <table role="presentation" cellpadding="0" cellspacing="0"><tr>
               ${markCells()}
-              <td><div style="font-size:20px;color:#2E2622;">Halesse</div><div style="font-size:12px;color:#735643;margin-top:2px;">منصة مصوّرات الأعراس والمناسبات</div></td>
+              <td><div style="font-size:20px;color:#2E2622;">هالِس</div><div style="font-size:12px;color:#735643;margin-top:2px;">منصة مصوّرات الأعراس والمناسبات</div></td>
             </tr></table>
           </td></tr>`;
 }
@@ -135,7 +135,7 @@ export function framed(html: string) {
           <tr><td style="padding:22px 28px;border-bottom:1px solid #F3EAE2;">
             <table role="presentation" cellpadding="0" cellspacing="0"><tr>
               ${markCells()}
-              <td style="font-size:20px;color:#2E2622;">Halesse</td>
+              <td style="font-size:20px;color:#2E2622;">${dir === "ltr" ? "Halesse" : "هالِس"}</td>
             </tr></table>
           </td></tr>
           <tr><td style="padding:28px;">${html}</td></tr>
@@ -160,7 +160,7 @@ function layout(title: string, inner: string, cta?: { label: string; url: string
             </div>` : ""}
           </td></tr>
           <tr><td style="padding:16px 28px;background:#FAF7F2;border-top:1px solid #F3EAE2;font-size:11px;color:#735643;text-align:center;">
-            هذه رسالة آلية من Halesse — لا داعي للرد عليها مباشرة.
+            هذه رسالة آلية من هالِس — لا داعي للرد عليها مباشرة.
           </td></tr>
         </table>
       </td></tr>
@@ -306,7 +306,7 @@ export function tplSubscriptionExpiring(args: {
     subject: `اشتراكك ينتهي خلال ${args.days_left} أيام`,
     html: layout("تذكير بانتهاء الاشتراك", `
       <p>مرحباً ${escapeHtml(args.photographer_name)},</p>
-      <p>ينتهي اشتراكك في Halesse خلال <strong>${args.days_left}</strong> أيام.</p>
+      <p>ينتهي اشتراكك في هالِس خلال <strong>${args.days_left}</strong> أيام.</p>
       <p>جدّدي الاشتراك من لوحة التحكم لتجنّب توقّف ظهور ملفك في نتائج البحث.</p>`,
       { label: "تجديد الاشتراك", url: `${appBase()}/dashboard/subscription` }),
   };
@@ -356,5 +356,5 @@ export function tplDepositRefunded(clientName: string, amount: number, eventDate
     <p>نودّ إبلاغك بأنّه تم استرداد العربون بقيمة <strong style="color:#8A6A54;">${amount.toFixed(2)} د.أ</strong> بنجاح.</p>
     <p>كان العربون مرتبطاً بحجزك بتاريخ <strong>${escapeHtml(eventDate)}</strong>.</p>
     <p>يُرجى مراجعة حسابك البنكي خلال 3-5 أيام عمل لتأكيد وصول المبلغ.</p>
-    <p>شكراً لاستخدامك Halesse.</p>`);
+    <p>شكراً لاستخدامك هالِس.</p>`);
 }

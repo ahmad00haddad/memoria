@@ -29,7 +29,7 @@ const VIDEO_TYPE_LABEL = (): Record<string, string> => ({
 });
 
 /** «فريق من ٤: ٢ صور + ٢ فيديو» — فقط إن كتبت المصوّرة العدد مع «مع فريقي»/«فريقي» */
-function teamLine(d: PackageDisclosure): string | null {
+function teamLine(d: PackageDisclosure, n: (v: number) => string): string | null {
   if (d.shooter !== "me_team" && d.shooter !== "team") return null;
   const ph = Number(d.photo_shooters) || 0;
   const vi = d.service === "photography" ? 0 : Number(d.video_shooters) || 0;
@@ -65,15 +65,14 @@ export function hasFacts(d: PackageDisclosure): boolean {
     || (d.shooter && d.shooter !== "me") || d.delivery_days || d.all_good_edited || d.video_types?.length || d.cities?.length);
 }
 
-const n = (v: number) => v.toLocaleString(locale("ar-JO"));
-
 /** قائمة الإفصاحات كما تراها العروس. compact = سطور صغيرة داخل بطاقة الباقة. */
-export function PackageFacts({ d, compact = false, className = "", gender = "female" }: { d: PackageDisclosure; compact?: boolean; className?: string; gender?: "female" | "male" | string | null }) {
+export function PackageFacts({ d, compact = false, className = "", gender = "female", arabicDigits = false }: { /** only on the photographer's own page */ arabicDigits?: boolean; d: PackageDisclosure; compact?: boolean; className?: string; gender?: "female" | "male" | string | null }) {
+  const n = (v: number) => v.toLocaleString(locale(arabicDigits ? "ar-JO-u-nu-arab" : "ar-JO"));
   const video = d.service === "cinematic_video";
   const rows: { icon: typeof Clock; text: string; tone?: "no" | "yes" | "warn" }[] = [];
   const who = shooterLine(d.shooter, gender === "male" ? "male" : "female");
   if (who) rows.push({ icon: User, text: who.text, tone: who.warn ? "warn" : undefined });
-  const team = teamLine(d);
+  const team = teamLine(d, n);
   if (team) rows.push({ icon: Users, text: team });
   if (d.hours) rows.push({ icon: Clock, text: tr("{0} ساعات تصوير", [n(Number(d.hours))]) });
   const allGood = !!d.all_good_edited && !video;

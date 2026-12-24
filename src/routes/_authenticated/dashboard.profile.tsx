@@ -422,7 +422,7 @@ function ProfilePage() {
               label={tr("نبذة قصيرة")}
               v={p.bio}
               on={(v) => setP({ ...p, bio: v })}
-              hint={bioWords === 0 ? tr("النبذات بين ٤٠ و٨٠ كلمة تحصل على حجوزات أكثر.") : bioWords < 40 ? g(tr("{0} كلمة — أضيفي قليلاً عن أسلوبك وما يميّزك.", [bioWords]), tr("{0} كلمة — أضف قليلاً عن أسلوبك وما يميّزك.", [bioWords])) : bioWords > 120 ? tr("{0} كلمة — النبذة الأقصر تُقرأ أكثر.", [bioWords]) : tr("{0} كلمة — طول مناسب.", [bioWords])}
+              hint={bioWords === 0 ? tr("النبذات بين 40 و80 كلمة تحصل على حجوزات أكثر.") : bioWords < 40 ? g(tr("{0} كلمة — أضيفي قليلاً عن أسلوبك وما يميّزك.", [bioWords]), tr("{0} كلمة — أضف قليلاً عن أسلوبك وما يميّزك.", [bioWords])) : bioWords > 120 ? tr("{0} كلمة — النبذة الأقصر تُقرأ أكثر.", [bioWords]) : tr("{0} كلمة — طول مناسب.", [bioWords])}
             />
             <Area label={tr("المعدّات")} v={p.equipment} on={(v) => setP({ ...p, equipment: v })} />
           </Card>
@@ -446,7 +446,7 @@ function ProfilePage() {
               <NumField label={tr("أو عربون ثابت (د.أ)")} value={p.fixed_deposit} onChange={(v) => setP({ ...p, fixed_deposit: v })} min={0} placeholder={tr("اختياري — يُلغي النسبة")} />
             </div>
             <p className="rounded-xl bg-secondary/50 px-3 py-2 text-xs text-muted-foreground">
-              {tr("مثال: على باقة ٥٠٠ د.أ يكون العربون")}{" "}<strong className="text-foreground tabular-nums">{p.fixed_deposit ? Number(p.fixed_deposit) : Math.round(500 * depositPct / 100)}{" "}{tr("د.أ")}</strong>
+              {tr("مثال: على باقة 500 د.أ يكون العربون")}{" "}<strong className="text-foreground tabular-nums">{p.fixed_deposit ? Number(p.fixed_deposit) : Math.round(500 * depositPct / 100)}{" "}{tr("د.أ")}</strong>
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               <NumField label={tr("تكلفة الكيلومتر الإضافي (د.أ)")} value={p.travel_fee_per_km} onChange={(v) => setP({ ...p, travel_fee_per_km: v })} min={0} step={0.1} />

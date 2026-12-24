@@ -26,7 +26,7 @@ export function verificationChecks(i: VerificationInput): VerificationCheck[] {
     { key: "packages", label: t("باقة أسعار واحدة على الأقل"), ok: i.package_count >= 1 },
     { key: "phone", label: t("رقم هاتف أو واتساب للتواصل"), ok: i.has_phone },
     { key: "instagram", label: t("حساب إنستغرام يعرض أعمالكِ"), ok: !!i.instagram?.trim() },
-    { key: "bio", label: t("نبذة تعريفية (٤٠ حرفاً على الأقل)"), ok: (i.bio?.trim().length ?? 0) >= 40 },
+    { key: "bio", label: t("نبذة تعريفية (40 حرفاً على الأقل)"), ok: (i.bio?.trim().length ?? 0) >= 40 },
   ];
 }
 

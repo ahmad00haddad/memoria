@@ -18,7 +18,7 @@ import {
   AlertTriangle,
   Sparkles,
   Calendar,
-  DollarSign,
+  Banknote,
   Star,
   ArrowLeft,
   Bell,
@@ -80,7 +80,7 @@ function NumStat({
   const animated = useCountUp(Number.isFinite(value) ? value : 0);
   const display = fallback !== undefined && value === 0
     ? fallback
-    : animated.toFixed(fractionDigits) + suffix;
+    : animated.toFixed(fractionDigits) + (suffix && ` ${suffix}`);
   return (
     <motion.div
       variants={fadeUp}
@@ -169,8 +169,8 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
       {/* Header */}
       <div className="mb-6 text-center">
         <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-2">{tr("خطوات البداية")}</div>
-        <h2 className="font-serif text-3xl mb-1">{tr("٣ خطوات وملفك جاهز ✨")}</h2>
-        <p className="text-sm text-muted-foreground">{tr("تستغرق أقل من ٥ دقائق")}</p>
+        <h2 className="font-serif text-3xl mb-1">{tr("3 خطوات وملفك جاهز ✨")}</h2>
+        <p className="text-sm text-muted-foreground">{tr("تستغرق أقل من 5 دقائق")}</p>
         {/* شريط التقدم */}
         <div className="flex items-center justify-center gap-2 mt-4 max-w-[200px] mx-auto">
           {steps.map((s, i) => (
@@ -606,7 +606,7 @@ function Dashboard() {
   const tools: Tool[] = [
     { key: "bookings", title: tr("الحجوزات"), to: "/dashboard/bookings", icon: <Calendar />, badge: stats.pending > 0 ? tr("{0} جديد", [stats.pending]) : undefined, attention: stats.pending > 0, hint: arCount(totalBookings, tr("حجز واحد"), tr("حجزان"), tr("حجوزات"), tr("حجزاً")) },
     { key: "production", title: tr("متابعة الإنتاج"), to: "/dashboard/production", icon: <Sparkles />, badge: stats.deliveriesDueSoon > 0 ? tr("{0} قريب", [stats.deliveriesDueSoon]) : undefined, attention: stats.deliveriesDueSoon > 0, hint: tr("من التصوير إلى التسليم") },
-    { key: "calendar", title: tr("التقويم"), to: "/dashboard/calendar", icon: <Calendar />, hint: stats.upcoming30 > 0 ? tr("{0} مناسبات خلال ٣٠ يوماً", [stats.upcoming30]) : tr("حجب الأيام والتوفّر") },
+    { key: "calendar", title: tr("التقويم"), to: "/dashboard/calendar", icon: <Calendar />, hint: stats.upcoming30 > 0 ? tr("{0} مناسبات خلال 30 يوماً", [stats.upcoming30]) : tr("حجب الأيام والتوفّر") },
     { key: "pricing", title: tr("الأسعار"), to: "/dashboard/pricing", icon: <Package />, badge: pricingCount === 0 ? tr("فارغة") : undefined, attention: pricingCount === 0, hint: arCount(pricingCount, tr("باقة واحدة"), tr("باقتان"), tr("باقات"), tr("باقة")) },
     { key: "profile", title: tr("ملفي"), to: "/dashboard/profile", icon: <Star />, badge: (!profile?.avatar_url || !profile?.cover_url) ? tr("ناقص") : undefined, attention: !profile?.avatar_url, hint: tr("الصور والنبذة وبيانات الدفع") },
     { key: "settings", title: tr("الإعدادات"), to: "/dashboard/settings", icon: <Settings />, hint: tr("ألوان صفحتك ولغتها وأقسامها") },
@@ -618,7 +618,7 @@ function Dashboard() {
     { key: "subscription", title: tr("الاشتراك"), to: "/dashboard/subscription", icon: <CreditCard />, badge: subStatus === "expired" ? tr("منتهي") : subStatus === "trial" ? tr("تجريبي") : undefined, attention: subStatus === "expired", hint: subStatus === "active" ? tr("نشط") : tr("التجديد وإثبات الدفع") },
     { key: "notifications", title: tr("الإشعارات"), to: "/notifications", icon: <Bell />, hint: tr("كل التنبيهات") },
     { key: "recap", title: tr("سنتي"), to: "/dashboard/recap", icon: <Sparkles />, hint: tr("ملخّص للمشاركة على إنستغرام") },
-    { key: "referrals", title: tr("الإحالة"), to: "/dashboard/referrals", icon: <Gift />, hint: tr("١٤ يوماً مجاناً عن كل زميلة") },
+    { key: "referrals", title: tr("الإحالة"), to: "/dashboard/referrals", icon: <Gift />, hint: tr("14 يوماً مجاناً عن كل زميلة") },
     { key: "public", title: tr("ملفي العام"), to: profile?.username ? `/photographers/${profile.username}` : undefined, external: !!profile?.username, icon: <ExternalLink />, hint: tr("كما تراه العرائس") },
   ];
   // إظهار تدريجي: أدوات ما بعد الحجز (عقود، تقارير، سنتي، إحالة) تظهر بعد أول حجز مؤكَّد فقط
@@ -783,7 +783,7 @@ function Dashboard() {
                   />
                   <div className={showMoreStats ? "contents" : "hidden sm:contents"}>
                   <NumStat
-                    icon={<DollarSign className="h-5 w-5 text-gold" />}
+                    icon={<Banknote className="h-5 w-5 text-gold" />}
                     label={tr("عرابين معلّقة")}
                     value={stats.pendingDepositsAmount}
                     suffix={tr("د.أ")}
@@ -791,7 +791,7 @@ function Dashboard() {
                   />
                   <NumStat
                     icon={<Send className="h-5 w-5 text-gold" />}
-                    label={tr("تسليمات خلال ٧ أيام")}
+                    label={tr("تسليمات خلال 7 أيام")}
                     value={stats.deliveriesDueSoon}
                     sub={stats.deliveriesDueSoon > 0 ? g(tr("تابعيها في لوحة الإنتاج"), tr("تابعها في لوحة الإنتاج")) : tr("لا تسليمات قريبة")}
                   />
@@ -810,7 +810,7 @@ function Dashboard() {
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
                         <NumStat compact icon={<Calendar className="h-4 w-4 text-gold" />} label={tr("حجوزات مؤكّدة")} value={stats.confirmed} />
                         <NumStat compact icon={<Clock className="h-4 w-4 text-gold" />} label={tr("بانتظار العربون")} value={stats.pending} />
-                        <NumStat compact icon={<Calendar className="h-4 w-4 text-gold" />} label={tr("مناسبات خلال ٣٠ يوماً")} value={stats.upcoming30} />
+                        <NumStat compact icon={<Calendar className="h-4 w-4 text-gold" />} label={tr("مناسبات خلال 30 يوماً")} value={stats.upcoming30} />
                         <NumStat compact icon={<Star className="h-4 w-4 text-gold" />} label={tr("التقييم ({0})", [stats.reviews])} value={stats.avgRating} fractionDigits={1} fallback={stats.avgRating ? undefined : "—"} />
                       </div>
                     </motion.div>

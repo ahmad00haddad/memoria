@@ -41,10 +41,10 @@ const CATEGORY_HINT_ = (): Record<string, string> => ({
 // قيم تجريبية لمعاينة شكل الرسالة
 const SAMPLE: Record<string, string> = {
   "{{client_name}}": "رنا",
-  "{{event_date}}": "١٢ تشرين الثاني",
+  "{{event_date}}": "12 تشرين الثاني",
   "{{venue}}": "قاعة الياسمين",
-  "{{deposit_amount}}": "١٥٠ د.أ",
-  "{{total_price}}": "٦٠٠ د.أ",
+  "{{deposit_amount}}": "150 د.أ",
+  "{{total_price}}": "600 د.أ",
   "{{service}}": "تصوير فوتوغرافي",
   "{{tracking_url}}": "memoria.app/track/…",
 };

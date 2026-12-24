@@ -167,6 +167,23 @@ export function DoorHead({
   );
 }
 
+/** The door and its light, low behind a dark card's words. The parent is `relative overflow-hidden`. */
+export function CardLight() {
+  return (
+    <svg viewBox="0 0 520 200" preserveAspectRatio="xMinYMax slice" aria-hidden className="pointer-events-none absolute bottom-0 left-0 h-full w-[78%] max-w-[520px] ltr:left-auto ltr:right-0 ltr:-scale-x-100">
+      <defs>
+        <linearGradient id="card-light" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#C9AC92" stopOpacity="0.26" />
+          <stop offset="1" stopColor="#C9AC92" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M78 96C80 150 210 192 520 200H78Z" fill="url(#card-light)" />
+      <path d="M22 200V84a28 28 0 0 1 56 0V200Z" fill="#C9AC92" fillOpacity="0.2" />
+      <path d="M12 0V200M12 84a38 38 0 0 1 76 0v14" fill="none" stroke="#C9AC92" strokeOpacity="0.45" strokeWidth="1" />
+    </svg>
+  );
+}
+
 /** An icon in a small doorway: the one frame for icons across the site's own pages. */
 export function DoorIcon({ icon: Icon, className = "" }: { icon: LucideIcon; className?: string }) {
   return (

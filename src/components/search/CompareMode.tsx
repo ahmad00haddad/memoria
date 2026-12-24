@@ -1,5 +1,6 @@
+import { DoorCheck } from "@/components/VerifiedBadge";
 import { useEffect, useState, type ReactNode } from "react";
-import { X, Star, BadgeCheck, Loader2 } from "lucide-react";
+import { X, Star, Loader2 } from "lucide-react";
 import { type SearchResultItem } from "@/lib/search.functions";
 import { getCompareDetails, type CompareDetails } from "@/lib/compare.functions";
 import { useServerFn } from "@tanstack/react-start";
@@ -54,7 +55,7 @@ const CRITERIA: Criterion[] = [
   { label: "التوثيق", score: (d) => (d.verified ? 1 : 0), better: "high",
     cell: (d) =>
       d.verified ? (
-        <span className="inline-flex items-center gap-1 text-sky-500"><BadgeCheck className="h-4 w-4" />{" "}{t("موثّقة")}</span>
+        <span className="inline-flex items-center gap-1 text-foreground"><DoorCheck className="h-4 w-4" />{" "}{t("موثّقة")}</span>
       ) : (
         <span className="text-muted-foreground">{t("غير موثّقة")}</span>
       ) },
