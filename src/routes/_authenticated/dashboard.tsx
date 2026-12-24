@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, Outlet, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { OfflineBanner } from "@/components/site/OfflineBanner";
@@ -15,8 +15,10 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function DashboardLayout() {
   const nav = useNavigate();
   const router = useRouter();
-  // الإعداد مكتمل ومحفوظ على الجهاز: نرسم فوراً بلا انتظار الشبكة
-  const [ready, setReady] = useState(() => { if (typeof window === "undefined") return false; const u = currentUidSync(); return !!u && rememberedDone(u); });
+  // الإعداد مكتمل ومحفوظ على الجهاز: نرسم فوراً بلا انتظار الشبكة.
+  // يُقرأ بعد التركيب وقبل الظهور: أول رسم يجب أن يطابق الخادم الذي لا يرى الجهاز
+  const [ready, setReady] = useState(false);
+  useLayoutEffect(() => { const u = currentUidSync(); if (u && rememberedDone(u)) setReady(true); }, []);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   // كل صفحة تتذكّر مكان التمرير: الرجوع لـ«لوحتي» (أو أي صفحة) يعيدكِ لنفس المكان بدل أعلى الصفحة

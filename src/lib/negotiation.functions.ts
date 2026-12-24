@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getLang, dirOf } from "@/i18n";
+import { offerEmailHtml, type OfferEmail } from "@/lib/offer-email";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { normalizePhone, isEmail, PHONE_HINT, EMAIL_HINT, sessionMinutes } from "./validation";
 import { t as tr } from "@/i18n";
@@ -72,13 +73,7 @@ async function loadEmail() {
   const { sendEmail } = await import("@/lib/email.server");
   return {
     sendEmail,
-    tplOfferEmail: (a: { title: string; subject: string; body: string; label: string; url: string }) => ({
-      subject: a.subject,
-      html: `<div dir={dirOf(getLang())} style="font-family:Tahoma,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#1a1a1a;line-height:1.8;">
-        <h2 style="font-family:Georgia,serif;">${a.title}</h2>${a.body}
-        <p style="margin-top:24px;"><a href="${a.url}" style="background:#1a1a1a;color:#fff;padding:12px 22px;border-radius:4px;text-decoration:none;">${a.label}</a></p>
-      </div>`,
-    }),
+    tplOfferEmail: (a: OfferEmail) => ({ subject: a.subject, html: offerEmailHtml(a, dirOf(getLang())) }),
   };
 }
 

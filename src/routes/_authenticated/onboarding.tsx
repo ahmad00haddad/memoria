@@ -316,7 +316,7 @@ function Onboarding() {
           key={shake}
           animate={shake ? { x: [0, -8, 8, -6, 6, 0] } : undefined}
           transition={{ duration: 0.35 }}
-          onKeyDown={(e) => { if (e.key === "Enter" && !(e.target as HTMLElement).matches("textarea") && !isLast) { e.preventDefault(); next(); } }}
+          onKeyDown={(e) => { if (e.key === "Enter" && !(e.target as HTMLElement).matches("textarea, button") && !isLast) { e.preventDefault(); next(); } }}
           className="overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8 shadow-soft"
         >
         <AnimatePresence mode="wait" initial={false} custom={dir}>

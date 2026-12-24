@@ -556,8 +556,9 @@ function Dashboard() {
   useEffect(() => {
     let ch: ReturnType<typeof supabase.channel> | null = null;
     let t: number | undefined;
+    let alive = true; // خرجنا قبل وصول الجلسة: لا نفتح اشتراكاً لا أحد يغلقه
     supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) return;
+      if (!session || !alive) return;
       ch = supabase.channel(`home-bookings-${session.user.id}`)
         .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `photographer_id=eq.${session.user.id}` }, () => {
           window.clearTimeout(t);
@@ -565,7 +566,7 @@ function Dashboard() {
         })
         .subscribe();
     });
-    return () => { window.clearTimeout(t); if (ch) supabase.removeChannel(ch); };
+    return () => { alive = false; window.clearTimeout(t); if (ch) supabase.removeChannel(ch); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -68,6 +68,9 @@ export async function cleanup() {
       const dir = `public-tokens/${b.client_tracking_token}`;
       const { data: files } = await db.storage.from("deposit-proofs").list(dir);
       if (files?.length) await must(db.storage.from("deposit-proofs").remove(files.map((f: any) => `${dir}/${f.name}`)), "proofs");
+      const photos = `${u.id}/${b.id}/previews`;
+      const { data: pics } = await db.storage.from("delivery-photos").list(photos);
+      if (pics?.length) await must(db.storage.from("delivery-photos").remove(pics.map((f: any) => `${photos}/${f.name}`)), "delivery photos");
       await must(db.from("email_log").delete().eq("related_booking_id", b.id), "email_log");
     }
     for (const t of ["contracts", "reviews", "messages"]) {
@@ -117,4 +120,15 @@ export async function approvedBooking(photographerId: string, date: string) {
   }).select("id, client_tracking_token").single(), "insert booking");
   const c = await must(db.from("contracts").insert({ booking_id: b.id, photographer_id: photographerId, body: "عقد اختبار", client_name: "ريم اختبار" }).select("sign_token").single(), "insert contract");
   return { id: b.id as string, track: b.client_tracking_token as string, sign: c.sign_token as string };
+}
+
+/** مصوّرة ثالثة لاختبار يغيّر الحساب نفسه. تُحذف مع البقية. */
+export const newPhotographer = (tag: string) => createPhotographer(`${PREFIX}${readSeed().runId}-${tag}`, "حساب اختبار", "noor");
+
+/** معرض تسليم فيه صورة واحدة. يُحذف مع الحجز، وملفه بـ cleanup. */
+export async function deliveryGallery(photographerId: string, bookingId: string) {
+  const path = `${photographerId}/${bookingId}/previews/1.jpg`;
+  await must(db.storage.from("delivery-photos").upload(path, readFileSync("public/demo/layla-1.jpg"), { contentType: "image/jpeg" }), "photo file");
+  const g = await must(db.from("delivery_galleries").insert({ booking_id: bookingId, photographer_id: photographerId, title: "صور الاختبار" }).select("id").single(), "gallery");
+  await must(db.from("delivery_photos").insert({ gallery_id: g.id, storage_path: path, position: 0 }), "photo row");
 }

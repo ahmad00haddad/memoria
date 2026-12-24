@@ -219,6 +219,8 @@ function CalendarPage() {
   if (loading) return <PageLoader />;
   if (loadError) return <div className="min-h-screen grid place-items-center px-4 text-sm text-destructive">{friendlyError(loadError)}</div>;
 
+  const upcoming = bookings.filter((b) => b.status !== "cancelled" && new Date(b.event_date) >= new Date(Date.now() - 86400000));
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -428,9 +430,9 @@ function CalendarPage() {
 
         <h2 className="font-serif text-xl mb-3">{t("الحجوزات القادمة")}</h2>
         <div className="rounded-xl border border-border bg-card overflow-hidden">
-          {bookings.filter((b) => new Date(b.event_date) >= new Date(Date.now() - 86400000)).length === 0
+          {upcoming.length === 0
             ? <p className="p-4 text-sm text-muted-foreground">{t("لا حجوزات قادمة.")}{" "}{g(t("إذا كان عندكِ موعد خارج المنصّة، احجبي يومه من التقويم أعلاه حتى لا يصلكِ طلب عليه."), t("إذا كان عندك موعد خارج المنصّة، احجب يومه من التقويم أعلاه حتى لا يصلك طلب عليه."))}</p>
-            : bookings.filter((b) => new Date(b.event_date) >= new Date(Date.now() - 86400000)).map((b, i) => (
+            : upcoming.map((b, i) => (
               <div key={i} className="flex items-center justify-between p-3 border-b border-border last:border-0">
                 <div>
                   <div className="text-sm">{new Date(b.event_date).toLocaleDateString(locale("ar-JO"))} · {b.start_time?.slice(0,5)}–{b.end_time?.slice(0,5)}</div>

@@ -194,7 +194,8 @@ test("delivery: stages in order, refused before the wedding day, link reaches th
   await p.locator("#delivery-link").fill("https://example.com/e2e-photos");
   await p.locator("#delivery-link").locator("xpath=..").getByRole("button").click();
   await expect.poll(async () => (await booking(main)).delivery_link, { timeout: 30_000 }).toBe("https://example.com/e2e-photos");
-  await expect(p.getByText("سُلّمت الصور 🤍 وصل الرابط للعميلة")).toBeVisible();
+  await expect(p.getByText("حُفظ الرابط، ويظهر للعميلة في صفحة متابعة حجزها")).toBeVisible();
+  await expect(p.getByText("سُلّمت الصور")).toHaveCount(0); // حُفظ الرابط فقط، والتسليم خطوة لاحقة
   await p.waitForLoadState("networkidle");
   // نفس أسماء المراحل التي تراها المصوّرة
   for (const [label, stage] of [["يوم التصوير", "shooting"], ["اختيار الصور", "selecting"], ["قيد التحرير", "editing"], ["جاهز للتسليم", "ready"]]) {
