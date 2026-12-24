@@ -165,6 +165,26 @@ test.describe("bride gallery", () => {
     }
   });
 
+  test("the confirmation code box follows the page direction", async ({ page }) => {
+    await open(page, `/track/${b.track}?lang=en`);
+    await page.getByRole("button", { name: /cancel/i }).first().click();
+    const box = page.getByRole("dialog").getByPlaceholder("______").locator("xpath=ancestor::div[@dir][1]");
+    await expect(box).toHaveAttribute("dir", "ltr");
+  });
+});
+
+test("the rating word is translated", async ({ page }) => {
+  const b = await approvedBooking(readSeed().lookId, far());
+  must(await db.from("bookings").update({ status: "confirmed" }).eq("id", b.id));
+  must(await db.from("bookings").update({ status: "completed" }).eq("id", b.id));
+  await open(page, `/review/${b.track}?lang=en`);
+  const word = page.locator("div.h-5.text-gold");
+  await expect(word).toContainText("🌟", { timeout: 30_000 });
+  for (const n of [1, 2, 3, 4, 5]) {
+    await page.locator("button:has(svg.lucide-star)").nth(n - 1).click();
+    await page.waitForTimeout(300);
+    expect(await word.innerText()).not.toMatch(/[\u0600-\u06FF]/);
+  }
 });
 
 test("home page in English by address has no hydration mismatch", async ({ page }) => {

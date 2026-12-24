@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { requestBrideCode } from "@/lib/stepup.functions";
-import { t } from "@/i18n";
+import { dirOf, getLang, t } from "@/i18n";
 
 // رمز تأكيد يصل لبريد العروس قبل الإجراءات المالية بالرابط (إلغاء بعد العربون، موافقة على ملحق بمبلغ).
 // رابط المتابعة تراه المصوّرة أيضاً، أما بريد العروس فلا؛ فالرمز يثبت أن العروس نفسها هي من يضغط.
@@ -26,7 +26,7 @@ export function StepUpBox({ token, purpose, code, onCode }: {
   };
 
   return (
-    <div className="rounded-lg border border-border bg-muted/40 p-3 text-sm space-y-2" dir="rtl">
+    <div className="rounded-lg border border-border bg-muted/40 p-3 text-sm space-y-2" dir={dirOf(getLang())}>
       <p className="text-xs text-muted-foreground">
         {t("لحمايتكِ، نؤكّد أنكِ أنتِ بنفسكِ برمز يصل إلى بريدكِ الإلكتروني. لا تشاركيه مع أحد، حتى المصوّرة.")}
       </p>
