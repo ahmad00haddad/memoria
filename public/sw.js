@@ -1,7 +1,7 @@
 // Halesse Service Worker — PWA caching + offline support
 // Version: 5.0 (wedding redesign; never cache cross-origin/API responses)
 
-const CACHE_NAME = "memoria-v10";
+const CACHE_NAME = "memoria-v11";
 const OFFLINE_PAGE = "/offline.html";
 
 // الملفات الأساسية التي تُحفظ دائماً في الـ cache (App Shell)
@@ -143,6 +143,13 @@ async function staleWhileRevalidate(request) {
 // صفحات خاصة (بيانات حجز/حساب/إدارة): لا تُخزَّن أبداً في الجهاز
 const PRIVATE_PATH = /^\/(track|dashboard|admin|contracts|offer|ask|review|onboarding|notifications|recover|reset-password|forgot-password)(\/|$)/;
 
+// Cloudflare يحوّل /offline.html إلى /offline، والمتصفح يرفض فتح صفحة محفوظة جاءت من تحويل (ERR_FAILED).
+// نسخة جديدة من نفس المحتوى تُزيل علامة التحويل.
+function withoutRedirect(response) {
+  if (!response.redirected) return response;
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers: response.headers });
+}
+
 // ===== استراتيجية: Network First + Offline Page =====
 async function networkFirstWithOffline(request) {
   const isPrivate = PRIVATE_PATH.test(new URL(request.url).pathname);
@@ -158,10 +165,10 @@ async function networkFirstWithOffline(request) {
     return response;
   } catch {
     const cached = isPrivate ? null : await caches.match(request);
-    if (cached) return cached;
+    if (cached) return withoutRedirect(cached);
     // Offline page كـ fallback أخير
     const offline = await caches.match(OFFLINE_PAGE);
-    return offline || new Response("أنت غير متصل بالإنترنت", { status: 503 });
+    return offline ? withoutRedirect(offline) : new Response("أنت غير متصل بالإنترنت", { status: 503 });
   }
 }
 
