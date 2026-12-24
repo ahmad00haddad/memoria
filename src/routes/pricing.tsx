@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { useAuthState } from "@/hooks/use-auth-state";
-import { DrawFrame } from "@/components/site/Reveal";
 import { t, tx } from "@/i18n";
 import { useEffect, useState } from "react";
 import { useOffers } from "@/hooks/use-offers";
@@ -65,8 +64,8 @@ function PricingPage() {
       <Header />
       <section className="container-editorial py-16 sm:py-24">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-gold mb-3">
-            <Sparkles className="h-3.5 w-3.5" />{" "}{t("اشتراك المصوّرات")}
+          <div className="inline-flex items-center gap-2 text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">
+            {t("اشتراك المصوّرات")}
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl mb-4">{t("باقة واحدة، بكل الميزات")}</h1>
           <p className="text-xs text-muted-foreground mb-3">{t("هذه الصفحة للمصوّرين فقط — استخدام المنصة مجاني للعملاء.")}</p>
@@ -88,8 +87,8 @@ function PricingPage() {
 
         <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2 md:gap-8">
           {/* الفترة المجانية */}
-          <div className="rounded-sm border border-border bg-card p-6 sm:p-8">
-            <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية")}</div>
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+            <div className="text-xs uppercase ltr:tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية")}</div>
             <h3 className="font-serif text-2xl mb-1">{t("مجاناً حتى أول عربون")}</h3>
             <div className="text-4xl font-serif my-4 tabular-nums">
               0 <span className="text-xl font-sans">{t("د.أ")}</span>
@@ -97,16 +96,15 @@ function PricingPage() {
             <FeatureList items={FREE_RULES} />
             <Link
               to={authLoading || isPhotographer ? "/dashboard" : "/photographers/join"}
-              className="block text-center w-full border border-foreground/70 text-foreground py-3 rounded-sm hover:bg-secondary transition-colors"
+              className="block text-center w-full border border-foreground/70 text-foreground py-3 rounded-full hover:bg-secondary transition-colors"
             >
               {authLoading || isPhotographer ? t("افتحي لوحة التحكم") : t("ابدئي مجانًا")}
             </Link>
           </div>
 
           {/* الاشتراك */}
-          <div className="relative rounded-sm border-2 border-transparent bg-card p-6 sm:p-8 shadow-elegant">
-            <DrawFrame duration={1.6} />
-            <div className="text-xs uppercase tracking-[0.25em] text-gold mb-2">{t("بعد الفترة المجانية")}</div>
+          <div className="relative rounded-xl border border-gold bg-card p-6 sm:p-8 shadow-soft">
+            <div className="text-xs uppercase ltr:tracking-[0.25em] text-gold mb-2">{t("بعد الفترة المجانية")}</div>
             <h3 className="font-serif text-2xl mb-1">{t("اشتراك ميموريا")}</h3>
             {proOffer ? (
               <>
@@ -135,7 +133,7 @@ function PricingPage() {
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}
               search={proOffer && (authLoading || isPhotographer) ? ({ plan: "pro", period } as never) : undefined}
               onClick={() => proOffer && trackPromo("click", proOffer.offer)}
-              className="block text-center w-full bg-primary text-primary-foreground py-3 rounded-sm shadow-soft hover:opacity-90 transition-opacity"
+              className="block text-center w-full bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90 transition-opacity"
             >
               {proOffer ? t("اشتركي بسعر العرض") : authLoading || isPhotographer ? t("فعّلي الاشتراك") : t("ابدئي مجانًا")}
             </Link>

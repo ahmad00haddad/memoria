@@ -29,15 +29,15 @@ function LoginError({ error, reset }: any) {
   if (typeof window !== "undefined") (window as any).__memoriaChunkReload?.(error);
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center space-y-6">
-      <div className="h-16 w-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center">
-        <AlertTriangle className="h-8 w-8 text-red-500" />
+      <div className="h-16 w-16 bg-destructive/10 rounded-full flex items-center justify-center">
+        <AlertTriangle className="h-8 w-8 text-destructive" />
       </div>
       <div className="space-y-2 max-w-md">
         <h1 className="font-serif text-2xl">{t("عذراً! تعذر تحميل الصفحة")}</h1>
         <p className="text-muted-foreground">{t("حدث خطأ في النظام. يرجى المحاولة مرة أخرى.")}</p>
       </div>
       <div className="flex gap-4">
-        <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-2 rounded-sm hover:opacity-90 transition text-sm">
+        <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-2 rounded-full hover:opacity-90 transition text-sm dark:bg-gold dark:text-charcoal">
           <RefreshCcw className="h-4 w-4" />{" "}{t("تحديث الصفحة")}
         </button>
       </div>
@@ -137,12 +137,12 @@ function LoginPage() {
       <Header />
       <div className="container-editorial py-16 max-w-md">
         <div className="text-center mb-8">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("بوابة المصوّرات")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("بوابة المصوّرات")}</div>
           <h1 className="font-serif text-4xl">{t("تسجيل الدخول")}</h1>
         </div>
         <motion.div
           animate={shakeCtl}
-          className="space-y-4 bg-card border border-border rounded-2xl p-6"
+          className="space-y-4 bg-card border border-border rounded-xl p-6"
         >
           <GoogleSignIn
             redirectPath={redirectPath}
@@ -176,7 +176,7 @@ function LoginPage() {
             className="space-y-4 overflow-hidden px-0.5 pb-0.5"
           >
           <label className="block">
-            <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("البريد الإلكتروني")}</span>
+            <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("البريد الإلكتروني")}</span>
             <input
               name="email"
               type="email"
@@ -185,7 +185,7 @@ function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60"
+              className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60"
             />
             {emailFix && (
               <button type="button" onClick={() => setEmail(emailFix)} className="mt-1 text-xs text-gold hover:underline">
@@ -198,7 +198,7 @@ function LoginPage() {
             <span className="text-muted-foreground">{t("يبقى دخولك محفوظاً على هذا الجهاز.")}</span>
             <Link to="/forgot-password" className="text-gold underline">{t("نسيتِ كلمة المرور؟")}</Link>
           </div>
-          {success && <p className="text-sm text-emerald-600">{tx(success)}</p>}
+          {success && <p className="text-sm text-emerald-800 dark:text-emerald-300">{tx(success)}</p>}
           <button disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
             {loading ? t("ندخلك…") : t("دخول")}
@@ -263,14 +263,14 @@ function Field({ label, name, type, autoComplete, required }: { label: string; n
   
   return (
     <label className="block relative">
-      <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{tx(label)}</span>
+      <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{tx(label)}</span>
       <input
         name={name}
         type={isPassword && show ? "text" : type}
         autoComplete={autoComplete}
         required={required}
         onKeyUp={(e) => setCaps(e.getModifierState?.("CapsLock") ?? false)}
-        className="mt-1 w-full rounded-sm border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ps-3 pe-10" dir="ltr"
+        className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ps-3 pe-10" dir="ltr"
       />
       {isPassword && (
         <button
@@ -283,7 +283,7 @@ function Field({ label, name, type, autoComplete, required }: { label: string; n
           {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       )}
-      {isPassword && caps && <span className="mt-1 block text-xs text-amber-700 dark:text-amber-400">{t("زر الأحرف الكبيرة (Caps Lock) مفعّل")}</span>}
+      {isPassword && caps && <span className="mt-1 block text-xs text-amber-800 dark:text-amber-300">{t("زر الأحرف الكبيرة (Caps Lock) مفعّل")}</span>}
     </label>
   );
 }
