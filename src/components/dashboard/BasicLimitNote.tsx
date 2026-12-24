@@ -6,7 +6,7 @@ import { t } from "@/i18n";
 export function BasicLimitNote({ used, max, what }: { used: number; max: number; what: string }) {
   const full = used >= max;
   return (
-    <div className={`mb-4 flex flex-wrap items-center gap-3 rounded-sm border px-4 py-3 text-sm ${full ? "border-gold/60 bg-gold/10" : "border-border bg-card"}`}>
+    <div className={`mb-4 flex flex-wrap items-center gap-3 rounded-md border px-4 py-3 text-sm ${full ? "border-gold/60 bg-gold/10" : "border-border bg-card"}`}>
       <span className="font-serif text-lg tabular-nums">{t("{0} من {1}", [Math.min(used, max), max])}</span>
       <span className="flex-1 min-w-0 text-muted-foreground">
         {t("{0} — الحد بعد انتهاء الاشتراك.", [what])}{" "}

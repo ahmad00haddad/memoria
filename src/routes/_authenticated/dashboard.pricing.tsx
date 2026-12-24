@@ -441,7 +441,7 @@ function PricingMgr() {
               <FeatureEditor value={r.description ?? ""} onChange={(v) => upd(i, "description", v)} />
 
               <label className="block text-xs text-muted-foreground mt-5 mb-1">{t("نص زر الحجز")}{" "}<span className="text-muted-foreground">{t("(اختياري)")}</span></label>
-              <input maxLength={40} placeholder={t("احجزي هذه الباقة")} value={r.cta_label ?? ""} onChange={(e) => upd(i, "cta_label", e.target.value)} className="w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground" />
+              <input maxLength={40} placeholder={t("احجزي هذه الباقة")} value={r.cta_label ?? ""} onChange={(e) => upd(i, "cta_label", e.target.value)} className="w-full rounded-md bg-secondary/60 px-3 py-2 text-sm outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground" />
               </>)}
             </motion.div>
             );
@@ -508,7 +508,7 @@ function FeatureEditor({ value, onChange }: { value: string; onChange: (v: strin
 // تثقل التعبئة. مدة التسليم اختيارية لكل باقة (والمعدّل الفعلي من تسليماتها يظهر كما هو).
 function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) => void }) {
   const video = r.service === "cinematic_video";
-  const box = "w-full rounded-xl bg-secondary/60 px-3 py-2 text-sm tabular-nums outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground";
+  const box = "w-full rounded-md bg-secondary/60 px-3 py-2 text-sm tabular-nums outline-none ring-1 ring-transparent transition focus:ring-gold/50 placeholder:text-muted-foreground";
   // دالة لا مكوّن: مكوّن داخلي يُعاد إنشاؤه مع كل رسم فيفقد الحقل التركيز بعد كل حرف
   const num = (k: keyof Rule, label: string, ph: string) => (
     <label key={String(k)} className="block">

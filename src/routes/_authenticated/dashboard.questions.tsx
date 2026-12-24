@@ -37,7 +37,7 @@ function QuestionsPage() {
         {rows.length === 0 && <p className="mt-8 text-sm text-muted-foreground">{t("لا أسئلة بعد.")}</p>}
         <div className="mt-6 space-y-3">
           {rows.map((q) => (
-            <div key={q.id} className={`rounded-2xl border p-4 text-sm ${q.answer ? "border-border" : "border-gold/50 bg-gold/5"}`}>
+            <div key={q.id} className={`rounded-xl border p-4 text-sm ${q.answer ? "border-border" : "border-gold/50 bg-gold/5"}`}>
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span className="font-medium text-foreground">{tx(q.asker_name)}</span>
                 <span>{new Date(q.created_at).toLocaleString(locale("ar-JO"))}</span>

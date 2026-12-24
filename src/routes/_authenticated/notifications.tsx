@@ -127,13 +127,13 @@ function NotificationsPage() {
             }
           />
         ) : shown.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">{tr("قرأتِ كل الإشعارات.")}</div>
+          <div className="rounded-xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">{tr("قرأتِ كل الإشعارات.")}</div>
         ) : (
           <div className="space-y-8">
             {groups.map(([g, list]) => (
               <section key={g}>
                 <h2 className="mb-2 text-xs font-medium text-muted-foreground">{tx(g)}</h2>
-                <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+                <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
                   <AnimatePresence initial={false}>
                     {list.map((n) => (
                       <motion.li key={n.id} layout exit={{ opacity: 0, height: 0 }} transition={{ layout: { type: "spring", stiffness: 380, damping: 30 }, height: { type: "spring", stiffness: 380, damping: 30 }, opacity: { duration: 0.18 } }}>

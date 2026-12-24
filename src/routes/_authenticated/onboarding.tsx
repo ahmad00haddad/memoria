@@ -295,7 +295,7 @@ function Onboarding() {
       <Header />
       <section className="container-editorial py-10 max-w-2xl">
         <div className="mb-6 flex items-center justify-between">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold">{tr("إعداد الحساب")}</div>
+          <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold">{tr("إعداد الحساب")}</div>
           <button onClick={skip} className="text-xs text-muted-foreground hover:text-foreground">{g(tr("أكملي لاحقاً"), tr("أكمل لاحقاً"))}</button>
         </div>
 
@@ -317,7 +317,7 @@ function Onboarding() {
           animate={shake ? { x: [0, -8, 8, -6, 6, 0] } : undefined}
           transition={{ duration: 0.35 }}
           onKeyDown={(e) => { if (e.key === "Enter" && !(e.target as HTMLElement).matches("textarea") && !isLast) { e.preventDefault(); next(); } }}
-          className="overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-soft"
+          className="overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8 shadow-soft"
         >
         <AnimatePresence mode="wait" initial={false} custom={dir}>
         <motion.div
@@ -459,7 +459,7 @@ function Onboarding() {
                 <div role="radiogroup" className="grid gap-2 sm:grid-cols-3">
                   {([["none", tr("لا يُرجَع")], ["partial", tr("يُرجَع جزء منه")], ["full", tr("يُرجَع كاملاً")]] as const).map(([v, label]) => (
                     <button key={v} type="button" role="radio" aria-checked={f.refund_policy === v} onClick={() => upd("refund_policy", v)}
-                      className={`rounded-sm border px-3 py-2 text-sm transition ${f.refund_policy === v ? "border-gold bg-gold/10 font-medium" : "border-border hover:bg-secondary"}`}>
+                      className={`rounded-md border px-3 py-2 text-sm transition ${f.refund_policy === v ? "border-gold bg-gold/10 font-medium" : "border-border hover:bg-secondary"}`}>
                       {label}
                     </button>
                   ))}
@@ -476,7 +476,7 @@ function Onboarding() {
 
           {step === 4 && (
             <div className="space-y-4 text-sm">
-              <div className="rounded-sm border border-border bg-background p-4 space-y-2">
+              <div className="rounded-xl border border-border bg-background p-4 space-y-2">
                 <Row k={tr("الاسم")} v={f.display_name} onEdit={() => goTo(1)} />
                 <Row k={tr("اسم المستخدم")} v={"@" + f.username} onEdit={() => goTo(1)} />
                 <Row k={tr("المدينة")} v={f.city} onEdit={() => goTo(1)} />
@@ -484,7 +484,7 @@ function Onboarding() {
                 <Row k={tr("استلام العربون / واتساب")} v={[...f.methods.filter(isUsable).map((m) => m.kind === "cliq" ? `CliQ ${m.alias}` : m.kind === "wallet" ? `${m.provider} ${m.number}` : `${m.bank || tr("بنك")} ${m.iban || ""}`.trim()), f.whatsapp].filter(Boolean).join(" · ") || "—"} onEdit={() => goTo(3)} />
                 <Row k={tr("العربون إذا ألغت العروس")} v={f.refund_policy === "full" ? tr("يُرجَع كاملاً") : f.refund_policy === "partial" ? tr("يُرجَع {0}%", [f.refund_percent]) : tr("لا يُرجَع")} onEdit={() => goTo(3)} />
               </div>
-              <div className="rounded-sm border border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40 p-4 text-emerald-800 dark:text-emerald-300 text-sm">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40 p-4 text-emerald-800 dark:text-emerald-300 text-sm">
                 {tr("عند الضغط على \"نشر ملفي\" سيصبح ملفك مرئياً للعملاء ويمكنهم بدء الحجز مباشرة.")}
               </div>
             </div>
@@ -505,7 +505,7 @@ function Onboarding() {
             <button
               onClick={back}
               disabled={step === 0 || saving}
-              className="text-sm px-4 py-2 border border-border rounded-sm hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
+              className="text-sm px-4 py-2 border border-border rounded-md hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
             >
               <ArrowRight className="h-4 w-4" />{" "}{tr("السابق")}
             </button>
@@ -513,7 +513,7 @@ function Onboarding() {
               <button
                 onClick={finish}
                 disabled={saving}
-                className="text-sm px-6 py-2 rounded-sm bg-emerald-600 text-white hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
+                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eye className="h-4 w-4" />}
                 {tr("نشر ملفي وإنهاء الإعداد")}
@@ -522,7 +522,7 @@ function Onboarding() {
               <button
                 onClick={next}
                 disabled={saving}
-                className="text-sm px-6 py-2 rounded-sm bg-charcoal text-ivory hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
+                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {tr("التالي")}{" "}<ArrowLeft className="h-4 w-4" />
@@ -536,7 +536,7 @@ function Onboarding() {
   );
 }
 
-const inputCx = "w-full h-10 px-3 rounded-xl border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50";
+const inputCx = "w-full h-10 px-3 rounded-md border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (

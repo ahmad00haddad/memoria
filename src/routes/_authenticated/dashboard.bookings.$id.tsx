@@ -1006,7 +1006,7 @@ function BookingDetail() {
             </DialogDescription>
           </DialogHeader>
           <label htmlFor="cancel-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="cancel-reason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} rows={3} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="cancel-reason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setCancelOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
             <button onClick={doCancel} disabled={cancelReason.trim().length < 3} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("إلغاء الحجز")}</button>
@@ -1022,7 +1022,7 @@ function BookingDetail() {
             <DialogDescription>{tr("لم يُدفع أي مبلغ. ستصل للعروس رسالة بالسبب ورابط لمصوّرات متاحات بنفس التاريخ، ويُفتح التاريخ فوراً.")}</DialogDescription>
           </DialogHeader>
           <label htmlFor="reject-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: عندي التزام آخر بهذا التاريخ")} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: عندي التزام آخر بهذا التاريخ")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
             <button onClick={doReject} disabled={rejectReason.trim().length < 3 || actionLoading === "reject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الطلب")}</button>
@@ -1037,7 +1037,7 @@ function BookingDetail() {
             <DialogDescription>{tr("الحجز يبقى محفوظاً ولا يُلغى. ستصل للعروس رسالة بالسبب لترفع إيصالاً صحيحاً.")}</DialogDescription>
           </DialogHeader>
           <label htmlFor="proof-reject-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="proof-reject-reason" value={proofRejectReason} onChange={(e) => setProofRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: المبلغ لم يصل إلى حسابي بعد")} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="proof-reject-reason" value={proofRejectReason} onChange={(e) => setProofRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: المبلغ لم يصل إلى حسابي بعد")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setProofRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
             <button onClick={doRejectProof} disabled={proofRejectReason.trim().length < 3 || actionLoading === "proofreject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الإيصال")}</button>

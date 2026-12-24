@@ -416,7 +416,7 @@ function CircularProgress({ value }: { value: number }) {
       </svg>
       <span className="absolute text-[10px] font-bold">{tx(value)}%</span>
       {value < 100 && (
-        <div className="absolute top-14 bg-popover text-popover-foreground text-[10px] px-3 py-1.5 rounded-sm shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">
+        <div className="absolute top-14 bg-popover text-popover-foreground text-[10px] px-3 py-1.5 rounded-md shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none">
           {g(tr("أكملي ملفك بنسبة 100% لزيادة الحجوزات!"), tr("أكمل ملفك بنسبة 100% لزيادة الحجوزات!"))}
         </div>
       )}
@@ -656,7 +656,7 @@ function Dashboard() {
           </div>
           <div className="flex items-center gap-2">
             <button onClick={openCommandPalette} aria-label={tr("بحث")} className="grid h-9 w-9 place-items-center rounded-full border border-border hover:bg-secondary active:scale-95 transition-transform"><Search className="h-4 w-4" /></button>
-            <button onClick={signOut} className="text-sm border border-border px-3 py-1.5 rounded-sm hover:bg-secondary active:scale-95 transition-transform duration-200">{tr("خروج")}</button>
+            <button onClick={signOut} className="text-sm border border-border px-3 py-1.5 rounded-md hover:bg-secondary active:scale-95 transition-transform duration-200">{tr("خروج")}</button>
           </div>
         </div>
 
@@ -687,7 +687,7 @@ function Dashboard() {
 
         {/* الإعداد مؤجَّل («تخطّي»): بطاقة واحدة تعيدها للمعالج على نفس الخطوة */}
         {profile && !profile.onboarding_completed_at && (
-          <Link to="/onboarding" className="mb-5 flex items-center gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-4 active:scale-[0.99] transition-transform">
+          <Link to="/onboarding" className="mb-5 flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/10 p-4 active:scale-[0.99] transition-transform">
             <Sparkles className="h-6 w-6 shrink-0 text-gold" />
             <div className="flex-1">
               <div className="font-medium">{g(tr("أكملي إعداد ملفك"), tr("أكمل إعداد ملفك"))}</div>

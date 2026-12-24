@@ -119,7 +119,7 @@ function ReportsPage() {
         <BackToDashboard />
         <div className="flex flex-wrap items-end justify-between gap-3 mt-2 mb-8">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">{t("التقارير")}</div>
+            <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">{t("التقارير")}</div>
             <h1 className="font-serif text-4xl">{t("أداؤك المالي")}</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -140,7 +140,7 @@ function ReportsPage() {
 
         <div className={`transition-opacity duration-300 ${fetching ? "opacity-50" : "opacity-100"}`}>
         {stats.count === 0 && (
-          <div className="rounded-2xl border border-dashed border-border p-12 text-center mb-8">
+          <div className="rounded-xl border border-dashed border-border p-12 text-center mb-8">
             <p className="text-muted-foreground">{g(t("لا حجوزات في هذه الفترة. جرّبي فترة أطول."), t("لا حجوزات في هذه الفترة. جرّب فترة أطول."))}</p>
           </div>
         )}
@@ -148,26 +148,26 @@ function ReportsPage() {
         {/* ٤ أرقام أساسية، والباقي عند الطلب */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
           <Stat
-            icon={<DollarSign className="h-5 w-5 text-emerald-600" />}
+            icon={<DollarSign className="h-5 w-5 text-gold" />}
             label={t("هذا الشهر")}
             value={t("{0} د.أ", [stats.thisMonthRevenue.toFixed(0)])}
             sub={stats.revenueGrowth !== null
               ? stats.revenueGrowth >= 0 ? t("+{0}٪ عن الشهر الماضي", [stats.revenueGrowth]) : t("{0}٪ عن الشهر الماضي", [stats.revenueGrowth])
               : t("لا شهر سابق للمقارنة")}
-            subColor={stats.revenueGrowth !== null && stats.revenueGrowth >= 0 ? "text-emerald-600" : stats.revenueGrowth !== null ? "text-amber-700 dark:text-amber-400" : undefined}
+            subColor={stats.revenueGrowth !== null && stats.revenueGrowth >= 0 ? "text-emerald-800 dark:text-emerald-300" : stats.revenueGrowth !== null ? "text-amber-800 dark:text-amber-300" : undefined}
           />
-          <Stat icon={<TrendingUp className="h-5 w-5 text-blue-600" />} label={t("إيرادات قادمة")} value={t("{0} د.أ", [stats.upcomingRevenue.toFixed(0)])} sub={t("من حجوزات مؤكّدة")} />
-          <Stat icon={<Clock className="h-5 w-5 text-amber-600" />} label={t("عرابين معلّقة")} value={t("{0} د.أ", [stats.pendingDeposits.toFixed(0)])} sub={t("لم تصل بعد")} />
-          <Stat icon={<CheckCircle2 className="h-5 w-5 text-purple-600" />} label={t("معدّل التحويل")} value={t("{0}٪", [stats.conversionRate])} sub={t("من الطلبات إلى حجوزات مؤكّدة")} />
+          <Stat icon={<TrendingUp className="h-5 w-5 text-gold" />} label={t("إيرادات قادمة")} value={t("{0} د.أ", [stats.upcomingRevenue.toFixed(0)])} sub={t("من حجوزات مؤكّدة")} />
+          <Stat icon={<Clock className="h-5 w-5 text-gold" />} label={t("عرابين معلّقة")} value={t("{0} د.أ", [stats.pendingDeposits.toFixed(0)])} sub={t("لم تصل بعد")} />
+          <Stat icon={<CheckCircle2 className="h-5 w-5 text-gold" />} label={t("معدّل التحويل")} value={t("{0}٪", [stats.conversionRate])} sub={t("من الطلبات إلى حجوزات مؤكّدة")} />
         </div>
         <AnimatePresence initial={false}>
           {showMore && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} transition={{ height: { type: "spring", stiffness: 320, damping: 30 }, opacity: { duration: 0.2 } }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1 pb-3">
-                <Stat icon={<DollarSign className="h-5 w-5 text-emerald-700" />} label={t("إجمالي الإيرادات")} value={t("{0} د.أ", [stats.totalRevenue.toFixed(0)])} sub={t("{0} حجزاً", [stats.count])} />
-                <Stat icon={<CheckCircle2 className="h-5 w-5 text-emerald-700" />} label={t("مكتمل ومحصّل")} value={t("{0} د.أ", [stats.completedRevenue.toFixed(0)])} />
-                <Stat icon={<CheckCircle2 className="h-5 w-5 text-indigo-600" />} label={t("الخدمة الأكثر طلباً")} value={stats.topService === "photography" ? t("تصوير") : stats.topService === "cinematic_video" ? t("فيديو") : stats.topService ?? "—"} />
-                <Stat icon={<DollarSign className="h-5 w-5 text-orange-600" />} label={t("متوسط قيمة الحجز")} value={t("{0} د.أ", [(stats.avgTicket || 0).toFixed(0)])} />
+                <Stat icon={<DollarSign className="h-5 w-5 text-gold" />} label={t("إجمالي الإيرادات")} value={t("{0} د.أ", [stats.totalRevenue.toFixed(0)])} sub={t("{0} حجزاً", [stats.count])} />
+                <Stat icon={<CheckCircle2 className="h-5 w-5 text-gold" />} label={t("مكتمل ومحصّل")} value={t("{0} د.أ", [stats.completedRevenue.toFixed(0)])} />
+                <Stat icon={<CheckCircle2 className="h-5 w-5 text-gold" />} label={t("الخدمة الأكثر طلباً")} value={stats.topService === "photography" ? t("تصوير") : stats.topService === "cinematic_video" ? t("فيديو") : stats.topService ?? "—"} />
+                <Stat icon={<DollarSign className="h-5 w-5 text-gold" />} label={t("متوسط قيمة الحجز")} value={t("{0} د.أ", [(stats.avgTicket || 0).toFixed(0)])} />
               </div>
             </motion.div>
           )}
@@ -177,7 +177,7 @@ function ReportsPage() {
         </button>
 
         {/* الإيرادات الشهرية */}
-        <div className="rounded-2xl border border-border bg-card p-6 mb-8">
+        <div className="rounded-xl border border-border bg-card p-6 mb-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
             <h2 className="font-serif text-2xl flex items-center gap-2"><Wallet className="h-5 w-5 text-gold" />{" "}{t("آخر ١٢ شهراً")}</h2>
             {best && best.revenue > 0 && <span className="text-xs text-muted-foreground">{t("أفضل شهر:")}{" "}<strong className="text-foreground">{tx(best.label)}</strong>{" "}{t("بـ {0} د.أ", [best.revenue.toFixed(0)])}</span>}
@@ -205,7 +205,7 @@ function ReportsPage() {
 
         {/* قمع الحجز */}
         {stats.funnel.length > 0 && (
-          <div className="rounded-2xl border border-border bg-card p-6 mb-8">
+          <div className="rounded-xl border border-border bg-card p-6 mb-8">
             <h2 className="font-serif text-xl mb-4">{t("من الطلب إلى التسليم")}</h2>
             <div className="space-y-2">
               {stats.funnel.map((f, i) => {
@@ -233,7 +233,7 @@ function ReportsPage() {
 
         {/* حسب الخدمة + حسب الحالة */}
         <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <div className="rounded-2xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-6">
             <h2 className="font-serif text-xl mb-4">{t("حسب الخدمة")}</h2>
             {stats.services.length === 0 ? <p className="text-sm text-muted-foreground">{t("لا بيانات.")}</p> : stats.services.map(([name, v]) => (
               <div key={name} className="flex items-center justify-between py-2 border-b border-border last:border-0">
@@ -246,7 +246,7 @@ function ReportsPage() {
             ))}
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-6">
             <h2 className="font-serif text-xl mb-4">{t("حسب الحالة")}</h2>
             {Object.keys(stats.statusCounts).length === 0 ? <p className="text-sm text-muted-foreground">{t("لا بيانات.")}</p> : Object.entries(stats.statusCounts).map(([k, v]) => (
               <div key={k} className="flex items-center justify-between py-2 border-b border-border last:border-0">
@@ -265,7 +265,7 @@ function ReportsPage() {
 
 function Stat({ icon, label, value, sub, subColor }: { icon: any; label: string; value: any; sub?: string; subColor?: string }) {
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
+    <div className="rounded-xl border border-border bg-card p-5">
       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2 [&_svg]:h-4 [&_svg]:w-4">{tx(icon)}<span>{tx(label)}</span></div>
       <div className="font-serif text-3xl tabular-nums">{tx(value)}</div>
       {sub && <div className={["text-xs mt-1", subColor ?? "text-muted-foreground"].join(" ")}>{tx(sub)}</div>}

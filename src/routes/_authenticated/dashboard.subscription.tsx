@@ -228,7 +228,7 @@ function SubscriptionPage() {
       <section className="container-editorial py-6 sm:py-12 max-w-4xl">
         <div className="mb-8">
           <BackToDashboard />
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mt-2 mb-1">{t("الاشتراك")}</div>
+          <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mt-2 mb-1">{t("الاشتراك")}</div>
           <h1 className="font-serif text-4xl">{t("إدارة اشتراكك")}</h1>
         </div>
 
@@ -248,7 +248,7 @@ function SubscriptionPage() {
             <h2 className="font-serif text-2xl mb-1">{t("باقة واحدة بكل الميزات")}</h2>
             {!yearlyOffer && <p className="text-sm text-muted-foreground mb-4">{t("السنوي أوفر: شهران مجاناً.")}</p>}
             {legacy && (
-              <div className="mb-4 rounded-sm border border-gold/40 bg-gold/5 p-3 text-sm">
+              <div className="mb-4 rounded-md border border-gold/40 bg-gold/5 p-3 text-sm">
                 {g(t("أنتِ من أوائل المشتركات: الاشتراك بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]), t("أنت من أوائل المشتركين: الاشتراك بسعرك القديم ({0} د.أ شهري / {1} د.أ سنوي) حتى {2}.", [LEGACY_PRICES.monthly, LEGACY_PRICES.yearly, legacyEnds]))}
               </div>
             )}
@@ -260,7 +260,7 @@ function SubscriptionPage() {
                 </button>
               ))}
             </div>
-            <div className="mb-6 rounded-sm border border-gold bg-gold/5 p-4 sm:mb-8">
+            <div className="mb-6 rounded-xl border border-gold bg-gold/5 p-4 sm:mb-8">
               {selectedOffer ? (
                 <>
                   <PromoViewed offer={selectedOffer.offer} />
@@ -304,16 +304,16 @@ function SubscriptionPage() {
                 : (() => { const p = payments.find(isOpenZbooni); return p ? { id: p.id, reference: p.payment_reference, amount: p.amount } : null; })();
               if (!open) return null;
               return (
-                <div className="mt-6 rounded-sm border border-gold/40 bg-gold/5 p-6">
+                <div className="mt-6 rounded-xl border border-gold/40 bg-gold/5 p-6">
                   <h3 className="font-serif text-xl mb-2">{g(t("أتممتِ الدفع على زبوني؟"), t("أتممت الدفع على زبوني؟"))}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                     {t("بعد إتمام دفع")}{" "}<span className="text-foreground font-semibold">{t("{0} د.أ", [open.amount])}</span> {g(t("اضغطي"), t("اضغط"))}{" "}{t("التأكيد، نطابق الدفعة ونفعّل اشتراكك خلال ساعات.")}
                     {zb?.email && <> {g(t("تأكّدي أنكِ دفعتِ بنفس البريد"), t("تأكّد أنك دفعت بنفس البريد"))} <span dir="ltr" className="text-foreground">{tx(zb.email)}</span>.</>}
                   </p>
                   {open.reference && (
-                    <div className="bg-secondary rounded-sm p-3 mb-4 flex items-center justify-between">
+                    <div className="bg-secondary rounded-md p-3 mb-4 flex items-center justify-between">
                       <div>
-                        <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{t("رمز الدفعة")}</div>
+                        <div className="text-[10px] uppercase tracking-[0.2em] rtl:tracking-normal text-muted-foreground">{t("رمز الدفعة")}</div>
                         <div className="font-mono text-lg" dir="ltr">{tx(open.reference)}</div>
                         <div className="text-xs text-muted-foreground mt-1">{g(t("اكتبيه في ملاحظات الطلب إن وُجدت"), t("اكتبه في ملاحظات الطلب إن وُجدت"))}</div>
                       </div>
@@ -323,7 +323,7 @@ function SubscriptionPage() {
                   <button
                     onClick={() => handleConfirmPaid(open.id)}
                     disabled={confirming}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 text-white py-3 rounded-full hover:opacity-90 active:scale-[0.98] transition disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 text-white py-3 rounded-full hover:opacity-90 active:scale-[0.98] transition disabled:opacity-60"
                   >
                     {confirming ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                     {confirming ? t("جارٍ التأكيد…") : t("نعم، دفعت")}
@@ -341,7 +341,7 @@ function SubscriptionPage() {
             {!showAllPays && !payments.some((p) => p.status === "approved" || (p.status === "pending" && !isOpenCheckout(p))) && (
               <p className="text-sm text-muted-foreground">{t("لا دفعات مكتملة بعد.")}</p>
             )}
-            <div className="rounded-sm border border-border bg-card overflow-hidden empty:hidden">
+            <div className="rounded-xl border border-border bg-card overflow-hidden empty:hidden">
               {payments.filter((p) => showAllPays || p.status === "approved" || (p.status === "pending" && !isOpenCheckout(p))).map((p, pi) => (
                 <div key={p.id} className={`items-center justify-between p-4 border-b border-border last:border-0 ${!moreHist && pi >= 3 ? "hidden sm:flex" : "flex"}`}>
                   <div>
@@ -352,7 +352,7 @@ function SubscriptionPage() {
                     {p.notes && <div className="text-xs text-muted-foreground mt-1">{tx(p.notes)}</div>}
                   </div>
                   {isOpenCheckout(p)
-                    ? <span className="text-xs px-2.5 py-1 rounded-sm bg-secondary text-muted-foreground">{t("لم يكتمل")}</span>
+                    ? <span className="text-xs px-2.5 py-1 rounded-md bg-secondary text-muted-foreground">{t("لم يكتمل")}</span>
                     : <PaymentBadge status={p.status} />}
                 </div>
               ))}
@@ -380,10 +380,10 @@ function CardPayCard({ planName, planLabel, amount, starting, onPay }: {
   planName: string; planLabel: string; amount: number; starting: boolean; onPay: () => void;
 }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6 shadow-soft">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-serif text-xl">{t("الدفع بالبطاقة")}</h3>
-        <span className="text-[10px] uppercase tracking-[0.2em] bg-secondary px-2 py-1 rounded-sm">{t("آمن · بالدينار")}</span>
+        <span className="text-[10px] uppercase tracking-[0.2em] rtl:tracking-normal bg-secondary px-2 py-1 rounded-md">{t("آمن · بالدينار")}</span>
       </div>
       <div className="flex items-center gap-3 text-muted-foreground mb-4">
         <CreditCard className="h-8 w-8 shrink-0" />
@@ -411,10 +411,10 @@ function ZbooniPayCard({ planName, planLabel, amount, starting, onPay }: {
   planName: string; planLabel: string; amount: number; starting: boolean; onPay: () => void;
 }) {
   return (
-    <div className="rounded-sm border border-border bg-card p-6 shadow-soft">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-soft">
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-serif text-xl">{t("الدفع عبر زبوني")}</h3>
-        <span className="text-[10px] uppercase tracking-[0.2em] bg-secondary px-2 py-1 rounded-sm">{t("آمن · بالدينار")}</span>
+        <span className="text-[10px] uppercase tracking-[0.2em] rtl:tracking-normal bg-secondary px-2 py-1 rounded-md">{t("آمن · بالدينار")}</span>
       </div>
       <div className="flex items-center gap-3 text-muted-foreground mb-4">
         <CreditCard className="h-8 w-8 shrink-0" />
@@ -445,7 +445,7 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
 }) {
   if (!sub) {
     return (
-      <div className="rounded-sm border border-border bg-card p-6 shadow-soft flex items-center gap-3">
+      <div className="rounded-xl border border-border bg-card p-6 shadow-soft flex items-center gap-3">
         <AlertTriangle className="h-5 w-5 text-destructive" />
         <div>{g(t("لا يوجد اشتراك نشط لحسابك. تواصلي مع الدعم."), t("لا يوجد اشتراك نشط لحسابك. تواصل مع الدعم."))}</div>
       </div>
@@ -454,18 +454,18 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
 
   const config = {
     trial: { color: "text-gold", bg: "bg-gold/10 border-gold/30", icon: <Clock className="h-5 w-5 text-gold" />, label: t("مجاناً") },
-    active: { color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/50", icon: <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />, label: t("نشط") },
-    pending_review: { color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50", icon: <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" />, label: t("قيد المراجعة") },
+    active: { color: "text-emerald-800 dark:text-emerald-300", bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/50", icon: <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-300" />, label: t("نشط") },
+    pending_review: { color: "text-amber-800 dark:text-amber-300", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50", icon: <Clock className="h-5 w-5 text-amber-800 dark:text-amber-300" />, label: t("قيد المراجعة") },
     expired: { color: "text-destructive", bg: "bg-destructive/10 border-destructive/30", icon: <AlertTriangle className="h-5 w-5 text-destructive" />, label: t("منتهي") },
     canceled: { color: "text-muted-foreground", bg: "bg-secondary border-border", icon: <AlertTriangle className="h-5 w-5" />, label: t("ملغى") },
   }[effectiveStatus as 'trial' | 'active' | 'pending_review' | 'expired' | 'canceled'] || { color: 'text-muted-foreground', bg: 'bg-secondary border-border', icon: <AlertTriangle />, label: 'Unknown' };
 
   return (
-    <div className={`rounded-sm border p-6 ${config.bg}`}>
+    <div className={`rounded-xl border p-6 ${config.bg}`}>
       <div className="flex items-start gap-4">
         {tx(config.icon)}
         <div className="flex-1">
-          <div className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-1">{t("حالة الاشتراك")}</div>
+          <div className="text-xs uppercase tracking-[0.25em] rtl:tracking-normal text-muted-foreground mb-1">{t("حالة الاشتراك")}</div>
           <div className={`font-serif text-2xl ${config.color} mb-2`}>
             {tx(config.label)}
           </div>
@@ -509,5 +509,5 @@ function PaymentBadge({ status }: { status: "pending" | "approved" | "rejected" 
     approved: { label: t("مُعتمد"), cls: "bg-emerald-100 text-emerald-800" },
     rejected: { label: t("مرفوض"), cls: "bg-destructive/15 text-destructive" },
   }[status];
-  return <span className={`text-xs px-2.5 py-1 rounded-sm ${map.cls}`}>{tx(map.label)}</span>;
+  return <span className={`text-xs px-2.5 py-1 rounded-md ${map.cls}`}>{tx(map.label)}</span>;
 }

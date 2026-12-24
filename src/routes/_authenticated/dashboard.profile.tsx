@@ -672,7 +672,7 @@ function Field({ label, v, on, type = "text", hint, ltr }: { label: string; v: a
   return (
     <label className="block">
       <span className="text-sm text-muted-foreground">{tx(label)}</span>
-      <input type={type} dir={ltr ? "ltr" : undefined} value={v ?? ""} onChange={(e) => on(e.target.value)} className="w-full mt-1 rounded-xl border border-border bg-background px-3 py-2 focus:border-gold/60 focus:outline-none transition-colors" />
+      <input type={type} dir={ltr ? "ltr" : undefined} value={v ?? ""} onChange={(e) => on(e.target.value)} className="w-full mt-1 rounded-md border border-border bg-background px-3 py-2 focus:border-gold/60 focus:outline-none transition-colors" />
       {hint && <span className="mt-1 block text-xs text-muted-foreground">{tx(hint)}</span>}
     </label>
   );
@@ -700,7 +700,7 @@ function Area({ label, v, on, hint }: { label: string; v: any; on: (v: string) =
   return (
     <label className="block">
       <span className="text-sm text-muted-foreground">{tx(label)}</span>
-      <textarea value={v ?? ""} onChange={(e) => on(e.target.value)} rows={4} className="w-full mt-1 rounded-xl border border-border bg-background px-3 py-2 leading-relaxed focus:border-gold/60 focus:outline-none transition-colors" />
+      <textarea value={v ?? ""} onChange={(e) => on(e.target.value)} rows={4} className="w-full mt-1 rounded-md border border-border bg-background px-3 py-2 leading-relaxed focus:border-gold/60 focus:outline-none transition-colors" />
       {hint && <span className="mt-1 block text-xs text-muted-foreground">{tx(hint)}</span>}
     </label>
   );
