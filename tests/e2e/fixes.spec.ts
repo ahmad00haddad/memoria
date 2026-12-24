@@ -39,3 +39,9 @@ test.describe("dashboard", () => {
   });
 
 });
+
+test("home page in English by address has no hydration mismatch", async ({ page }) => {
+  await open(page, "/?lang=en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await page.waitForTimeout(1500);
+});

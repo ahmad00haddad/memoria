@@ -131,7 +131,13 @@ export function RiseImg({ className = "", delay = 0, ...img }: React.ImgHTMLAttr
   );
 }
 
-const arNum = new Intl.NumberFormat(locale("ar-EG"));
+// اللغة تُقرأ وقت الرسم لا وقت تحميل الملف: الخادم يحمّله مرة واحدة لكل الزوّار
+const numFmt = new Map<string, Intl.NumberFormat>();
+const siteNum = () => {
+  const l = locale("ar-EG");
+  if (!numFmt.has(l)) numFmt.set(l, new Intl.NumberFormat(l));
+  return numFmt.get(l)!;
+};
 
 /** A number that counts up (Arabic-Indic digits) the first time it is seen. */
 export function CountTo({ from = 0, to, delay = 0, duration = 1.6, onMount = false, decimals = 0, locale }: { from?: number; to: number; delay?: number; duration?: number; onMount?: boolean; decimals?: number; /** e.g. "en" to keep Latin digits */ locale?: string }) {
@@ -140,7 +146,7 @@ export function CountTo({ from = 0, to, delay = 0, duration = 1.6, onMount = fal
   const [val, setVal] = useState(intro ? from : to);
   const fmt = locale || decimals
     ? new Intl.NumberFormat(locale ?? "ar-EG", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
-    : arNum;
+    : siteNum();
   useEffect(() => {
     if (!on) return;
     if (!intro || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setVal(to); return; }
