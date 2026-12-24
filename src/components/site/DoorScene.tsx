@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, type LucideIcon } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { useIntro } from "@/lib/intro";
-import { EASE_DRAW, EASE_OUT, useSeen } from "@/components/site/Reveal";
+import { EASE_DRAW, EASE_OUT, RevealWords, useSeen } from "@/components/site/Reveal";
 
 // The brand mark at room size: a door, the thin "h" around it, and the light that runs out of it.
 // Units: the door is 300 x 640. Always drawn the same way round (it is a letter), in Arabic and in English.
@@ -69,6 +69,115 @@ export function LivingMark({
   );
 }
 
+/** The mark with nobody in the door, only light. For pages that need no photo. */
+export function LightDoor({ className = "" }: { className?: string }) {
+  const [ref, on] = useSeen<HTMLDivElement>(0.2, true);
+  return (
+    <div ref={ref} aria-hidden>
+      <LivingMark drawn={on} className={className}>
+        <div className="h-full w-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" />
+      </LivingMark>
+    </div>
+  );
+}
+
+/** Opening scene of a main page: words on one side, the mark on the other. Without `img` the door holds light. */
+export function DoorHero({
+  eyebrow,
+  lines,
+  text,
+  img,
+  alt = "",
+  aside,
+  children,
+}: {
+  eyebrow: string;
+  lines: string[];
+  text: string;
+  img?: string;
+  alt?: string;
+  aside?: ReactNode;
+  children?: ReactNode;
+}) {
+  const [ref, on] = useSeen<HTMLElement>(0.1, true);
+  return (
+    <section ref={ref} className="relative overflow-hidden">
+      <div className="container-editorial grid items-end gap-12 pb-12 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:items-start lg:pt-12">
+        <div className="relative z-10 lg:col-span-7 lg:pt-20">
+          <div className="mb-4 text-xs uppercase text-gold ltr:tracking-[0.3em]">{eyebrow}</div>
+          <h1 className="font-serif text-4xl !leading-[1.35] sm:text-6xl">
+            <RevealWords lines={lines} />
+          </h1>
+          <p className="mt-6 max-w-lg text-base leading-loose text-muted-foreground sm:text-lg sm:leading-loose">
+            {text}
+          </p>
+          {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
+        </div>
+        <div className="flex items-end gap-7 pt-14 sm:gap-10 lg:col-span-5 lg:pt-12 rtl:flex-row-reverse">
+          <LivingMark
+            drawn={on}
+            className="ml-5 w-[52%] max-w-[210px] shrink-0 sm:ml-7 sm:max-w-[240px]"
+          >
+            {img ? (
+              <img
+                src={img}
+                alt={alt}
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <div className="h-full w-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" />
+            )}
+          </LivingMark>
+          {aside && <div className="relative max-w-[170px] pb-5 sm:pb-8">{aside}</div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Opening of a quieter page: the title stands in the light of a small door. */
+export function DoorHead({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="relative mb-8 flex items-end justify-between gap-6 overflow-x-clip sm:mb-14">
+      <div className="relative z-10 min-w-0 flex-1 pb-1">
+        {eyebrow && (
+          <div className="mb-2 text-xs uppercase text-gold ltr:tracking-[0.3em]">{eyebrow}</div>
+        )}
+        <h1 className="font-serif text-4xl !leading-[1.35] sm:text-5xl">
+          <RevealWords lines={[title]} />
+        </h1>
+        {children && (
+          <div className="mt-3 max-w-xl leading-loose text-muted-foreground">{children}</div>
+        )}
+      </div>
+      <div className="hidden shrink-0 pt-7 sm:block">
+        <LightDoor className="ml-3 w-[92px] ltr:mr-24" />
+      </div>
+    </div>
+  );
+}
+
+/** An icon in a small doorway: the one frame for icons across the site's own pages. */
+export function DoorIcon({ icon: Icon, className = "" }: { icon: LucideIcon; className?: string }) {
+  return (
+    <span
+      className={`grid h-14 w-10 shrink-0 place-items-center rounded-t-full bg-secondary pt-2 ${className}`}
+    >
+      <Icon className="h-[18px] w-[18px] text-gold" strokeWidth={1.5} />
+    </span>
+  );
+}
+
 /** A choice you walk through: a photo in a door, with its light on the floor. */
 export function DoorLink({
   to,
@@ -117,8 +226,10 @@ export function DoorLink({
   );
 }
 
+type Step = { title: string; desc: string; bullets?: string[] };
+
 /** Numbered steps joined by one thread of light that follows the scroll. */
-export function LightSteps({ steps }: { steps: { title: string; desc: string }[] }) {
+export function LightSteps({ steps }: { steps: Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.75", "end 0.65"] });
   const grow = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
@@ -140,10 +251,13 @@ export function LightSteps({ steps }: { steps: { title: string; desc: string }[]
   );
 }
 
-function LightStep({ n, title, desc }: { n: number; title: string; desc: string }) {
+function LightStep({ n, title, desc, bullets }: Step & { n: number }) {
   const [ref, on] = useSeen<HTMLLIElement>(0.7);
   return (
-    <li ref={ref} className="relative flex items-center gap-5 sm:items-start sm:gap-8">
+    <li
+      ref={ref}
+      className={`relative flex gap-5 sm:items-start sm:gap-8 ${bullets ? "items-start" : "items-center"}`}
+    >
       <span className="relative grid h-[60px] w-[43px] shrink-0 place-items-center overflow-hidden rounded-t-full border border-gold bg-background sm:h-[76px] sm:w-[55px]">
         <motion.span
           aria-hidden
@@ -161,6 +275,16 @@ function LightStep({ n, title, desc }: { n: number; title: string; desc: string 
         <p className="mt-1 max-w-md text-sm leading-loose text-muted-foreground sm:mt-3 sm:text-base sm:leading-loose">
           {desc}
         </p>
+        {bullets && (
+          <ul className="mt-2 space-y-1.5">
+            {bullets.map((b) => (
+              <li key={b} className="flex items-start gap-2 text-sm text-foreground/80">
+                <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gold" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </li>
   );
@@ -172,11 +296,11 @@ export function OpenDoor({ title, children }: { title: string; children: ReactNo
   const intro = useIntro();
   return (
     <section ref={ref} className="relative overflow-hidden bg-charcoal text-ivory">
-      <div className="container-editorial relative flex min-h-[580px] flex-col py-14 sm:min-h-[560px] sm:justify-center sm:py-16">
+      <div className="container-editorial relative flex min-h-[580px] flex-col pb-[330px] pt-14 sm:min-h-[560px] sm:justify-center sm:py-16">
         <div
           dir="ltr"
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-[13%] h-[50%] sm:left-[10%] sm:h-[74%]"
+          className="pointer-events-none absolute bottom-0 left-[13%] h-[290px] sm:left-[10%] sm:h-[74%]"
         >
           <svg viewBox="0 0 300 640" className="h-full w-auto overflow-visible">
             <defs>

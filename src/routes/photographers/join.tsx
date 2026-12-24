@@ -5,6 +5,7 @@ import { emailTypoSuggestion, passwordStrength } from "@/lib/form-hints";
 import { AnimatePresence, motion } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LightDoor } from "@/components/site/DoorScene";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { friendlyError } from "@/lib/friendlyErrors";
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/photographers/join")({
   head: () => ({
     meta: [
       { title: tr("انضمي كمصوّرة — Halesse · هالِس") },
-      { name: "description", content: tr("انضمي إلى Halesse وابدئي استقبال حجوزات مباشرة من العميلات، بأدوات إدارة كاملة وبدون عمولة.") },
+      { name: "description", content: tr("انضمي إلى هالِس وابدئي استقبال حجوزات مباشرة من العميلات، بأدوات إدارة كاملة وبدون عمولة.") },
       { property: "og:title", content: tr("انضمي كمصوّرة — Halesse") },
       { property: "og:description", content: tr("منصّة عربية لمصوّرات المناسبات — سجّلي مجاناً وابدئي.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/photographers/join" },
@@ -177,7 +178,7 @@ function JoinPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="container-editorial py-6 sm:py-16 max-w-lg">
+      <div className="container-editorial py-6 sm:py-12 max-w-lg">
         {confirmSent ? (
           <div className="bg-card border border-border rounded-xl p-6 shadow-soft text-center">
             <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("تحقّقي من بريدك")}</div>
@@ -208,13 +209,14 @@ function JoinPage() {
           </div>
         ) : (<>
         <div className="text-center mb-5 sm:mb-8">
+          <div className="hidden sm:block"><LightDoor className="mx-auto mb-6 w-11" /></div>
           <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("بوابة المصوّرات")}</div>
           <h1 className="font-serif text-3xl sm:text-4xl">{tr("انضمي إلى هالِس")}</h1>
           <p className="text-sm text-muted-foreground mt-2">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق. مجاناً حتى أول عربون، وبدون بطاقة.")}</p>
         </div>
         <div className="mb-4 space-y-3">
           <p className="text-center text-xs text-muted-foreground">
-            {tr("بإنشاء الحساب توافقين على")}{" "}<Link to="/terms" className="text-gold underline">{tr("الشروط والأحكام")}</Link>{" "}{tr("و")}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{tr("، ومنها أن الاتفاق مع العميلة بينكما مباشرة وHalesse ليست طرفاً فيه.")}
+            {tr("بإنشاء الحساب توافقين على")}{" "}<Link to="/terms" className="text-gold underline">{tr("الشروط والأحكام")}</Link>{" "}{tr("و")}<Link to="/privacy" className="text-gold underline">{tr("سياسة الخصوصية")}</Link>{tr("، ومنها أن الاتفاق مع العميلة بينكما مباشرة وهالِس ليست طرفاً فيه.")}
           </p>
           <GoogleSignIn
             label={tr("أنشئي حسابك بواسطة Google")}

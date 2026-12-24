@@ -5,6 +5,7 @@ import { emailTypoSuggestion } from "@/lib/form-hints";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LightDoor } from "@/components/site/DoorScene";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -16,7 +17,7 @@ export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
       { title: t("تسجيل الدخول — Halesse · هالِس") },
-      { name: "description", content: t("سجّلي الدخول إلى حساب Halesse لإدارة حجوزاتك، ملفك الشخصي، وباقاتك.") },
+      { name: "description", content: t("سجّلي الدخول إلى حساب هالِس لإدارة حجوزاتك، ملفك الشخصي، وباقاتك.") },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -135,8 +136,9 @@ function LoginPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <div className="container-editorial py-16 max-w-md">
+      <div className="container-editorial py-12 max-w-md">
         <div className="text-center mb-8">
+          <LightDoor className="mx-auto mb-6 w-11" />
           <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("بوابة المصوّرات")}</div>
           <h1 className="font-serif text-4xl">{t("تسجيل الدخول")}</h1>
         </div>

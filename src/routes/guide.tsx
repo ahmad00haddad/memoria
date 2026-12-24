@@ -8,8 +8,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { RevealWords, RiseIn } from "@/components/site/Reveal";
-import { motion } from "framer-motion";
+import { DoorHead, DoorIcon, LightSteps, OpenDoor } from "@/components/site/DoorScene";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/guide")({
     meta: [
       { title: t("كيف يعمل الموقع — رحلة العروس والمصوّرة | Halesse") },
       { name: "description", content: t("رحلة العروس من البحث عن مصوّرة حتى استلام الصور، ورحلة المصوّرة من التسجيل حتى تنظيم الحجوزات.") },
-      { property: "og:title", content: t("كيف يعمل Halesse — رحلتك خطوة بخطوة") },
+      { property: "og:title", content: t("كيف يعمل هالِس — رحلتك خطوة بخطوة") },
       { property: "og:description", content: t("دليل لكل خطوة في المنصّة: للعروس وللمصوّرة.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/guide" }],
@@ -37,34 +36,34 @@ type Step = {
 const clientSteps: Step[] = [
   {
     icon: Search,
-    title: "١. ابحثي عن المصوّرة المناسبة",
+    title: "ابحثي عن المصوّرة المناسبة",
     body: "تصفّحي المصوّرات حسب المدينة والتاريخ والسعر والتقييم. شاهدي المعرض والباقات والأسعار قبل أي محادثة.",
     bullets: ["فلترة حسب المدينة والتاريخ والتقييم", "معرض صور حقيقي لكل مصوّرة", "أسعار مكتوبة بدون استفسار مسبق"],
   },
   {
     icon: Calendar,
-    title: "٢. اختاري اليوم وأرسلي الطلب",
+    title: "اختاري اليوم وأرسلي الطلب",
     body: "التقويم يعرض الأيام المتاحة فقط. إرسال الطلب مجاني، والتاريخ يبقى محجوزاً لكِ حتى تردّ المصوّرة ضمن مهلتها (24 إلى 72 ساعة).",
     bullets: ["الأيام غير المتاحة لا يمكن اختيارها", "اختيار الباقة يعبّئ الوقت تلقائياً", "السعر والعربون وسياسة الإلغاء واضحة قبل الإرسال"],
   },
   {
     icon: CreditCard,
-    title: "٣. بعد موافقتها: حوّلي العربون",
+    title: "بعد موافقتها: حوّلي العربون",
     body: "حوّلي العربون مباشرة للمصوّرة خلال 48 ساعة (CliQ أو محفظة أو تحويل بنكي) وارفعي صورة الإيصال من صفحة المتابعة. يتأكّد الحجز بعد أن تؤكّد المصوّرة وصول المبلغ. لا حاجة لبطاقة بنكية.",
   },
   {
     icon: FileSignature,
-    title: "٤. وقّعي العقد إن أرسلته المصوّرة",
+    title: "وقّعي العقد إن أرسلته المصوّرة",
     body: "بعض المصوّرات يرسلن عقداً رقمياً يحدّد التسليم والخصوصية وسياسة العربون. توقّعينه من هاتفكِ برابط آمن.",
   },
   {
     icon: Camera,
-    title: "٥. يوم العرس",
+    title: "يوم العرس",
     body: "كل التفاصيل متفق عليها مسبقاً: المكان، الوقت، الباقة، الإضافات. ركّزي على فرحتكِ، والمصوّرة تعرف دورها بالضبط.",
   },
   {
     icon: PackageCheck,
-    title: "٦. ادفعي المتبقي واستلمي صوركِ",
+    title: "ادفعي المتبقي واستلمي صوركِ",
     body: "بعد العرس تحوّلين باقي المبلغ للمصوّرة، وتستلمين صوركِ في معرض خاص على صفحة المتابعة، ثم تقيّمين التجربة لتساعدي العرائس بعدكِ.",
   },
 ];
@@ -72,74 +71,49 @@ const clientSteps: Step[] = [
 const photographerSteps: Step[] = [
   {
     icon: UserPlus,
-    title: "١. سجّلي كمصوّرة",
-    body: "أنشئي حسابكِ بدون بطاقة. كل الميزات مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى.",
+    title: "سجّلي كمصوّرة",
+    body: "أنشئي حسابكِ بدون بطاقة. كل الميزات مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى.",
   },
   {
     icon: ImageIcon,
-    title: "٢. جهّزي ملفكِ",
+    title: "جهّزي ملفكِ",
     body: "نبذة، مدينتكِ، صورة شخصية وغلاف، وطريقة استلام العربون (CliQ أو محفظة أو بنك). وتُنشر صفحتكِ بعد رفع 3 صور على الأقل من أفضل أعمالكِ.",
     bullets: ["رابط مختصر باسمكِ: /photographers/your-name", "رقمكِ لا يظهر للعموم", "تختارين سياسة العربون إذا ألغت العروس"],
   },
   {
     icon: DollarSign,
-    title: "٣. حدّدي الأسعار والباقات",
+    title: "حدّدي الأسعار والباقات",
     body: "أنشئي باقات (نصف يوم، يوم كامل، جاهة، فيديو) بأسعار وعربون واضح، وأضيفي أجرة تنقّل لكل كم خارج مدينتكِ.",
   },
   {
     icon: Calendar,
-    title: "٤. نظّمي تقويمكِ",
+    title: "نظّمي تقويمكِ",
     body: "احجبي الأيام التي لا تتوفّرين فيها، أو اربطي Google Calendar لتُغلق أيامكِ المشغولة تلقائياً. لا تصلكِ طلبات على يوم محجوز.",
   },
   {
     icon: Bell,
-    title: "٥. وافقي على الطلبات قبل انتهاء المهلة",
+    title: "وافقي على الطلبات قبل انتهاء المهلة",
     body: "يصلكِ إشعار فوري بالإيميل أو تيليغرام. توافقين أو تعتذرين خلال المهلة التي تختارينها (24 أو 48 أو 72 ساعة)، ثم تحوّل العروس العربون وتؤكّدين وصوله من تطبيق البنك. المراحل: طلب ← موافقة ← عربون ← مؤكّد ← مكتمل.",
   },
   {
     icon: MessageSquare,
-    title: "٦. تواصلي داخل المنصّة",
+    title: "تواصلي داخل المنصّة",
     body: "رسائل مباشرة مع كل عروس محفوظة مع الحجز، وعقد رقمي وعروض أسعار.",
   },
   {
     icon: PackageCheck,
-    title: "٧. سلّمي واستلمي المتبقي",
+    title: "سلّمي واستلمي المتبقي",
     body: "ارفعي الصور في معرض خاص بالعروس، علّمي الحجز «تم التسليم»، وسجّلي الدفعة الأخيرة. لوحة التحكم تعرض دخلكِ وحجوزاتكِ القادمة.",
   },
   {
     icon: Star,
-    title: "٨. ابني سمعتكِ",
+    title: "ابني سمعتكِ",
     body: "بعد كل حجز مكتمل تصل العروس رسالة لتقييمكِ. التقييمات تظهر على صفحتكِ، وشارة التوثيق مجانية بعد مراجعة ملفكِ.",
   },
 ];
 
-function StepCard({ step, index }: { step: Step; index: number }) {
-  const Icon = step.icon;
-  return (
-    <div className={`relative rounded-xl border bg-card p-6`}>
-      <div className={`absolute -top-4 start-6 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary text-sm font-medium text-foreground`}>
-        {index + 1}
-      </div>
-      <div className="mb-3 flex items-center gap-3">
-        <div className="rounded-md bg-background p-2 ring-1 ring-border">
-          <Icon className="h-5 w-5 text-foreground" />
-        </div>
-        <h3 className="text-lg font-semibold text-foreground">{step.title.replace(/^[٠-٩]+\.\s*/, "")}</h3>
-      </div>
-      <p className="text-sm leading-7 text-muted-foreground">{tx(step.body)}</p>
-      {step.bullets && (
-        <ul className="mt-3 space-y-1.5">
-          {step.bullets.map((b) => (
-            <li key={b} className="flex items-start gap-2 text-sm text-foreground/80">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <span>{tx(b)}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+const asSteps = (list: Step[]) =>
+  list.map((s) => ({ title: tx(s.title), desc: tx(s.body), bullets: s.bullets?.map((b) => tx(b)) }));
 
 function GuidePage() {
   // على الهاتف: رحلة واحدة ظاهرة (تبويبان) والمقارنة مطوية. الشاشات الكبيرة تعرض كل شيء.
@@ -147,44 +121,12 @@ function GuidePage() {
   const [showCompare, setShowCompare] = useState(false);
   return (
     <div className="min-h-screen bg-background" dir={dirOf(getLang())}>
-      {/* الشريط العلوي المشترك — كان مفقوداً في هذه الصفحة فيتعذّر الرجوع */}
       <Header />
-      {/* Hero */}
-      <header className="border-b bg-background">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <Link
-            to="/"
-            className="mb-4 inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
-          >
-            <ChevronRight className="h-4 w-4" />{" "}{t("العودة للرئيسية")}
-          </Link>
-          <div className="mb-4 ms-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
-            {t("دليل شامل خطوة بخطوة")}
-          </div>
-          <h1 className="text-3xl font-medium text-foreground sm:text-5xl">
-            <RevealWords lines={[t("كيف يعمل")]} />{" "}
-            <motion.span
-              className="inline-block text-primary"
-              initial={{ opacity: 0, y: "0.5em", filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              Halesse
-            </motion.span>{t("؟")}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            {t("رحلتان واضحتان: واحدة للعروس التي تبحث عن مصوّرة تثق بها، وواحدة للمصوّرة التي تريد تنظيم عملها. اختاري رحلتكِ وابدئي.")}
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
-              {t("ابحثي عن مصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
-            </Link>
-            <Link to="/login" className="inline-flex items-center gap-2 rounded-full border border-input bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-accent">
-              {t("سجّلي كمصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </header>
+      <div className="container-editorial pt-8 sm:pt-16">
+        <DoorHead eyebrow={t("دليل شامل خطوة بخطوة")} title={t("كيف يعمل هالِس؟")}>
+          {t("رحلتان واضحتان: واحدة للعروس التي تبحث عن مصوّرة تثق بها، وواحدة للمصوّرة التي تريد تنظيم عملها. اختاري رحلتكِ وابدئي.")}
+        </DoorHead>
+      </div>
 
       {/* تبويب الرحلتين — للهاتف فقط */}
       <div className="sm:hidden sticky top-14 z-20 bg-background/95 backdrop-blur border-b px-4 py-3">
@@ -204,51 +146,27 @@ function GuidePage() {
         </div>
       </div>
 
-      {/* Client journey */}
-      <section className={`mx-auto max-w-6xl px-4 py-12 sm:py-16 ${journey === "bride" ? "" : "hidden sm:block"}`}>
-        <div className="mb-8 flex items-center gap-3">
-          <div className="rounded-xl bg-primary/10 p-2.5">
-            <Search className="h-6 w-6 text-primary" />
-          </div>
-          <div>
-            <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("رحلة العروس")}</h2>
-            <p className="text-sm text-muted-foreground">{t("من البحث عن مصوّرة إلى استلام صور العمر")}</p>
-          </div>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {clientSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} /></RiseIn>)}
-        </div>
-      </section>
-
-      {/* Photographer journey */}
-      <section className={`border-t bg-muted/30 ${journey === "photographer" ? "" : "hidden sm:block"}`}>
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-          <div className="mb-8 flex items-center gap-3">
-            <div className="rounded-xl bg-accent/20 p-2.5">
-              <Camera className="h-6 w-6 text-foreground" />
-            </div>
-            <div>
-              <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("رحلة المصوّرة")}</h2>
-              <p className="text-sm text-muted-foreground">{t("من التسجيل إلى إدارة عمل احترافي متكامل")}</p>
-            </div>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {photographerSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} /></RiseIn>)}
-          </div>
-        </div>
-      </section>
+      <div className="container-editorial grid gap-x-16 py-10 sm:py-16 lg:grid-cols-2">
+        <section className={journey === "bride" ? "" : "hidden sm:block"}>
+          <h2 className="font-serif text-3xl sm:text-4xl">{t("رحلة العروس")}</h2>
+          <p className="mb-10 mt-2 text-sm text-muted-foreground">{t("من البحث عن مصوّرة إلى استلام صور العمر")}</p>
+          <LightSteps steps={asSteps(clientSteps)} />
+        </section>
+        <section className={`sm:max-lg:mt-20 ${journey === "photographer" ? "" : "hidden sm:block"}`}>
+          <h2 className="font-serif text-3xl sm:text-4xl">{t("رحلة المصوّرة")}</h2>
+          <p className="mb-10 mt-2 text-sm text-muted-foreground">{t("من التسجيل إلى إدارة عمل احترافي متكامل")}</p>
+          <LightSteps steps={asSteps(photographerSteps)} />
+        </section>
+      </div>
 
       {/* Comparison section */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-        <div className="mb-8 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
-            <TrendingUp className="h-3.5 w-3.5" />
-            {t("لماذا Halesse أفضل؟")}
-          </div>
-          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
-            {t("الفرق بيننا وبين")}{" "}<span className="text-primary">{t("إنستغرام")}</span>{" "}{t("و")}<span className="text-primary">{t("واتساب")}</span>
+      <section className="container-editorial py-12 sm:py-16">
+        <div className="mb-8 sm:mb-12">
+          <div className="mb-2 text-xs text-gold">{t("لماذا هالِس أفضل؟")}</div>
+          <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
+            {t("الفرق بيننا وبين")}{" "}<span className="text-primary">{t("إنستغرام")}</span>{" "}{t("و")}{getLang() === "en" && " "}<span className="text-primary">{t("واتساب")}</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
             {t("نحن لا نعرض صوراً فحسب — نؤسّس تجربة حجز احترافية كاملة تحمي العروسين والمصوّرين معاً.")}
           </p>
         </div>
@@ -269,7 +187,7 @@ function GuidePage() {
           {/* Header row */}
           <div className="grid grid-cols-3 border-b bg-muted/40 text-sm font-semibold text-foreground">
             <div className="border-e px-4 py-3 text-center sm:py-4">{t("النقطة")}</div>
-            <div className="border-e px-4 py-3 text-center sm:py-4">Halesse</div>
+            <div className="border-e px-4 py-3 text-center sm:py-4">{t("هالِس")}</div>
             <div className="px-4 py-3 text-center sm:py-4">{t("إنستغرام / واتساب")}</div>
           </div>
 
@@ -283,13 +201,13 @@ function GuidePage() {
             },
             {
               label: t("الأسعار والباقات"),
-              icon: DollarSign,
+              icon: Wallet,
               us: t("أسعار شفافة وباقات محددة — لا مفاجآت"),
               them: t("«تواصلي خاصّاً» أو أسعار غامضة تتغيّر"),
             },
             {
               label: t("العربون والدفع"),
-              icon: Wallet,
+              icon: CreditCard,
               us: t("عربون مباشر للمصوّرة مع إيصال محفوظ في الحجز"),
               them: t("تحويل بنكي عشوائي بدون ضمان أو إيصال رسمي"),
             },
@@ -339,18 +257,18 @@ function GuidePage() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="mt-12 grid gap-8 sm:grid-cols-3">
           {[
             { icon: HeartHandshake, title: t("ثقة موثّقة"), body: t("كل حجز مُسجّل، وكل إيصال محفوظ، وكل اتفاق مكتوب في الحجز.") },
             { icon: Smartphone, title: t("تجربة موحّدة"), body: t("لا حاجة للتنقّل بين تطبيقات — كل شيء من البحث حتى التسليم في مكان واحد.") },
             { icon: Ban, title: t("لا مضايقات"), body: t("رقمكِ لا يظهر للعموم، وكل طلب يصلكِ بتفاصيله كاملة.") },
           ].map((card) => (
-            <div key={card.title} className="rounded-xl border bg-card p-5">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10">
-                <card.icon className="h-5 w-5 text-primary" />
+            <div key={card.title} className="flex gap-5 sm:block">
+              <DoorIcon icon={card.icon} className="sm:mb-4" />
+              <div>
+                <h4 className="font-serif text-xl text-foreground">{tx(card.title)}</h4>
+                <p className="mt-1.5 text-sm leading-7 text-muted-foreground">{tx(card.body)}</p>
               </div>
-              <h4 className="text-base font-semibold text-foreground">{tx(card.title)}</h4>
-              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{tx(card.body)}</p>
             </div>
           ))}
         </div>
@@ -358,12 +276,12 @@ function GuidePage() {
       </section>
 
       {/* Trust footer */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-        <div className="rounded-xl border bg-card p-6 sm:p-10">
-          <div className="flex items-start gap-4">
-            <ShieldCheck className="h-8 w-8 shrink-0 text-primary" />
+      <section className="container-editorial py-12 sm:py-16">
+        <div className="border-t border-border pt-10">
+          <div className="flex items-start gap-5 sm:gap-8">
+            <DoorIcon icon={ShieldCheck} />
             <div>
-              <h3 className="text-xl font-semibold text-foreground">{t("حماية للطرفين")}</h3>
+              <h3 className="font-serif text-2xl text-foreground">{t("حماية للطرفين")}</h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {t("أسعار مكتوبة، تقويم لا يقبل الحجز المزدوج، سياسة عربون معلنة، إيصالات محفوظة، وتقييمات فقط من عرائس أتممن الحجز.")}
               </p>
@@ -382,6 +300,16 @@ function GuidePage() {
           </div>
         </div>
       </section>
+      <OpenDoor title={t("ليومٍ لا يتكرّر.")}>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+            {t("ابحثي عن مصوّرة")} <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <Link to="/photographers/join" className="inline-flex items-center rounded-full border border-ivory/40 px-7 py-3.5 text-ivory transition hover:bg-ivory/10">
+            {t("سجّلي كمصوّرة")}
+          </Link>
+        </div>
+      </OpenDoor>
       <Footer />
     </div>
   );

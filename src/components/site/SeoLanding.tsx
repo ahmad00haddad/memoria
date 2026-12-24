@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorHead } from "@/components/site/DoorScene";
 import { WaitlistForm } from "@/components/search/WaitlistForm";
 import { searchPhotographers } from "@/lib/search.functions";
 import { HOW_BOOKING, type Faq } from "@/content/seo";
@@ -72,13 +73,14 @@ export function SeoLanding(props: {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <article className="container-editorial max-w-3xl py-8 sm:py-20">
-          <h1 className="font-serif text-3xl sm:text-5xl leading-tight mb-4 sm:mb-5">{tx(props.h1)}</h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-5 sm:mb-6">{tx(props.intro)}</p>
+        <article className="container-editorial max-w-3xl py-8 sm:py-16">
+          <DoorHead title={tx(props.h1)}>
+            <p className="text-base sm:text-lg">{tx(props.intro)}</p>
+          </DoorHead>
           {props.paragraphs.map((p, i) => (
             <p key={i} className="leading-relaxed sm:leading-loose mb-4 sm:mb-5">{tx(p)}</p>
           ))}
-          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على Halesse")}</h2>
+          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على هالِس")}</h2>
           <p className="leading-relaxed sm:leading-loose mb-5">{t("{0} للتفاصيل الكاملة اقرئي", [HOW_BOOKING])}{" "}<Link to="/guide" className="text-gold underline">{t("دليل الحجز")}</Link>.</p>
 
           <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-3 sm:mb-4">{props.cityLabel ? t("مصوّرات في {0}", [props.cityLabel]) : t("مصوّرات منشورة")}</h2>

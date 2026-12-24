@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LightDoor } from "@/components/site/DoorScene";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { t, tx } from "@/i18n";
 import { useEffect, useState } from "react";
@@ -62,15 +63,16 @@ function PricingPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <section className="container-editorial py-16 sm:py-24">
+      <section className="container-editorial py-12 sm:py-20">
         <div className="text-center max-w-2xl mx-auto mb-12">
+          <LightDoor className="mx-auto mb-7 w-11" />
           <div className="inline-flex items-center gap-2 text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">
             {t("اشتراك المصوّرات")}
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl mb-4">{t("باقة واحدة، بكل الميزات")}</h1>
           <p className="text-xs text-muted-foreground mb-3">{t("هذه الصفحة للمصوّرين فقط — استخدام المنصة مجاني للعملاء.")}</p>
           <p className="text-muted-foreground leading-loose">
-            {t("تدفعين بعد أن تستفيدي: مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى. بدون عمولة على حجوزاتكِ.")}
+            {t("تدفعين بعد أن تستفيدي: مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى. بدون عمولة على حجوزاتكِ.")}
           </p>
         </div>
 
@@ -87,11 +89,13 @@ function PricingPage() {
 
         <div className="mx-auto grid max-w-3xl gap-6 md:grid-cols-2 md:gap-8">
           {/* الفترة المجانية */}
-          <div className="rounded-xl border border-border bg-card p-6 sm:p-8">
+          <div className="rounded-b-xl rounded-t-[999px] border border-border bg-card px-6 pb-6 pt-24 sm:px-8 sm:pb-8 sm:pt-28">
+            <div className="mb-8 text-center">
             <div className="text-xs uppercase ltr:tracking-[0.25em] text-muted-foreground mb-2">{t("للبداية")}</div>
             <h3 className="font-serif text-2xl mb-1">{t("مجاناً حتى أول عربون")}</h3>
             <div className="text-4xl font-serif my-4 tabular-nums">
               0 <span className="text-xl font-sans">{t("د.أ")}</span>
+            </div>
             </div>
             <FeatureList items={FREE_RULES} />
             <Link
@@ -103,7 +107,10 @@ function PricingPage() {
           </div>
 
           {/* الاشتراك */}
-          <div className="relative rounded-xl border border-gold bg-card p-6 sm:p-8 shadow-soft">
+          <div className="relative overflow-hidden rounded-b-xl rounded-t-[999px] border border-gold bg-card px-6 pb-6 pt-24 sm:px-8 sm:pb-8 sm:pt-28 shadow-soft">
+            {/* the light is on in this door */}
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-gold/35 to-transparent dark:from-gold/20" />
+            <div className="relative mb-8 text-center">
             <div className="text-xs uppercase ltr:tracking-[0.25em] text-gold mb-2">{t("بعد الفترة المجانية")}</div>
             <h3 className="font-serif text-2xl mb-1">{t("اشتراك هالِس")}</h3>
             {proOffer ? (
@@ -122,12 +129,13 @@ function PricingPage() {
                     {t("شهران مجاناً — وفّري {0} د.أ", [proSaving])}
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setPeriod("yearly")} className="mb-5 block text-start text-sm text-gold underline underline-offset-4">
+                  <button type="button" onClick={() => setPeriod("yearly")} className="mx-auto mb-5 block text-sm text-gold underline underline-offset-4">
                     {t("ادفعي سنوياً ووفّري {0} د.أ (شهران مجاناً)", [proSaving])}
                   </button>
                 )}
               </>
             )}
+            </div>
             <FeatureList items={FEATURES} />
             <Link
               to={authLoading || isPhotographer ? "/dashboard/subscription" : "/photographers/join"}

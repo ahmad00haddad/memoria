@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorHead } from "@/components/site/DoorScene";
 import { BLOG_POSTS } from "@/content/blog";
 import { SITE_URL } from "@/content/site-url";
 import { t, tx } from "@/i18n";
 
 const URL = `${SITE_URL}/blog`;
-const TITLE = "مدوّنة Halesse — نصائح لتصوير الأعراس والمناسبات";
+const TITLE = "مدوّنة هالِس — نصائح لتصوير الأعراس والمناسبات";
 const DESC = "مقالات عملية تساعدك على اختيار مصوّرة الأعراس وتجهيز يوم المناسبة وفهم تكلفة التصوير في الأردن.";
 
 export const Route = createFileRoute("/blog/")({
@@ -42,9 +43,8 @@ function BlogIndex() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="container-editorial max-w-3xl py-8 sm:py-20">
-        <h1 className="font-serif text-3xl sm:text-5xl mb-3">{t("المدوّنة")}</h1>
-        <p className="text-muted-foreground mb-6 sm:mb-10 leading-relaxed">{tx(DESC)}</p>
+      <main className="container-editorial max-w-3xl py-8 sm:py-16">
+        <DoorHead title={t("المدوّنة")}>{tx(DESC)}</DoorHead>
         <ul className="space-y-3 sm:space-y-5">
           {BLOG_POSTS.map((p) => (
             <li key={p.slug}>

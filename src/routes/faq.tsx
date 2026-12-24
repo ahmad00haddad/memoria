@@ -2,7 +2,8 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { RevealWords, RiseIn } from "@/components/site/Reveal";
+import { DoorHead } from "@/components/site/DoorScene";
+import { RiseIn } from "@/components/site/Reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { t, tx } from "@/i18n";
 
@@ -42,7 +43,7 @@ const clientQ = [
 ];
 
 const photographerQ = [
-  { q: "كم تكلفة الانضمام؟", a: "مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى. بعدها باقة واحدة بكل الميزات: ٢٠ د.أ شهرياً أو ٢٠٠ د.أ سنوياً، بدون عمولة على حجوزاتكِ." },
+  { q: "كم تكلفة الانضمام؟", a: "مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى. بعدها باقة واحدة بكل الميزات: 20 د.أ شهرياً أو 200 د.أ سنوياً، بدون عمولة على حجوزاتكِ." },
   { q: "هل المنصّة تأخذ نسبة من كل حجز؟", a: "لا. نعتمد على الاشتراك فقط — كل ما تحصلين عليه من العربون والمبلغ الكامل ملككِ." },
   { q: "كم وقت إنشاء الملف؟", a: "حوالي 5 دقائق عبر خطوات إعداد قصيرة. يُحفظ تقدّمكِ أولاً بأول، ويمكنكِ العودة لاحقاً." },
   { q: "متى يُنشر ملفي؟", a: "بعد إكمال الإعداد (بياناتكِ، باقة واحدة على الأقل بتفاصيلها، وطريقة لاستلام العربون) ورفع 3 صور على الأقل من أعمالكِ، تُنشر صفحتكِ وتظهر في البحث." },
@@ -57,9 +58,9 @@ function FaqPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-16 max-w-3xl">
-        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("الأسئلة الشائعة")}</div>
-        <h1 className="font-serif text-4xl sm:text-5xl mb-3 sm:mb-4"><RevealWords lines={[t("إجابات سريعة وواضحة")]} /></h1>
-        <p className="text-muted-foreground mb-6 sm:mb-10">{t("إن لم تجدي إجابة لسؤالك هنا،")}{" "}<Link to="/contact" className="text-gold underline">{t("تواصلي معنا")}</Link>.</p>
+        <DoorHead eyebrow={t("الأسئلة الشائعة")} title={t("إجابات سريعة وواضحة")}>
+          {t("إن لم تجدي إجابة لسؤالك هنا،")}{" "}<Link to="/contact" className="text-gold underline">{t("تواصلي معنا")}</Link>.
+        </DoorHead>
 
         <div role="tablist" className="sm:hidden sticky top-12 z-20 -mx-5 mb-4 flex gap-2 bg-background/95 px-5 py-2 backdrop-blur">
           {tabs.map(([k, label]) => (

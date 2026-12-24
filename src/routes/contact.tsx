@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorHead, DoorIcon } from "@/components/site/DoorScene";
 import { Mail, MessageCircle, Clock, MapPin, CheckCircle } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
@@ -66,11 +67,11 @@ function ContactPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-16">
-        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("تواصلي معنا")}</div>
-        <h1 className="font-serif text-4xl sm:text-5xl mb-6 sm:mb-4">{t("نحن هنا للمساعدة")}</h1>
-        <p className="hidden sm:block text-muted-foreground mb-10 max-w-2xl">
-          {t("سواء كنتِ عروساً تبحثين عن مصوّرة، أو مصوّرة تريدين الانضمام، أو لديكِ ملاحظة على المنصّة — يسعدنا سماع منكِ.")}
-        </p>
+        <DoorHead eyebrow={t("تواصلي معنا")} title={t("نحن هنا للمساعدة")}>
+          <p className="hidden sm:block">
+            {t("سواء كنتِ عروساً تبحثين عن مصوّرة، أو مصوّرة تريدين الانضمام، أو لديكِ ملاحظة على المنصّة — يسعدنا سماع منكِ.")}
+          </p>
+        </DoorHead>
 
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-2">
           {/* على الهاتف: النموذج أولاً، ثم البريد وساعات الرد فقط */}
@@ -132,7 +133,7 @@ function ContactPage() {
               <button
                 disabled={submitting}
                 type="submit"
-                className="w-full rounded-md bg-primary text-primary-foreground py-2 text-sm hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="w-full rounded-full bg-primary text-primary-foreground py-3 text-sm hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
                 {submitting ? t("جاري الإرسال...") : t("إرسال الرسالة")}
               </button>
@@ -151,9 +152,7 @@ function ContactPage() {
 function Item({ icon: Icon, label, children, className = "flex" }: { icon: typeof Mail; label: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={`gap-4 ${className}`}>
-      <div className="shrink-0 grid h-10 w-10 place-items-center rounded-md bg-secondary">
-        <Icon className="h-4 w-4 text-gold" />
-      </div>
+      <DoorIcon icon={Icon} />
       <div className="min-w-0 [overflow-wrap:anywhere]">
         <div className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground mb-1">{tx(label)}</div>
         <div className="text-sm leading-relaxed">{children}</div>

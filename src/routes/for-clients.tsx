@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { RevealWords, RiseIn } from "@/components/site/Reveal";
+import { DoorHero, DoorIcon, OpenDoor } from "@/components/site/DoorScene";
+import doorBride from "@/assets/door-bride-tall.jpg";
+import { RiseIn } from "@/components/site/Reveal";
 import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, Receipt, ArrowLeft } from "lucide-react";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
@@ -9,9 +11,9 @@ import { useState } from "react";
 export const Route = createFileRoute("/for-clients")({
   head: () => ({
     meta: [
-      { title: t("للعملاء — لماذا Halesse؟ | حجز مصوّرات الأعراس بثقة") },
+      { title: t("للعملاء — لماذا هالِس؟ | حجز مصوّرات الأعراس بثقة") },
       { name: "description", content: t("اعثري على مصوّرة عرسك في الأردن، شاهدي الأعمال والأسعار المكتوبة، واحجزي مع تتبّع لطلبكِ من الموافقة حتى تسليم الصور.") },
-      { property: "og:title", content: t("للعملاء — لماذا Halesse؟") },
+      { property: "og:title", content: t("للعملاء — لماذا هالِس؟") },
       { property: "og:description", content: t("حجز مصوّرات الأعراس في الأردن بأسعار وشروط واضحة قبل الدفع.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/for-clients" }],
@@ -43,62 +45,61 @@ function ForClientsPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <section className="container-editorial py-16 sm:py-24 text-center">
-          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">{t("للعميلة")}</div>
-          <h1 className="font-serif text-4xl sm:text-5xl leading-tight mb-4"><RevealWords lines={[t("احجزي مصوّرة عرسكِ"), t("بسعر واتفاق واضحين")]} /></h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {t("Halesse منصّة متخصّصة في مصوّرات الأعراس في الأردن. ترين السعر وسياسة الإلغاء قبل التحويل، ويبقى إيصال العربون وتفاصيل الاتفاق محفوظة في صفحة حجزكِ.")}
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <DoorHero
+          eyebrow={t("للعميلة")}
+          lines={[t("احجزي مصوّرة عرسكِ"), t("بسعر واتفاق واضحين")]}
+          text={t("هالِس منصّة متخصّصة في مصوّرات الأعراس في الأردن. ترين السعر وسياسة الإلغاء قبل التحويل، ويبقى إيصال العربون وتفاصيل الاتفاق محفوظة في صفحة حجزكِ.")}
+          img={doorBride}
+          alt={t("باقة ورد بيد العروس")}
+          aside={
+            <>
+              <div className="text-xs text-muted-foreground">{t("التقييمات")}</div>
+              <div className="mt-1 font-serif text-lg leading-relaxed">{t("تقييمات فقط من عرائس أكملن الحجز")}</div>
+            </>
+          }
+        >
             <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
               {t("ابدئي البحث الآن")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
             <Link to="/guide" className="border border-border px-6 py-3 rounded-full hover:bg-secondary">{t("كيف يعمل الحجز؟")}</Link>
-          </div>
-        </section>
+        </DoorHero>
 
-        <section className="container-editorial pb-16">
-          <div className="text-center mb-12">
+        <section className="container-editorial py-12 sm:py-20">
+          <div className="mb-10 sm:mb-14">
             <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار Halesse")}</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار هالِس")}</h2>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <RiseIn key={f.title} index={i}>
-                <div className="group h-full rounded-xl border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
-                  <div className="grid h-11 w-11 place-items-center rounded-md bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
-                    <Icon className="h-5 w-5" />
+          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
+            {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => (
+              <RiseIn key={f.title} index={i}>
+                <div className="flex gap-5 sm:block">
+                  <DoorIcon icon={f.icon} className="sm:mb-5" />
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl mb-2">{tx(f.title)}</h3>
+                    <p className="text-sm text-muted-foreground leading-loose">{tx(f.desc)}</p>
+                    {(f as any).link && (
+                      <a href={(f as any).link} className="mt-3 inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
+                        {tx((f as any).linkText)} <ArrowLeft className="h-4 w-4" />
+                      </a>
+                    )}
                   </div>
-                  <h3 className="font-serif text-xl mb-2">{tx(f.title)}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{tx(f.desc)}</p>
-                  {(f as any).link && (
-                    <a href={(f as any).link} className="inline-block mt-3 text-sm text-gold hover:underline">
-                      {tx((f as any).linkText)} &larr;
-                    </a>
-                  )}
                 </div>
-                </RiseIn>
-              );
-            })}
+              </RiseIn>
+            ))}
           </div>
           {!showAll && (
-            <div className="mt-8 flex justify-center">
+            <div className="mt-12 flex">
               <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:bg-secondary">{t("عرض باقي المزايا")}</button>
             </div>
           )}
         </section>
 
-        <section className="bg-secondary/40 py-16">
-          <div className="container-editorial text-center">
-            <h2 className="font-serif text-3xl mb-3">{t("جاهزة لتجدي مصوّرتك؟")}</h2>
-            <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("ابدئي البحث الآن وقارني الأعمال والأسعار والتوفّر في مكان واحد.")}</p>
-            <Link to="/search" className="bg-gold text-charcoal px-8 py-3 rounded-full hover:opacity-90 inline-flex items-center gap-2">
-              {t("ابحثي عن مصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
-            </Link>
-          </div>
-        </section>
+        <OpenDoor title={t("جاهزة لتجدي مصوّرتك؟")}>
+          <p className="mb-8 max-w-sm leading-loose text-ivory/75">{t("ابدئي البحث الآن وقارني الأعمال والأسعار والتوفّر في مكان واحد.")}</p>
+          <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+            {t("ابحثي عن مصوّرة")} <ArrowLeft className="h-4 w-4" />
+          </Link>
+        </OpenDoor>
       </main>
       <Footer />
     </div>

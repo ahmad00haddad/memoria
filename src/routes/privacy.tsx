@@ -7,7 +7,7 @@ export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
       { title: tr("سياسة الخصوصية — Halesse") },
-      { name: "description", content: tr("كيف نجمع بياناتك ونستخدمها ونحميها على منصة Halesse لحجوزات مصوّرات الأعراس في الأردن.") },
+      { name: "description", content: tr("كيف نجمع بياناتك ونستخدمها ونحميها على منصة هالِس لحجوزات مصوّرات الأعراس في الأردن.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/privacy" }],
   }),

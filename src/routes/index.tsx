@@ -105,7 +105,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
           <motion.div className="text-4xl mb-4" variants={{ hidden: { scale: 0.6, opacity: 0 }, visible: { scale: [0.6, 1.25, 1], opacity: 1, transition: { duration: 0.9, delay: 0.35, ease: EASE_OUT } } }}>📷</motion.div>
           <div className="font-serif text-2xl mb-2">{tr("مصوّرة محترفة")}</div>
           <p className="text-sm text-ivory/70 leading-relaxed mb-6 flex-1">
-            {tr("جهّزي ملفكِ وأسعاركِ وابدئي باستقبال الطلبات بدون بطاقة دفع. مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى.")}
+            {tr("جهّزي ملفكِ وأسعاركِ وابدئي باستقبال الطلبات بدون بطاقة دفع. مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى.")}
           </p>
           <div className="inline-flex items-center gap-2 text-sm text-gold font-medium">
             {tr("انضمّي مجاناً")}{" "}<ArrowLeft className="h-4 w-4 group-hover:-translate-x-1 transition-transform" />

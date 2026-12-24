@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { RevealWords, RiseIn } from "@/components/site/Reveal";
+import { DoorHero, DoorIcon } from "@/components/site/DoorScene";
+import { RiseIn } from "@/components/site/Reveal";
 import { Camera, Heart, Shield, User, MapPin, Mail } from "lucide-react";
 import { t, tx } from "@/i18n";
 
@@ -23,13 +24,13 @@ function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="container-editorial py-8 sm:py-16 max-w-3xl">
-        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("من نحن")}</div>
-        <h1 className="font-serif text-4xl sm:text-5xl mb-4 sm:mb-6"><RevealWords lines={[t("ليومٍ لا يتكرّر.")]} /></h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed sm:leading-loose mb-8 sm:mb-12">
-          {t("هالِس منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
-        </p>
-
+      <DoorHero
+        eyebrow={t("من نحن")}
+        lines={[t("ليومٍ لا يتكرّر.")]}
+        text={t("هالِس منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
+        aside={<div className="font-serif text-lg">{t("إربد · الأردن")}</div>}
+      />
+      <main className="container-editorial pb-12 pt-4 sm:pb-20 max-w-3xl">
         <section className="space-y-7 sm:space-y-10">
           <Block icon={Heart} title={t("لماذا بدأنا")}>
             {t("لأن حجز مصوّرة عرس في الأردن كان يعتمد على واتساب، توصيات متفرّقة، وأسعار غير واضحة. أردنا أن نمنح العروس أداة موثوقة تُريها الخيارات الحقيقية، التوفّر الفعلي، والسياسات بوضوح — وأن نمنح المصوّرة لوحة عمل احترافية تختصر يومها.")}
@@ -55,8 +56,8 @@ function AboutPage() {
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold" /><a href="mailto:ahmad000haddad@gmail.com" className="hover:text-gold">ahmad000haddad@gmail.com</a></li>
           </ul>
           <div className="mt-5 sm:mt-6 flex gap-3">
-            <Link to="/contact" className="text-sm rounded-md border border-border/60 px-4 py-2 hover:bg-secondary">{t("تواصلي معنا")}</Link>
-            <Link to="/for-photographers" className="text-sm rounded-md bg-primary text-primary-foreground px-4 py-2 hover:opacity-90">{t("للمصوّرات")}</Link>
+            <Link to="/contact" className="text-sm rounded-full border border-border px-6 py-2.5 hover:bg-secondary">{t("تواصلي معنا")}</Link>
+            <Link to="/for-photographers" className="text-sm rounded-full bg-primary text-primary-foreground px-6 py-2.5 hover:opacity-90">{t("للمصوّرات")}</Link>
           </div>
         </section>
       </main>
@@ -67,8 +68,8 @@ function AboutPage() {
 
 function Block({ icon: Icon, title, children }: { icon: typeof Heart; title: string; children: React.ReactNode }) {
   return (
-    <RiseIn className="flex gap-4" cols={1}>
-      <div className="shrink-0 grid h-10 w-10 place-items-center rounded-md bg-secondary"><Icon className="h-4 w-4 text-gold" /></div>
+    <RiseIn className="flex gap-5 sm:gap-8" cols={1}>
+      <DoorIcon icon={Icon} />
       <div>
         <h3 className="font-serif text-xl mb-1.5 sm:mb-2">{tx(title)}</h3>
         <p className="text-muted-foreground leading-relaxed sm:leading-loose">{children}</p>

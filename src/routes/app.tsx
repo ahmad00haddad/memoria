@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LightDoor } from "@/components/site/DoorScene";
 import {
   Smartphone, Download, Share2, Plus, CheckCircle2, Wifi, Zap, Bell,
   Apple, Chrome, MonitorSmartphone, ChevronRight, Store, Home,
@@ -13,10 +14,10 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: t("حمّل تطبيق Halesse على هاتفك | Halesse") },
+      { title: t("حمّل تطبيق هالِس على هاتفك | Halesse") },
       {
         name: "description",
-        content: t("ثبّتي Halesse كتطبيق على هاتفك (iPhone أو Android) أو على سطح المكتب — يعمل دون متجر، بسرعة، ومع أيقونة على الشاشة الرئيسية."),
+        content: t("ثبّتي هالِس كتطبيق على هاتفك (iPhone أو Android) أو على سطح المكتب — يعمل دون متجر، بسرعة، ومع أيقونة على الشاشة الرئيسية."),
       },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/app" }],
@@ -48,13 +49,13 @@ const platformHeadline: Record<Platform, string> = {
   ios: "ثبّتيه على iPhone في 3 خطوات",
   android: "ثبّتيه على Android بنقرة واحدة",
   desktop: "ثبّته على سطح المكتب",
-  other: "ثبّت تطبيق Halesse",
+  other: "ثبّت تطبيق هالِس",
 };
 
 const iosSteps = [
   { icon: Share2, label: "اضغطي على زر المشاركة", desc: "زر السهم للأعلى في شريط Safari السفلي" },
   { icon: Plus, label: "اختاري «إضافة إلى الشاشة الرئيسية»", desc: "مرّري للأسفل في قائمة المشاركة حتى تجديه" },
-  { icon: Home, label: "اضغطي «إضافة» وانتهى", desc: "ستظهر أيقونة Halesse على شاشتك الرئيسية" },
+  { icon: Home, label: "اضغطي «إضافة» وانتهى", desc: "ستظهر أيقونة هالِس على شاشتك الرئيسية" },
 ];
 
 const desktopSteps = [
@@ -118,7 +119,7 @@ function AppDownloadPage() {
               </motion.div>
               <h2 className="font-serif text-3xl">{t("التطبيق جاهز!")}</h2>
               <p className="text-muted-foreground">
-                {t("يمكنك الآن فتح Halesse مباشرة من شاشتك الرئيسية")}
+                {t("يمكنك الآن فتح هالِس مباشرة من شاشتك الرئيسية")}
               </p>
               <Link
                 to="/"
@@ -137,9 +138,7 @@ function AppDownloadPage() {
           transition={{ duration: 0.4 }}
           className="text-center space-y-3"
         >
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gold/10 mb-2">
-            <Smartphone className="h-8 w-8 text-gold" />
-          </div>
+          <LightDoor className="mx-auto mb-6 w-11" />
           <h1 className="font-serif text-3xl md:text-4xl">
             {tx(platformHeadline[platform])}
           </h1>
@@ -183,7 +182,7 @@ function AppDownloadPage() {
                 transition={{ delay: index * 0.1 }}
                 className="flex items-start gap-4 border border-border rounded-xl p-4"
               >
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gold/10 text-gold flex items-center justify-center text-sm font-bold">
+                <span className="grid h-12 w-[34px] shrink-0 place-items-center rounded-t-full bg-secondary pt-1.5 font-serif text-lg text-gold">
                   {index + 1}
                 </span>
                 <div className="flex-1">
@@ -264,7 +263,7 @@ function AppDownloadPage() {
                 transition={{ delay: index * 0.1 }}
                 className="flex items-start gap-4 border border-border rounded-xl p-4"
               >
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gold/10 text-gold flex items-center justify-center text-sm font-bold">
+                <span className="grid h-12 w-[34px] shrink-0 place-items-center rounded-t-full bg-secondary pt-1.5 font-serif text-lg text-gold">
                   {index + 1}
                 </span>
                 <div className="flex-1">
