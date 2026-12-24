@@ -113,13 +113,11 @@ const photographerSteps: Step[] = [
   },
 ];
 
-function StepCard({ step, index, accent }: { step: Step; index: number; accent: "primary" | "secondary" }) {
+function StepCard({ step, index }: { step: Step; index: number }) {
   const Icon = step.icon;
-  const ring = accent === "primary" ? "ring-primary/20 bg-primary/5" : "ring-accent/30 bg-accent/10";
-  const iconBg = accent === "primary" ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground";
   return (
-    <div className={`relative rounded-xl border bg-card p-6 ${ring}`}>
-      <div className={`absolute -top-4 start-6 flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${iconBg}`}>
+    <div className={`relative rounded-xl border bg-card p-6`}>
+      <div className={`absolute -top-4 start-6 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-secondary text-sm font-medium text-foreground`}>
         {index + 1}
       </div>
       <div className="mb-3 flex items-center gap-3">
@@ -160,7 +158,7 @@ function GuidePage() {
           >
             <ChevronRight className="h-4 w-4" />{" "}{t("العودة للرئيسية")}
           </Link>
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+          <div className="mb-4 ms-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
             {t("دليل شامل خطوة بخطوة")}
           </div>
           <h1 className="text-3xl font-medium text-foreground sm:text-5xl">
@@ -218,7 +216,7 @@ function GuidePage() {
           </div>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {clientSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} accent="primary" /></RiseIn>)}
+          {clientSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} /></RiseIn>)}
         </div>
       </section>
 
@@ -235,7 +233,7 @@ function GuidePage() {
             </div>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {photographerSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} accent="secondary" /></RiseIn>)}
+            {photographerSteps.map((s, i) => <RiseIn key={s.title} index={i} className="h-full"><StepCard step={s} index={i} /></RiseIn>)}
           </div>
         </div>
       </section>
@@ -243,7 +241,7 @@ function GuidePage() {
       {/* Comparison section */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <div className="mb-8 text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-medium text-primary">
             <TrendingUp className="h-3.5 w-3.5" />
             {t("لماذا Memoria أفضل؟")}
           </div>
@@ -330,11 +328,11 @@ function GuidePage() {
                 <span className="sm:hidden">{row.label.split(" ").slice(0, 2).join(" ")}</span>
               </div>
               <div className="flex items-start gap-2 border-e px-4 py-4 text-foreground/90">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <span>{tx(row.us)}</span>
               </div>
               <div className="flex items-start gap-2 px-4 py-4 text-muted-foreground">
-                <X className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-300" />
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <span>{tx(row.them)}</span>
               </div>
             </div>

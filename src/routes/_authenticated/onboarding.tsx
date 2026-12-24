@@ -263,7 +263,7 @@ function Onboarding() {
       return;
     }
     hapticVibrate("success");
-    try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 }, colors: ["#c9a96e", "#f4ead5", "#2b2520"] }); } catch { /* ignore */ }
+    try { confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 }, colors: ["#C9AC92", "#EBDDD1", "#2E2622"] }); } catch { /* ignore */ }
     toast.success(tr("ملفك منشور الآن — العرائس يستطعن رؤيته وحجز موعد"));
     setTimeout(() => nav({ to: "/dashboard" }), 900);
   };

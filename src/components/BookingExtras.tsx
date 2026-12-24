@@ -158,7 +158,7 @@ export function BookingExtrasPanel({ booking: b, onChange }: { booking: any; onC
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 md:mb-4">
       {b.status === "completed" && <ReviewReply bookingId={b.id} />}
       {b.status === "confirmed" && d !== null && d >= 0 && (
         b.ready_confirmed_at ? (

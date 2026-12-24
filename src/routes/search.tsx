@@ -361,7 +361,7 @@ function SearchPage() {
               <select
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="h-[42px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("المدينة")}
               >
                 <option value="">{tr("كل المدن")}</option>
@@ -381,7 +381,7 @@ function SearchPage() {
                 value={minPrice}
                 onChange={(e) => setMinPrice(e.target.value)}
                 placeholder={tr("السعر من")}
-                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="h-[42px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("الحد الأدنى للسعر")}
               />
             </div>
@@ -393,7 +393,7 @@ function SearchPage() {
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(e.target.value)}
                 placeholder={tr("إلى")}
-                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="h-[42px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("الحد الأعلى للسعر")}
               />
             </div>
@@ -404,7 +404,7 @@ function SearchPage() {
                 value={date}
                 min={jordanToday()}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
+                className="h-[42px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold/60"
                 aria-label={tr("تاريخ المناسبة")}
               />
             </div>

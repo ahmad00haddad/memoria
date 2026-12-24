@@ -457,6 +457,19 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
 html:not(.dark, [data-pfont], :has([data-pf-page])) .skeleton { background-image: linear-gradient(90deg, #F3EAE2 0%, #FAF7F2 50%, #F3EAE2 100%); }
 /* the brand is quiet: no band of light crossing its buttons on hover */
 html:not([data-pfont], :has([data-pf-page])) .btn-sheen::before, html:not([data-pfont], :has([data-pf-page])) :is(a, button):is(.bg-gold, .bg-gradient-gold):not(.absolute):not(.fixed)::after { display: none; }
+/* toasts: the card, with a quiet state colour in the text only */
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--card); --normal-border: var(--border); --normal-text: var(--foreground);
+  --success-bg: var(--card); --success-border: var(--border); --success-text: #065F46;
+  --info-bg: var(--card); --info-border: var(--border); --info-text: var(--foreground);
+  --warning-bg: var(--card); --warning-border: var(--border); --warning-text: #92400E;
+  --error-bg: var(--card); --error-border: var(--border); --error-text: #991B1B;
+}
+html.dark:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] { --success-text: #6EE7B7; --warning-text: #FCD34D; --error-text: #FCA5A5; }
+/* dialogs: rounded, clear of the phone's edges, over an espresso veil */
+html:not([data-pfont], :has([data-pf-page])) .dlg-overlay { background: rgb(36 29 26 / 0.55); }
+html:not([data-pfont], :has([data-pf-page])) .dlg { border-radius: 0.75rem; }
+@media (max-width: 639px) { html:not([data-pfont], :has([data-pf-page])) .dlg { width: calc(100% - 2rem); } }
 /* its headings simply appear: no pen wipe, no shimmer (both were made for the old calligraphic face) */
 html:not([data-pfont], :has([data-pf-page])) .shimmer-once { animation: none; background: none; color: var(--gold-ink); }
 html:not([data-pfont], :has([data-pf-page])) .calligraphy-write { -webkit-mask-image: none; mask-image: none; transition: none; }
@@ -585,6 +598,7 @@ button:active .elastic-thumb { scale: 1.3 0.88; transition-duration: 0.5s, 0.12s
 /* One elastic bump when a value changes (re-keyed on change) */
 .elastic-bump { display: inline-block; animation: elastic-bump 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes elastic-bump { 0% { scale: 1; } 35% { scale: 1.18; } 100% { scale: 1; } }
+.elastic-bump.inline-flex { display: inline-flex; }
 /* Radio dot / selected calendar day spring in */
 .elastic-dot { animation: elastic-dot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 @keyframes elastic-dot { from { scale: 0; } to { scale: 1; } }

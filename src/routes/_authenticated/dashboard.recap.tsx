@@ -50,6 +50,8 @@ function RecapPage() {
   const list = facts(r);
 
   const makeImage = async (): Promise<Blob> => {
+    // canvas لا يطلب الخطوط بنفسه: نحمّل خط العناوين قبل الرسم
+    await document.fonts?.load(`500 40px ${getComputedStyle(document.documentElement).getPropertyValue("--serif").trim() || "serif"}`, "سنتي 0123").catch(() => []);
     await document.fonts?.ready;
     const c = canvasRef.current!;
     drawStory(c, r, list);
@@ -152,18 +154,18 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   const ctx = c.getContext("2d")!;
   const W = c.width, H = c.height;
   const css = getComputedStyle(document.documentElement);
-  const serif = css.getPropertyValue("--font-serif").trim() || "serif";
+  const serif = css.getPropertyValue("--serif").trim() || "serif";
   const sans = getComputedStyle(document.body).fontFamily || "sans-serif";
-  const gold = "#C9A227", ivory = "#F5F0E6", muted = "rgba(245,240,230,0.6)";
+  const gold = "#C9AC92", ivory = "#FAF7F2", muted = "#CDBFB3";
 
   const bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#1c1814");
-  bg.addColorStop(1, "#0f0d0b");
+  bg.addColorStop(0, "#2E2622");
+  bg.addColorStop(1, "#241D1A");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
   const glow = ctx.createRadialGradient(W * 0.75, 260, 0, W * 0.75, 260, 700);
-  glow.addColorStop(0, "rgba(201,162,39,0.22)");
-  glow.addColorStop(1, "rgba(201,162,39,0)");
+  glow.addColorStop(0, "rgba(201,172,146,0.10)");
+  glow.addColorStop(1, "rgba(201,172,146,0)");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, W, H);
 
@@ -174,7 +176,7 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   ctx.font = `500 40px ${sans}`;
   ctx.fillText(t("ملخّص السنة"), W / 2, 230);
   ctx.fillStyle = ivory;
-  ctx.font = `700 150px ${serif}`;
+  ctx.font = `500 150px ${serif}`;
   ctx.fillText(t("سنتي {0}", [yr(r.year)]), W / 2, 400);
   ctx.fillStyle = muted;
   ctx.font = `400 46px ${sans}`;
@@ -183,7 +185,7 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   // الرقم الأبرز
   const [hero, ...rest] = list;
   ctx.fillStyle = gold;
-  ctx.font = `700 260px ${serif}`;
+  ctx.font = `500 260px ${serif}`;
   ctx.fillText(hero.value, W / 2, 820);
   ctx.fillStyle = ivory;
   ctx.font = `500 54px ${sans}`;
@@ -196,12 +198,12 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
     const col = i % 2, row = Math.floor(i / 2);
     const cx = W / 2 + (col === 0 ? colW / 2 + 20 : -(colW / 2 + 20));
     const cy = top + row * rowH;
-    ctx.strokeStyle = "rgba(201,162,39,0.35)";
+    ctx.strokeStyle = "rgba(201,172,146,0.35)";
     ctx.lineWidth = 2;
     roundRect(ctx, cx - colW / 2, cy - 80, colW, 190, 32);
     ctx.stroke();
     ctx.fillStyle = ivory;
-    ctx.font = `700 ${f.value.length > 8 ? 52 : 68}px ${serif}`;
+    ctx.font = `500 ${f.value.length > 8 ? 52 : 68}px ${serif}`;
     ctx.fillText(f.value, cx, cy + 10);
     ctx.fillStyle = muted;
     ctx.font = `400 34px ${sans}`;
@@ -209,7 +211,7 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   });
 
   ctx.fillStyle = gold;
-  ctx.font = `600 44px ${serif}`;
+  ctx.font = `500 44px ${serif}`;
   ctx.fillText(t("Memoria · ميموريا"), W / 2, H - 170);
   if (r.username) {
     ctx.fillStyle = muted;

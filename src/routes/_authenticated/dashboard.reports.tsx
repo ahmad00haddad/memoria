@@ -196,7 +196,7 @@ function ReportsPage() {
                     className={`w-full rounded-t-md transition-colors ${isLast ? "bg-gold" : "bg-gold/25 group-hover:bg-gold/50"}`}
                     style={{ minHeight: m.revenue > 0 ? 4 : 0 }}
                   />
-                  <div className={`text-[10px] whitespace-nowrap ${isLast ? "text-foreground font-medium" : "text-muted-foreground"}`}>{tx(m.label)}</div>
+                  <div className={`text-[10px] whitespace-nowrap ${i % 3 === 2 ? "" : "max-sm:invisible"} ${isLast ? "text-foreground font-medium" : "text-muted-foreground"}`}>{tx(m.label)}</div>
                 </div>
               );
             })}
@@ -214,7 +214,7 @@ function ReportsPage() {
                 return (
                   <div key={f.stage} className="flex items-center gap-3">
                     <div className="text-sm w-28 shrink-0">{tx(f.label)}</div>
-                    <div className="flex-1 bg-secondary rounded-full h-7 relative overflow-hidden">
+                    <div className="flex-1 bg-muted/40 rounded-full h-7 relative overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${pct}%` }}

@@ -454,7 +454,7 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
 
   const config = {
     trial: { color: "text-gold", bg: "bg-gold/10 border-gold/30", icon: <Clock className="h-5 w-5 text-gold" />, label: t("مجاناً") },
-    active: { color: "text-emerald-800 dark:text-emerald-300", bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/50", icon: <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-300" />, label: t("نشط") },
+    active: { color: "text-emerald-800 dark:text-emerald-300", bg: "bg-card border-border", icon: <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-300" />, label: t("نشط") },
     pending_review: { color: "text-amber-800 dark:text-amber-300", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50", icon: <Clock className="h-5 w-5 text-amber-800 dark:text-amber-300" />, label: t("قيد المراجعة") },
     expired: { color: "text-destructive", bg: "bg-destructive/10 border-destructive/30", icon: <AlertTriangle className="h-5 w-5 text-destructive" />, label: t("منتهي") },
     canceled: { color: "text-muted-foreground", bg: "bg-secondary border-border", icon: <AlertTriangle className="h-5 w-5" />, label: t("ملغى") },
@@ -486,8 +486,8 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
             const left = Math.max(0, (end.getTime() - Date.now()) / 86400000);
             const pct = Math.max(4, Math.min(100, (left / 30) * 100));
             return (
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-background/60">
-                <div className={`h-full rounded-full transition-all duration-700 ${left <= 3 ? "bg-destructive" : left <= 7 ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${pct}%` }} />
+              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary/60">
+                <div className={`h-full rounded-full transition-all duration-700 ${left <= 3 ? "bg-destructive" : left <= 7 ? "bg-amber-500" : "bg-gold"}`} style={{ width: `${pct}%` }} />
               </div>
             );
           })()}

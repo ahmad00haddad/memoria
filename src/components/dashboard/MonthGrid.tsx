@@ -102,18 +102,18 @@ export function MonthGrid({ bookings, blocked, onToggle, onOpenBooking }: {
                   onClick={() => { if (bks.length) onOpenBooking(bks[0]); else { setTicked(key); onToggle(key, blk?.id); } }}
                   title={bks.length ? bks.map((b) => b.client_name).join(t("،")) : blk ? t("محجوب{0} · {1} لفتحه", [blk.reason ? ` — ${blk.reason}` : "", g("انقري", "انقر")]) : g(t("انقري لحجب هذا اليوم"), t("انقر لحجب هذا اليوم"))}
                   className={`group relative flex aspect-square sm:aspect-auto sm:h-14 flex-col items-center justify-center rounded-xl text-sm tabular-nums transition-colors
-                    ${bks.length ? "bg-gold/15 text-foreground hover:bg-gold/25" : blk ? "bg-secondary text-muted-foreground" : past ? "text-muted-foreground/40" : "hover:bg-secondary"}
+                    ${bks.length ? "bg-gold/40 text-foreground hover:bg-gold/50" : blk ? "bg-secondary/40 text-muted-foreground" : past ? "text-muted-foreground/40" : "hover:bg-secondary"}
                     ${isToday ? "ring-2 ring-gold/60" : ""}`}
                 >
                   <span key={ticked === key ? `t-${!!blk}` : "n"} className={`inline-block ${ticked === key ? "day-tick" : ""} ${blk && !bks.length ? "line-through decoration-muted-foreground/60" : ""}`}>{d.getDate()}</span>
                   {bks.length > 0 && (
                     <span className="absolute bottom-1.5 flex gap-0.5">
                       {bks.slice(0, 3).map((_, j) => (
-                        <motion.span key={j} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15 + j * 0.05 }} className="h-1 w-1 rounded-full bg-gold" />
+                        <motion.span key={j} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.15 + j * 0.05 }} className="h-1 w-1 rounded-full bg-foreground/60" />
                       ))}
                     </span>
                   )}
-                  {bks.length > 1 && <span className="absolute top-1 end-1 text-[9px] text-gold">{tx(bks.length)}</span>}
+                  {bks.length > 1 && <span className="absolute top-1 end-1 text-[9px] text-foreground">{tx(bks.length)}</span>}
                 </button>
               );
             })}
@@ -122,8 +122,8 @@ export function MonthGrid({ bookings, blocked, onToggle, onOpenBooking }: {
       </div>
 
       <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-gold/30" />{" "}{t("حجز")}</span>
-        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-secondary" />{" "}{t("محجوب (لا يظهر للعرائس)")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded bg-gold/60" />{" "}{t("حجز")}</span>
+        <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded border border-border bg-secondary/40" />{" "}{t("محجوب (لا يظهر للعرائس)")}</span>
         <span className="ms-auto">{g(t("انقري على يوم لحجبه أو فتحه"), t("انقر على يوم لحجبه أو فتحه"))}</span>
       </div>
     </div>
