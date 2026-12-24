@@ -2,14 +2,14 @@
 import { randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
-import { devEnv } from "./env.mjs";
+import { devEnv, SLOT } from "./env.mjs";
 
 const env = devEnv();
 export const db = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }) as any;
 
 const STATE = "test-results-state.local"; // *.local خارج git
-export const PREFIX = "e2e-";
-export const FIXED = "e2e-look"; // بيانات ثابتة للصور
+export const PREFIX = `e2e${SLOT}-`; // «e2e-» لا تطابق «e2ea-»، فلا يحذف تشغيل حسابات تشغيل ثانٍ
+export const FIXED = `${PREFIX}look`; // بيانات ثابتة للصور
 export type Seed = { runId: string; id: string; username: string; email: string; password: string; lookId: string; lookEmail: string; lookPassword: string; before: Record<string, number> };
 
 const must = async (p: any, what: string) => {
@@ -57,7 +57,7 @@ async function createPhotographer(username: string, name: string, tag: string) {
   return { id, email, password };
 }
 
-/** يحذف كل ما تركته اختبارات سابقة (الاسم يبدأ بـ e2e- والإيميل @example.com معاً). */
+/** يحذف كل ما تركته اختبارات سابقة لنفس المسار (الاسم يبدأ بـ PREFIX والإيميل @example.com معاً). */
 export async function cleanup() {
   const { data, error } = await db.auth.admin.listUsers({ perPage: 1000 });
   if (error) throw new Error(error.message);
@@ -84,7 +84,7 @@ export async function cleanup() {
     if (e) throw new Error(`deleteUser: ${e.message}`);
   }
   await must(db.from("rate_limits").delete().like("token", "ip:203.0.113.%"), "rate ip");
-  await must(db.from("rate_limits").delete().like("token", "mail:e2e-bride%"), "rate mail");
+  await must(db.from("rate_limits").delete().like("token", `mail:${PREFIX}bride%`), "rate mail");
   return users.length;
 }
 
@@ -111,7 +111,7 @@ export async function booking(token: string) {
 export async function approvedBooking(photographerId: string, date: string) {
   const now = new Date().toISOString();
   const b = await must(db.from("bookings").insert({
-    photographer_id: photographerId, client_name: "ريم اختبار", client_email: "e2e-bride-reload@example.com", client_phone: "+962790000033",
+    photographer_id: photographerId, client_name: "ريم اختبار", client_email: `${PREFIX}bride-reload@example.com`, client_phone: "+962790000033",
     service: "photography", event_date: date, start_time: "18:00", end_time: "20:00", base_price: 100, total_price: 100, deposit_amount: 25,
     status: "pending_deposit", needs_approval: true, approved_at: now, phone_verified_at: now,
   }).select("id, client_tracking_token").single(), "insert booking");

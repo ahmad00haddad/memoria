@@ -1,7 +1,10 @@
 // بيئة اختبارات المتصفح: قاعدة التطوير فقط. أي قاعدة ثانية = توقف فوري.
 import { parseEnvFile, PROJECTS, fail } from "../../scripts/lib/env-guard.mjs";
 
-export const PORT = 8099;
+// E2E_SLOT=a|b|c: تشغيل متوازٍ من مجلد عمل ثانٍ، بمنفذ وحسابات لحاله
+export const SLOT = process.env.E2E_SLOT ?? "";
+if (!/^[abc]?$/.test(SLOT)) fail("E2E_SLOT must be a, b or c");
+export const PORT = 8099 + " abc".indexOf(SLOT || " ");
 export const BASE = `http://localhost:${PORT}`;
 /** عناوين ممنوع أي طلب إلها أثناء الاختبار. */
 export const FORBIDDEN = [PROJECTS.prod, PROJECTS.legacy, "memoria-production"];

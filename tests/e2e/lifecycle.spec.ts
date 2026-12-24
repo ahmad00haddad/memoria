@@ -46,7 +46,7 @@ async function book(page: Page, date: string, phone: string, who: string) {
   // بدون موافقة على الشروط لا يُرسل شيء
   await form.getByLabel("الاسم", { exact: true }).fill(who);
   await form.getByLabel("رقم الجوال (واتساب)").fill(phone);
-  await form.getByLabel("الإيميل").fill(`e2e-bride-${s.runId}-${phone.slice(-2)}@example.com`);
+  await form.getByLabel("الإيميل").fill(`${PREFIX}bride-${s.runId}-${phone.slice(-2)}@example.com`);
   await form.getByRole("button", { name: "إرسال طلب الحجز" }).click();
   await expect(page.getByText("الرجاء الموافقة على سياسة الخصوصية والشروط")).toBeVisible();
 

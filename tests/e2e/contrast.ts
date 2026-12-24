@@ -42,7 +42,7 @@ export function weakText(page: Page): Promise<Weak> {
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       const px = parseFloat(cs.fontSize), need = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700) ? 3 : 4.5;
       if (ratio >= need) continue;
-      const key = raw.replace(/Memoria|Halesse|ميموريا|هالِس/gi, "§").replace(/[\d٠-٩]+/g, "#").slice(0, 60);
+      const key = raw.replace(/Memoria|Halesse|ميموريا|هالِس/gi, "§").replace(/e2e[abc]-/g, "e2e-").replace(/[\d٠-٩]+/g, "#").slice(0, 60);
       out[key] = Math.min(out[key] ?? 99, Math.round(ratio * 100) / 100);
     }
     return out;
