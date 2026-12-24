@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { compare } from "./logic.mjs";
 import { check } from "./i18n.mjs";
+import { AR_NAME, KEEP_KEYS, renameDict, renameFile, renameText } from "../rename-brand.mjs";
 
 const base = `export function A({ on, go }: any) {
   const [x, setX] = useState(0);
@@ -43,4 +44,29 @@ test("translation guard", () => {
   assert.equal(errs(code, { "احجزي {0}": "Book {0}", "وقت التشغيل": "Runtime" }), 1); // ترجمة ضاعت
   assert.equal(errs(code, { ...dict, "احجزي {0}": "Book" }), 1); // خانة ناقصة
   assert.equal(errs(code, { "احجزي {0}": "Book {0}", "مرحبا": "Hi" }), 1); // مفتاح وقت التشغيل
+});
+
+test("rename: names change, identifiers and links do not", () => {
+  assert.equal(renameText("ميموريا · Memoria · MEMORIA · لميموريا وMemoria"), `${AR_NAME} · Halesse · HALESSE · ل${AR_NAME} وHalesse`);
+  assert.ok(AR_NAME.includes("\u0650") && !AR_NAME.includes("ي"));
+  assert.equal(renameText('"a\\nMemoria"'), '"a\\nHalesse"'); // بعد \\n بالكود
+  for (const s of ["MemoriaJoBot", "@Memoria", "docs/MEMORIA_PHASE_2.md", "memoria_lang", "memoria-production.x.workers.dev", "تسليم فلاش ميموري"]) assert.equal(renameText(s), s);
+  assert.equal(renameText(renameText("Memoria ميموريا")), renameText("Memoria ميموريا"));
+});
+test("rename: stored notification key stays, clashing entries stop", () => {
+  const [k] = KEEP_KEYS;
+  assert.deepEqual(renameDict({ [k]: "through Memoria" }), { [k]: "through Halesse", [renameText(k)]: "through Halesse" });
+  assert.throws(() => renameDict({ "عبر Memoria": "a", "عبر Halesse": "b" }));
+  assert.throws(() => renameFile("src/i18n/en.json", '{"a": "1", "a": "2"}'));
+});
+test("guards stay as strict after the rename", () => {
+  const old = `<b id="x">{t("عبر Memoria")}</b>; const n = "Memoria"; if (a) go();`, now = renameText(old), d = { "عبر Memoria": "via Memoria" };
+  const texts = (c, dict) => check({ files: files(renameText(old)), dict: renameDict(d) }, { files: files(c), dict }).errors.length;
+  assert.equal(compare(renameText(old), now, "a.tsx").diffs.length, 0);
+  assert.ok(compare(old, now, "a.tsx").diffs.length > 0); // بدون العلم بيضل يشتكي
+  assert.ok(compare(renameText(old), now.replace("if (a)", "if (!a)"), "a.tsx").diffs.length > 0);
+  assert.ok(compare(renameText(old), now.replace('id="x"', 'id="y"'), "a.tsx").diffs.length > 0);
+  assert.equal(texts(now, renameDict(d)), 0);
+  assert.equal(texts(now, d), 1); // المفتاح ما تبدّل
+  assert.equal(texts(now.replace("عبر Halesse", "عن Halesse"), renameDict(d)), 1); // نص تغيّر أكثر من الاسم
 });

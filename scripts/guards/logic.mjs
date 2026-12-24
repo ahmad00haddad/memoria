@@ -1,6 +1,7 @@
 // حارس المنطق: يقارن كل ملف ts/tsx متغيّر مع نسخة مرجعية (الافتراضي origin/main).
 // المسموح: قيم className/style والنصوص المعروضة. أي فرق ثاني يُطبع ويفشل الفحص.
-// الاستعمال: node scripts/guards/logic.mjs [ref] [--allow=ملف,ملف]
+// الاستعمال: node scripts/guards/logic.mjs [ref] [--allow=ملف,ملف] [--rename]
+// --rename: المرجع قبل تغيير الاسم. منبدّل الاسم بالمرجع نفسه (rename-brand.mjs) وبعدها منقارن بنفس القواعد، بدون أي استثناء.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -107,6 +108,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const args = process.argv.slice(2);
   const ref = args.find((a) => !a.startsWith("--")) ?? "origin/main";
   const allow = (args.find((a) => a.startsWith("--allow=")) ?? "").slice(8).split(",").filter(Boolean);
+  const { renameText } = args.includes("--rename") ? await import("../rename-brand.mjs") : { renameText: (s) => s };
   const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 64e6 });
   const base = git("merge-base", ref, "HEAD").trim();
   const files = git("diff", "--name-status", "--no-renames", base, "--", "src").trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
@@ -117,7 +119,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     checked++;
     const skip = allow.includes(f);
     if (st !== "M" || !existsSync(f)) { console.log(`${skip ? "○" : "✖"} ${f}: file ${st === "A" ? "added" : "deleted"} — manual review`); if (!skip) bad++; continue; }
-    const r = compare(git("show", `${base}:${f}`), readFileSync(f, "utf8"), f);
+    const r = compare(renameText(git("show", `${base}:${f}`)), readFileSync(f, "utf8").replace(/\r\n/g, "\n"), f); // git بيخزّن الأسطر بـLF، فنهاية السطر على ويندوز مش فرق
     if (r.diffs.length) {
       console.log(`${skip ? "○ (allowed)" : "✖"} ${f}`);
       for (const d of r.diffs) console.log(`   line ${d.line}\n     - ${d.before || "(nothing)"}\n     + ${d.after || "(nothing)"}`);

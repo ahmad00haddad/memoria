@@ -1,5 +1,6 @@
 // حارس الترجمة: كل نص عربي كان إله ترجمة بالنسخة المرجعية لازم يضل إله ترجمة، وبنفس الخانات {0}.
-// ونص جديد أو معدّل بدون ترجمة = فشل. الاستعمال: node scripts/guards/i18n.mjs [ref]
+// ونص جديد أو معدّل بدون ترجمة = فشل. الاستعمال: node scripts/guards/i18n.mjs [ref] [--rename]
+// --rename: المرجع قبل تغيير الاسم. منبدّل الاسم بالمرجع نفسه (rename-brand.mjs) وبعدها منقارن بنفس القواعد، بدون أي استثناء.
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -40,7 +41,9 @@ export function check(before, after) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const ref = process.argv[2] ?? "origin/main";
+  const args = process.argv.slice(2);
+  const ref = args.find((a) => !a.startsWith("--")) ?? "origin/main";
+  const brand = args.includes("--rename") ? await import("../rename-brand.mjs") : { renameText: (s) => s, renameDict: (d) => d };
   const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 256e6 });
   const base = git("merge-base", ref, "HEAD").trim();
   const isCode = (f) => /^src\/.*\.tsx?$/.test(f) && !/\.test\.ts$|routeTree/.test(f);
@@ -49,7 +52,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const old = new Map(now);
   for (const f of git("ls-files", "--others", "--exclude-standard", "--", "src").trim().split("\n").filter(Boolean)) old.delete(f);
   for (const [st, f] of changed) { if (!isCode(f)) continue; if (st === "A") old.delete(f); else old.set(f, git("show", `${base}:${f}`)); }
-  const r = check({ files: old, dict: JSON.parse(git("show", `${base}:src/i18n/en.json`)) }, { files: now, dict: JSON.parse(readFileSync("src/i18n/en.json", "utf8")) });
+  for (const [f, c] of old) old.set(f, brand.renameText(c));
+  const r = check({ files: old, dict: brand.renameDict(JSON.parse(git("show", `${base}:src/i18n/en.json`))) }, { files: now, dict: JSON.parse(readFileSync("src/i18n/en.json", "utf8")) });
   r.errors.forEach((e) => console.log(`✖ ${e}`));
   console.log(`translation guard: ${r.literals} Arabic texts, ${r.errors.length} problem(s) (base ${base.slice(0, 7)})`);
   process.exit(r.errors.length ? 1 : 0);
