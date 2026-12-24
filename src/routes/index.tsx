@@ -21,14 +21,14 @@ import { t as tr, tx, locale } from "@/i18n";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: tr("Halesse · هالِس | حجز مصوّرات المناسبات في الأردن") },
+      { title: tr("هالِس: احجزي مصوّرة عرسكِ في الأردن") },
       { name: "description", content: tr("احجزي مصوّرة لعرسكِ أو مناسبتكِ في الأردن. سعر كل باقة مكتوب، والعربون تحوّلينه للمصوّرة مباشرة، والتقييمات لا تُكتب إلا بعد حجز مكتمل.") },
-      { property: "og:title", content: tr("Halesse · هالِس | تصوير المناسبات") },
+      { property: "og:title", content: tr("هالِس: احجزي مصوّرة عرسكِ في الأردن") },
       { property: "og:description", content: tr("احجزي مصوّرة مناسبتكِ بعد أن ترين أسعارها وأيامها المتاحة وتقييمات عرائس حجزن قبلكِ.") },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: tr("Halesse · هالِس") },
+      { name: "twitter:title", content: tr("هالِس: احجزي مصوّرة عرسكِ في الأردن") },
       { name: "twitter:description", content: tr("اختاري مصوّرتكِ واعرفي أيامها المتاحة.") },
       { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
       { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
