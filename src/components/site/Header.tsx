@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { LangToggle } from "@/components/site/LangToggle";
 import { getLang, dirOf } from "@/i18n";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
@@ -165,12 +166,8 @@ export function Header() {
       {/* الشعار بلا تصغير، والأزرار تنزل تحته فقط إذا لم يتّسع السطر */}
       <div className="container-editorial flex items-center justify-between max-sm:flex-wrap">
         <div className="flex max-sm:min-w-min max-sm:grow max-sm:basis-0 max-sm:[&_img]:max-w-none">
-        <Link to="/" className="elastic-press-soft flex items-center gap-2 group">
-          <img src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 transition-transform duration-700 ease-out group-hover:rotate-[25deg] group-hover:scale-105" />
-          <div className="leading-tight">
-            <div className="font-serif text-lg tracking-wide">Halesse <span className="text-muted-foreground text-sm">{t("هالِس")}</span></div>
-            <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{t("ذاكرة يومكِ · الأردن")}</div>
-          </div>
+        <Link to="/" className="elastic-press-soft flex items-center">
+          <BrandLogo />
         </Link>
         </div>
         <nav className="ms-auto flex items-center gap-1 max-sm:flex-wrap max-sm:justify-end sm:gap-2 text-sm">

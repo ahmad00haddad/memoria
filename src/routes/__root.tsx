@@ -144,14 +144,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: tr("Halesse (هالِس) — ذاكرة يومكِ، محفوظة بأمان") },
       { property: "og:description", content: tr("هالِس: منصة أردنية متخصّصة في حجز مصوّرات الأعراس. مواعيد واضحة، عقود رقمية، وعربون موثّق — بعيداً عن فوضى الواتساب.") },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
+      { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@memoria_jo" },
       { name: "twitter:title", content: tr("Halesse (هالِس) — ذاكرة يومكِ، محفوظة بأمان") },
       { name: "twitter:description", content: tr("هالِس: منصة أردنية متخصّصة في حجز مصوّرات الأعراس.") },
-      { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
+      { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
     ],
     links: [
       {
@@ -159,9 +159,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/app-icon-512.png" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg", media: "(prefers-color-scheme: light)" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon-dark.svg", media: "(prefers-color-scheme: dark)" },
     ],
     scripts: [
       // GA: يُحمَّل فقط عند وجود VITE_GA_MEASUREMENT_ID صالح (يبدأ بـ G-) لتفادي نداءات placeholder
@@ -199,6 +200,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Halesse",
+          alternateName: ["هالِس", "هالِس".replace(/\p{M}/gu, "")], // وبدون كسرة كمان: هيك الناس بتكتبها بجوجل
           url: "https://memoria-production.ahmad000haddad.workers.dev",
           inLanguage: "ar",
           potentialAction: {
@@ -431,7 +433,7 @@ function RootComponent() {
   useEffect(() => { setIsPhone(window.matchMedia("(max-width: 639px)").matches); }, []);
   const playEntrances = intro || (!appArea && !isPhone);
   // The big one-time opening runs on public pages only (not the app, not
-  // tracking/contract links people open from WhatsApp). When its arch opens,
+  // tracking/contract links people open from WhatsApp). When it fades,
   // bumping the epoch remounts the page so its own entrance builds in view.
   const introEligible = !/^\/(dashboard|admin|notifications|track|contracts|review|login|forgot-password|reset-password|recover|onboarding|app|api)/.test(pathname);
   const [showIntro] = useState(() => intro && introEligible && !(typeof window !== "undefined" && window.parent !== window));

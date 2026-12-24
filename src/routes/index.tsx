@@ -4,10 +4,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useIntro } from "@/lib/intro";
 import { useServerFn } from "@tanstack/react-start";
 import { listPublishedCities } from "@/lib/search.functions";
-import { ArrowLeft, Calendar, Camera, MessageSquareOff, Receipt, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, Calendar, MessageSquareOff, Receipt, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import heroImg from "@/assets/hero-bride.jpg";
@@ -29,8 +30,8 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: tr("Halesse · هالِس") },
       { name: "twitter:description", content: tr("اختاري مصوّرتكِ واعرفي أيامها المتاحة.") },
-      { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
-      { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
+      { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
+      { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-halesse.png" },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/" }],
   }),
@@ -54,15 +55,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
       className="fixed inset-0 z-50 bg-background flex flex-col items-center justify-center p-6 sm:p-10"
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 mb-10">
-        <div className="grid h-12 w-12 place-items-center rounded-sm bg-gradient-gold">
-          <Camera className="h-6 w-6 text-charcoal" />
-        </div>
-        <div>
-          <div className="font-serif text-xl tracking-wide">Halesse <span className="text-muted-foreground text-base">{tr("هالِس")}</span></div>
-          <div className="text-[11px] uppercase ltr:tracking-[0.2em] text-muted-foreground">{tr("ذاكرة يومكِ · الأردن")}</div>
-        </div>
-      </div>
+      <BrandLogo className="mb-10" />
 
       {/* Heading */}
       <motion.div
