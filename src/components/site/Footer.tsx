@@ -4,6 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { startTour } from "@/components/ClientTour";
 import { startPhotographerTour } from "@/components/tour-start";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { DrawRule } from "@/components/site/Reveal";
 import { SUPPORT_WHATSAPP_LABEL, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 import { t } from "@/i18n";
@@ -46,7 +47,7 @@ export function Footer() {
       <DrawRule className="absolute inset-x-0 top-0 h-px bg-border/60" duration={1.8} />
       <div className="container-editorial py-8 sm:py-12 grid gap-0 sm:gap-8 sm:grid-cols-5 text-sm">
         <div className="pb-4 sm:pb-0">
-          <div className="font-serif text-xl mb-2">Halesse <span className="text-muted-foreground text-base">{t("· هالِس")}</span></div>
+          <BrandLogo className="mb-3" />
           <p className="text-muted-foreground leading-relaxed sm:hidden">{t("ذاكرة يومكِ، تُحفظ بأمان.")}</p>
           <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ذاكرة يومكِ، محفوظة بأمان. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
           <p className="text-xs text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>

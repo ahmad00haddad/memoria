@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { X, Download, Share } from "lucide-react";
+import { X, Share } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { t } from "@/i18n";
 
@@ -101,9 +101,9 @@ export function PwaInstallPrompt() {
           exit={{ y: 100, opacity: 0 }}
           className="fixed bottom-[72px] sm:bottom-6 end-4 start-4 z-50 bg-charcoal text-ivory rounded-lg p-4 shadow-elegant flex items-center justify-between gap-3"
         >
+          <img src="/favicon-dark.svg" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
           <div className="flex-1">
-            <h2 className="font-serif text-sm font-bold flex items-center gap-2">
-              <Download className="h-4 w-4 text-gold" />
+            <h2 className="font-serif text-sm font-bold">
               {t("أضيفي هالِس لهاتفك")}
             </h2>
             {isIOS ? (
