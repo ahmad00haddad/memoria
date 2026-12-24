@@ -71,6 +71,18 @@ test.describe("dashboard", () => {
   test.describe("on a phone", () => {
     test.use({ viewport: PHONE });
 
+    test("manual booking: date on its own row, both times readable", async ({ page }) => {
+      await open(page, "/dashboard");
+      await page.getByRole("button", { name: "إجراء سريع" }).click();
+      await page.getByRole("button", { name: /حجز جديد/ }).click();
+      const [date, from, to] = [page.locator('form input[type="date"]'), page.locator('form input[type="time"]').first(), page.locator('form input[type="time"]').last()];
+      await expect(date).toBeVisible({ timeout: 30_000 });
+      const [d, f, t] = [(await date.boundingBox())!, (await from.boundingBox())!, (await to.boundingBox())!];
+      expect(f.y).toBeGreaterThanOrEqual(d.y + d.height);
+      expect(t.y).toBe(f.y);
+      for (const b of [f, t]) expect(b.width).toBeGreaterThan(125);
+    });
+
     for (const lang of ["ar", "en"]) test(`packages: nothing sticks out of the card or the page (${lang})`, async ({ page }) => {
       await open(page, `/dashboard/pricing?lang=${lang}`);
       await page.locator("#pricing-list button").nth(1).click();

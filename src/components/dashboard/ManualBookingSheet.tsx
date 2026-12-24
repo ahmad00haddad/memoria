@@ -178,10 +178,10 @@ export function ManualBookingSheet({ open, onClose, onCreated }: { open: boolean
               <label className="text-sm">{t("الإيميل (اختياري)")}
                 <input type="email" value={f.client_email} onChange={(e) => upd("client_email", e.target.value)} className={inputCx} dir="ltr" />
               </label>
-              <label className="text-sm">{t("التاريخ")}
+              <label className="col-span-2 text-sm sm:col-span-1">{t("التاريخ")}
                 <input required type="date" value={f.event_date} onChange={(e) => upd("event_date", e.target.value)} className={inputCx} />
               </label>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-1">
                 <label className="text-sm">{t("من")}
                   <input required type="time" value={f.start_time} onChange={(e) => upd("start_time", e.target.value)} className={inputCx} />
                 </label>
