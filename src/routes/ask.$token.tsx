@@ -50,7 +50,7 @@ function AskPage() {
               <p className="rounded-2xl border border-border p-5 text-sm text-muted-foreground">{t("بانتظار ردّ المصوّرة. احفظي هذا الرابط وارجعي له، الصفحة تتحدّث لوحدها.")}</p>
             )}
             {ph?.username && (
-              <Link to="/photographers/$username" params={{ username: ph.username }} className="inline-block rounded-full bg-charcoal px-6 py-2.5 text-sm text-ivory">
+              <Link to="/photographers/$username" params={{ username: ph.username }} className="inline-block rounded-full bg-primary px-6 py-2.5 text-sm text-primary-foreground">
                 {t("العودة لصفحتها والحجز")}
               </Link>
             )}
