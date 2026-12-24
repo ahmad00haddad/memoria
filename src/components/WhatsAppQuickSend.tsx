@@ -141,7 +141,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
                         <button
                           key={t.id}
                           onClick={() => pickTemplate(t.id)}
-                          className={`text-xs px-3 py-1.5 rounded-md border ${selected === t.id ? "bg-charcoal text-ivory border-charcoal" : "border-border hover:bg-secondary"}`}
+                          className={`text-xs px-3 py-1.5 rounded-md border ${selected === t.id ? "bg-charcoal text-ivory border-charcoal dark:border-gold dark:bg-gold dark:text-charcoal" : "border-border hover:bg-secondary"}`}
                         >
                           {tx(t.name)}
                         </button>

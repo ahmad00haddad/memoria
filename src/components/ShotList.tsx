@@ -183,7 +183,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
         <button
           onClick={add}
           disabled={busy || !newTitle.trim()}
-          className="inline-flex items-center gap-1 bg-charcoal text-ivory px-3 py-2 rounded-md text-sm disabled:opacity-60"
+          className="inline-flex items-center gap-1 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-3 py-2 rounded-md text-sm disabled:opacity-60"
         >
           <Plus className="h-4 w-4" />{" "}{tr("إضافة")}
         </button>

@@ -152,7 +152,7 @@ function AdminDisputesPage() {
                         setResolvingDispute(d);
                         setResolutionStatus("resolved");
                       }}
-                      className="text-xs px-2.5 py-1.5 rounded-sm bg-charcoal text-ivory hover:opacity-90 inline-flex items-center gap-1"
+                      className="text-xs px-2.5 py-1.5 rounded-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-1"
                     >
                       <CheckCircle2 className="h-3 w-3" />{" "}{t("حل النزاع")}
                     </button>
@@ -225,7 +225,7 @@ function AdminDisputesPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 py-2 text-xs bg-charcoal text-ivory hover:opacity-90 rounded-sm disabled:opacity-50"
+                  className="flex-1 py-2 text-xs bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 rounded-sm disabled:opacity-50"
                 >
                   {submitting ? t("جاري الإرسال...") : t("حفظ القرار")}
                 </button>

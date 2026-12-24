@@ -522,7 +522,7 @@ function Onboarding() {
               <button
                 onClick={next}
                 disabled={saving}
-                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
+                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {tr("التالي")}{" "}<ArrowLeft className="h-4 w-4" />

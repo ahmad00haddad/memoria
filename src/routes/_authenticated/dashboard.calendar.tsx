@@ -270,7 +270,7 @@ function CalendarPage() {
               </PopoverContent>
             </Popover>
             <input placeholder={t("السبب (اختياري)")} value={reason} onChange={(e) => setReason(e.target.value)} className="border border-border rounded-md px-3 py-2 bg-background flex-1 min-w-[200px]" />
-            <button onClick={block} disabled={!date} className="bg-charcoal text-ivory px-6 py-2 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-95 transition-transform duration-200">{t("حجب")}</button>
+            <button onClick={block} disabled={!date} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-95 transition-transform duration-200">{t("حجب")}</button>
           </div>
           </div>
         </details>
@@ -412,7 +412,7 @@ function CalendarPage() {
               <input value={recurringReason} onChange={(e) => setRecurringReason(e.target.value)} className="w-full mt-1 border border-border rounded-md px-3 py-2 bg-background" />
             </div>
           </div>
-          <button onClick={blockRecurring} className="mt-4 bg-charcoal text-ivory px-6 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform duration-200">{t("حجب كل أيام {0}", [[t("الأحد"),t("الإثنين"),t("الثلاثاء"),t("الأربعاء"),t("الخميس"),t("الجمعة"),t("السبت")][Number(weekday)]])}</button>
+          <button onClick={blockRecurring} className="mt-4 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform duration-200">{t("حجب كل أيام {0}", [[t("الأحد"),t("الإثنين"),t("الثلاثاء"),t("الأربعاء"),t("الخميس"),t("الجمعة"),t("السبت")][Number(weekday)]])}</button>
           </div>
         </details>
 

@@ -162,7 +162,7 @@ function TemplatesPage() {
                 <RefreshCw className="h-4 w-4" /> إضافة قوالب جاهزة
               </button>
             )}
-            <button onClick={addNew} className="inline-flex items-center gap-2 text-sm bg-charcoal text-ivory px-4 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">
+            <button onClick={addNew} className="inline-flex items-center gap-2 text-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-4 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">
               <Plus className="h-4 w-4" /> قالب جديد
             </button>
           </div>

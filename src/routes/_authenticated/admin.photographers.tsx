@@ -349,7 +349,7 @@ function CustomRenew({ onPick }: { onPick: (m: number) => void }) {
              onChange={(e) => setN(Math.max(1, Math.min(36, Number(e.target.value) || 1)))}
              className="w-24 border border-border rounded-sm px-2 py-2 text-sm bg-background" />
       <span className="text-sm text-muted-foreground">{t("شهر")}</span>
-      <button onClick={() => onPick(n)} className="ms-auto px-3 py-2 rounded-sm bg-charcoal text-ivory text-xs">{t("تجديد")}</button>
+      <button onClick={() => onPick(n)} className="ms-auto px-3 py-2 rounded-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal text-xs">{t("تجديد")}</button>
     </div>
   );
 }

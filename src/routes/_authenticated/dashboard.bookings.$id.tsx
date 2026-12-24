@@ -81,7 +81,7 @@ function _BookingDetailErrorBody(reset: () => void) {
         <h1 className="font-serif text-2xl">{tr("عذراً! حدث خطأ أثناء تحميل الحجز")}</h1>
         <p className="text-muted-foreground text-sm">{tr("بيانات هذا الحجز قد تكون غير مكتملة أو تم حذفها.")}</p>
       </div>
-      <button onClick={reset} className="bg-charcoal text-ivory px-6 py-2 rounded-md hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
+      <button onClick={reset} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-md hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
         {tr("إعادة المحاولة")}
       </button>
     </div>
@@ -844,7 +844,7 @@ function BookingDetail() {
                       <button onClick={async () => {
                         const ok = await confirm({ title: tr("وصل العربون لحسابك؟"), description: g(tr("تأكّدي من تطبيق البنك أن {0} د.أ وصلت فعلاً من {1}.", [b.deposit_amount, b.client_name]), tr("تأكّد من تطبيق البنك أن {0} د.أ وصلت فعلاً من {1}.", [b.deposit_amount, b.client_name])), confirmText: tr("نعم، وصلني") });
                         if (ok) setStatus("confirmed");
-                      }} disabled={actionLoading === "status"} className="mt-3 rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("وصلني العربون")}</button>
+                      }} disabled={actionLoading === "status"} className="mt-3 rounded-full bg-charcoal dark:bg-gold px-5 py-2 text-xs text-ivory dark:text-charcoal disabled:opacity-50">{tr("وصلني العربون")}</button>
                     </div>
                   )}
 
@@ -1009,7 +1009,7 @@ function BookingDetail() {
           <textarea id="cancel-reason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setCancelOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doCancel} disabled={cancelReason.trim().length < 3} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("إلغاء الحجز")}</button>
+            <button onClick={doCancel} disabled={cancelReason.trim().length < 3} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("إلغاء الحجز")}</button>
           </div>
         </DialogContent>
       </Dialog>
@@ -1025,7 +1025,7 @@ function BookingDetail() {
           <textarea id="reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: عندي التزام آخر بهذا التاريخ")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doReject} disabled={rejectReason.trim().length < 3 || actionLoading === "reject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الطلب")}</button>
+            <button onClick={doReject} disabled={rejectReason.trim().length < 3 || actionLoading === "reject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الطلب")}</button>
           </div>
         </DialogContent>
       </Dialog>
@@ -1040,7 +1040,7 @@ function BookingDetail() {
           <textarea id="proof-reject-reason" value={proofRejectReason} onChange={(e) => setProofRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: المبلغ لم يصل إلى حسابي بعد")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setProofRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doRejectProof} disabled={proofRejectReason.trim().length < 3 || actionLoading === "proofreject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الإيصال")}</button>
+            <button onClick={doRejectProof} disabled={proofRejectReason.trim().length < 3 || actionLoading === "proofreject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الإيصال")}</button>
           </div>
         </DialogContent>
       </Dialog>

@@ -70,7 +70,7 @@ function AdminReportsPage() {
           <div className="mt-2 flex flex-wrap gap-2">
             {r.status === "new" && <button onClick={() => act(r, "reviewing")} className="rounded-full border border-border px-4 py-1.5 text-xs">{t("بدء المراجعة")}</button>}
             {r.photographer?.is_published && <button onClick={() => act(r, "reviewing", true)} className="rounded-full bg-rose-700 px-4 py-1.5 text-xs text-white">{t("إخفاء الصفحة")}</button>}
-            {r.status !== "closed" && <button onClick={() => act(r, "closed")} className="rounded-full bg-charcoal px-4 py-1.5 text-xs text-ivory">{t("إغلاق البلاغ")}</button>}
+            {r.status !== "closed" && <button onClick={() => act(r, "closed")} className="rounded-full bg-charcoal dark:bg-gold px-4 py-1.5 text-xs text-ivory dark:text-charcoal">{t("إغلاق البلاغ")}</button>}
           </div>
         </div>
       ))}

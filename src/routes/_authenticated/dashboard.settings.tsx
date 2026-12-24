@@ -388,7 +388,7 @@ function SettingsPage() {
                 try { await deleteFn({ data: { confirm: delText } }); await signOut(); }
                 catch (e: any) { toast.error(String(e?.message ?? tr("تعذّر الحذف"))); setDeleting(false); }
               }}
-              className="h-10 rounded-md bg-destructive px-4 text-sm text-destructive-foreground disabled:opacity-40">{tr("حذف")}</button>
+              className="h-10 rounded-md bg-destructive px-4 text-sm text-destructive-foreground dark:text-charcoal disabled:opacity-40">{tr("حذف")}</button>
           </div>
         </div>
       </section>

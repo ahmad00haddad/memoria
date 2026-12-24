@@ -244,7 +244,7 @@ function PricingMgr() {
           <div className="rounded-xl border border-destructive/30 bg-card p-6 shadow-soft mt-4">
             <h1 className="font-serif text-3xl mb-2">{t("تعذّر فتح صفحة الأسعار")}</h1>
             <p className="text-sm text-muted-foreground mb-4">{friendlyError(loadError)}</p>
-            <button onClick={() => window.location.reload()} className="bg-charcoal text-ivory px-5 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">{t("إعادة المحاولة")}</button>
+            <button onClick={() => window.location.reload()} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-5 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">{t("إعادة المحاولة")}</button>
           </div>
         </section>
         <Footer />

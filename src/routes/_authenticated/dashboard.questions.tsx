@@ -49,7 +49,7 @@ function QuestionsPage() {
                 <div className="mt-3 space-y-2">
                   <textarea value={drafts[q.id] ?? ""} onChange={(e) => setDrafts({ ...drafts, [q.id]: e.target.value })} rows={2} maxLength={2000}
                     placeholder={t("اكتب ردّك…")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
-                  <button onClick={() => send(q.id)} disabled={(drafts[q.id] ?? "").trim().length < 2} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{t("إرسال الرد")}</button>
+                  <button onClick={() => send(q.id)} disabled={(drafts[q.id] ?? "").trim().length < 2} className="rounded-full bg-charcoal dark:bg-gold px-5 py-2 text-xs text-ivory dark:text-charcoal disabled:opacity-50">{t("إرسال الرد")}</button>
                 </div>
               )}
             </div>

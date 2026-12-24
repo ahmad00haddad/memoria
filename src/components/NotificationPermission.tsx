@@ -67,7 +67,7 @@ export function NotificationPermission() {
       </span>
       <button
         onClick={requestPermission}
-        className="shrink-0 rounded-md bg-charcoal text-ivory px-3 py-1.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
+        className="shrink-0 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-3 py-1.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
       >
         {t("تفعيل")}
       </button>
