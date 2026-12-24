@@ -333,7 +333,7 @@ function Landing() {
                   onSubmit={(e) => { e.preventDefault(); goSearch(heroCity, heroDate); }}
                   className="flex max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card/90 p-2 shadow-soft backdrop-blur sm:flex-row sm:items-center sm:rounded-full"
                 >
-                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60">
+                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
                     <span className="text-xs text-muted-foreground shrink-0">{tr("المدينة")}</span>
                     <select value={heroCity} onChange={(e) => setHeroCity(e.target.value)} className="w-full bg-transparent text-sm text-foreground outline-none [&>option]:bg-background [&>option]:text-foreground">
                       <option value="">{tr("كل المدن")}</option>
@@ -341,7 +341,7 @@ function Landing() {
                     </select>
                   </label>
                   <span className="hidden h-6 w-px bg-border sm:block" />
-                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60">
+                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
                     <span className="text-xs text-muted-foreground shrink-0">{tr("تاريخ العرس")}</span>
                     <span className="relative flex-1">
                       {/* حقل التاريخ يعرض mm/dd/yyyy بلغة المتصفح؛ نخفيه بنص عربي حتى تختار العروس */}

@@ -15,7 +15,9 @@ export function useHideOnScroll(threshold = 140) {
       requestAnimationFrame(() => {
         const y = window.scrollY;
         if (Math.abs(y - last) > 6) {
-          setHidden(y > last && y > threshold);
+          // في آخر الصفحة يختفي دائماً، حتى لو كانت قصيرة، فلا يغطي آخر زر
+          const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 8;
+          setHidden(y > last && (y > threshold || atEnd));
           last = y;
         }
         ticking = false;

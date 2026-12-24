@@ -457,6 +457,18 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
 html:not(.dark, [data-pfont], :has([data-pf-page])) .skeleton { background-image: linear-gradient(90deg, #F3EAE2 0%, #FAF7F2 50%, #F3EAE2 100%); }
 /* the brand is quiet: no band of light crossing its buttons on hover */
 html:not([data-pfont], :has([data-pf-page])) .btn-sheen::before, html:not([data-pfont], :has([data-pf-page])) :is(a, button):is(.bg-gold, .bg-gradient-gold):not(.absolute):not(.fixed)::after { display: none; }
+/* focus must be seen: champagne is too faint on light, so focused fields use the ring colour (clay) at full strength */
+html:not([data-pfont], :has([data-pf-page])) :is([class*="focus:ring-gold"]:focus, [class*="focus-visible:ring-gold"]:focus-visible, [class*="focus-within:ring-gold"]:focus-within) { --tw-ring-color: var(--ring); }
+html:not([data-pfont], :has([data-pf-page])) [class*="focus:border-gold"]:focus { border-color: var(--ring); }
+/* and champagne on espresso grounds, where clay is too dark */
+html:not([data-pfont], :has([data-pf-page])) :is(.bg-charcoal, [class*="bg-charcoal/"]) * { --ring: #C9AC92; }
+html:not([data-pfont], :has([data-pf-page])) ::placeholder { color: color-mix(in srgb, var(--muted-foreground) 86%, transparent); opacity: 1; }
+html.dark:not([data-pfont], :has([data-pf-page])) { color-scheme: dark; }
+/* a control reached by keyboard is never left behind the floating tab bar, nor the bar itself off-screen */
+@media (max-width: 639px) {
+  html:not([data-pfont], :has([data-pf-page])) { scroll-padding-bottom: 6rem; }
+  html:not([data-pfont], :has([data-pf-page])) .vt-bottom-nav:has(:focus-visible) { translate: 0 0; }
+}
 /* toasts: the card, with a quiet state colour in the text only */
 html:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] {
   --normal-bg: var(--card); --normal-border: var(--border); --normal-text: var(--foreground);

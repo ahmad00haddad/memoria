@@ -508,7 +508,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
   return (
     <motion.div
       layout
-      layoutId={`prod-${b.id}`}
+      layoutId={`prod-${compact ? "grid" : "list"}-${b.id}`}
       aria-busy={moving}
       initial={{ opacity: 0, scale: 0.96 }}
       animate={wiggle ? { opacity: 1, scale: 1, x: [-5, 5, -4, 4, 0] } : { opacity: 1, scale: 1, x: 0 }}
