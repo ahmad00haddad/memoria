@@ -38,6 +38,24 @@ test.describe("dashboard", () => {
     await page.waitForTimeout(2000); // الاشتراك الحي يبدأ بعد قراءة الجلسة؛ الأخطاء تفحصها fixtures
   });
 
+  test("an incomplete package says when its changes are saved", async ({ page }) => {
+    const hint = page.getByText("تُحفظ التعديلات بعد اختيار «من يصوّر»");
+    const label = async () => must(await db.from("pricing_rules").select("label").eq("photographer_id", readSeed().lookId).eq("package", "hourly").single()).data.label;
+    await open(page, "/dashboard/pricing");
+    const card = page.getByRole("button", { name: /جلسة اختبار ساعتان/ });
+    await expect(card).toContainText("ناقصة", { timeout: 30_000 });
+    await expect(card).toContainText("تُحفظ التعديلات بعد اختيار «من يصوّر»");
+    await card.click();
+    await page.getByPlaceholder("مثال: باقة ٤ ساعات").fill("جلسة معدّلة");
+    await expect(page.locator("label", { hasText: "من يصوّر فعلياً؟" }).getByText("تُحفظ التعديلات بعد اختيار «من يصوّر»")).toBeVisible();
+    await page.waitForTimeout(4000);
+    expect(await label()).toBe("جلسة اختبار ساعتان"); // قاعدة الحفظ كما هي
+    await page.locator("label", { hasText: "من يصوّر فعلياً؟" }).locator("select").first().selectOption("me");
+    await expect.poll(label, { timeout: 20_000 }).toBe("جلسة معدّلة");
+    await expect(page.locator("label", { hasText: "من يصوّر فعلياً؟" }).getByText("تُحفظ التعديلات")).toHaveCount(0);
+    await expect(hint).toHaveCount(1); // الباقة الثانية ما زالت ناقصة
+  });
+
 });
 
 test("search reads q, minPrice and maxPrice from the address", async ({ page }) => {

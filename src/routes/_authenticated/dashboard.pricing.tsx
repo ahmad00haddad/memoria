@@ -342,7 +342,7 @@ function PricingMgr() {
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                       <span>{svc} · {kind}</span>
                       {r.is_visible === false && <span>· {t("مخفية")}</span>}
-                      {incomplete && <span className="text-amber-800 dark:text-amber-300">· {t("ناقصة")}</span>}
+                      {incomplete && <span className="text-amber-800 dark:text-amber-300">· {t("ناقصة")} — {t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
                     </div>
                   </div>
                   <div className="shrink-0 font-serif text-xl tabular-nums">{price} <span className="text-xs">{t("د.أ")}</span></div>
@@ -530,6 +530,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
       <label className={`block rounded-xl border p-4 ${r.shooter ? "border-border" : "border-amber-400/70 bg-amber-50/40 dark:border-amber-800/60 dark:bg-amber-950/10"}`}>
         <span className="mb-1 block text-sm font-medium">{t("من يصوّر فعلياً؟ *")}</span>
         <span className="mb-2 block text-xs text-muted-foreground">{g(t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."), t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."))}</span>
+        {!r.shooter && <span className="mb-2 block text-xs text-amber-800 dark:text-amber-300">{t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
         <select value={r.shooter ?? ""} onChange={(e) => set("shooter", e.target.value || null)} className={box}>
           <option value="">{g(t("اختاري"), t("اختر"))}</option>
           <option value="me">{t("أنا بنفسي")}</option>
