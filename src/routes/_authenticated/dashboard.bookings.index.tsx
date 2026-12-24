@@ -37,10 +37,10 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  pending_deposit: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  quote: "bg-blue-500/10 text-blue-700 dark:text-blue-300",
-  confirmed: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  cancelled: "bg-red-500/10 text-red-600 dark:text-red-400",
+  pending_deposit: "bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  quote: "bg-blue-500/10 text-blue-800 dark:text-blue-300",
+  confirmed: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+  cancelled: "bg-red-500/10 text-red-800 dark:text-red-300",
   completed: "bg-gold/10 text-gold",
 };
 
@@ -285,7 +285,7 @@ function BookingsList() {
               >
                 {active && <motion.span layoutId="bookings-filter" className="absolute inset-0 rounded-full bg-charcoal dark:bg-gold" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
                 <span className="relative">{tx(f.label)}</span>
-                <span className={`relative tabular-nums ${active ? "opacity-70" : "opacity-60"}`}>{tx(n)}</span>
+                <span className={`relative tabular-nums ${active ? "opacity-80" : "opacity-80"}`}>{tx(n)}</span>
               </button>
             );
           })}
@@ -297,7 +297,7 @@ function BookingsList() {
         )}
         {loadError && (
           <div className="py-8 text-center">
-            <p className="text-sm text-red-500">{friendlyError(loadError)}</p>
+            <p className="text-sm text-red-800 dark:text-red-300">{friendlyError(loadError)}</p>
             <button onClick={retryLoad} className="mt-3 rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{t("إعادة المحاولة")}</button>
           </div>
         )}
@@ -306,7 +306,7 @@ function BookingsList() {
           list.length === 0 ? (
             <EmptyState icon={Inbox} title={t("لا حجوزات بعد")} description={g(t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلكِ إشعار. أسرع طريق لأول طلب: شاركي رابط صفحتك في إنستغرام وواتساب."), t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلك إشعار. أسرع طريق لأول طلب: شارك رابط صفحتك في إنستغرام وواتساب."))} action={<ShareLinkButton />} />
           ) : (
-            <div className="rounded-2xl border border-dashed border-border py-12 text-center">
+            <div className="rounded-xl border border-dashed border-border py-12 text-center">
               <CheckCircle2 className="mx-auto mb-3 h-8 w-8 text-emerald-600" />
               <div className="font-serif text-xl">{filter === "action" ? t("لا شيء يحتاج إجراء") : t("لا نتائج هنا")}</div>
               <p className="mt-1 text-sm text-muted-foreground">{query ? t("لا حجز يطابق «{0}»", [q]) : t("كل شيء مرتّب في هذا القسم.")}</p>
@@ -318,7 +318,7 @@ function BookingsList() {
         {!loading && !loadError && groups.map((g) => (
           <section key={g.key} className="space-y-3">
             <h2 className="sticky top-[calc(env(safe-area-inset-top,0px)+3.5rem)] z-10 -mx-4 bg-background/90 px-4 py-2 text-xs font-medium text-muted-foreground backdrop-blur">
-              {tx(g.title)} <span className="tabular-nums opacity-60">· {tx(g.items.length)}</span>
+              {tx(g.title)} <span className="tabular-nums opacity-80">· {tx(g.items.length)}</span>
             </h2>
             <motion.div layout className="space-y-3">
               <AnimatePresence initial={false}>
@@ -383,11 +383,11 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      className="relative overflow-hidden rounded-2xl"
+      className="relative overflow-hidden rounded-xl"
     >
       {/* خلفيات السحب */}
       {canConfirm && (
-        <motion.div style={{ opacity: confirmOpacity }} className="absolute inset-0 flex items-center justify-end gap-2 bg-emerald-600 px-5 text-sm font-medium text-white">
+        <motion.div style={{ opacity: confirmOpacity }} className="absolute inset-0 flex items-center justify-end gap-2 bg-emerald-700 px-5 text-sm font-medium text-white">
           <CheckCircle2 className="h-5 w-5" />{" "}{t("تأكيد العربون")}
         </motion.div>
       )}
@@ -410,7 +410,7 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
         }}
         // onTap (not onClick): framer swallows clicks on draggable cards
         onTap={() => { if (Math.abs(x.get()) < 4) nav({ to: "/dashboard/bookings/$id", params: { id: booking.id } }); }}
-        className={`relative cursor-pointer rounded-2xl border bg-card p-4 transition-[border-color,box-shadow] duration-500 hover:border-gold/40 ${fresh ? "border-gold shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_25%,transparent)]" : "border-border"} ${booking.status === "cancelled" ? "opacity-70" : ""}`}
+        className={`relative cursor-pointer rounded-xl border bg-card p-4 transition-[border-color,box-shadow] duration-500 hover:border-gold/40 ${fresh ? "border-gold shadow-[0_0_0_4px_color-mix(in_oklab,var(--gold)_25%,transparent)]" : "border-border"} ${booking.status === "cancelled" ? "opacity-90" : ""}`}
         whileDrag={{ boxShadow: "0 12px 28px rgba(0,0,0,0.15)" }}
         animate={showHint ? { x: [0, 36, 0] } : undefined}
         transition={showHint ? { delay: 0.8, duration: 1.1, ease: "easeInOut" } : undefined}
@@ -434,13 +434,13 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
               <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2 py-0.5 text-gold"><Paperclip className="h-3 w-3" /> {g(t("العربون وصل — راجعيه"), t("العربون وصل — راجعه"))}</span>
             )}
             {isOverdue(booking) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-destructive"><AlertTriangle className="h-3 w-3" />{" "}{t("التسليم متأخر")}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-destructive/5 px-2 py-0.5 text-destructive"><AlertTriangle className="h-3 w-3" />{" "}{t("التسليم متأخر")}</span>
             )}
             {conflict && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700 dark:text-amber-400"><AlertTriangle className="h-3 w-3" />{" "}{t("حجز آخر في نفس اليوم")}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-800 dark:text-amber-300"><AlertTriangle className="h-3 w-3" />{" "}{t("حجز آخر في نفس اليوم")}</span>
             )}
             {pendingAge !== null && (
-              <span className={`rounded-full px-2 py-0.5 ${pendingAge > 3 ? "bg-amber-500/10 text-amber-700 dark:text-amber-400" : "bg-secondary text-muted-foreground"}`}>{t("الطلب {0}", [ageLabel(booking.created_at)])}
+              <span className={`rounded-full px-2 py-0.5 ${pendingAge > 3 ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" : "bg-secondary text-muted-foreground"}`}>{t("الطلب {0}", [ageLabel(booking.created_at)])}
               </span>
             )}
             {booking.status === "cancelled" && booking.cancellation_reason && (

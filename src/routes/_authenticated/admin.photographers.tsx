@@ -201,7 +201,7 @@ function AdminPhotographers() {
           <button
             key={k}
             onClick={() => setFilter(k)}
-            className={`rounded-full border px-3 py-1.5 transition-colors ${filter === k ? "border-charcoal bg-charcoal text-ivory dark:border-gold dark:bg-gold dark:text-charcoal" : "border-border hover:bg-secondary"} ${k === "pending" && pendingCount > 0 && filter !== k ? "border-amber-400 text-amber-700" : ""}`}
+            className={`rounded-full border px-3 py-1.5 transition-colors ${filter === k ? "border-charcoal bg-charcoal text-ivory dark:border-gold dark:bg-gold dark:text-charcoal" : "border-border hover:bg-secondary"} ${k === "pending" && pendingCount > 0 && filter !== k ? "border-amber-400 text-amber-800 dark:text-amber-300" : ""}`}
           >
             {tx(label)}
           </button>
@@ -245,7 +245,7 @@ function AdminPhotographers() {
                   <VerificationBadge status={r.verification_status} />
                   {(r.verification_checks?.length ?? 0) > 0 && (
                     <div
-                      className={`mt-1 text-[11px] ${missingOf(r).length ? "text-amber-700" : "text-emerald-700"}`}
+                      className={`mt-1 text-[11px] ${missingOf(r).length ? "text-amber-800 dark:text-amber-300" : "text-emerald-800 dark:text-emerald-300"}`}
                       title={checklistText(r)}
                     >{t("الشروط {0}/{1}", [r.verification_checks!.length - missingOf(r).length, r.verification_checks!.length])}
                     </div>
@@ -253,9 +253,9 @@ function AdminPhotographers() {
                 </td>
                 <td className="p-3">
                   {r.is_published ? (
-                    <span className="text-xs inline-flex items-center gap-1 text-emerald-700"><Eye className="h-3.5 w-3.5" />{" "}{t("ظاهرة")}</span>
+                    <span className="text-xs inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-300"><Eye className="h-3.5 w-3.5" />{" "}{t("ظاهرة")}</span>
                   ) : r.deleted_at ? (
-                    <span className="text-xs inline-flex items-center gap-1 text-amber-700"><Archive className="h-3.5 w-3.5" />{" "}{t("مؤرشفة")}</span>
+                    <span className="text-xs inline-flex items-center gap-1 text-amber-800 dark:text-amber-300"><Archive className="h-3.5 w-3.5" />{" "}{t("مؤرشفة")}</span>
                   ) : (
                     <span className="text-xs inline-flex items-center gap-1 text-muted-foreground"><EyeOff className="h-3.5 w-3.5" />{" "}{t("مخفية")}</span>
                   )}
@@ -269,7 +269,7 @@ function AdminPhotographers() {
                     {r.verification_status !== "verified" ? (
                       <>
                         <button onClick={() => onVerify(r, "verified")} disabled={busyId === r.id}
-                                className="text-xs px-2.5 py-1.5 rounded-sm border border-emerald-500 text-emerald-700 hover:bg-emerald-50 inline-flex items-center gap-1 disabled:opacity-50">
+                                className="text-xs px-2.5 py-1.5 rounded-sm border border-emerald-500 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 inline-flex items-center gap-1 disabled:opacity-50">
                           <CheckCircle2 className="h-3 w-3" />{" "}{t("توثيق")}
                         </button>
                         {r.verification_status === "pending_review" && (
@@ -290,22 +290,22 @@ function AdminPhotographers() {
                       {r.is_published ? <><EyeOff className="h-3 w-3" />{" "}{t("إخفاء")}</> : <><Eye className="h-3 w-3" />{" "}{t("إظهار")}</>}
                     </button>
                     <button onClick={() => setRenewFor(r)}
-                            className="text-xs px-2.5 py-1.5 rounded-sm bg-emerald-600 text-white hover:opacity-90 inline-flex items-center gap-1">
+                            className="text-xs px-2.5 py-1.5 rounded-sm bg-emerald-700 text-white hover:opacity-90 inline-flex items-center gap-1">
                       <RefreshCw className="h-3 w-3" />{" "}{t("تجديد")}
                     </button>
                     {r.deleted_at ? (
                       <button onClick={() => onRestore(r)}
-                              className="text-xs px-2.5 py-1.5 rounded-sm bg-amber-600 text-white hover:opacity-90 inline-flex items-center gap-1">
+                              className="text-xs px-2.5 py-1.5 rounded-sm bg-amber-700 text-white hover:opacity-90 inline-flex items-center gap-1">
                         <ArchiveRestore className="h-3 w-3" />{" "}{t("استرجاع")}
                       </button>
                     ) : (
                       <button onClick={() => onArchive(r)}
-                              className="text-xs px-2.5 py-1.5 rounded-sm border border-amber-400 text-amber-700 hover:bg-amber-50 inline-flex items-center gap-1">
+                              className="text-xs px-2.5 py-1.5 rounded-sm border border-amber-400 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/30 inline-flex items-center gap-1">
                         <Archive className="h-3 w-3" />{" "}{t("أرشفة")}
                       </button>
                     )}
                     <button onClick={() => onDelete(r)}
-                            className="text-xs px-2.5 py-1.5 rounded-sm bg-destructive text-destructive-foreground hover:opacity-90 inline-flex items-center gap-1">
+                            className="text-xs px-2.5 py-1.5 rounded-sm bg-destructive text-destructive-foreground dark:text-charcoal hover:opacity-90 inline-flex items-center gap-1">
                       <Trash2 className="h-3 w-3" />{" "}{t("حذف")}
                     </button>
                   </div>
@@ -349,7 +349,7 @@ function CustomRenew({ onPick }: { onPick: (m: number) => void }) {
              onChange={(e) => setN(Math.max(1, Math.min(36, Number(e.target.value) || 1)))}
              className="w-24 border border-border rounded-sm px-2 py-2 text-sm bg-background" />
       <span className="text-sm text-muted-foreground">{t("شهر")}</span>
-      <button onClick={() => onPick(n)} className="ms-auto px-3 py-2 rounded-sm bg-charcoal text-ivory text-xs">{t("تجديد")}</button>
+      <button onClick={() => onPick(n)} className="ms-auto px-3 py-2 rounded-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal text-xs">{t("تجديد")}</button>
     </div>
   );
 }
@@ -378,9 +378,9 @@ function SubBadge({ sub }: { sub: Row["subscription"] }) {
 function VerificationBadge({ status }: { status: string | null | undefined }) {
   switch (status) {
     case "verified":
-      return <span className="text-[11px] inline-flex items-center gap-1 text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-sm dark:bg-emerald-950/40 border border-emerald-200"><CheckCircle2 className="h-3 w-3" />{" "}{t("موثقة")}</span>;
+      return <span className="text-[11px] inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-300 bg-emerald-50 px-2 py-0.5 rounded-sm dark:bg-emerald-950/40 border border-emerald-200"><CheckCircle2 className="h-3 w-3" />{" "}{t("موثقة")}</span>;
     case "pending_review":
-      return <span className="text-[11px] inline-flex items-center gap-1 text-amber-600 bg-amber-50 px-2 py-0.5 rounded-sm dark:bg-amber-950/40 border border-amber-200"><Clock className="h-3 w-3" />{" "}{t("مراجعة")}</span>;
+      return <span className="text-[11px] inline-flex items-center gap-1 text-amber-800 dark:text-amber-300 bg-amber-50 px-2 py-0.5 rounded-sm dark:bg-amber-950/40 border border-amber-200"><Clock className="h-3 w-3" />{" "}{t("مراجعة")}</span>;
     case "rejected":
       return <span className="text-[11px] inline-flex items-center gap-1 text-destructive bg-destructive/5 px-2 py-0.5 rounded-sm border border-destructive/20"><AlertTriangle className="h-3 w-3" />{" "}{t("مرفوضة")}</span>;
     case "unverified":

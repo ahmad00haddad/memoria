@@ -303,7 +303,7 @@ function ProfilePage() {
 <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-start"><div className="space-y-6 min-w-0">
 
         {/* ── النشر + نسبة الاكتمال في مكان واحد أعلى الصفحة ── */}
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <CompletionRing value={pct} />
@@ -407,7 +407,7 @@ function ProfilePage() {
                   onChange={(e) => setP({ ...p, username: e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, "") })}
                   className="w-full rounded-xl border border-border bg-background px-3 py-2 pe-28"
                 />
-                <span className={`absolute end-3 top-1/2 -translate-y-1/2 text-xs ${usernameState === "taken" ? "text-destructive" : usernameState === "free" ? "text-emerald-600" : "text-muted-foreground"}`}>
+                <span className={`absolute end-3 top-1/2 -translate-y-1/2 text-xs ${usernameState === "taken" ? "text-destructive" : usernameState === "free" ? "text-emerald-800 dark:text-emerald-300" : "text-muted-foreground"}`}>
                   {usernameState === "checking" ? tr("نتحقّق…") : usernameState === "taken" ? tr("محجوز") : usernameState === "free" ? tr("متاح ✓") : ""}
                 </span>
               </div>
@@ -482,17 +482,17 @@ function ProfilePage() {
                   </p>
 
                   {status === "verified" && (
-                    <div className="rounded-sm border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
+                    <div className="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
                       ✓ {g(tr("ملفكِ"), tr("ملفك"))}{" "}{tr("موثّق")}{vInfo?.verified_at ? tr("منذ {0}", [new Date(vInfo.verified_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", year: "numeric" })]) : ""}.
                     </div>
                   )}
                   {status === "pending_review" && (
-                    <div className="rounded-sm border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                    <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                       {g(tr("طلبكِ قيد المراجعة. سيصلكِ إشعار عند القرار."), tr("طلبك قيد المراجعة. سيصلك إشعار عند القرار."))}
                     </div>
                   )}
                   {status === "rejected" && (
-                    <div className="rounded-sm border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+                    <div className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
                       {g(tr("لم يُقبل الطلب السابق. أكملي ما ينقص ثم أعيدي الطلب (السبب في إشعاراتكِ)."), tr("لم يُقبل الطلب السابق. أكمل ما ينقص ثم أعد الطلب (السبب في إشعاراتك)."))}
                     </div>
                   )}
@@ -501,7 +501,7 @@ function ProfilePage() {
                     <ul className="space-y-1.5 text-sm">
                       {checks.map((c) => (
                         <li key={c.key} className={`flex items-center gap-2 ${c.ok ? "text-foreground" : "text-muted-foreground"}`}>
-                          <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${c.ok ? "bg-emerald-600 text-white" : "border border-border"}`}>
+                          <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${c.ok ? "bg-emerald-700 text-white" : "border border-border"}`}>
                             {c.ok ? "✓" : ""}
                           </span>
                           {tx(c.label)}
@@ -584,7 +584,7 @@ function ProfilePage() {
       </div>
         <div className="hidden lg:block sticky top-24">
           <div className="text-xs font-bold text-muted-foreground mb-3 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             {tr("المعاينة الحية (كما تراها العروس)")}
           </div>
           <LivePhonePreview p={p} />
@@ -602,7 +602,7 @@ function ProfilePage() {
         <SheetContent side="bottom" className="h-[92vh] overflow-y-auto rounded-t-2xl px-2">
           <SheetHeader className="px-2 text-start">
             <SheetTitle className="flex items-center gap-2 text-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               {tr("كما تراها العروس — تتحدّث مع كل تعديل")}
             </SheetTitle>
           </SheetHeader>
@@ -640,7 +640,7 @@ function CompletionRing({ value }: { value: number }) {
 
 function Card({ id, title, done, open, onToggle, children }: { id: string; title: string; done?: boolean; open: boolean; onToggle: (id: string) => void; children: React.ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-24 rounded-2xl border border-border bg-card">
+    <div id={id} className="scroll-mt-24 rounded-xl border border-border bg-card">
       <button type="button" onClick={() => onToggle(id)} aria-expanded={open} className="flex w-full items-center gap-3 p-4 sm:p-6 text-start">
         <h2 className="font-serif text-xl flex-1">{tx(title)}</h2>
         <AnimatePresence>
@@ -672,7 +672,7 @@ function Field({ label, v, on, type = "text", hint, ltr }: { label: string; v: a
   return (
     <label className="block">
       <span className="text-sm text-muted-foreground">{tx(label)}</span>
-      <input type={type} dir={ltr ? "ltr" : undefined} value={v ?? ""} onChange={(e) => on(e.target.value)} className="w-full mt-1 rounded-xl border border-border bg-background px-3 py-2 focus:border-gold/60 focus:outline-none transition-colors" />
+      <input type={type} dir={ltr ? "ltr" : undefined} value={v ?? ""} onChange={(e) => on(e.target.value)} className="w-full mt-1 rounded-md border border-border bg-background px-3 py-2 focus:border-gold/60 focus:outline-none transition-colors" />
       {hint && <span className="mt-1 block text-xs text-muted-foreground">{tx(hint)}</span>}
     </label>
   );
@@ -700,7 +700,7 @@ function Area({ label, v, on, hint }: { label: string; v: any; on: (v: string) =
   return (
     <label className="block">
       <span className="text-sm text-muted-foreground">{tx(label)}</span>
-      <textarea value={v ?? ""} onChange={(e) => on(e.target.value)} rows={4} className="w-full mt-1 rounded-xl border border-border bg-background px-3 py-2 leading-relaxed focus:border-gold/60 focus:outline-none transition-colors" />
+      <textarea value={v ?? ""} onChange={(e) => on(e.target.value)} rows={4} className="w-full mt-1 rounded-md border border-border bg-background px-3 py-2 leading-relaxed focus:border-gold/60 focus:outline-none transition-colors" />
       {hint && <span className="mt-1 block text-xs text-muted-foreground">{tx(hint)}</span>}
     </label>
   );

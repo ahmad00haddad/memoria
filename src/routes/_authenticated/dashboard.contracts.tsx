@@ -157,25 +157,25 @@ function Contracts() {
       <section className="container-editorial py-12 relative">
         {isLocked && <PremiumLock reason={lockReason} />}
         <div className="mb-4"><BackToDashboard /></div>
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">{tr("العقود")}</div>
+        <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">{tr("العقود")}</div>
         <h1 className="font-serif text-4xl mb-8">{tr("قوالب وعقود التصوير")}</h1>
 
         {templates.length === 0 && contracts.length === 0 && (
-          <div className="rounded-sm border border-border bg-card p-6 shadow-soft mb-8">
+          <div className="rounded-xl border border-border bg-card p-6 shadow-soft mb-8">
             <h2 className="font-serif text-2xl mb-2">{tr("كيف يعمل قسم العقود؟")}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               {g(tr("هنا تبنين القالب مرة واحدة فقط. بعد ذلك، من صفحة أي حجز، يمكنك إنشاء عقد جاهز باسم العميل وتاريخ الحدث والسعر، ثم إرسال رابط التوقيع له مباشرة."), tr("هنا تبني القالب مرة واحدة فقط. بعد ذلك، من صفحة أي حجز، يمكنك إنشاء عقد جاهز باسم العميل وتاريخ الحدث والسعر، ثم إرسال رابط التوقيع له مباشرة."))}
             </p>
             <div className="grid gap-3 md:grid-cols-3 text-sm">
-              <div className="rounded-sm border border-border bg-background p-4">{g(tr("1) احفظي قالبًا أساسيًا للعقود."), tr("1) احفظ قالبًا أساسيًا للعقود."))}</div>
-              <div className="rounded-sm border border-border bg-background p-4">{g(tr("2) افتحي أي حجز ثم أنشئي عقدًا منه."), tr("2) افتح أي حجز ثم أنشئ عقدًا منه."))}</div>
-              <div className="rounded-sm border border-border bg-background p-4">{g(tr("3) انسخي رابط التوقيع وأرسليه للعميل."), tr("3) انسخ رابط التوقيع وأرسله للعميل."))}</div>
+              <div className="rounded-xl border border-border bg-background p-4">{g(tr("1) احفظي قالبًا أساسيًا للعقود."), tr("1) احفظ قالبًا أساسيًا للعقود."))}</div>
+              <div className="rounded-xl border border-border bg-background p-4">{g(tr("2) افتحي أي حجز ثم أنشئي عقدًا منه."), tr("2) افتح أي حجز ثم أنشئ عقدًا منه."))}</div>
+              <div className="rounded-xl border border-border bg-background p-4">{g(tr("3) انسخي رابط التوقيع وأرسليه للعميل."), tr("3) انسخ رابط التوقيع وأرسله للعميل."))}</div>
             </div>
           </div>
         )}
 
         {/* ── العقود المُنشأة أولاً: هذا ما تحتاج المصوّرة متابعته ── */}
-        <div className="rounded-2xl border border-border bg-card p-6 mb-8">
+        <div className="rounded-xl border border-border bg-card p-6 mb-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-serif text-2xl flex items-center gap-2"><ScrollText className="h-5 w-5 text-gold" />{" "}{tr("العقود")}</h2>
             {contracts.length > 0 && (
@@ -204,9 +204,9 @@ function Contracts() {
                       <div className="font-medium">{c.bookings?.client_name ?? "—"}</div>
                       <div className="mt-0.5 flex items-center gap-1.5 text-xs">
                         {c.status === "signed" ? (
-                          <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("وُقّع {0}", [new Date(c.signed_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "short" })])}</span>
+                          <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-300"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("وُقّع {0}", [new Date(c.signed_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "short" })])}</span>
                         ) : (
-                          <span className={`inline-flex items-center gap-1 ${waitingDays >= 3 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground"}`}>
+                          <span className={`inline-flex items-center gap-1 ${waitingDays >= 3 ? "text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}>
                             <Clock className="h-3.5 w-3.5" />{" "}{tr("بانتظار التوقيع")}{" "}{waitingDays > 0 ? tr("منذ {0} {1}", [waitingDays, waitingDays === 1 ? "يوم" : "أيام"]) : tr("منذ اليوم")}
                           </span>
                         )}
@@ -219,7 +219,7 @@ function Contracts() {
                           href={`https://wa.me/${normalizeWa(c.bookings.client_phone)}?text=${encodeURIComponent(tr("مرحباً {0} 🤍 يرجى مراجعة عقد التصوير وتوقيعه من هنا: {1}", [c.bookings.client_name, url]))}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs hover:border-emerald-400 hover:text-emerald-700"
+                          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs hover:border-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300"
                         >
                           <MessageCircle className="h-3.5 w-3.5" />{" "}{tr("تذكير")}
                         </a>
@@ -235,7 +235,7 @@ function Contracts() {
         </div>
 
         {/* ── القوالب ── */}
-        <div className="rounded-2xl border border-border bg-card p-6">
+        <div className="rounded-xl border border-border bg-card p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-serif text-2xl">{tr("قوالبي")}{" "}<span className="text-base text-muted-foreground tabular-nums">({tx(templates.length)})</span></h2>
             <button onClick={() => setEditorOpen((v) => !v)} className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-sm text-ivory active:scale-95 transition-transform dark:bg-gold dark:text-charcoal">
@@ -274,7 +274,7 @@ function Contracts() {
                       </button>
                     ))}
                   </div>
-                  {missingCancel && <p className="mt-3 text-xs text-amber-700 dark:text-amber-400">{tr("القالب لا يحتوي بنداً للإلغاء — يُفضّل إضافته لحماية حقّك.")}</p>}
+                  {missingCancel && <p className="mt-3 text-xs text-amber-800 dark:text-amber-300">{tr("القالب لا يحتوي بنداً للإلغاء — يُفضّل إضافته لحماية حقّك.")}</p>}
                   <button onClick={saveTemplate} disabled={!name.trim()} className="mt-4 rounded-full bg-charcoal px-5 py-2 text-ivory hover:opacity-90 disabled:opacity-50 active:scale-95 transition-transform dark:bg-gold dark:text-charcoal">{tr("حفظ القالب")}</button>
                 </div>
               </motion.div>

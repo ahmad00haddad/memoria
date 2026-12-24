@@ -60,14 +60,14 @@ export function NotificationPermission() {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-sm border border-gold/30 bg-gold/5 px-4 py-3 text-sm">
+    <div className="flex items-center gap-3 rounded-md border border-gold/30 bg-gold/5 px-4 py-3 text-sm">
       <Bell className="h-4 w-4 text-gold shrink-0" />
       <span className="flex-1">
         {t("فعّلي إشعارات المتصفح لتبقَي على اطلاع بالحجوزات الجديدة فوراً.")}
       </span>
       <button
         onClick={requestPermission}
-        className="shrink-0 rounded-sm bg-charcoal text-ivory px-3 py-1.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
+        className="shrink-0 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-3 py-1.5 text-xs font-medium hover:bg-charcoal/90 transition-colors"
       >
         {t("تفعيل")}
       </button>

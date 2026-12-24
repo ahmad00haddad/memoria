@@ -54,7 +54,7 @@ export function MonthGrid({ bookings, blocked, onToggle, onOpenBooking }: {
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-serif text-2xl">{cursor.toLocaleDateString(locale("ar-JO"), { month: "long", year: "numeric" })}</h2>

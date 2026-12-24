@@ -16,7 +16,7 @@ import { t, tx } from "@/i18n";
 // ثم إرسال رابط المتابعة للعميلة على واتساب برسالة جاهزة.
 // ============================================================================
 
-const inputCx = "w-full h-10 px-3 rounded-xl border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50";
+const inputCx = "w-full h-10 px-3 rounded-md border border-input bg-background text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50";
 
 type Rule = { id: string; label: string; price: number; service: "photography" | "cinematic_video" | "photo_video"; package: string };
 type Created = Awaited<ReturnType<typeof createManualBooking>>;

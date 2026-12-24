@@ -54,14 +54,14 @@ function ReferralsPage() {
       <Header />
       <section className="container-editorial py-12 max-w-3xl">
         <div className="mb-4"><BackToDashboard /></div>
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">{tr("برنامج الإحالة")}</div>
+        <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">{tr("برنامج الإحالة")}</div>
         <h1 className="font-serif text-4xl mb-2">{g(tr("ادعي زميلة، واربحي"), tr("ادعُ زميلاً، واربح"))} {tr("{0} يوماً مجاناً", [REWARD_DAYS])}</h1>
         <p className="text-muted-foreground mb-8">{tr("عن كل مصوّرة تسجّل من رابطك وتفعّل أول اشتراك مدفوع، يُضاف {0} يوماً لاشتراكك تلقائياً.", [REWARD_DAYS])}</p>
 
-        <div className="rounded-2xl border border-border bg-card p-6 mb-6">
+        <div className="rounded-xl border border-border bg-card p-6 mb-6">
           <div className="text-sm text-muted-foreground mb-2">{tr("رابطك الخاص")}</div>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <input readOnly dir="ltr" value={link} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-xl bg-secondary px-3 py-2 text-sm" />
+            <input readOnly dir="ltr" value={link} onFocus={(e) => e.currentTarget.select()} className="min-w-0 flex-1 rounded-md bg-secondary px-3 py-2 text-sm" />
             <div className="flex gap-2">
               <CopyButton value={link} label={tr("نسخ")} className="px-4 py-2 text-sm" />
               <a
@@ -78,12 +78,12 @@ function ReferralsPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 mb-8">
-          <div className="rounded-2xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-6">
             <Users className="w-5 h-5 text-gold mb-2" />
             <div className="text-3xl font-serif tabular-nums">{Math.round(joined)}</div>
             <div className="text-sm text-muted-foreground">{tr("زميلات سجّلن")}{pending > 0 ? tr("· {0} بانتظار الاشتراك", [pending]) : ""}</div>
           </div>
-          <div className="rounded-2xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-6">
             <Gift className="w-5 h-5 text-gold mb-2" />
             <div className="text-3xl font-serif tabular-nums">{Math.round(earnedDays)}</div>
             <div className="text-sm text-muted-foreground">{tr("يوماً مجانياً ربحتِها")}</div>
@@ -91,7 +91,7 @@ function ReferralsPage() {
         </div>
 
         {refs.length > 0 ? (
-          <ul className="mb-8 divide-y divide-border rounded-2xl border border-border bg-card">
+          <ul className="mb-8 divide-y divide-border rounded-xl border border-border bg-card">
             {refs.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-3 p-4">
                 <div className="text-sm">{tr("سجّلت في {0}", [new Date(r.created_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long" })])}
@@ -108,7 +108,7 @@ function ReferralsPage() {
             ))}
           </ul>
         ) : (
-          <div className="mb-8 rounded-2xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
+          <div className="mb-8 rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
             {g(tr("لم تسجّل أي زميلة بعد. أرسلي الرابط لزميلتين أو ثلاث تعرفين أنهن يدِرن الحجوزات عبر واتساب."), tr("لم تسجّل أي زميلة بعد. أرسل الرابط لزميلتين أو ثلاث تعرف أنهن يدِرن الحجوزات عبر واتساب."))}
           </div>
         )}

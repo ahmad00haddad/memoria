@@ -35,11 +35,11 @@ export function BlockDaySheet({ open, onClose }: { open: boolean; onClose: () =>
         </SheetHeader>
         <label className="mt-4 block text-sm">
           <span className="mb-1 block text-xs text-muted-foreground">{t("اليوم")}</span>
-          <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full rounded-xl border border-border bg-background px-3 text-base" />
+          <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="h-12 w-full rounded-md border border-border bg-background px-3 text-base" />
         </label>
         <label className="mt-3 block text-sm">
           <span className="mb-1 block text-xs text-muted-foreground">{t("السبب (اختياري، لا يظهر للعرائس)")}</span>
-          <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={80} placeholder={t("سفر، ارتباط آخر…")} className="h-12 w-full rounded-xl border border-border bg-background px-3 text-base" />
+          <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={80} placeholder={t("سفر، ارتباط آخر…")} className="h-12 w-full rounded-md border border-border bg-background px-3 text-base" />
         </label>
         <button type="button" onClick={save} disabled={!date || busy} className="mt-5 h-12 w-full rounded-full bg-gold font-medium text-charcoal disabled:opacity-50">
           {busy ? t("نحجب…") : t("احجبي هذا اليوم")}

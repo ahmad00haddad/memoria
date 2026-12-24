@@ -34,19 +34,19 @@ function ProductionError({ error, reset }: ErrorComponentProps) {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-6">
-        <div className="h-24 w-24 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center">
-          <AlertTriangle className="h-12 w-12 text-red-500" />
+        <div className="h-24 w-24 bg-destructive/10 rounded-full flex items-center justify-center">
+          <AlertTriangle className="h-12 w-12 text-destructive" />
         </div>
         <div className="space-y-2 max-w-md">
           <h1 className="font-serif text-3xl">{tr("عذراً! يبدو أن هناك سلكاً قد انقطع 🔌")}</h1>
           <p className="text-muted-foreground">{g(tr("حدث خطأ غير متوقع أثناء تحميل لوحة الإنتاج. لا تقلقي، بياناتك بأمان."), tr("حدث خطأ غير متوقع أثناء تحميل لوحة الإنتاج. لا تقلق، بياناتك بأمان."))}</p>
-          <p className="text-xs text-destructive bg-destructive/10 p-2 rounded-sm mt-4 text-end font-mono" dir="ltr">{tx(errorMessage)}</p>
+          <p className="text-xs text-destructive bg-destructive/10 p-2 rounded-md mt-4 text-end font-mono" dir="ltr">{tx(errorMessage)}</p>
         </div>
         <div className="flex gap-4">
-          <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 transition active:scale-95 transition-transform duration-200">
+          <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-3 rounded-md hover:opacity-90 transition active:scale-95 transition-transform duration-200">
             <RefreshCcw className="h-4 w-4" />{" "}{tr("تحديث الصفحة")}
           </button>
-          <Link to="/dashboard" className="inline-flex items-center gap-2 border border-border px-6 py-3 rounded-sm hover:bg-secondary transition active:scale-95 transition-transform duration-200">
+          <Link to="/dashboard" className="inline-flex items-center gap-2 border border-border px-6 py-3 rounded-md hover:bg-secondary transition active:scale-95 transition-transform duration-200">
             {tr("العودة للرئيسية")}
           </Link>
         </div>
@@ -62,12 +62,12 @@ export const Route = createFileRoute("/_authenticated/dashboard/production")({
 });
 
 const STAGES: { key: string; label: string; icon: any; color: string }[] = [
-  { key: "awaiting", label: "بانتظار الجلسة", icon: <Clock className="h-4 w-4 text-slate-500 dark:text-slate-400" />, color: "bg-secondary/40 border-t-4 border-t-slate-400 border-x-border border-b-border text-foreground" },
-  { key: "shooting", label: "يوم التصوير", icon: <Camera className="h-4 w-4 text-amber-500 dark:text-amber-400" />, color: "bg-secondary/40 border-t-4 border-t-amber-400 border-x-border border-b-border text-foreground" },
-  { key: "selecting", label: "اختيار الصور", icon: <ImageIcon className="h-4 w-4 text-blue-500 dark:text-blue-400" />, color: "bg-secondary/40 border-t-4 border-t-blue-400 border-x-border border-b-border text-foreground" },
-  { key: "editing", label: "قيد التحرير", icon: <Edit3 className="h-4 w-4 text-violet-500 dark:text-violet-400" />, color: "bg-secondary/40 border-t-4 border-t-violet-400 border-x-border border-b-border text-foreground" },
-  { key: "ready", label: "جاهز للتسليم", icon: <Send className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />, color: "bg-secondary/40 border-t-4 border-t-emerald-400 border-x-border border-b-border text-foreground" },
-  { key: "delivered", label: "تم التسليم", icon: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />, color: "bg-card border border-border text-muted-foreground opacity-80" },
+  { key: "awaiting", label: "بانتظار الجلسة", icon: <Clock className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-border border-x-border border-b-border text-foreground" },
+  { key: "shooting", label: "يوم التصوير", icon: <Camera className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
+  { key: "selecting", label: "اختيار الصور", icon: <ImageIcon className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
+  { key: "editing", label: "قيد التحرير", icon: <Edit3 className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
+  { key: "ready", label: "جاهز للتسليم", icon: <Send className="h-4 w-4 text-emerald-800 dark:text-emerald-300" />, color: "bg-secondary/40 border-t-4 border-t-emerald-400 border-x-border border-b-border text-foreground" },
+  { key: "delivered", label: "تم التسليم", icon: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />, color: "bg-card border border-border text-muted-foreground" },
 ];
 
 
@@ -296,7 +296,7 @@ function ProductionBoard() {
         <h1 className="font-serif text-4xl mt-2 mb-6">{tr("متابعة الإنتاج")}</h1>
         <div className="hidden lg:grid gap-4 lg:grid-cols-3 xl:grid-cols-6 mb-8">
           {STAGES.map((s) => (
-            <div key={s.key} className={`rounded-2xl border ${s.color} p-3 min-h-[200px]`}>
+            <div key={s.key} className={`rounded-xl border ${s.color} p-3 min-h-[200px]`}>
               <div className="flex items-center gap-2 text-sm font-semibold mb-3">{tx(s.icon)}<span>{tx(s.label)}</span></div>
               <div className="space-y-2">
                 <SkeletonCard lines={2} className="border-border/50" />
@@ -357,7 +357,7 @@ function ProductionBoard() {
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="mb-6 flex items-start gap-3 rounded-2xl border border-gold/30 bg-gold/5 p-4 text-sm"
+                  className="mb-6 flex items-start gap-3 rounded-xl border border-gold/30 bg-gold/5 p-4 text-sm"
                 >
                   <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                   <div className="flex-1 space-y-1">
@@ -375,7 +375,7 @@ function ProductionBoard() {
             </AnimatePresence>
 
             {editingCount > 3 && (
-              <div className="mb-4 flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400">
+              <div className="mb-4 flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
                 <Info className="h-3.5 w-3.5" /> {g(tr("لديكِ"), tr("لديك"))} {tr("{0} حجوزات قيد التحرير في وقت واحد — قد يؤخّر ذلك مواعيد التسليم.", [editingCount])}</div>
             )}
 
@@ -409,7 +409,7 @@ function ProductionBoard() {
                 {STAGES.map((s, sIdx) => {
                   const items = byStage(s.key);
                   return (
-                    <div key={s.key} className={`rounded-2xl border ${s.color} p-3 min-h-[220px]`}>
+                    <div key={s.key} className={`rounded-xl border ${s.color} p-3 min-h-[220px]`}>
                       <div className="flex items-center gap-2 text-sm font-semibold mb-3">
                         {tx(s.icon)}<span>{tx(s.label)}</span>
                         <AnimatePresence mode="popLayout" initial={false}>
@@ -442,7 +442,7 @@ function ProductionBoard() {
                       {items.map((b) => renderCard(b, sIdx, false))}
                     </AnimatePresence>
                     {items.length === 0 && (
-                      <div className="rounded-2xl border border-dashed border-border py-12 text-center">
+                      <div className="rounded-xl border border-dashed border-border py-12 text-center">
                         <Inbox className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
                         <p className="font-medium">{tr("لا حجوزات في «{0}»", [s.label])}</p>
                         <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">{tx(STAGE_EMPTY[s.key])}</p>
@@ -553,7 +553,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
               disabled={moving}
               aria-label={tr("المرحلة السابقة")}
               title={g(tr("أرجعي إلى {0}", [STAGES[sIdx - 1].label]), tr("أرجع إلى {0}", [STAGES[sIdx - 1].label]))}
-              className="grid place-items-center rounded-lg border border-border px-2.5 py-1.5 hover:bg-secondary disabled:opacity-50"
+              className="grid place-items-center rounded-md border border-border px-2.5 py-1.5 hover:bg-secondary disabled:opacity-50"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </motion.button>
@@ -563,7 +563,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
               whileTap={{ scale: 0.96 }}
               onClick={() => onMove(1)}
               disabled={moving}
-              className={`flex-1 inline-flex items-center justify-center gap-1 rounded-lg py-1.5 disabled:opacity-60 ${next.key === "delivered" ? "bg-gold text-charcoal" : "bg-charcoal text-ivory dark:bg-secondary dark:text-foreground"} ${compact ? "text-[11px]" : "text-xs"}`}
+              className={`flex-1 inline-flex items-center justify-center gap-1 rounded-md py-1.5 disabled:opacity-60 ${next.key === "delivered" ? "bg-gold text-charcoal" : "bg-charcoal text-ivory dark:bg-secondary dark:text-foreground"} ${compact ? "text-[11px]" : "text-xs"}`}
             >
               {moving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>{tx(next.label)} <ChevronLeft className="h-3.5 w-3.5" /></>}
             </motion.button>

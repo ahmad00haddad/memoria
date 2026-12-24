@@ -178,7 +178,7 @@ function AdminBookingsPage() {
                     {b.status !== "cancelled" && b.status !== "completed" && (
                       <button
                         onClick={() => { setCancelTarget(b); setCancelReason(""); }}
-                        className="text-xs px-2.5 py-1.5 rounded-sm bg-destructive text-destructive-foreground hover:opacity-90 inline-flex items-center gap-1"
+                        className="text-xs px-2.5 py-1.5 rounded-sm bg-destructive text-destructive-foreground dark:text-charcoal hover:opacity-90 inline-flex items-center gap-1"
                       >
                         <Ban className="h-3 w-3" />{" "}{t("إلغاء الحجز")}
                       </button>
@@ -228,7 +228,7 @@ function AdminBookingsPage() {
               <button
                 onClick={submitCancel}
                 disabled={cancelling || !cancelReason.trim()}
-                className="flex-1 bg-destructive text-destructive-foreground py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
+                className="flex-1 bg-destructive text-destructive-foreground dark:text-charcoal py-2.5 rounded-sm text-sm font-medium hover:opacity-90 transition disabled:opacity-50 inline-flex items-center justify-center gap-2"
               >
                 {cancelling ? <><RefreshCw className="h-4 w-4 animate-spin" />{" "}{t("جاري الإلغاء…")}</> : <><Ban className="h-4 w-4" />{" "}{t("تأكيد الإلغاء")}</>}
               </button>

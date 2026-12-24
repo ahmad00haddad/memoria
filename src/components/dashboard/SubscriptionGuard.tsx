@@ -90,7 +90,7 @@ export function SubscriptionGuard() {
         </div>
         <Link
           to="/dashboard/subscription"
-          className={`shrink-0 inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium ${expired ? "bg-destructive text-destructive-foreground" : "bg-charcoal text-ivory dark:bg-gold dark:text-charcoal"}`}
+          className={`shrink-0 inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium ${expired ? "bg-destructive text-destructive-foreground dark:text-charcoal" : "bg-charcoal text-ivory dark:bg-gold dark:text-charcoal"}`}
         >
           {expired ? g(t("جدّدي الآن"), t("جدّد الآن")) : g(t("جدّدي الاشتراك"), t("جدّد الاشتراك"))}
         </Link>

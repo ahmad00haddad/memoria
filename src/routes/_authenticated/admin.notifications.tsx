@@ -73,7 +73,7 @@ function AdminNotifications() {
         <div className="flex items-center gap-3">
           <h2 className="font-serif text-2xl">{t("الإشعارات")}</h2>
           {unread > 0 && (
-            <span className="bg-destructive text-white text-xs px-2 py-0.5 rounded-full font-bold">{t("{0} غير مقروءة", [unread])}</span>
+            <span className="bg-destructive text-destructive-foreground dark:text-charcoal text-xs px-2 py-0.5 rounded-full font-bold">{t("{0} غير مقروءة", [unread])}</span>
           )}
         </div>
         <input

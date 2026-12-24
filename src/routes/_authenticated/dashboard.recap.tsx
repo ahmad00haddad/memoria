@@ -86,7 +86,7 @@ function RecapPage() {
         <BackToDashboard />
         <div className="mt-2 flex items-end justify-between gap-3">
           <div>
-            <div className="text-xs tracking-[0.3em] text-gold">{t("ملخّص السنة")}</div>
+            <div className="text-xs tracking-[0.3em] rtl:tracking-normal text-gold">{t("ملخّص السنة")}</div>
             <h1 className="font-serif text-4xl">{t("سنتي {0}", [yr(r.year)])}</h1>
           </div>
           <select
@@ -100,7 +100,7 @@ function RecapPage() {
         </div>
 
         {r.events === 0 ? (
-          <p className="mt-10 rounded-2xl border border-dashed border-border p-8 text-center text-muted-foreground">{t("لا مناسبات مؤكَّدة في {0} بعد. سيمتلئ ملخّصك مع أول حجز.", [yr(r.year)])}</p>
+          <p className="mt-10 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{t("لا مناسبات مؤكَّدة في {0} بعد. سيمتلئ ملخّصك مع أول حجز.", [yr(r.year)])}</p>
         ) : (
           <>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -113,7 +113,7 @@ function RecapPage() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`rounded-2xl border border-border bg-card p-4 ${i === 0 ? "col-span-2 border-gold/40 bg-gold/5" : ""}`}
+                  className={`rounded-xl border border-border bg-card p-4 ${i === 0 ? "col-span-2 border-gold/40 bg-gold/5" : ""}`}
                 >
                   <div className={`font-serif ${i === 0 ? "text-5xl text-gold" : "text-2xl"}`}>{tx(f.value)}</div>
                   <div className="mt-1 text-sm text-muted-foreground">{tx(f.label)}</div>

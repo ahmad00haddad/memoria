@@ -98,7 +98,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
   const pct = total ? Math.round((done / total) * 100) : 0;
 
   return (
-    <div className="mt-8 rounded-sm border border-border bg-card p-6">
+    <div className="mt-8 rounded-xl border border-border bg-card p-6">
       <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
         <h2 className="font-serif text-xl flex items-center gap-2">
           <ListChecks className="h-5 w-5 text-gold" />{" "}{tr("قائمة اللقطات")}
@@ -112,7 +112,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
           <button
             onClick={seedDefaults}
             disabled={busy}
-            className="inline-flex items-center gap-2 text-sm border border-border px-3 py-2 rounded-sm hover:bg-secondary disabled:opacity-60"
+            className="inline-flex items-center gap-2 text-sm border border-border px-3 py-2 rounded-md hover:bg-secondary disabled:opacity-60"
           >
             <Sparkles className="h-4 w-4" />
             {tr("تحميل قالب جاهز")}
@@ -137,7 +137,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
           {items.map((item) => (
             <li
               key={item.id}
-              className="flex items-center gap-3 p-2 rounded-sm hover:bg-secondary/40 group"
+              className="flex items-center gap-3 p-2 rounded-md hover:bg-secondary/40 group"
             >
               <button
                 onClick={() => toggle(item)}
@@ -145,7 +145,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
                 aria-label={tr("تبديل الحالة")}
               >
                 {item.status === "done" ? (
-                  <Check className="h-5 w-5 text-emerald-600 animate-pop" />
+                  <Check className="h-5 w-5 text-emerald-700 dark:text-emerald-300 animate-pop" />
                 ) : (
                   <Circle className="h-5 w-5 text-muted-foreground" />
                 )}
@@ -178,12 +178,12 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
           }}
           placeholder={g(tr("أضيفي لقطة جديدة…"), tr("أضف لقطة جديدة…"))}
           maxLength={200}
-          className="flex-1 border border-input bg-background px-3 py-2 rounded-sm text-sm focus:outline-none focus:ring-1 focus:ring-ring"
+          className="flex-1 border border-input bg-background px-3 py-2 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-ring"
         />
         <button
           onClick={add}
           disabled={busy || !newTitle.trim()}
-          className="inline-flex items-center gap-1 bg-charcoal text-ivory px-3 py-2 rounded-sm text-sm disabled:opacity-60"
+          className="inline-flex items-center gap-1 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-3 py-2 rounded-md text-sm disabled:opacity-60"
         >
           <Plus className="h-4 w-4" />{" "}{tr("إضافة")}
         </button>

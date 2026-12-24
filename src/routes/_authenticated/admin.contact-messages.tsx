@@ -64,7 +64,7 @@ function AdminContactMessages() {
             key={f}
             onClick={() => setFilter(f)}
             className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-              filter === f ? "bg-charcoal text-ivory border-charcoal" : "border-border hover:bg-accent"
+              filter === f ? "bg-charcoal text-ivory border-charcoal dark:border-gold dark:bg-gold dark:text-charcoal" : "border-border hover:bg-accent"
             }`}
           >
             {f === "all" ? t("الكل") : STATUS_LABELS[f]?.label}
@@ -148,7 +148,7 @@ function AdminContactMessages() {
                   target={selectedMsg.email ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "replied", admin_notes: notes })}
-                  className="flex items-center gap-1.5 rounded-md bg-charcoal text-ivory px-3 py-1.5 text-xs hover:opacity-90"
+                  className="flex items-center gap-1.5 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-3 py-1.5 text-xs hover:opacity-90"
                 >
                   <Mail className="h-3.5 w-3.5" />{" "}{selectedMsg.email ? t("الرد بالبريد") : t("الرد بواتساب")}
                 </a>
@@ -160,7 +160,7 @@ function AdminContactMessages() {
                 </button>
                 <button
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "spam", admin_notes: notes })}
-                  className="flex items-center gap-1.5 rounded-md border border-red-200 text-red-600 px-3 py-1.5 text-xs hover:bg-red-50"
+                  className="flex items-center gap-1.5 rounded-md border border-red-200 text-red-800 dark:text-red-300 px-3 py-1.5 text-xs hover:bg-red-50 dark:hover:bg-red-950/30"
                 >
                   <AlertCircle className="h-3.5 w-3.5" />{" "}{t("سبام")}
                 </button>

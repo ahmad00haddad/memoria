@@ -159,7 +159,7 @@ function SettingsPage() {
             </p>
           </div>
           {owner.username && (
-            <a href={`/photographers/${owner.username}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-sm hover:bg-secondary">
+            <a href={`/photographers/${owner.username}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-md hover:bg-secondary">
               <Eye className="h-4 w-4" /> {tr("فتح صفحتي")}
             </a>
           )}
@@ -388,7 +388,7 @@ function SettingsPage() {
                 try { await deleteFn({ data: { confirm: delText } }); await signOut(); }
                 catch (e: any) { toast.error(String(e?.message ?? tr("تعذّر الحذف"))); setDeleting(false); }
               }}
-              className="h-10 rounded-md bg-destructive px-4 text-sm text-destructive-foreground disabled:opacity-40">{tr("حذف")}</button>
+              className="h-10 rounded-md bg-destructive px-4 text-sm text-destructive-foreground dark:text-charcoal disabled:opacity-40">{tr("حذف")}</button>
           </div>
         </div>
       </section>
@@ -453,7 +453,7 @@ function AccentDot({ color, label, on, onPick }: { color?: string; label: string
 function Block({ icon, title, hint, children }: { icon: React.ReactNode; title: string; hint?: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rise-in rounded-2xl border border-border bg-card p-4 sm:p-5">
+    <div className="rise-in rounded-xl border border-border bg-card p-4 sm:p-5">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center gap-2 text-start sm:pointer-events-none">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-secondary text-gold [&_svg]:h-4 [&_svg]:w-4">{icon}</span>
         <h2 className="font-serif text-xl flex-1">{title}</h2>

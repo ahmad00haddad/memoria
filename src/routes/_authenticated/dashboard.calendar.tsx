@@ -242,7 +242,7 @@ function CalendarPage() {
           />
         </div>
 
-        <details className="group rounded-2xl border border-border bg-card mb-4">
+        <details className="group rounded-xl border border-border bg-card mb-4">
           <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-serif text-lg">
             {t("حجب يوم مع سبب")}
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -254,7 +254,7 @@ function CalendarPage() {
           <div className="flex flex-wrap gap-3 items-end">
             <Popover>
               <PopoverTrigger asChild>
-                <button className={`flex items-center gap-2 border border-border rounded-sm px-3 py-2 bg-background w-[240px] text-start ${!date && "text-muted-foreground"}`}>
+                <button className={`flex items-center gap-2 border border-border rounded-md px-3 py-2 bg-background w-[240px] text-start ${!date && "text-muted-foreground"}`}>
                   <CalendarIcon className="h-4 w-4 opacity-50" />
                   {date ? format(new Date(date), "PPP", { locale: ar }) : <span>{t("اختر يوماً...")}</span>}
                 </button>
@@ -269,13 +269,13 @@ function CalendarPage() {
                 />
               </PopoverContent>
             </Popover>
-            <input placeholder={t("السبب (اختياري)")} value={reason} onChange={(e) => setReason(e.target.value)} className="border border-border rounded-sm px-3 py-2 bg-background flex-1 min-w-[200px]" />
-            <button onClick={block} disabled={!date} className="bg-charcoal text-ivory px-6 py-2 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-95 transition-transform duration-200">{t("حجب")}</button>
+            <input placeholder={t("السبب (اختياري)")} value={reason} onChange={(e) => setReason(e.target.value)} className="border border-border rounded-md px-3 py-2 bg-background flex-1 min-w-[200px]" />
+            <button onClick={block} disabled={!date} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-95 transition-transform duration-200">{t("حجب")}</button>
           </div>
           </div>
         </details>
 
-        <details className="group rounded-2xl border border-border bg-card mb-4">
+        <details className="group rounded-xl border border-border bg-card mb-4">
           <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-serif text-lg">
             <span>{t("مزامنة مع Google / Apple")}{" "}{autoSync && <span className="ms-2 rounded-full bg-emerald-100 px-2 py-0.5 font-sans text-[11px] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">{t("تلقائية")}</span>}</span>
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -342,7 +342,7 @@ function CalendarPage() {
               </button>
             </div>
             {icalUrl.trim() && !/\/private-[^/]+\/basic\.ics/i.test(icalUrl) && /calendar\.google\.com/i.test(icalUrl) && (
-              <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{g(t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."), t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."))}</p>
+              <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{g(t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."), t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."))}</p>
             )}
 
             {/* حالة الربط */}
@@ -356,7 +356,7 @@ function CalendarPage() {
                 ) : (
                   <>
                     <div className="font-medium text-emerald-800 dark:text-emerald-300">{t("✓ مربوط ويعمل")}</div>
-                    <div className="text-xs text-emerald-800/80 dark:text-emerald-300/80 mt-0.5">
+                    <div className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
                       {typeof status?.blocked === "number" && <>{t("{0} يوماً محجوباً من Google ·", [status.blocked])}{" "}</>}{t("آخر مزامنة {0}", [new Date(status?.at ?? lastSync!).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })])}
                     </div>
                   </>
@@ -381,7 +381,7 @@ function CalendarPage() {
           </div>
         </details>
 
-        <details className="group rounded-2xl border border-border bg-card mb-8">
+        <details className="group rounded-xl border border-border bg-card mb-8">
           <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-serif text-lg">
             {t("عطلة أسبوعية متكرّرة")}
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -393,7 +393,7 @@ function CalendarPage() {
           <div className="grid sm:grid-cols-4 gap-3 items-end">
             <div>
               <label className="text-xs text-muted-foreground">{t("اليوم")}</label>
-              <select value={weekday} onChange={(e) => setWeekday(e.target.value)} className="w-full mt-1 border border-border rounded-sm px-3 py-2 bg-background">
+              <select value={weekday} onChange={(e) => setWeekday(e.target.value)} className="w-full mt-1 border border-border rounded-md px-3 py-2 bg-background">
                 <option value="0">{t("الأحد")}</option>
                 <option value="1">{t("الإثنين")}</option>
                 <option value="2">{t("الثلاثاء")}</option>
@@ -405,19 +405,19 @@ function CalendarPage() {
             </div>
             <div>
               <label className="text-xs text-muted-foreground">{t("عدد الأسابيع")}</label>
-              <input type="number" min={1} max={104} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} className="w-full mt-1 border border-border rounded-sm px-3 py-2 bg-background" />
+              <input type="number" min={1} max={104} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} className="w-full mt-1 border border-border rounded-md px-3 py-2 bg-background" />
             </div>
             <div className="sm:col-span-2">
               <label className="text-xs text-muted-foreground">{t("السبب")}</label>
-              <input value={recurringReason} onChange={(e) => setRecurringReason(e.target.value)} className="w-full mt-1 border border-border rounded-sm px-3 py-2 bg-background" />
+              <input value={recurringReason} onChange={(e) => setRecurringReason(e.target.value)} className="w-full mt-1 border border-border rounded-md px-3 py-2 bg-background" />
             </div>
           </div>
-          <button onClick={blockRecurring} className="mt-4 bg-charcoal text-ivory px-6 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform duration-200">{t("حجب كل أيام {0}", [[t("الأحد"),t("الإثنين"),t("الثلاثاء"),t("الأربعاء"),t("الخميس"),t("الجمعة"),t("السبت")][Number(weekday)]])}</button>
+          <button onClick={blockRecurring} className="mt-4 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform duration-200">{t("حجب كل أيام {0}", [[t("الأحد"),t("الإثنين"),t("الثلاثاء"),t("الأربعاء"),t("الخميس"),t("الجمعة"),t("السبت")][Number(weekday)]])}</button>
           </div>
         </details>
 
         <h2 className="font-serif text-xl mb-3">{t("الأيام المحجوبة القادمة")}</h2>
-        <div className="rounded-sm border border-border bg-card overflow-hidden mb-8">
+        <div className="rounded-xl border border-border bg-card overflow-hidden mb-8">
           {unavail.filter((u) => u.date >= format(new Date(), "yyyy-MM-dd")).length === 0 ? <p className="p-4 text-sm text-muted-foreground">{g(t("لا أيام محجوبة. انقري على أي يوم في التقويم لحجبه."), t("لا أيام محجوبة. انقر على أي يوم في التقويم لحجبه."))}</p> : unavail.filter((u) => u.date >= format(new Date(), "yyyy-MM-dd")).map((u) => (
             <div key={u.id} className="flex items-center justify-between p-3 border-b border-border last:border-0">
               <div><div className="text-sm">{new Date(u.date).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</div>{u.reason && <div className="text-xs text-muted-foreground">{tx(u.reason)}</div>}</div>
@@ -427,7 +427,7 @@ function CalendarPage() {
         </div>
 
         <h2 className="font-serif text-xl mb-3">{t("الحجوزات القادمة")}</h2>
-        <div className="rounded-sm border border-border bg-card overflow-hidden">
+        <div className="rounded-xl border border-border bg-card overflow-hidden">
           {bookings.filter((b) => new Date(b.event_date) >= new Date(Date.now() - 86400000)).length === 0
             ? <p className="p-4 text-sm text-muted-foreground">{t("لا حجوزات قادمة.")}{" "}{g(t("إذا كان عندكِ موعد خارج المنصّة، احجبي يومه من التقويم أعلاه حتى لا يصلكِ طلب عليه."), t("إذا كان عندك موعد خارج المنصّة، احجب يومه من التقويم أعلاه حتى لا يصلك طلب عليه."))}</p>
             : bookings.filter((b) => new Date(b.event_date) >= new Date(Date.now() - 86400000)).map((b, i) => (
@@ -468,7 +468,7 @@ function CalendarPage() {
                   </>
                 ) : (
                   <>
-                    <input value={dayReason} onChange={(e) => setDayReason(e.target.value)} maxLength={80} placeholder={t("السبب (اختياري، لا يظهر للعرائس)")} className="mt-4 h-12 w-full rounded-xl border border-border bg-background px-3 text-base" />
+                    <input value={dayReason} onChange={(e) => setDayReason(e.target.value)} maxLength={80} placeholder={t("السبب (اختياري، لا يظهر للعرائس)")} className="mt-4 h-12 w-full rounded-md border border-border bg-background px-3 text-base" />
                     <button type="button" onClick={() => { const d = daySel.date; setDaySel(null); void toggleDay(d, undefined, dayReason.trim()); }} className="mt-3 h-12 w-full rounded-full bg-gold text-sm font-medium text-charcoal">{g(t("احجبي هذا اليوم"), t("احجب هذا اليوم"))}</button>
                   </>
                 )}

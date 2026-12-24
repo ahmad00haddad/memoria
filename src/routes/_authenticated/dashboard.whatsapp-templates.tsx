@@ -150,19 +150,19 @@ function TemplatesPage() {
       <section className="container-editorial py-12 relative">
         {isLocked && <PremiumLock reason={lockReason} />}
         <BackToDashboard />
-        <div className="flex items-end justify-between mt-2 mb-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 mt-2 mb-6">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">قوالب جاهزة</div>
-            <h1 className="font-serif text-4xl flex items-center gap-2"><MessageCircle className="h-7 w-7 text-emerald-600" /> رسائل واتساب</h1>
+            <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">قوالب جاهزة</div>
+            <h1 className="font-serif text-4xl flex items-center gap-2"><MessageCircle className="h-7 w-7 text-gold" /> رسائل واتساب</h1>
             <p className="text-sm text-muted-foreground mt-2">{g("أنشئي قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.", "أنشئ قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.")}</p>
           </div>
           <div className="flex gap-2">
             {items.length === 0 && (
-              <button onClick={seedDefaults} className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-sm hover:bg-secondary active:scale-95 transition-transform duration-200">
+              <button onClick={seedDefaults} className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-md hover:bg-secondary active:scale-95 transition-transform duration-200">
                 <RefreshCw className="h-4 w-4" /> إضافة قوالب جاهزة
               </button>
             )}
-            <button onClick={addNew} className="inline-flex items-center gap-2 text-sm bg-charcoal text-ivory px-4 py-2 rounded-sm hover:opacity-90 active:scale-95 transition-transform duration-200">
+            <button onClick={addNew} className="inline-flex items-center gap-2 text-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-4 py-2 rounded-md hover:opacity-90 active:scale-95 transition-transform duration-200">
               <Plus className="h-4 w-4" /> قالب جديد
             </button>
           </div>
@@ -173,7 +173,7 @@ function TemplatesPage() {
         </p>
 
         {items.length === 0 ? (
-          <div className="rounded-sm border border-dashed border-border p-12 text-center text-muted-foreground">
+          <div className="rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
             {g("لا توجد قوالب بعد. اضغطي «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.", "لا توجد قوالب بعد. اضغط «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.")}
           </div>
         ) : (
@@ -230,7 +230,7 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      className="rounded-2xl border border-border bg-card p-5"
+      className="rounded-xl border border-border bg-card p-5"
     >
       <div className="grid gap-3 md:grid-cols-3 mb-1">
         <input
@@ -271,7 +271,7 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
               </button>
             ))}
           </div>
-          {long && <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{g("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار.", "الرسائل القصيرة تُقرأ أكثر — حاول الاختصار.")}</p>}
+          {long && <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{g("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار.", "الرسائل القصيرة تُقرأ أكثر — حاول الاختصار.")}</p>}
         </div>
 
         {/* معاينة كما تصل في واتساب */}

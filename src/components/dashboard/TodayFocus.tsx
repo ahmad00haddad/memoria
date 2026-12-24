@@ -44,13 +44,13 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-2xl bg-charcoal text-ivory p-6 sm:p-8 grain-overlay dark:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--gold)_16%,var(--card)),var(--card)_70%)] dark:text-foreground dark:ring-1 dark:ring-gold/30"
+            className="relative overflow-hidden rounded-xl bg-charcoal text-ivory p-6 sm:p-8 grain-overlay dark:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--gold)_16%,var(--card)),var(--card)_70%)] dark:text-foreground dark:ring-1 dark:ring-gold/30"
           >
             <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
-                <div className="mb-2 flex items-center gap-2 text-xs tracking-wide text-gold">
+                <div className="mb-2 flex items-center gap-2 text-xs tracking-wide rtl:tracking-normal text-gold">
                   <span className="relative flex h-2 w-2">
-                    {top.tone === "urgent" && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60 motion-reduce:hidden" />}
+                    {top.tone === "urgent" && <span className="absolute inline-flex h-full w-full rounded-full bg-gold opacity-60 motion-reduce:hidden" />}
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
                   </span>
                   {t("الآن")}
@@ -73,7 +73,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             key="calm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-6"
+            className="flex items-center gap-4 rounded-xl border border-border bg-card p-6"
           >
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
               <CheckCircle2 className="h-5 w-5" />
@@ -89,7 +89,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
       {next.length > 0 && (
         <div className="mt-5">
           <div className="mb-2 px-1 text-xs font-medium text-muted-foreground">{t("بعدها")}</div>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {next.map((it) => (
               <li key={it.id}>
                 <Link to={it.to as any} params={it.params as any} className="group flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-secondary/60 active:bg-secondary">
@@ -124,7 +124,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ height: { type: "spring", stiffness: 320, damping: 30 }, opacity: { duration: 0.2 } }}
-                className="mt-2 overflow-hidden divide-y divide-border rounded-2xl border border-border bg-card"
+                className="mt-2 overflow-hidden divide-y divide-border rounded-xl border border-border bg-card"
               >
                 {rest.map((it, i) => (
                   <motion.li

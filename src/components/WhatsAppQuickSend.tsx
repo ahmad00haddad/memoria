@@ -110,7 +110,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
         type="button"
         onClick={() => setOpen(true)}
         disabled={!booking.client_phone}
-        className="inline-flex items-center gap-2 text-sm bg-emerald-600 text-white px-3 py-2 rounded-sm hover:bg-emerald-700 disabled:opacity-50"
+        className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-3 py-2 rounded-md hover:bg-emerald-800 disabled:opacity-50"
       >
         <MessageCircle className="h-4 w-4" />
         {tr("رسالة واتساب")}
@@ -118,13 +118,13 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/60 grid place-items-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-card border border-border rounded-sm w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card border border-border rounded-md w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
-                <MessageCircle className="h-5 w-5 text-emerald-600" />
+                <MessageCircle className="h-5 w-5 text-emerald-700 dark:text-emerald-300" />
                 <h3 className="font-serif text-xl">{tr("إرسال رسالة واتساب")}</h3>
               </div>
-              <button onClick={() => setOpen(false)} className="p-1 hover:bg-secondary rounded-sm"><X className="h-5 w-5" /></button>
+              <button onClick={() => setOpen(false)} className="p-1 hover:bg-secondary rounded-md"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="p-4 space-y-4">
@@ -141,7 +141,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
                         <button
                           key={t.id}
                           onClick={() => pickTemplate(t.id)}
-                          className={`text-xs px-3 py-1.5 rounded-sm border ${selected === t.id ? "bg-charcoal text-ivory border-charcoal" : "border-border hover:bg-secondary"}`}
+                          className={`text-xs px-3 py-1.5 rounded-md border ${selected === t.id ? "bg-charcoal text-ivory border-charcoal dark:border-gold dark:bg-gold dark:text-charcoal" : "border-border hover:bg-secondary"}`}
                         >
                           {tx(t.name)}
                         </button>
@@ -156,7 +156,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
                       value={body}
                       onChange={(e) => setBody(e.target.value)}
                       rows={10}
-                      className="w-full text-sm border border-border bg-background rounded-sm p-3 leading-loose"
+                      className="w-full text-sm border border-border bg-background rounded-md p-3 leading-loose"
                       dir={dirOf(getLang())}
                     />
                   </div>
@@ -172,8 +172,8 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
             </div>
 
             <div className="flex items-center justify-end gap-2 p-4 border-t border-border">
-              <button onClick={copy} className="text-sm border border-border px-4 py-2 rounded-sm hover:bg-secondary">{tr("نسخ النص")}</button>
-              <button onClick={send} disabled={!booking.client_phone} className="inline-flex items-center gap-2 text-sm bg-emerald-600 text-white px-4 py-2 rounded-sm hover:bg-emerald-700 disabled:opacity-50">
+              <button onClick={copy} className="text-sm border border-border px-4 py-2 rounded-md hover:bg-secondary">{tr("نسخ النص")}</button>
+              <button onClick={send} disabled={!booking.client_phone} className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-4 py-2 rounded-md hover:bg-emerald-800 disabled:opacity-50">
                 <Send className="h-4 w-4" />
                 {tr("فتح واتساب")}
               </button>

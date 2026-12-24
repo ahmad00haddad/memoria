@@ -92,7 +92,7 @@ function AdminEmailLog() {
                   <tr key={r.id} className="border-t border-border hover:bg-muted/20 transition">
                     <td className="px-4 py-3">
                       {ok ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 text-xs">
+                        <span className="inline-flex items-center gap-1 text-emerald-800 dark:text-emerald-300 text-xs">
                           <CheckCircle2 className="h-3.5 w-3.5" /> نجاح
                         </span>
                       ) : (

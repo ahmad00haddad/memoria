@@ -74,14 +74,14 @@ const statusTone: Record<string, string> = {
 function _BookingDetailErrorBody(reset: () => void) {
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center space-y-6">
-      <div className="h-16 w-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center">
-        <AlertTriangle className="h-8 w-8 text-red-500" />
+      <div className="h-16 w-16 bg-destructive/10 rounded-full flex items-center justify-center">
+        <AlertTriangle className="h-8 w-8 text-destructive" />
       </div>
       <div className="space-y-2 max-w-md">
         <h1 className="font-serif text-2xl">{tr("عذراً! حدث خطأ أثناء تحميل الحجز")}</h1>
         <p className="text-muted-foreground text-sm">{tr("بيانات هذا الحجز قد تكون غير مكتملة أو تم حذفها.")}</p>
       </div>
-      <button onClick={reset} className="bg-charcoal text-ivory px-6 py-2 rounded-sm hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
+      <button onClick={reset} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-md hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
         {tr("إعادة المحاولة")}
       </button>
     </div>
@@ -619,7 +619,7 @@ function BookingDetail() {
             {b.status !== "cancelled" && Number(b.total_price) > 0 && (
               <div className="mt-1.5 text-sm">
                 {b.final_paid_at || remaining <= 0
-                  ? <span className="text-emerald-700 dark:text-emerald-400">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString()])}</span>
+                  ? <span className="text-emerald-800 dark:text-emerald-300">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString()])}</span>
                   : <span><span className="text-muted-foreground">{tr("المتبقي")}</span>{" "}<strong className="font-serif text-base tabular-nums">{tr("{0} د.أ", [remaining.toLocaleString()])}</strong>{" "}<span className="text-muted-foreground">{tr("من {0}", [Number(b.total_price).toLocaleString()])}</span></span>}
               </div>
             )}
@@ -671,10 +671,10 @@ function BookingDetail() {
           <div className="sm:sticky top-[calc(env(safe-area-inset-top,0px)+4rem)] z-20 -mx-4 mt-6 px-4 py-2 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
             <motion.div
               layout
-              className="flex flex-col gap-3 rounded-2xl bg-charcoal p-4 ps-5 text-ivory sm:flex-row sm:items-center sm:justify-between dark:bg-card dark:text-foreground dark:ring-1 dark:ring-gold/30"
+              className="flex flex-col gap-3 rounded-xl bg-charcoal p-4 ps-5 text-ivory sm:flex-row sm:items-center sm:justify-between dark:bg-card dark:text-foreground dark:ring-1 dark:ring-gold/30"
             >
               <div className="min-w-0">
-                <div className="text-[11px] tracking-wide text-gold">{tr("الخطوة التالية")}</div>
+                <div className="text-[11px] tracking-wide rtl:tracking-normal text-gold">{tr("الخطوة التالية")}</div>
                 <div className="font-medium">{tx(next.title)}</div>
                 <div className="text-xs text-ivory/60 dark:text-muted-foreground">{tx(next.detail)}</div>
               </div>
@@ -758,7 +758,7 @@ function BookingDetail() {
             {tab === "overview" && (
               <div className="grid gap-6 lg:grid-cols-5">
                 <div className="space-y-6 lg:col-span-3">
-                  <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-3 text-sm">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6 space-y-3 text-sm">
                     <h2 className="font-serif text-xl mb-1">{tr("العميلة والمكان")}</h2>
                     <Row k={tr("الهاتف")} v={b.client_phone && (
                       <span className="inline-flex flex-wrap items-center gap-2"><span dir="ltr">{tx(b.client_phone)}</span><CopyButton value={b.client_phone} iconOnly label={tr("نسخ الرقم")} className="px-2" />
@@ -813,7 +813,7 @@ function BookingDetail() {
                 </div>
 
                 <div className="space-y-6 lg:col-span-2">
-                  <div className="rounded-2xl border border-border bg-card p-4 sm:p-6 space-y-3 text-sm">
+                  <div className="rounded-xl border border-border bg-card p-4 sm:p-6 space-y-3 text-sm">
                     <h2 className="font-serif text-xl mb-1">{tr("المبالغ")}</h2>
                     <Row k={tr("السعر الأساسي")} v={tr("{0} د.أ", [b.base_price ?? 0])} />
                     {Number(b.travel_fee) > 0 && <Row k={tr("رسوم التنقّل")} v={tr("{0} د.أ", [b.travel_fee])} />}
@@ -829,7 +829,7 @@ function BookingDetail() {
                         {b.final_paid_at ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : null}
                         {tr("{0} د.أ", [remaining.toLocaleString()])}</span>
                     } bold />
-                    {b.final_paid_at && <div className="text-xs text-emerald-700 dark:text-emerald-400">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
+                    {b.final_paid_at && <div className="text-xs text-emerald-800 dark:text-emerald-300">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
                     {!b.final_paid_at && remaining > 0 && (b.status === "confirmed" || b.status === "completed") && (
                       <button onClick={markFinalPaid} disabled={actionLoading === "final"} className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-gold/50 hover:text-gold transition-colors active:scale-95 disabled:opacity-60">
                         <BadgeDollarSign className="h-4 w-4" />{" "}{tr("تسجيل استلام المتبقي (تحويل أو كاش)")}
@@ -838,19 +838,19 @@ function BookingDetail() {
                   </div>
 
                   {b.status === "pending_deposit" && !proofUrl && !b.deposit_sent_at && Number(b.deposit_amount || 0) > 0 && (!b.needs_approval || b.approved_at) && (
-                    <div className="rounded-2xl border border-border bg-card p-5 text-sm">
+                    <div className="rounded-xl border border-border bg-card p-5 text-sm">
                       <div className="font-medium">{g(tr("وصلكِ التحويل بدون إيصال؟"), tr("وصلك التحويل بدون إيصال؟"))}</div>
                       <p className="mt-1 text-xs text-muted-foreground">{g(tr("العروس أحياناً تنسى رفع الإيصال. إذا رأيتِ {0} د.أ في حسابكِ منها، ثبّتي الحجز مباشرة.", [b.deposit_amount]), tr("العروس أحياناً تنسى رفع الإيصال. إذا رأيت {0} د.أ في حسابك منها، ثبّت الحجز مباشرة.", [b.deposit_amount]))}</p>
                       <button onClick={async () => {
                         const ok = await confirm({ title: tr("وصل العربون لحسابك؟"), description: g(tr("تأكّدي من تطبيق البنك أن {0} د.أ وصلت فعلاً من {1}.", [b.deposit_amount, b.client_name]), tr("تأكّد من تطبيق البنك أن {0} د.أ وصلت فعلاً من {1}.", [b.deposit_amount, b.client_name])), confirmText: tr("نعم، وصلني") });
                         if (ok) setStatus("confirmed");
-                      }} disabled={actionLoading === "status"} className="mt-3 rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("وصلني العربون")}</button>
+                      }} disabled={actionLoading === "status"} className="mt-3 rounded-full bg-charcoal dark:bg-gold px-5 py-2 text-xs text-ivory dark:text-charcoal disabled:opacity-50">{tr("وصلني العربون")}</button>
                     </div>
                   )}
 
                   {(proofUrl || (b.status === "pending_deposit" && b.deposit_sent_at)) && (
                     <MobileCollapse label={tr("إثبات العربون")} disabled={b.status === "pending_deposit"}>
-                    <div className="rounded-2xl border border-border bg-card p-6 text-sm">
+                    <div className="rounded-xl border border-border bg-card p-6 text-sm">
                       <h2 className="font-serif text-xl mb-1">{tr("إثبات العربون")}</h2>
                       {b.status === "pending_deposit" && (
                         <p className="mb-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/20 dark:text-amber-300">
@@ -879,7 +879,7 @@ function BookingDetail() {
                   <DeliveryCountdown b={b} />
 
                   {b.status === "cancelled" && (
-                    <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5 text-sm">
+                    <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-5 text-sm">
                       <div className="font-medium text-destructive mb-1">{tr("حجز ملغى")}</div>
                       {b.cancelled_at && <div className="text-xs text-muted-foreground">{tr("بتاريخ {0}", [new Date(b.cancelled_at).toLocaleString(locale("ar-JO"))])}</div>}
                       {b.cancellation_reason && <div className="mt-1">{tr("السبب: {0}", [b.cancellation_reason])}</div>}
@@ -896,7 +896,7 @@ function BookingDetail() {
             )}
 
             {tab === "chat" && (
-              <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
+              <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
                 <div className="space-y-3 max-h-[60vh] overflow-y-auto mb-4 px-1">
                   {msgs.length === 0 && (
                     <div className="py-10 text-center text-sm text-muted-foreground">
@@ -917,9 +917,9 @@ function BookingDetail() {
                         >
                           <div className="text-sm whitespace-pre-wrap leading-relaxed">{tx(m.body)}</div>
                           {!mine && externalHosts(m.body).length > 0 && (
-                            <div className="mt-1.5 text-[11px] text-amber-700 dark:text-amber-400">{tr("رابط خارجي ({0}). لا تفتحيه إن لم تتوقّعيه، ولا تدخلي فيه أي كلمة سر.", [externalHosts(m.body).join("، ")])}</div>
+                            <div className="mt-1.5 text-[11px] text-amber-800 dark:text-amber-300">{tr("رابط خارجي ({0}). لا تفتحيه إن لم تتوقّعيه، ولا تدخلي فيه أي كلمة سر.", [externalHosts(m.body).join("، ")])}</div>
                           )}
-                          <div className="mt-1 flex items-center gap-1.5 text-[10px] opacity-60">
+                          <div className="mt-1 flex items-center gap-1.5 text-[10px] opacity-80">
                             <span>{new Date(m.created_at).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}</span>
                             {mine && <span title={m.read_at ? tr("قرأتها") : pending ? tr("يُرسل…") : tr("أُرسلت")}>{pending ? "…" : m.read_at ? tr("✓✓ قرأتها") : "✓"}</span>}
                             {!pending && (b.status === "confirmed" || b.status === "completed") && (
@@ -943,7 +943,7 @@ function BookingDetail() {
                       onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
                       rows={1}
                       placeholder={g(tr("اكتبي رسالة… (Shift+Enter لسطر جديد)"), tr("اكتب رسالة… (Shift+Enter لسطر جديد)"))}
-                      className="w-full resize-none rounded-2xl border border-border bg-background px-4 py-2.5 text-sm focus:border-gold/60 focus:outline-none"
+                      className="w-full resize-none rounded-md border border-border bg-background px-4 py-2.5 text-sm focus:border-gold/60 focus:outline-none"
                     />
                     {text && <span className="absolute -top-5 start-2 text-[10px] text-muted-foreground">{tr("المسودة محفوظة")}</span>}
                   </div>
@@ -1006,10 +1006,10 @@ function BookingDetail() {
             </DialogDescription>
           </DialogHeader>
           <label htmlFor="cancel-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="cancel-reason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} rows={3} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="cancel-reason" value={cancelReason} onChange={(e) => setCancelReason(e.target.value)} rows={3} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setCancelOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doCancel} disabled={cancelReason.trim().length < 3} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("إلغاء الحجز")}</button>
+            <button onClick={doCancel} disabled={cancelReason.trim().length < 3} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("إلغاء الحجز")}</button>
           </div>
         </DialogContent>
       </Dialog>
@@ -1022,10 +1022,10 @@ function BookingDetail() {
             <DialogDescription>{tr("لم يُدفع أي مبلغ. ستصل للعروس رسالة بالسبب ورابط لمصوّرات متاحات بنفس التاريخ، ويُفتح التاريخ فوراً.")}</DialogDescription>
           </DialogHeader>
           <label htmlFor="reject-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: عندي التزام آخر بهذا التاريخ")} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="reject-reason" value={rejectReason} onChange={(e) => setRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: عندي التزام آخر بهذا التاريخ")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doReject} disabled={rejectReason.trim().length < 3 || actionLoading === "reject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الطلب")}</button>
+            <button onClick={doReject} disabled={rejectReason.trim().length < 3 || actionLoading === "reject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الطلب")}</button>
           </div>
         </DialogContent>
       </Dialog>
@@ -1037,10 +1037,10 @@ function BookingDetail() {
             <DialogDescription>{tr("الحجز يبقى محفوظاً ولا يُلغى. ستصل للعروس رسالة بالسبب لترفع إيصالاً صحيحاً.")}</DialogDescription>
           </DialogHeader>
           <label htmlFor="proof-reject-reason" className="text-sm">{tr("السبب")}{" "}<span className="text-muted-foreground">{tr("(إلزامي — يصل للعروس)")}</span></label>
-          <textarea id="proof-reject-reason" value={proofRejectReason} onChange={(e) => setProofRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: المبلغ لم يصل إلى حسابي بعد")} className="w-full rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+          <textarea id="proof-reject-reason" value={proofRejectReason} onChange={(e) => setProofRejectReason(e.target.value)} rows={3} placeholder={tr("مثلاً: المبلغ لم يصل إلى حسابي بعد")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => setProofRejectOpen(false)} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tr("تراجع")}</button>
-            <button onClick={doRejectProof} disabled={proofRejectReason.trim().length < 3 || actionLoading === "proofreject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الإيصال")}</button>
+            <button onClick={doRejectProof} disabled={proofRejectReason.trim().length < 3 || actionLoading === "proofreject"} className="rounded-full bg-destructive px-4 py-2 text-sm text-destructive-foreground dark:text-charcoal hover:bg-destructive/90 disabled:opacity-50">{tr("رفض الإيصال")}</button>
           </div>
         </DialogContent>
       </Dialog>
@@ -1060,7 +1060,7 @@ function MobileCollapse({ label, disabled, children }: { label: string; disabled
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="sm:hidden flex w-full items-center justify-between rounded-2xl border border-border bg-card px-4 py-3.5 text-sm"
+        className="sm:hidden flex w-full items-center justify-between rounded-xl border border-border bg-card px-4 py-3.5 text-sm"
       >
         <span className="font-serif text-lg">{label}</span>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
@@ -1073,7 +1073,7 @@ function MobileCollapse({ label, disabled, children }: { label: string; disabled
 function ContractCard({ contract, templates, busy, onGenerate, isBasic }: { contract: any; templates: any[]; busy: boolean; onGenerate: (id?: string) => void; isBasic?: boolean }) {
   const url = contract && typeof window !== "undefined" ? `${window.location.origin}/contracts/${contract.sign_token}` : "";
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 text-sm">
+    <div className="rounded-xl border border-border bg-card p-6 text-sm">
       <h2 className="font-serif text-xl mb-3 flex items-center gap-2"><ScrollText className="h-5 w-5 text-gold" />{" "}{tr("العقد")}</h2>
       {contract ? (
         <div className="space-y-3">
@@ -1112,12 +1112,12 @@ function Row({ k, v, bold }: any) {
 
 function PrivacyBadge({ level }: { level?: string }) {
   const map: Record<string, { icon: any; t: string; c: string }> = {
-    public: { icon: <Eye className="h-3.5 w-3.5" />, t: tr("نشر ترويجي كامل"), c: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20" },
-    no_publish: { icon: <EyeOff className="h-3.5 w-3.5" />, t: tr("النشر بإذنها فقط"), c: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20" },
-    private_only: { icon: <Lock className="h-3.5 w-3.5" />, t: tr("خصوصية تامة"), c: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20" },
+    public: { icon: <Eye className="h-3.5 w-3.5" />, t: tr("نشر ترويجي كامل"), c: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20" },
+    no_publish: { icon: <EyeOff className="h-3.5 w-3.5" />, t: tr("النشر بإذنها فقط"), c: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20" },
+    private_only: { icon: <Lock className="h-3.5 w-3.5" />, t: tr("خصوصية تامة"), c: "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/20" },
   };
   const x = map[level ?? "public"] ?? map.public;
-  return <div className={`inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-sm border ${x.c}`}>{tx(x.icon)} {tx(x.t)}</div>;
+  return <div className={`inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-full border ${x.c}`}>{tx(x.icon)} {tx(x.t)}</div>;
 }
 
 const STAGES: { key: string; label: string; icon: any }[] = [
@@ -1138,7 +1138,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
   const linkChanged = link.trim() !== (b.selection_link ?? "");
   const dLinkChanged = dLink.trim() !== (b.delivery_link ?? "");
   return (
-    <div className="rounded-2xl border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-xl">{tr("مراحل الإنتاج")}</h2>
         {nextStage && b.status !== "cancelled" && (
@@ -1173,7 +1173,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
                 title={isCurrent ? tr("المرحلة الحالية") : g(tr("انقلي إلى {0}", [s.label]), tr("انقل إلى {0}", [s.label]))}
                 className={`relative grid h-8 w-8 place-items-center rounded-full border-2 transition-colors duration-300 ${done ? "border-gold bg-gold text-charcoal" : isCurrent ? "border-gold bg-background text-gold" : "border-border bg-background text-muted-foreground hover:border-gold/50"}`}
               >
-                {isCurrent && <span className="absolute inset-0 rounded-full border-2 border-gold animate-ping opacity-30 motion-reduce:hidden" />}
+                {isCurrent && <span className="absolute inset-0 rounded-full border-2 border-gold opacity-30 motion-reduce:hidden" />}
                 {done ? <CheckCircle2 className="h-4 w-4" /> : s.icon}
               </button>
               <span className={`mt-2 text-[11px] leading-tight ${isCurrent ? "font-medium text-foreground" : "text-muted-foreground"}`}>{tx(s.label)}</span>
@@ -1187,7 +1187,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
           <label htmlFor="selection-link" className="text-sm font-medium">{tr("رابط اختيار الصور")}</label>
           <p className="mb-2 text-xs text-muted-foreground">{tr("Pixieset أو Drive — تختار منه العميلة صور الألبوم.")}</p>
           <div className="flex gap-2">
-            <input id="selection-link" dir="ltr" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://…" className="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+            <input id="selection-link" dir="ltr" value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://…" className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm" />
             <button onClick={() => onSaveLink(link)} disabled={!linkChanged} className="rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary transition-transform active:scale-95 disabled:opacity-40">{tr("حفظ")}</button>
           </div>
           {b.selection_link && <a href={b.selection_link} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-gold hover:underline">{tr("فتح الرابط الحالي")}</a>}
@@ -1196,7 +1196,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
           <label htmlFor="delivery-link" className="text-sm font-medium">{tr("رابط التسليم النهائي")}</label>
           <p className="mb-2 text-xs text-muted-foreground">{tr("Drive أو WeTransfer — يظهر للعميلة كزر «تحميل الصور».")}</p>
           <div className="flex gap-2">
-            <input id="delivery-link" dir="ltr" value={dLink} onChange={(e) => setDLink(e.target.value)} placeholder="https://drive.google.com/…" className="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-2 text-sm" />
+            <input id="delivery-link" dir="ltr" value={dLink} onChange={(e) => setDLink(e.target.value)} placeholder="https://drive.google.com/…" className="min-w-0 flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm" />
             <button onClick={() => onSaveDeliveryLink(dLink)} disabled={!dLinkChanged} className="rounded-full bg-charcoal px-4 py-2 text-sm text-ivory transition-transform active:scale-95 disabled:opacity-40 dark:bg-gold dark:text-charcoal">{tr("حفظ وإرسال")}</button>
           </div>
           {b.delivery_link && <a href={b.delivery_link} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-gold hover:underline">{tr("فتح الرابط الحالي")}</a>}
@@ -1209,7 +1209,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
 function DeliveryCountdown({ b }: { b: any }) {
   if (b.delivered_at) {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 flex items-center gap-2">
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20 flex items-center gap-2">
         <CheckCircle2 className="h-4 w-4" />{" "}{tr("سُلِّمت الصور في {0}", [new Date(b.delivered_at).toLocaleDateString(locale("ar-JO"))])}
       </div>
     );
@@ -1219,7 +1219,7 @@ function DeliveryCountdown({ b }: { b: any }) {
   const days = daysFromToday(b.delivery_due_at);
   const overdue = days < 0;
   return (
-    <div className={`rounded-2xl border p-4 text-sm flex items-center gap-3 ${overdue ? "border-destructive/40 bg-destructive/10 text-destructive" : days <= 7 ? "border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20" : "border-border bg-card"}`}>
+    <div className={`rounded-xl border p-4 text-sm flex items-center gap-3 ${overdue ? "border-destructive/40 bg-destructive/10 text-destructive" : days <= 7 ? "border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20" : "border-border bg-card"}`}>
       <Clock className="h-4 w-4 shrink-0" />
       <div>
         <div className="font-medium">{overdue ? tr("التسليم متأخر {0} {1}", [Math.abs(days), Math.abs(days) === 1 ? "يوماً" : "أيام"]) : tr("التسليم {0}", [relativeDay(days)])}</div>
@@ -1402,7 +1402,7 @@ function GalleryPanel({ bookingId, clientToken, b }: { bookingId: string; client
   const visible = photos.filter((p) => !hidden.includes(p.id));
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-xl flex items-center gap-2"><ImagePlus className="h-5 w-5 text-gold" />{" "}{tr("معرض المعاينة")}</h2>
         {gallery && <span className="text-xs text-muted-foreground tabular-nums">{tr("{0} صورة", [visible.length])}</span>}
@@ -1448,7 +1448,7 @@ function GalleryPanel({ bookingId, clientToken, b }: { bookingId: string; client
               placeholder={g(tr("© اسم المصوّرة"), tr("© اسم المصوّر"))}
               maxLength={80}
               disabled={!watermarkOn}
-              className="min-w-[160px] flex-1 rounded-lg border border-input bg-background px-3 py-1.5 text-sm disabled:opacity-50"
+              className="min-w-[160px] flex-1 rounded-md border border-input bg-background px-3 py-1.5 text-sm disabled:opacity-50"
             />
             <p className="basis-full text-xs text-muted-foreground">
               {b.final_paid_at ? tr("الدفعة النهائية وصلت — العميلة ترى الصور بدون علامة.") : g(tr("تظهر العلامة للعميلة حتى تسجّلي الدفعة النهائية، ثم تُفتح الصور الأصلية تلقائياً."), tr("تظهر العلامة للعميلة حتى تسجّل الدفعة النهائية، ثم تُفتح الصور الأصلية تلقائياً."))}
