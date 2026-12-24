@@ -53,19 +53,19 @@ function ResetPasswordPage() {
       <Header />
       <div className="container-editorial py-16 max-w-md">
         <div className="text-center mb-8">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("استعادة الوصول")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("استعادة الوصول")}</div>
           <h1 className="font-serif text-4xl">{t("إعادة تعيين كلمة المرور")}</h1>
         </div>
         {!ready ? (
-          <div className="bg-card border border-border rounded-sm p-6 shadow-soft text-center text-sm text-muted-foreground">
+          <div className="bg-card border border-border rounded-xl p-6 shadow-soft text-center text-sm text-muted-foreground">
             {t("هذا الرابط غير صالح أو انتهت صلاحيته.")}{" "}<Link to="/forgot-password" className="text-gold underline">{t("اطلبي رابطًا جديدًا")}</Link>.
           </div>
         ) : (
-          <form onSubmit={submit} className="space-y-4 bg-card border border-border rounded-sm p-6 shadow-soft">
+          <form onSubmit={submit} className="space-y-4 bg-card border border-border rounded-xl p-6 shadow-soft">
             <label className="block">
-              <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("كلمة المرور الجديدة")}</span>
+              <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("كلمة المرور الجديدة")}</span>
               <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} autoComplete="new-password"
-                className="mt-1 w-full rounded-sm border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60" />
+                className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60" />
               {password && (
                 <span className="mt-2 block">
                   <span className="flex gap-1" aria-hidden>
@@ -78,12 +78,12 @@ function ResetPasswordPage() {
               )}
             </label>
             <label className="block">
-              <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("تأكيد كلمة المرور")}</span>
+              <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("تأكيد كلمة المرور")}</span>
               <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={8} autoComplete="new-password"
-                className={`mt-1 w-full rounded-sm border bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ${confirm && confirm !== password ? "border-destructive" : "border-input"}`} />
-              {confirm && <span className={`mt-1 block text-xs ${confirm === password ? "text-emerald-600" : "text-destructive"}`}>{confirm === password ? t("متطابقتان ✓") : t("لا تطابق كلمة المرور")}</span>}
+                className={`mt-1 w-full rounded-md border bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ${confirm && confirm !== password ? "border-destructive" : "border-input"}`} />
+              {confirm && <span className={`mt-1 block text-xs ${confirm === password ? "text-emerald-800 dark:text-emerald-300" : "text-destructive"}`}>{confirm === password ? t("متطابقتان ✓") : t("لا تطابق كلمة المرور")}</span>}
             </label>
-            <button disabled={loading} className="w-full bg-charcoal text-ivory py-3 rounded-sm hover:opacity-90 disabled:opacity-60">
+            <button disabled={loading} className="w-full bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal disabled:opacity-60">
               {loading ? t("جاري الحفظ…") : t("تحديث كلمة المرور")}
             </button>
           </form>

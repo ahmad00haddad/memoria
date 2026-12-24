@@ -22,7 +22,7 @@ function RefundPolicyPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-12 max-w-3xl">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("سياسة الإلغاء والاسترداد")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("سياسة الإلغاء والاسترداد")}</div>
         <h1 className="font-serif text-3xl sm:text-4xl mb-3 sm:mb-4">{tr("سياسة الإلغاء والاسترداد")}</h1>
         <p className="text-sm text-muted-foreground mb-6 sm:mb-8">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</p>
 

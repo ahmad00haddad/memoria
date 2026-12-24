@@ -94,9 +94,9 @@ function BlogPostPage() {
             </section>
           ))}
 
-          <div className="mt-8 sm:mt-12 rounded-sm border border-gold/30 bg-gold/5 p-5 sm:p-6 text-center">
+          <div className="mt-8 sm:mt-12 rounded-xl border border-gold/30 bg-gold/5 p-5 sm:p-6 text-center">
             <p className="font-serif text-xl mb-3">{tr("جاهزة للبحث عن مصوّرتك؟")}</p>
-            <Link to="/search" className="inline-block bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90">{tr("تصفّحي المصوّرات")}</Link>
+            <Link to="/search" className="inline-block bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal">{tr("تصفّحي المصوّرات")}</Link>
           </div>
 
           <h2 className="font-serif text-xl mt-8 sm:mt-12 mb-3 sm:mb-4">{tr("مقالات ذات صلة")}</h2>

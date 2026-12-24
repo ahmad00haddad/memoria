@@ -179,8 +179,8 @@ function JoinPage() {
       <Header />
       <div className="container-editorial py-6 sm:py-16 max-w-lg">
         {confirmSent ? (
-          <div className="bg-card border border-border rounded-2xl p-6 shadow-soft text-center">
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("تحقّقي من بريدك")}</div>
+          <div className="bg-card border border-border rounded-xl p-6 shadow-soft text-center">
+            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("تحقّقي من بريدك")}</div>
             <h1 className="font-serif text-3xl mb-3">{tr("رابط تفعيل في طريقه إليكِ")}</h1>
             <p className="text-sm text-muted-foreground leading-relaxed mb-2">
               {tr("أرسلنا رابط تفعيل إلى")}{" "}<strong dir="ltr">{tx(confirmSent)}</strong>{tr(". افتحي الرابط لإكمال إنشاء حسابكِ.")}
@@ -208,7 +208,7 @@ function JoinPage() {
           </div>
         ) : (<>
         <div className="text-center mb-5 sm:mb-8">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("بوابة المصوّرات")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("بوابة المصوّرات")}</div>
           <h1 className="font-serif text-3xl sm:text-4xl">{tr("انضمي إلى ميموريا")}</h1>
           <p className="text-sm text-muted-foreground mt-2">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق. مجاناً حتى أول عربون، وبدون بطاقة.")}</p>
         </div>
@@ -230,10 +230,10 @@ function JoinPage() {
           animate={shake ? { x: [0, -8, 8, -6, 6, 0] } : undefined}
           transition={{ duration: 0.35 }}
           onSubmit={submit}
-          className="space-y-4 bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-soft"
+          className="space-y-4 bg-card border border-border rounded-xl p-4 sm:p-6 shadow-soft"
         >
           {refCode && (
-            <div className="text-xs bg-gold/10 border border-gold/30 px-3 py-2 rounded-sm text-gold">
+            <div className="text-xs bg-gold/10 border border-gold/30 px-3 py-2 rounded-md text-gold">
               {tr("تمّ تطبيق رمز إحالة:")}{" "}<strong>{tx(refCode)}</strong>{" "}{tr("— دعتكِ زميلة، وفترتكِ المجانية تبدأ الآن.")}
             </div>
           )}
@@ -242,13 +242,13 @@ function JoinPage() {
             <Field label={tr("اسم المستخدم (بالإنجليزية)")} value={form.username} onChange={(v) => { setUsernameTouched(true); if (/[^a-zA-Z0-9_\s]/.test(v)) toast.error(tr("اسم المستخدم بالأحرف الإنجليزية فقط، مثال: sara_photo"), { id: "username-latin" }); upd("username")(v.toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "")); }} required placeholder="studio_amman" ltr />
             <div className="mt-1 flex items-center justify-between text-xs">
               <span className="text-muted-foreground" dir="ltr">{form.username ? `memoria/photographers/${form.username}` : ""}</span>
-              <span className={uState === "free" ? "text-emerald-600" : uState === "taken" || uState === "invalid" ? "text-destructive" : "text-muted-foreground"}>
+              <span className={uState === "free" ? "text-emerald-800 dark:text-emerald-300" : uState === "taken" || uState === "invalid" ? "text-destructive" : "text-muted-foreground"}>
                 {uState === "checking" ? tr("نتحقّق…") : uState === "free" ? tr("متاح ✓") : uState === "taken" ? tr("محجوز") : uState === "invalid" ? tr("أحرف إنجليزية وأرقام و _ فقط") : ""}
               </span>
             </div>
           </div>
           {autofillHint && (
-            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="text-xs text-sky-800 bg-sky-50 p-2 rounded-sm border border-sky-200">
+            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} className="text-xs text-foreground bg-secondary p-2 rounded-md border border-border">
               💡 <strong>{tr("يبدو أنكِ جديدة!")}</strong>{" "}{tr("قمنا بتجهيز إيميلك لكِ اختصاراً لوقتك.")}
             </motion.div>
           )}
@@ -296,7 +296,7 @@ function Field({ label, type = "text", value, onChange, required, placeholder, l
 
   return (
     <label className="block relative">
-      <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{tx(label)}</span>
+      <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{tx(label)}</span>
       <input
         type={isPwd ? (show ? "text" : "password") : type}
         dir={ltr ? "ltr" : undefined}
@@ -304,7 +304,7 @@ function Field({ label, type = "text", value, onChange, required, placeholder, l
         placeholder={tx(placeholder)}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="mt-1 w-full rounded-sm border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60"
+        className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60"
         style={isPwd ? { paddingInlineEnd: '40px' } : {}}
       />
       {isPwd && (

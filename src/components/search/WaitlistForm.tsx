@@ -6,7 +6,7 @@ import { JORDAN_CITIES, sameCity } from "@/lib/cities";
 import { jordanToday } from "@/lib/validation";
 import { t, tx } from "@/i18n";
 
-const field = "w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm text-foreground";
+const field = "w-full rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground";
 
 /** يظهر حين لا نتائج: العروس تترك مدينتها وتاريخها ونتابعها يدوياً. */
 export function WaitlistForm({ city, date }: { city?: string; date?: string }) {
@@ -33,7 +33,7 @@ export function WaitlistForm({ city, date }: { city?: string; date?: string }) {
 
   if (done) {
     return (
-      <div role="status" className="mx-auto max-w-md rounded-2xl border border-border bg-card p-6 text-center">
+      <div role="status" className="mx-auto max-w-md rounded-xl border border-border bg-card p-6 text-center">
         <CheckCircle className="mx-auto mb-3 h-8 w-8 text-gold" />
         <p className="text-sm">{t("وصلنا طلبكِ. نراسلكِ على واتساب إذا توفّرت مصوّرة تناسبكِ.")}</p>
       </div>
@@ -41,7 +41,7 @@ export function WaitlistForm({ city, date }: { city?: string; date?: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-md space-y-3 rounded-2xl border border-border bg-card p-5 text-start sm:p-6">
+    <form onSubmit={submit} className="mx-auto max-w-md space-y-3 rounded-xl border border-border bg-card p-5 text-start sm:p-6">
       <h2 className="font-serif text-2xl">{t("اتركي مدينتكِ وتاريخكِ")}</h2>
       <p className="text-sm text-muted-foreground">{t("ما زلنا نضيف المصوّرات. نراسلكِ على واتساب إذا توفّرت مصوّرة تناسبكِ.")}</p>
       <label className="block text-sm">{t("الاسم")}

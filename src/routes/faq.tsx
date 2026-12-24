@@ -57,7 +57,7 @@ function FaqPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-16 max-w-3xl">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("الأسئلة الشائعة")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("الأسئلة الشائعة")}</div>
         <h1 className="font-serif text-4xl sm:text-5xl mb-3 sm:mb-4"><RevealWords lines={[t("إجابات سريعة وواضحة")]} /></h1>
         <p className="text-muted-foreground mb-6 sm:mb-10">{t("إن لم تجدي إجابة لسؤالك هنا،")}{" "}<Link to="/contact" className="text-gold underline">{t("تواصلي معنا")}</Link>.</p>
 

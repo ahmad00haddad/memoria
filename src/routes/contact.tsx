@@ -66,7 +66,7 @@ function ContactPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-16">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("تواصلي معنا")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("تواصلي معنا")}</div>
         <h1 className="font-serif text-4xl sm:text-5xl mb-6 sm:mb-4">{t("نحن هنا للمساعدة")}</h1>
         <p className="hidden sm:block text-muted-foreground mb-10 max-w-2xl">
           {t("سواء كنتِ عروساً تبحثين عن مصوّرة، أو مصوّرة تريدين الانضمام، أو لديكِ ملاحظة على المنصّة — يسعدنا سماع منكِ.")}
@@ -97,8 +97,8 @@ function ContactPage() {
           </div>
 
           {sent ? (
-            <div className="rounded-2xl border border-border/60 bg-card p-8 flex flex-col items-center justify-center text-center gap-4">
-              <CheckCircle className="h-12 w-12 text-green-500 animate-pop check-draw" />
+            <div className="rounded-xl border border-border/60 bg-card p-8 flex flex-col items-center justify-center text-center gap-4">
+              <CheckCircle className="h-12 w-12 text-emerald-700 dark:text-emerald-300 animate-pop check-draw" />
               <h2 className="font-serif text-2xl">{t("تم إرسال رسالتك!")}</h2>
               <p className="text-muted-foreground text-sm">
                 {t("وصلت رسالتك بنجاح. سنتواصل معكِ على البريد الإلكتروني خلال يومي عمل.")}
@@ -111,7 +111,7 @@ function ContactPage() {
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} className="rounded-2xl border border-border/60 bg-card p-4 sm:p-6 space-y-4">
+            <form onSubmit={submit} className="rounded-xl border border-border/60 bg-card p-4 sm:p-6 space-y-4">
               <h2 className="font-serif text-2xl">{t("أرسلي رسالة")}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field name="name" label={t("الاسم")} required />
@@ -155,7 +155,7 @@ function Item({ icon: Icon, label, children, className = "flex" }: { icon: typeo
         <Icon className="h-4 w-4 text-gold" />
       </div>
       <div>
-        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-1">{tx(label)}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground mb-1">{tx(label)}</div>
         <div className="text-sm leading-relaxed">{children}</div>
       </div>
     </div>

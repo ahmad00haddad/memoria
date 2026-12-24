@@ -50,7 +50,7 @@ function ForPhotographersPage() {
       <Header />
       <main>
         <section className="container-editorial py-16 sm:py-24 text-center">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-3">{t("للمصوّرات")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">{t("للمصوّرات")}</div>
           <h1 className="font-serif text-4xl sm:text-5xl leading-tight mb-4">
             <RevealWords lines={[t("إدارة كاملة لاستوديوكِ"), t("من مكان واحد")]} />
           </h1>
@@ -59,21 +59,21 @@ function ForPhotographersPage() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {authed && isPhotographer ? (
-              <Link to="/dashboard" className="bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+              <Link to="/dashboard" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
                 {t("انتقلي إلى لوحة التحكم")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             ) : (
-              <Link to="/photographers/join" className="bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+              <Link to="/photographers/join" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
                 {t("انضمّي مجاناً")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             )}
-            <Link to="/pricing" className="border border-border px-6 py-3 rounded-sm hover:bg-secondary">{t("شاهدي خطط الاشتراك")}</Link>
+            <Link to="/pricing" className="border border-border px-6 py-3 rounded-full hover:bg-secondary">{t("شاهدي خطط الاشتراك")}</Link>
           </div>
         </section>
 
         <section className="container-editorial pb-16">
           <div className="text-center mb-12">
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("المميّزات")}</div>
+            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("المميّزات")}</div>
             <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاث مشاكل نحلّها لكِ")}</h2>
             <p className="text-sm text-muted-foreground mt-3 max-w-xl mx-auto">{t("صُمّمت لطريقة عمل مصوّرات الأعراس في الأردن.")}</p>
           </div>
@@ -82,8 +82,8 @@ function ForPhotographersPage() {
               const Icon = f.icon;
               return (
                 <RiseIn key={f.title} index={i}>
-                <div className="group h-full rounded-sm border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
-                  <div className="grid h-11 w-11 place-items-center rounded-sm bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
+                <div className="group h-full rounded-xl border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
+                  <div className="grid h-11 w-11 place-items-center rounded-md bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-serif text-xl mb-2">{tx(f.title)}</h3>
@@ -106,11 +106,11 @@ function ForPhotographersPage() {
             <h2 className="font-serif text-3xl mb-3">{t("ابدئي اليوم — بدون بطاقة")}</h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("مجاناً حتى أول عربون تؤكّدينه، أو ٩٠ يوماً كحد أقصى. كل الميزات مفتوحة.")}</p>
             {authed && isPhotographer ? (
-              <Link to="/dashboard" className="bg-gold text-charcoal px-8 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+              <Link to="/dashboard" className="bg-gold text-charcoal px-8 py-3 rounded-full hover:opacity-90 inline-flex items-center gap-2">
                 {t("انتقلي إلى لوحة التحكم")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             ) : (
-              <Link to="/photographers/join" className="bg-gold text-charcoal px-8 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+              <Link to="/photographers/join" className="bg-gold text-charcoal px-8 py-3 rounded-full hover:opacity-90 inline-flex items-center gap-2">
                 {t("أنشئي حسابك الآن")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             )}

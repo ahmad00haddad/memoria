@@ -71,7 +71,7 @@ export function GoogleSignIn({
             type="button"
             disabled={!!busy}
             onClick={() => go("last")}
-            className="w-full flex items-center gap-3 rounded-2xl border border-gold/50 bg-gold/5 px-4 py-3 text-start hover:bg-gold/10 disabled:opacity-60 active:scale-[0.99] transition"
+            className="w-full flex items-center gap-3 rounded-xl border border-gold/50 bg-gold/5 px-4 py-3 text-start hover:bg-gold/10 disabled:opacity-60 active:scale-[0.99] transition"
           >
             {last.avatar
               ? <img src={last.avatar} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded-full object-cover" />

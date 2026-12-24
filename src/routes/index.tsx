@@ -12,9 +12,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import heroImg from "@/assets/hero-bride.jpg";
 import { useAuthState } from "@/hooks/use-auth-state";
-import { fadeUp, scaleIn, staggerContainer, float, cardHover, viewportOnce } from "@/lib/animations";
+import { fadeUp, scaleIn, staggerContainer, cardHover, viewportOnce } from "@/lib/animations";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Calligraphy, CountTo, DrawFrame, DrawIcon, DrawRule, RiseImg, SettleIn, Shimmer, TypeIn, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
+import { CountTo, DrawIcon, DrawRule, RiseImg, TypeIn, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
 import { t as tr, tx, locale } from "@/i18n";
 
 export const Route = createFileRoute("/")({
@@ -60,7 +60,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
         </div>
         <div>
           <div className="font-serif text-xl tracking-wide">Memoria <span className="text-muted-foreground text-base">{tr("ميموريا")}</span></div>
-          <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{tr("ذاكرة يومكِ · الأردن")}</div>
+          <div className="text-[11px] uppercase ltr:tracking-[0.2em] text-muted-foreground">{tr("ذاكرة يومكِ · الأردن")}</div>
         </div>
       </div>
 
@@ -88,7 +88,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
         <motion.button
           variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
           onClick={() => onSelect("client")}
-          className="group flex flex-col items-start p-7 rounded-sm border-2 border-border bg-card hover:border-gold/60 hover:bg-gold/5 hover:shadow-elegant transition text-start"
+          className="group flex flex-col items-start p-7 rounded-xl border border-border bg-card hover:border-gold/60 hover:bg-gold/5 hover:shadow-elegant transition text-start"
         >
           <motion.div className="text-4xl mb-4" variants={{ hidden: { scale: 0.6, opacity: 0 }, visible: { scale: [0.6, 1.25, 1], opacity: 1, transition: { duration: 0.9, delay: 0.35, ease: EASE_OUT } } }}>🌸</motion.div>
           <div className="font-serif text-2xl mb-2">{tr("عروس أو أهل الزفاف")}</div>
@@ -104,7 +104,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
         <motion.button
           variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
           onClick={() => onSelect("photographer")}
-          className="group flex flex-col items-start p-7 rounded-sm border-2 border-charcoal bg-charcoal text-ivory hover:opacity-95 hover:shadow-elegant transition text-start"
+          className="group flex flex-col items-start p-7 rounded-xl border border-charcoal bg-charcoal text-ivory hover:opacity-95 hover:shadow-elegant transition text-start"
         >
           <motion.div className="text-4xl mb-4" variants={{ hidden: { scale: 0.6, opacity: 0 }, visible: { scale: [0.6, 1.25, 1], opacity: 1, transition: { duration: 0.9, delay: 0.35, ease: EASE_OUT } } }}>📷</motion.div>
           <div className="font-serif text-2xl mb-2">{tr("مصوّرة محترفة")}</div>
@@ -290,8 +290,7 @@ function Landing() {
 
 
       {/* Hero — invitation-card composition: arch-framed portrait, calligraphic accent */}
-      <section className="relative overflow-hidden grain-overlay">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(60%_60%_at_70%_20%,color-mix(in_oklab,var(--gold)_14%,transparent),transparent_70%)]" />
+      <section className="relative overflow-hidden">
         <div className="container-editorial relative pt-10 lg:pt-16 pb-16 sm:pb-24 lg:pb-24">
           <motion.div
             variants={fadeUp}
@@ -316,11 +315,11 @@ function Landing() {
               </motion.p>
               <motion.h1
                 variants={fadeUp}
-                className="font-serif text-[2.4rem] sm:text-7xl lg:text-[5.6rem] !leading-[1.15]"
+                className="font-serif text-[2.4rem] sm:text-7xl lg:text-[5.6rem] !leading-[1.25]"
               >
                 {forBride ? tr("من أول بحث") : tr("رابط واحد")}
-                <span className="block font-script text-gold text-[2.8rem] sm:text-[5.2rem] lg:text-[6rem] !leading-[1.5] mt-1 sm:mt-3 lg:-me-10">
-                  <Calligraphy onMount delay={0.9} duration={2}><Shimmer onMount delay={3.2}>{forBride ? tr("حتى تستلمي صوركِ") : tr("للحجز والعربون")}</Shimmer></Calligraphy>
+                <span className="block font-script text-gold mt-1 sm:mt-3 lg:text-[0.85em]">
+                  {forBride ? tr("حتى تستلمي صوركِ") : tr("للحجز والعربون")}
                 </span>
               </motion.h1>
               <motion.p variants={fadeUp} className="text-lg text-muted-foreground max-w-md leading-loose">
@@ -395,14 +394,7 @@ function Landing() {
               )}
               <motion.div variants={fadeUp} className="flex items-center gap-6 pt-2 text-sm text-muted-foreground flex-wrap">
                 <div className="flex items-center gap-1.5">
-                  <motion.span
-                    className="inline-flex"
-                    initial={{ rotate: 0, scale: 1 }}
-                    animate={{ rotate: [0, 0, 144], scale: [1, 1.45, 1] }}
-                    transition={{ duration: 1.1, delay: 1.6, ease: EASE_OUT, times: [0, 0.35, 1] }}
-                  >
-                    <Star className="h-3.5 w-3.5 fill-gold text-gold" />
-                  </motion.span>
+                  <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   {forBride ? tr("التقييم فقط لمن أكملت حجزها") : tr("بدون عمولة على حجوزاتكِ")}
                 </div>
                 <span className="hidden sm:block h-3 w-px bg-border" />
@@ -465,16 +457,15 @@ function Landing() {
                 />
                 <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal/40 to-transparent" />
               </motion.div>
-              <span aria-hidden className="hidden lg:block absolute top-1/2 -end-14 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif italic text-sm tracking-[0.3em] text-muted-foreground/60" dir="ltr">
+              <span aria-hidden className="hidden lg:block absolute top-1/2 -end-24 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap font-serif text-sm tracking-[0.15em] text-muted-foreground" dir="ltr">
                 <TypeIn onMount text="est. 2026 — Irbid" delay={1.4} />
               </span>
               <motion.div
-                animate={float}
-                className="absolute -bottom-8 -start-4 sm:-start-12 bg-card border border-gold/25 will-change-transform rounded-2xl p-5 shadow-soft max-w-[250px]"
+                className="absolute -bottom-8 -start-4 sm:-start-12 bg-card border border-gold/25 will-change-transform rounded-xl p-5 shadow-soft max-w-[250px]"
               >
                 <div className="flex items-center justify-between mb-1.5 gap-3">
                   <div className="text-xs text-muted-foreground">{tr("سعر فوري")}</div>
-                  <span className="text-[11px] text-gold border border-gold/30 px-1.5 py-0.5 rounded-sm">{tr("مثال تقديري")}</span>
+                  <span className="text-[11px] text-gold border border-gold/30 px-1.5 py-0.5 rounded-full">{tr("مثال تقديري")}</span>
                 </div>
                 <div className="font-serif text-3xl tabular-nums">~<CountTo onMount from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
                 <div className="text-xs text-muted-foreground leading-relaxed mt-1">{tr("٤ ساعات تصوير و٥٠ صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
@@ -483,8 +474,6 @@ function Landing() {
           </div>
         </div>
       </section>
-
-      <Flourish />
 
       {/* Role chooser */}
       {(!visitorRole || visitorRole === "guest" || isPhotographer) && (
@@ -507,12 +496,12 @@ function Landing() {
           </div>
           {/* على الهاتف: زرّان صغيران بدل البطاقتين الكبيرتين */}
           <div className="grid grid-cols-2 gap-3 sm:hidden">
-            <Link to="/search" className="flex flex-col gap-1 rounded-2xl border border-border bg-card p-4">
+            <Link to="/search" className="flex flex-col gap-1 rounded-xl border border-border bg-card p-4">
               <span className="text-[11px] text-muted-foreground">{tr("للعملاء")}</span>
               <span className="font-serif text-lg leading-snug">{tr("العروس وأهل الزفاف")}</span>
               <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs text-gold">{tr("ابحثي عن مصوّرة")} <ArrowLeft className="h-3.5 w-3.5" /></span>
             </Link>
-            <Link to={!authLoading && !isPhotographer ? "/photographers/join" : "/dashboard"} className="flex flex-col gap-1 rounded-2xl bg-charcoal p-4 text-ivory">
+            <Link to={!authLoading && !isPhotographer ? "/photographers/join" : "/dashboard"} className="flex flex-col gap-1 rounded-xl bg-charcoal p-4 text-ivory">
               <span className="text-[11px] text-ivory/60">{tr("للمصوّرين")}</span>
               <span className="font-serif text-lg leading-snug">{!authLoading && !isPhotographer ? tr("مصوّرة محترفة") : tr("حسابك جاهز")}</span>
               <span className="mt-auto pt-2 inline-flex items-center gap-1 text-xs text-gold">{!authLoading && !isPhotographer ? tr("انضمي إلى المنصة") : tr("افتحي لوحة التحكم")} <ArrowLeft className="h-3.5 w-3.5" /></span>
@@ -565,7 +554,7 @@ function Landing() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               <div className="eyebrow mb-3">{tr("سير العمل")}</div>
-              <h2 className="font-serif text-4xl sm:text-5xl sm:mb-4">{tr("كيف يمشي الحجز")}<br /><span className="font-script text-gold"><Calligraphy delay={0.2}><Shimmer delay={2.2}>{tr("خطوة بخطوة")}</Shimmer></Calligraphy></span></h2>
+              <h2 className="font-serif text-4xl sm:text-5xl !leading-[1.35] sm:mb-4">{tr("كيف يمشي الحجز")}<br /><span className="font-script text-gold">{tr("خطوة بخطوة")}</span></h2>
               <p className="hidden sm:block text-muted-foreground leading-loose max-w-xs">{tr("التفاصيل التي كانت تضيع بين رسائل الواتساب تُكتب الآن في الحجز نفسه.")}</p>
             </div>
           </div>
@@ -584,14 +573,13 @@ function Landing() {
       {(visitorRole !== "photographer" && !isPhotographer) && realReviews.length > 0 && (
         <ScrollReveal delay={0.1}>
         <motion.section
-          className="relative bg-charcoal text-ivory py-12 sm:py-20 lg:py-28 overflow-hidden grain-overlay"
+          className="relative bg-charcoal text-ivory py-12 sm:py-20 lg:py-28 overflow-hidden"
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <SettleIn className="pointer-events-none absolute -top-10 start-6 origin-top-right font-serif text-[16rem] leading-none text-gold/10 select-none">”</SettleIn>
-          <div className="container-editorial relative">
+            <div className="container-editorial relative">
             <div className="eyebrow mb-3">{tr("من حجوزات مكتملة")}</div>
             <h2 className="font-serif text-4xl sm:text-5xl text-ivory mb-8 sm:mb-14">{tr("آراء العرائس")}</h2>
             <div className="grid gap-12 lg:grid-cols-12">
@@ -643,10 +631,10 @@ function Landing() {
             <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className={`w-[70%] shrink-0 snap-start sm:w-auto ${i % 2 ? "lg:mt-16" : ""}`}>
-                  <div className="aspect-[3/4] animate-pulse bg-muted rounded-t-full" />
+                  <div className="aspect-[3/4] animate-pulse bg-muted rounded-xl" />
                   <div className="pt-4 space-y-2">
-                    <div className="h-4 w-2/3 animate-pulse rounded-sm bg-muted" />
-                    <div className="h-3 w-1/3 animate-pulse rounded-sm bg-muted" />
+                    <div className="h-4 w-2/3 animate-pulse rounded-md bg-muted" />
+                    <div className="h-3 w-1/3 animate-pulse rounded-md bg-muted" />
                   </div>
                 </div>
               ))}
@@ -660,7 +648,7 @@ function Landing() {
               </p>
               <button
                 onClick={() => setFeaturedReload((n) => n + 1)}
-                className="mt-4 inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-2.5 text-sm font-medium text-ivory transition hover:opacity-90 active:scale-[0.98]"
+                className="mt-4 inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-2.5 text-sm font-medium text-ivory transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
               >
                 {tr("إعادة المحاولة")}
               </button>
@@ -672,7 +660,7 @@ function Landing() {
             {featured.map((p, i) => (
               <motion.div key={p.username} variants={fadeUp} className={`w-[70%] shrink-0 snap-start sm:w-auto ${i % 2 ? "lg:mt-16" : ""}`}>
                 <Link to="/photographers/$username" params={{ username: p.username }} className="group block">
-                  <div className="aspect-[3/4] bg-gradient-royal overflow-hidden rounded-t-full">
+                  <div className="aspect-[3/4] bg-gradient-royal overflow-hidden rounded-xl">
                     {p.cover_url && <RiseImg src={p.cover_url} alt={tx(p.display_name)} loading="lazy" delay={i * 0.12} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                   </div>
                   <div className="pt-4 flex items-baseline justify-between gap-3">
@@ -694,33 +682,6 @@ function Landing() {
   );
 }
 
-// The ornament draws itself from its centre outwards, then the two rules
-// extend away from it toward the page edges.
-function Flourish() {
-  const [ref, on] = useSeen<HTMLDivElement>(1);
-  const ease = [0.65, 0, 0.35, 1] as const;
-  const draw = (delay: number, duration = 0.7) => ({
-    "data-draw": true,
-    animate: on ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 },
-    transition: { pathLength: { duration, delay, ease }, opacity: { duration: 0.01, delay } },
-  });
-  const rule = {
-    animate: { scaleX: on ? 1 : 0 },
-    transition: { duration: 1.4, delay: 0.9, ease },
-  };
-  return (
-    <div ref={ref} aria-hidden className="container-editorial flex items-center gap-4 text-gold/60">
-      <motion.span className="h-px flex-1 origin-left bg-gradient-to-l from-gold/40 to-transparent" {...rule} />
-      <svg width="44" height="14" viewBox="0 0 44 14" fill="none" stroke="currentColor" strokeWidth="1">
-        <motion.path d="M22 1c-3 3-3 9 0 12M22 1c3 3 3 9 0 12" {...draw(0)} />
-        <motion.path d="M15 7a3 3 0 1 0 6 0M23 7a3 3 0 1 0 6 0" {...draw(0.35, 0.5)} />
-        <motion.path d="M1 7h12M31 7h12" {...draw(0.6, 0.45)} />
-      </svg>
-      <motion.span className="h-px flex-1 origin-right bg-gradient-to-r from-gold/40 to-transparent" {...rule} />
-    </div>
-  );
-}
-
 function Quote({ name, text }: { name: string; text: string }) {
   return (
     <motion.figure variants={fadeUp} className="border-s border-ivory/15 ps-6">
@@ -735,11 +696,10 @@ function RoleCard({ title, desc, cta, href, highlight }: { title: string; desc: 
     <motion.div variants={fadeUp} className="h-full">
       <Link
         to={href}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl p-8 sm:p-10 transition duration-500 hover:shadow-elegant ${
-          highlight ? "bg-charcoal text-ivory grain-overlay" : "bg-card border border-border"
+        className={`group relative flex h-full flex-col overflow-hidden rounded-xl p-8 sm:p-10 transition duration-500 hover:shadow-elegant ${
+          highlight ? "bg-charcoal text-ivory" : "bg-card border border-border"
         }`}
       >
-        <DrawFrame fade width={1.5} radius={16} duration={2} delay={0.3} className={highlight ? "text-gold/70" : "text-gold"} />
         <div className={`eyebrow mb-6 ${highlight ? "" : "!text-muted-foreground"}`}>
           {highlight ? tr("للمصوّرين") : tr("للعملاء")}
         </div>
@@ -760,7 +720,7 @@ function Feature({ n, icon: Icon, title, desc, last }: { n: string; icon: typeof
       <DrawRule className="absolute inset-x-0 top-0 h-px bg-border" duration={1.3} />
       {last && <DrawRule className="absolute inset-x-0 bottom-0 h-px bg-border" duration={1.3} delay={0.25} />}
       <motion.span
-        className="font-serif text-2xl sm:text-4xl text-gold/70 tabular-nums leading-none sm:pt-1 transition-colors group-hover:text-gold"
+        className="font-serif text-2xl sm:text-4xl text-gold tabular-nums leading-none sm:pt-1 transition-colors group-hover:text-gold"
         dir="ltr"
         initial={{ opacity: 0.15 }}
         whileInView={{ opacity: 1 }}
