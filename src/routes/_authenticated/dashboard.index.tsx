@@ -209,7 +209,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
                   <CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("اكتملت ✓")}
                 </span>
               ) : isActive ? (
-                <Link to={s.to} className="inline-flex items-center gap-2 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal text-sm px-5 py-2.5 rounded-md hover:opacity-90 transition-opacity active:scale-95 transition-transform duration-200">
+                <Link to={s.to} className="inline-flex items-center gap-2 bg-charcoal text-ivory dark:bg-gold dark:text-charcoal text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity active:scale-95 transition-transform duration-200">
                   {tx(s.cta)} <ArrowLeft className="h-3.5 w-3.5" />
                 </Link>
               ) : null}

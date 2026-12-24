@@ -112,7 +112,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
         type="button"
         onClick={() => setOpen(true)}
         disabled={!booking.client_phone}
-        className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-3 py-2 rounded-md hover:bg-emerald-800 disabled:opacity-50"
+        className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-4 py-2 rounded-full hover:bg-emerald-800 disabled:opacity-50"
       >
         <MessageCircle className="h-4 w-4" />
         {tr("رسالة واتساب")}
@@ -175,7 +175,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
 
             <div className="flex items-center justify-end gap-2 p-4 border-t border-border">
               <button onClick={copy} className="text-sm border border-border px-4 py-2 rounded-md hover:bg-secondary">{tr("نسخ النص")}</button>
-              <button onClick={send} disabled={!booking.client_phone} className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-4 py-2 rounded-md hover:bg-emerald-800 disabled:opacity-50">
+              <button onClick={send} disabled={!booking.client_phone} className="inline-flex items-center gap-2 text-sm bg-emerald-700 text-white px-4 py-2 rounded-full hover:bg-emerald-800 disabled:opacity-50">
                 <Send className="h-4 w-4" />
                 {tr("فتح واتساب")}
               </button>

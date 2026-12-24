@@ -78,7 +78,7 @@ function OfferPage() {
                 </div>
               )}
               {offer.status === "accepted" && offer.tracking_token && (
-                <Link to="/track/$token" params={{ token: offer.tracking_token }} className="block bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90">
+                <Link to="/track/$token" params={{ token: offer.tracking_token }} className="block bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90">
                   {t("الذهاب لصفحة تتبّع الحجز")}
                 </Link>
               )}

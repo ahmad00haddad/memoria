@@ -52,7 +52,7 @@ function GlobalAuthError({ error, reset }: ErrorComponentProps) {
         <p className="text-xs text-destructive bg-destructive/10 p-2 rounded-sm mt-4 text-end font-mono" dir="ltr">{tx(errorMessage)}</p>
       </div>
       <div className="flex gap-4">
-        <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 transition">
+        <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 transition">
           <RefreshCcw className="h-4 w-4" />{" "}{t("تحديث الصفحة")}
         </button>
         <Link to="/dashboard" className="inline-flex items-center gap-2 border border-border px-6 py-3 rounded-sm hover:bg-secondary transition">

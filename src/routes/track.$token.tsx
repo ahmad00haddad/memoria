@@ -72,7 +72,7 @@ function ClientError({ error, reset }: any) {
           <p className="text-muted-foreground">{t("الرابط غير صحيح أو حدث خطأ في النظام.")}</p>
         </div>
         <div className="flex gap-4">
-          <button onClick={reset} className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-md hover:opacity-90 transition">
+          <button onClick={reset} className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full hover:opacity-90 transition">
             <RefreshCcw className="h-4 w-4" />{" "}{t("تحديث الصفحة")}
           </button>
         </div>
@@ -641,7 +641,7 @@ function TrackingPage() {
                 </span>
               </label>
               <button onClick={onSendDeposit} disabled={uploading || !termsOk}
-                      className="bg-primary text-primary-foreground py-3 rounded-md font-medium hover:opacity-90 disabled:opacity-75 inline-flex items-center justify-center gap-2">
+                      className="bg-primary text-primary-foreground py-3 rounded-full font-medium hover:opacity-90 disabled:opacity-75 inline-flex items-center justify-center gap-2">
                 <Upload className="h-4 w-4" /> {uploading ? t("جاري الإرسال…") : t("تم إرسال العربون")}
               </button>
               {!termsOk && !uploading && <p className="text-center text-xs text-muted-foreground">{t("أشّري «قرأت وفهمت» على الشروط أعلاه حتى يتفعّل الزر.")}</p>}
@@ -704,7 +704,7 @@ function TrackingPage() {
           <div className="rounded-xl border border-emerald-600/25 bg-emerald-600/10 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
             <h2 className="font-serif text-xl mb-2">{t("تم تسليم الصور")}</h2>
             <p className="text-sm mb-3">{t("إذا استلمتِ الصور بشكل كامل، اضغطي للتأكيد.")}</p>
-            <button onClick={onReceived} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm inline-flex items-center gap-2">
+            <button onClick={onReceived} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4" />{" "}{t("تأكيد استلام الصور")}
             </button>
           </div>
@@ -719,7 +719,7 @@ function TrackingPage() {
               <span className="text-lg">💡</span>
               <p><strong>{t("تلميح:")}</strong>{" "}{t("دقيقة واحدة لتقييم المصورة ستصنع فارقاً حقيقياً وتساعد عشرات العرائس الأخريات في قرارهن!")}</p>
             </div>
-            <Link to="/review/$token" params={{ token }} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm inline-flex items-center gap-2">
+            <Link to="/review/$token" params={{ token }} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm inline-flex items-center gap-2">
               {t("قيّمي المصورة")}
             </Link>
           </div>
@@ -736,7 +736,7 @@ function TrackingPage() {
                     onChange={(e) => setNewNote(e.target.value)}
                     className="w-full border border-border rounded-md px-3 py-2 text-sm bg-background" />
           <button onClick={onAddNote} disabled={!newNote.trim()}
-                  className="mt-2 bg-charcoal text-ivory px-4 py-2 rounded-md dark:ring-1 dark:ring-gold/40 text-sm disabled:opacity-50">
+                  className="mt-2 bg-charcoal text-ivory px-5 py-2 rounded-full dark:ring-1 dark:ring-gold/40 text-sm disabled:opacity-50">
             {t("إرسال ملاحظة")}
           </button>
         </div>
@@ -1141,7 +1141,7 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
       </div>
       <div className="flex flex-wrap gap-2">
         <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="min-w-[min(7rem,100%)] flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
-        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory min-h-9 px-4 rounded-md dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
+        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory min-h-9 px-4 rounded-full dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
           <SendIcon className="h-4 w-4" />{" "}{t("إرسال")}
         </button>
       </div>

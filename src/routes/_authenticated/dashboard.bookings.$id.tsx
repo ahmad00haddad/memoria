@@ -81,7 +81,7 @@ function _BookingDetailErrorBody(reset: () => void) {
         <h1 className="font-serif text-2xl">{tr("عذراً! حدث خطأ أثناء تحميل الحجز")}</h1>
         <p className="text-muted-foreground text-sm">{tr("بيانات هذا الحجز قد تكون غير مكتملة أو تم حذفها.")}</p>
       </div>
-      <button onClick={reset} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-md hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
+      <button onClick={reset} className="bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-6 py-2 rounded-full hover:opacity-90 transition text-sm active:scale-95 transition-transform duration-200">
         {tr("إعادة المحاولة")}
       </button>
     </div>
@@ -619,8 +619,8 @@ function BookingDetail() {
             {b.status !== "cancelled" && Number(b.total_price) > 0 && (
               <div className="mt-1.5 text-sm">
                 {b.final_paid_at || remaining <= 0
-                  ? <span className="text-emerald-800 dark:text-emerald-300">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString()])}</span>
-                  : <span><span className="text-muted-foreground">{tr("المتبقي")}</span>{" "}<strong className="font-serif text-base tabular-nums">{tr("{0} د.أ", [remaining.toLocaleString()])}</strong>{" "}<span className="text-muted-foreground">{tr("من {0}", [Number(b.total_price).toLocaleString()])}</span></span>}
+                  ? <span className="text-emerald-800 dark:text-emerald-300">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString(locale("ar-JO"))])}</span>
+                  : <span><span className="text-muted-foreground">{tr("المتبقي")}</span>{" "}<strong className="font-serif text-base tabular-nums">{tr("{0} د.أ", [remaining.toLocaleString(locale("ar-JO"))])}</strong>{" "}<span className="text-muted-foreground">{tr("من {0}", [Number(b.total_price).toLocaleString(locale("ar-JO"))])}</span></span>}
               </div>
             )}
           </div>
@@ -827,7 +827,7 @@ function BookingDetail() {
                     <Row k={tr("المتبقي")} v={
                       <span className="inline-flex items-center gap-1.5">
                         {b.final_paid_at ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : null}
-                        {tr("{0} د.أ", [remaining.toLocaleString()])}</span>
+                        {tr("{0} د.أ", [remaining.toLocaleString(locale("ar-JO"))])}</span>
                     } bold />
                     {b.final_paid_at && <div className="text-xs text-emerald-800 dark:text-emerald-300">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
                     {!b.final_paid_at && remaining > 0 && (b.status === "confirmed" || b.status === "completed") && (

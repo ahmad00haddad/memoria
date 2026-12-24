@@ -179,7 +179,8 @@ export function CardLight() {
       </defs>
       <path d="M78 96C80 150 210 192 520 200H78Z" fill="url(#card-light)" />
       <path d="M22 200V84a28 28 0 0 1 56 0V200Z" fill="#C9AC92" fillOpacity="0.2" />
-      <path d="M12 0V200M12 84a38 38 0 0 1 76 0v14" fill="none" stroke="#C9AC92" strokeOpacity="0.45" strokeWidth="1" />
+      {/* the outline would cross the words on a phone: only the light stays there */}
+      <path className="max-sm:hidden" d="M12 0V200M12 84a38 38 0 0 1 76 0v14" fill="none" stroke="#C9AC92" strokeOpacity="0.45" strokeWidth="1" />
     </svg>
   );
 }

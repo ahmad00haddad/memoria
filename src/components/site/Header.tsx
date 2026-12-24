@@ -262,9 +262,9 @@ export function Header() {
           {authLoading ? (
             <span className="hidden sm:inline-flex h-9 w-24 rounded-sm bg-secondary/70" aria-hidden="true" />
           ) : authed ? (
-            <Link to="/dashboard" className="hidden sm:inline-flex px-4 py-2 rounded-sm bg-charcoal text-ivory text-sm hover:opacity-90 transition-opacity">{t("لوحتي")}</Link>
+            <Link to="/dashboard" className="hidden sm:inline-flex px-4 py-2 rounded-full bg-charcoal text-ivory text-sm hover:opacity-90 transition-opacity">{t("لوحتي")}</Link>
           ) : (
-            <Link to="/login" className="hidden sm:inline-flex px-4 py-2 rounded-sm bg-charcoal text-ivory text-sm hover:opacity-90 transition-opacity">{t("تسجيل الدخول")}</Link>
+            <Link to="/login" className="hidden sm:inline-flex px-4 py-2 rounded-full bg-charcoal text-ivory text-sm hover:opacity-90 transition-opacity">{t("تسجيل الدخول")}</Link>
           )}
           <Sheet open={openMenu} onOpenChange={setOpenMenu}>
             <SheetTrigger asChild>
@@ -317,11 +317,11 @@ export function Header() {
                   <div className="h-10 rounded-sm bg-secondary/70" aria-hidden="true" />
                 ) : authed ? (
                   <SheetClose asChild>
-                    <Link to="/dashboard" className="px-3 py-2.5 rounded-sm bg-charcoal text-ivory text-center hover:opacity-90">{t("لوحتي")}</Link>
+                    <Link to="/dashboard" className="px-3 py-2.5 rounded-full bg-charcoal text-ivory text-center hover:opacity-90">{t("لوحتي")}</Link>
                   </SheetClose>
                 ) : (
                   <SheetClose asChild>
-                    <Link to="/login" className="px-3 py-2.5 rounded-sm bg-charcoal text-ivory text-center hover:opacity-90">{t("تسجيل الدخول")}</Link>
+                    <Link to="/login" className="px-3 py-2.5 rounded-full bg-charcoal text-ivory text-center hover:opacity-90">{t("تسجيل الدخول")}</Link>
                   </SheetClose>
                 )}
               </nav>

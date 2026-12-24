@@ -70,7 +70,7 @@ function SignPage() {
       <div className="max-w-sm space-y-3">
         <h1 className="font-serif text-3xl">{t("رابط العقد غير صالح")}</h1>
         <p className="text-sm text-muted-foreground">{t("قد يكون الرابط ناقصاً أو انتهت صلاحيته. اطلبي من المصوّرة إرسال رابط العقد مرة أخرى.")}</p>
-        <a href="/" className="inline-block rounded-md bg-primary px-5 py-2 text-sm text-primary-foreground">{t("العودة للرئيسية")}</a>
+        <a href="/" className="inline-block rounded-full bg-primary px-5 py-2 text-sm text-primary-foreground">{t("العودة للرئيسية")}</a>
       </div>
     </div>
   );

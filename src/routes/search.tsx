@@ -689,7 +689,7 @@ function SearchPage() {
                       </button>
                     )}
                     {hasFilters && (
-                      <button onClick={clearAll} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-5 py-2 rounded-md hover:opacity-90 text-sm dark:bg-gold dark:text-charcoal">
+                      <button onClick={clearAll} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-5 py-2 rounded-full hover:opacity-90 text-sm dark:bg-gold dark:text-charcoal">
                         <X className="h-4 w-4" />{" "}{tr("مسح كل الفلاتر")}
                       </button>
                     )}
