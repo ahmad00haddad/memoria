@@ -51,7 +51,7 @@ function RecapPage() {
 
   const makeImage = async (): Promise<Blob> => {
     // canvas لا يطلب الخطوط بنفسه: نحمّل خط العناوين قبل الرسم
-    await document.fonts?.load(`500 40px ${getComputedStyle(document.documentElement).getPropertyValue("--serif").trim() || "serif"}`, "سنتي 0123").catch(() => []);
+    await document.fonts?.load(`500 40px ${getComputedStyle(document.documentElement).getPropertyValue("--serif").trim() || "serif"}`, `${t("ملخّص السنة")} 0123`).catch(() => []);
     await document.fonts?.ready;
     const c = canvasRef.current!;
     drawStory(c, r, list);
