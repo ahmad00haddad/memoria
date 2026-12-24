@@ -1,6 +1,7 @@
 // اشتراك Web Push من المتصفح وحفظه في push_subscriptions (RLS: صفوفها فقط).
 import { supabase } from "@/integrations/supabase/client";
 import { getVapidPublicKey, claimPushEndpoint } from "@/lib/push.functions";
+import { isPhoneUA } from "@/lib/push-message";
 
 function b64urlToBytes(s: string) {
   const pad = "=".repeat((4 - (s.length % 4)) % 4);
@@ -15,8 +16,9 @@ function bufToB64url(buf: ArrayBuffer | null) {
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+/** الهاتف فقط: الكمبيوتر لا يشترك حتى لو كان الإذن ممنوحاً سابقاً */
 export function pushSupported() {
-  return typeof window !== "undefined" && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  return typeof window !== "undefined" && isPhoneUA(navigator.userAgent) && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 }
 
 export type PushResult = { ok: true } | { ok: false; reason: "brave" | "unsupported" | "error"; detail?: string };

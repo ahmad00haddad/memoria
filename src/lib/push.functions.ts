@@ -21,11 +21,11 @@ export const claimPushEndpoint = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** إشعار تجربة للمصوّرة بعد التفعيل: تتأكد أنه يصل فعلاً */
+/** إشعار تجربة بعد التفعيل للتأكد أنه يصل فعلاً */
 export const sendTestPush = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { sendPushToUser } = await import("@/lib/push.server");
-    await sendPushToUser(context.userId, { title: "هالِس", body: "✅ الإشعارات شغّالة. هيك رح يوصلك كل طلب جديد.", link: "/dashboard" });
-    return { ok: true };
+    const r = await sendPushToUser(context.userId, { title: "هالِس", body: "✅ الإشعارات شغّالة. هيك رح يوصلك كل جديد.", link: "/notifications" });
+    return { ok: r.sent > 0 };
   });

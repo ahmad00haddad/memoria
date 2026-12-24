@@ -5017,5 +5017,12 @@
  "سلّمي واستلمي المتبقي": "Deliver and collect the balance",
  "ابني سمعتكِ": "Build your reputation",
  "صفحة عامة برابط @username": "A public page at your own @username link",
- "تقويم ذكي وحجوزات يدوية": "A smart calendar and manual bookings"
+ "تقويم ذكي وحجوزات يدوية": "A smart calendar and manual bookings",
+ "إشعارات على هاتفك": "Notifications on your phone",
+ "كل جديد يصل هاتفك فوراً": "Everything new reaches your phone right away",
+ "على iPhone: زر المشاركة": "On iPhone: the Share button",
+ "ثم «إضافة إلى الشاشة الرئيسية»، وبعدها التفعيل من داخل التطبيق.": "then “Add to Home Screen”, and turn notifications on from inside the app.",
+ "الإشعارات مرفوضة على هذا الهاتف. يمكن السماح بها من إعدادات الهاتف ثم إشعارات هالِس أو المتصفح.": "Notifications are blocked on this phone. You can allow them in the phone's settings, under notifications for Halesse or the browser.",
+ "تعذّر إرسال إشعار التجربة": "Couldn't send the test notification",
+ "✅ الإشعارات شغّالة. هيك رح يوصلك كل جديد.": "✅ Notifications are working. This is how everything new will reach you."
 }
