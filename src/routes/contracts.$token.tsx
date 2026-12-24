@@ -70,7 +70,7 @@ function SignPage() {
       <div className="max-w-sm space-y-3">
         <h1 className="font-serif text-3xl">{t("رابط العقد غير صالح")}</h1>
         <p className="text-sm text-muted-foreground">{t("قد يكون الرابط ناقصاً أو انتهت صلاحيته. اطلبي من المصوّرة إرسال رابط العقد مرة أخرى.")}</p>
-        <a href="/" className="inline-block rounded-sm bg-charcoal px-5 py-2 text-sm text-ivory">{t("العودة للرئيسية")}</a>
+        <a href="/" className="inline-block rounded-md bg-primary px-5 py-2 text-sm text-primary-foreground">{t("العودة للرئيسية")}</a>
       </div>
     </div>
   );
@@ -112,7 +112,7 @@ function SignPage() {
       `}</style>
       <Header />
       <section className="container-editorial py-6 sm:py-12 max-w-3xl">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">{t("عقد تصوير")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.2em] text-gold mb-1">{t("عقد تصوير")}</div>
         <h1 className="font-serif text-4xl mb-2 flex items-center gap-3"><ScrollText className="h-7 w-7 text-gold" /> {tx(photographer?.display_name)}</h1>
         <div className="mb-6 flex flex-wrap gap-2 text-xs">
           {booking?.event_date && <span className="rounded-full bg-secondary px-3 py-1">{t("الحفل {0}", [new Date(booking.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long" })])}</span>}
@@ -137,8 +137,8 @@ function SignPage() {
         </article>
 
         {signed ? (
-          <div className="mt-8 border border-emerald-300 bg-emerald-50 rounded-sm p-6 flex items-center gap-3">
-            <CheckCircle2 className="h-6 w-6 text-emerald-600" />
+          <div className="mt-8 border border-emerald-600/25 bg-emerald-600/10 rounded-xl p-6 dark:bg-emerald-500/10 dark:border-emerald-500/20 flex items-center gap-3">
+            <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
             <div className="flex-1">
               <div className="font-semibold">{t("تم التوقيع")}</div>
               <div className="text-sm text-muted-foreground">{t("بواسطة {0} · {1}", [contract.client_name, new Date(contract.signed_at).toLocaleString(locale("ar"))])}</div>
@@ -149,7 +149,7 @@ function SignPage() {
                 </div>
               )}
             </div>
-            <button onClick={() => window.print()} className="print:hidden inline-flex items-center gap-2 border border-emerald-600 text-emerald-700 px-3 py-2 rounded-sm hover:bg-emerald-100 text-sm">
+            <button onClick={() => window.print()} className="print:hidden inline-flex items-center gap-2 border border-emerald-600 text-emerald-800 px-3 py-2 rounded-md hover:bg-emerald-600/10 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10 text-sm">
               <Printer className="h-4 w-4" />{" "}{t("طباعة / حفظ PDF")}
             </button>
           </div>
@@ -161,11 +161,11 @@ function SignPage() {
               <p className="text-sm">{t("الموقّعة: {0}", [name])}</p>
             ) : (
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("الاسم الكامل")}
-                className="w-full border border-input rounded-sm px-3 py-2 bg-background" />
+                className="w-full border border-input rounded-md px-3 py-2 bg-background" />
             )}
             <div className="relative">
               <input value={signature} onChange={(e) => setSignature(e.target.value)} placeholder={t("اكتبي توقيعك هنا")}
-                className="w-full border border-input rounded-xl px-3 pt-2 pb-6 bg-background font-script text-3xl text-gold" />
+                className="w-full border border-input rounded-md px-3 pt-2 pb-6 bg-background font-script text-3xl text-gold" />
               <span className="pointer-events-none absolute inset-x-4 bottom-3 border-b border-dashed border-border" />
             </div>
             <label className="flex items-start gap-2 text-sm">
@@ -173,8 +173,8 @@ function SignPage() {
               <span>{t("أقرّ بأنني قرأت وفهمت جميع بنود العقد وأوافق عليها.")}</span>
             </label>
             <button onClick={onSign} disabled={submitting}
-              className={`w-full inline-flex items-center justify-center gap-2 bg-gradient-gold text-charcoal font-semibold py-3 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-[0.99] transition ${agreed && signature.trim().length >= 3 && name.trim() ? "" : "opacity-70"}`}>
-              {submitting && <span className="h-4 w-4 animate-spin rounded-full border-2 border-charcoal/30 border-t-charcoal" />}
+              className={`w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground font-semibold py-3 rounded-full hover:opacity-90 disabled:opacity-50 active:scale-[0.99] transition ${agreed && signature.trim().length >= 3 && name.trim() ? "" : "opacity-70 dark:opacity-80"}`}>
+              {submitting && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
               {submitting ? t("نوقّع…") : t("توقيع العقد")}
             </button>
           </div>

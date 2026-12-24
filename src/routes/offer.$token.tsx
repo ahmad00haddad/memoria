@@ -42,7 +42,7 @@ function OfferPage() {
   const cfg: Record<string, { icon: any; cls: string; title: string; text: string }> = {
     pending: { icon: Hourglass, cls: "text-amber-600", title: t("بانتظار ردّ المصوّرة"), text: t("لن يُحجز الموعد إلا بعد موافقتها، وسنراسلكِ على بريدكِ وواتساب.") },
     accepted: { icon: CheckCircle2, cls: "text-emerald-600", title: t("وافقت المصوّرة على عرضكِ"), text: t("تم إنشاء حجزكِ بالسعر المتفق عليه. تابعي الحجز وأرسلي العربون من صفحة التتبّع.") },
-    declined: { icon: XCircle, cls: "text-red-500", title: t("لم تتم الموافقة على العرض"), text: t("يمكنكِ الحجز بالسعر المعلن من صفحة المصوّرة.") },
+    declined: { icon: XCircle, cls: "text-destructive", title: t("لم تتم الموافقة على العرض"), text: t("يمكنكِ الحجز بالسعر المعلن من صفحة المصوّرة.") },
     expired: { icon: Clock, cls: "text-muted-foreground", title: t("انتهت صلاحية العرض"), text: t("لم تردّ المصوّرة خلال المدة المحددة. يمكنكِ إرسال عرض جديد أو الحجز بالسعر المعلن.") },
   };
 
@@ -60,11 +60,11 @@ function OfferPage() {
           const Icon = c.icon;
           const discount = offer.listed_price > 0 ? Math.round((1 - offer.offered_price / offer.listed_price) * 100) : 0;
           return (
-            <div className="bg-card border border-border rounded-sm p-6 sm:p-8 text-center">
+            <div className="bg-card border border-border rounded-xl p-6 sm:p-8 text-center">
               <div className="mb-3 flex justify-center"><Icon className={`h-14 w-14 ${c.cls}`} /></div>
               <h1 className="font-serif text-3xl mb-2">{tx(c.title)}</h1>
               <p className="text-muted-foreground mb-5">{tx(c.text)}</p>
-              <div className="rounded-sm border border-border bg-secondary/40 p-4 text-start text-sm space-y-1.5 mb-5">
+              <div className="rounded-md border border-border bg-secondary/40 p-4 text-start text-sm space-y-1.5 mb-5">
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("المصوّرة")}</span><span>{tx(offer.photographer_name)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("الباقة")}</span><span>{tx(offer.package_label)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("التاريخ")}</span><span>{tx(offer.event_date)}</span></div>
@@ -72,18 +72,18 @@ function OfferPage() {
                 <div className="flex justify-between font-semibold"><span>{t("سعركِ المقترح")}</span><span className="text-gold">{t("{0} د.أ", [fmt(offer.offered_price)])}{" "}{discount > 0 && `(−${discount}%)`}</span></div>
               </div>
               {offer.photographer_note && (
-                <div className="rounded-sm border border-gold/30 bg-gold/5 p-3 text-sm text-start mb-5">
+                <div className="rounded-md border border-gold/30 bg-gold/5 p-3 text-sm text-start mb-5">
                   <div className="text-xs text-gold mb-1">{t("ملاحظة المصوّرة")}</div>
                   {tx(offer.photographer_note)}
                 </div>
               )}
               {offer.status === "accepted" && offer.tracking_token && (
-                <Link to="/track/$token" params={{ token: offer.tracking_token }} className="block bg-charcoal text-ivory py-3 rounded-sm hover:opacity-90">
+                <Link to="/track/$token" params={{ token: offer.tracking_token }} className="block bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90">
                   {t("الذهاب لصفحة تتبّع الحجز")}
                 </Link>
               )}
               {(offer.status === "declined" || offer.status === "expired") && offer.photographer_username && (
-                <Link to="/photographers/$username" params={{ username: offer.photographer_username }} className="block border border-border py-3 rounded-sm hover:bg-secondary">
+                <Link to="/photographers/$username" params={{ username: offer.photographer_username }} className="block border border-border py-3 rounded-md hover:bg-secondary">
                   {t("العودة لصفحة المصوّرة")}
                 </Link>
               )}

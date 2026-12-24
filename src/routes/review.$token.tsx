@@ -109,16 +109,16 @@ function ReviewPage() {
       <section className="container-editorial py-6 sm:py-16 max-w-xl">
         <h1 className="font-serif text-4xl mb-6 text-center">{tr("قيّمي تجربتك")}</h1>
         {done || (booking as any).has_review ? (
-          <div className="rounded-sm border border-border bg-card p-5 sm:p-8 text-center">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-8 text-center">
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 15 }} className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-gold/15 text-3xl text-gold">✓</motion.div>
             <p className="font-serif text-2xl">{tr("شكراً لكِ")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{tr("رأيك يساعد عرائس أخريات على اختيار مصوّرتهن.")}</p>
             <Link to="/" className="text-gold underline text-sm mt-4 inline-block">{tr("العودة للرئيسية")}</Link>
           </div>
         ) : (
-          <div className="rounded-sm border border-border bg-card p-5 sm:p-8 space-y-5">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-8 space-y-5">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={tr("اسمك")} maxLength={120}
-              className="w-full border border-border rounded-sm px-3 py-2 bg-background" />
+              className="w-full border border-border rounded-md px-3 py-2 bg-background" />
             <div className="flex flex-col items-center gap-2">
               <div className="flex justify-center gap-2">
                 {[1, 2, 3, 4, 5].map((n) => (
@@ -128,7 +128,7 @@ function ReviewPage() {
                     onMouseLeave={() => setHoverRating(0)}
                     onClick={() => { setRating(n); setPop((p) => p + 1); hapticVibrate(n >= 4 ? "success" : "light"); }}
                     aria-label={tr("{0} نجوم", [n])}
-                    animate={pop && n <= rating ? { scale: [1, 1.4, 0.92, 1], rotate: [0, -14, 6, 0] } : { scale: 1, rotate: 0 }}
+                    animate={pop && n <= rating ? { scale: [1, 1.12, 1], rotate: 0 } : { scale: 1, rotate: 0 }}
                     transition={{ delay: (n - 1) * 0.07, duration: 0.55, ease: "easeOut" }}
                     className="transition-transform hover:scale-110"
                   >
@@ -149,9 +149,9 @@ function ReviewPage() {
             </div>
             <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={4} maxLength={2000}
               placeholder={rating <= 3 ? tr("ما الذي كان يمكن أن يكون أفضل؟ (مطلوب)") : tr("كلمة عن تجربتك (اختياري)")}
-              className="w-full border border-border rounded-xl px-3 py-2 bg-background" />
+              className="w-full border border-border rounded-md px-3 py-2 bg-background" />
             <button onClick={submit} disabled={busy}
-              className="w-full bg-charcoal text-ivory py-3 rounded-sm hover:opacity-90 disabled:opacity-60">
+              className="w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 disabled:opacity-60">
               {busy ? tr("جاري الإرسال…") : tr("إرسال التقييم")}
             </button>
           </div>

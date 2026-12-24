@@ -47,9 +47,9 @@ export function daysToEvent(eventDate?: string | null) {
 }
 
 const STATUS: Record<string, { t: string; c: string }> = {
-  pending: { t: "بانتظار موافقة العروس", c: "text-amber-700 dark:text-amber-400" },
-  accepted: { t: "موافَق عليه", c: "text-emerald-700 dark:text-emerald-400" },
-  declined: { t: "مرفوض", c: "text-rose-700 dark:text-rose-400" },
+  pending: { t: "بانتظار موافقة العروس", c: "text-amber-800 dark:text-amber-300" },
+  accepted: { t: "موافَق عليه", c: "text-emerald-800 dark:text-emerald-300" },
+  declined: { t: "مرفوض", c: "text-red-800 dark:text-red-300" },
 };
 
 function EventDaySummary({ info }: { info: EventDayInfo }) {
@@ -162,14 +162,14 @@ export function BookingExtrasPanel({ booking: b, onChange }: { booking: any; onC
       {b.status === "completed" && <ReviewReply bookingId={b.id} />}
       {b.status === "confirmed" && d !== null && d >= 0 && (
         b.ready_confirmed_at ? (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
+          <div className="flex items-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-600/10 p-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
             <CheckCircle2 className="h-4 w-4 shrink-0" /> {tr("أكّدتِ جاهزيتكِ للموعد، والعروس ترى ذلك.")}
           </div>
         ) : canReady ? (
-          <div className={`rounded-xl border p-4 text-sm ${d <= 2 ? "border-rose-300 bg-rose-50 dark:bg-rose-500/10" : "border-gold bg-gold/10"}`}>
+          <div className={`rounded-xl border p-4 text-sm ${d <= 2 ? "border-red-300 bg-red-50 dark:border-red-500/30 dark:bg-red-500/10" : "border-gold bg-gold/10"}`}>
             <div className="font-semibold">{tx(g("أكّدي أنكِ جاهزة للموعد", "أكّد أنك جاهز للموعد"))}</div>
             <p className="mt-1 text-xs text-muted-foreground">{tr("العروس ترى هذا التأكيد. إن لم يصل قبل يومين من المناسبة تظهر لها رسالة قلق.")}</p>
-            <button onClick={onReady} disabled={busy} className="mt-3 rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">
+            <button onClick={onReady} disabled={busy} className="mt-3 rounded-full bg-primary px-5 py-2 text-xs text-primary-foreground disabled:opacity-50">
               {tx(g("✓ جاهزة للموعد", "✓ جاهز للموعد"))}
             </button>
           </div>
@@ -255,7 +255,7 @@ export function BookingExtrasPanel({ booking: b, onChange }: { booking: any; onC
               </div>
             )}
             <div className="flex gap-2">
-              <button onClick={onAdd} disabled={busy || desc.trim().length < 2 || (kind === "discount" && !(Number(amount) > 0)) || (kind === "reschedule" && !newDate) || (kind === "substitute" && subName.trim().length < 2)} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("إرسال للعروس")}</button>
+              <button onClick={onAdd} disabled={busy || desc.trim().length < 2 || (kind === "discount" && !(Number(amount) > 0)) || (kind === "reschedule" && !newDate) || (kind === "substitute" && subName.trim().length < 2)} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory dark:ring-1 dark:ring-gold/40 disabled:opacity-50">{tr("إرسال للعروس")}</button>
               <button onClick={() => setOpen(false)} className="rounded-full border border-border px-4 py-2 text-xs">{tr("إلغاء")}</button>
             </div>
           </div>
@@ -323,11 +323,11 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
     <>
       {upcoming && d! <= 7 && (
         b.ready_confirmed_at ? (
-          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
+          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-emerald-600/25 bg-emerald-600/10 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
             <CheckCircle2 className="h-5 w-5 shrink-0" /> {tr("أكّدت المصوّرة أنها جاهزة لموعدكِ.")}
           </div>
         ) : d! <= 2 ? (
-          <div className="mb-6 flex items-start gap-2 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800 dark:bg-rose-500/10 dark:text-rose-300">
+          <div className="mb-6 flex items-start gap-2 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
             <AlertTriangle className="h-5 w-5 shrink-0" />
             <span>{tr("لم تؤكّد المصوّرة جاهزيتها بعد. تواصلي معها الآن من الرقم أسفل الصفحة، وإن لم تردّ راسلي فريق ميموريا.")}</span>
           </div>
@@ -343,7 +343,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
         const left = b.delivery_due_at ? daysToEvent(String(b.delivery_due_at).slice(0, 10))! : null;
         const late = !delivered && left !== null && left < 0;
         return (
-          <div className={`mb-6 rounded-2xl border p-4 text-sm ${late ? "border-rose-300 bg-rose-50 text-rose-800 dark:bg-rose-500/10 dark:text-rose-300" : "border-border bg-card"}`}>
+          <div className={`mb-6 rounded-2xl border p-4 text-sm ${late ? "border-red-300 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300" : "border-border bg-card"}`}>
             <div className="font-medium">
               {delivered ? tr("سُلِّمت صوركِ")
                 : left === null ? tr("صوركِ قيد التجهيز")
@@ -391,7 +391,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
                 )}
                 <div className="mt-3 flex gap-2">
                   <button onClick={() => onRespond(a, true)} disabled={stepFor === a.id && stepCode.length !== 6}
-                    className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{stepFor === a.id ? tr("تأكيد الموافقة") : tr("أوافق")}</button>
+                    className="rounded-full bg-primary px-5 py-2 text-xs text-primary-foreground disabled:opacity-50">{stepFor === a.id ? tr("تأكيد الموافقة") : tr("أوافق")}</button>
                   <button onClick={() => onRespond(a, false)} className="rounded-full border border-border px-5 py-2 text-xs">{tr("أرفض")}</button>
                 </div>
               </li>
@@ -426,7 +426,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
                 placeholder={tr("الخطة البديلة إن خرب الطقس أو تغيّر المكان (اختياري)")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
               <textarea value={f.extra ?? ""} onChange={(e) => setF({ ...f, extra: e.target.value })} maxLength={500} rows={2}
                 placeholder={tr("أي شيء آخر (اختياري)")} className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
-              <button onClick={onSave} disabled={busy} className="rounded-full bg-charcoal px-6 py-2 text-sm text-ivory disabled:opacity-50">{tr("إرسال للمصوّرة")}</button>
+              <button onClick={onSave} disabled={busy} className="rounded-full bg-primary px-6 py-2 text-sm text-primary-foreground disabled:opacity-50">{tr("إرسال للمصوّرة")}</button>
             </div>
           )}
         </div>
@@ -488,7 +488,7 @@ export function BrideEditDetails({ b, token, onChange }: { b: any; token: string
         <p className="text-xs text-muted-foreground">{tr("الوقت والتاريخ يتغيّران بالاتفاق مع المصوّرة في الرسائل.")}</p>
       )}
       <div className="flex gap-2">
-        <button onClick={onSave} disabled={busy} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("حفظ")}</button>
+        <button onClick={onSave} disabled={busy} className="rounded-full bg-primary px-5 py-2 text-xs text-primary-foreground disabled:opacity-50">{tr("حفظ")}</button>
         <button onClick={() => setOpen(false)} className="rounded-full border border-border px-4 py-2 text-xs">{tr("إلغاء")}</button>
       </div>
     </div>
@@ -535,7 +535,7 @@ function ReviewReply({ bookingId }: { bookingId: string }) {
           <textarea value={text} onChange={(e) => setText(e.target.value)} rows={2} maxLength={1000}
             placeholder={tr("ردّ علني واحد (اختياري) — بهدوء واحترام، تقرؤه العرائس الأخريات")}
             className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
-          <button onClick={onSend} disabled={busy || text.trim().length < 2} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("نشر الرد")}</button>
+          <button onClick={onSend} disabled={busy || text.trim().length < 2} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory dark:ring-1 dark:ring-gold/40 disabled:opacity-50">{tr("نشر الرد")}</button>
         </div>
       )}
     </div>
@@ -585,7 +585,7 @@ export function BrideEmailFix({ token }: { token: string }) {
         try { await send({ data: { token, email } }); setDone(true); }
         catch (e: any) { toast.error(e?.message || tr("تعذّر الإرسال")); }
         finally { setBusy(false); }
-      }} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-50">{tr("إرسال")}</button>
+      }} className="rounded-full bg-charcoal px-5 py-2 text-xs text-ivory dark:ring-1 dark:ring-gold/40 disabled:opacity-50">{tr("إرسال")}</button>
     </div>
   );
 }
