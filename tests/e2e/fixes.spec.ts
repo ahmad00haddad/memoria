@@ -68,6 +68,18 @@ test.describe("dashboard", () => {
     await expect(list.getByText("ملغاة اختبار")).toHaveCount(0);
   });
 
+  test("saving a delivery link tells a bride who has an account, with a link that opens", async ({ page }) => {
+    const { id: bride, lookId } = readSeed(); // حساب التشغيل الثاني يلعب دور العروس صاحبة الحساب
+    const b = await approvedBooking(lookId, far());
+    must(await db.from("bookings").update({ status: "confirmed", client_user_id: bride }).eq("id", b.id));
+    await open(page, `/dashboard/bookings/${b.id}`);
+    await page.getByRole("tab", { name: /الإنتاج/ }).click();
+    await page.locator("#delivery-link").fill("https://example.com/e2e-photos");
+    await page.locator("#delivery-link").locator("xpath=..").getByRole("button").click();
+    const got = async () => must(await db.from("notifications").select("title").eq("user_id", bride).eq("link", `/track/${b.track}`)).data.map((n: any) => n.title);
+    await expect.poll(got, { timeout: 20_000 }).toContain("صورك جاهزة للتحميل");
+  });
+
   test.describe("on a phone", () => {
     test.use({ viewport: PHONE });
 

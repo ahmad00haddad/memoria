@@ -445,15 +445,19 @@ export const saveDeliveryLink = createServerFn({ method: "POST" })
       .eq("id", data.booking_id);
     if (updateErr) throw new Error(updateErr.message);
 
-    // إشعار العميل برابط التسليم
+    // إشعار العميل برابط التسليم. بالخادم: صلاحيات المصوّرة لا تسمح بالكتابة في إشعارات غيرها، فكان يضيع بصمت
     if (bk.client_user_id) {
-      await supabase.from("notifications").insert({
-        user_id: bk.client_user_id,
-        title: t("تم تسليم الصور"),
-        body: t("تم إضافة رابط تسليم الصور الخاص بك. اضغطي هنا للتحميل."),
-        type: "booking_update",
-        link: `/tracking/${bk.client_tracking_token}`
-      });
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error } = await supabaseAdmin.from("notifications").insert({
+          user_id: bk.client_user_id,
+          title: t("صورك جاهزة للتحميل"),
+          body: t("تم إضافة رابط تسليم الصور الخاص بك. اضغطي هنا للتحميل."),
+          type: "booking_update",
+          link: bk.client_tracking_token ? `/track/${bk.client_tracking_token}` : null,
+        });
+        if (error) throw error;
+      } catch (e) { console.error("[production] delivery link notification failed", e); }
     }
 
     return { ok: true };
