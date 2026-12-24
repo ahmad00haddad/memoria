@@ -180,7 +180,7 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   ctx.fillText(t("سنتي {0}", [yr(r.year)]), W / 2, 400);
   ctx.fillStyle = muted;
   ctx.font = `400 46px ${sans}`;
-  ctx.fillText(r.name, W / 2, 490);
+  ctx.fillText(r.name, W / 2, 560);
 
   // الرقم الأبرز
   const [hero, ...rest] = list;
