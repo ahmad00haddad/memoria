@@ -714,7 +714,7 @@ function BookingDetail() {
                 <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
                 <span className="flex-1">{tx(h.text)}</span>
                 {h.action && (
-                  <button onClick={h.action.run} className="shrink-0 text-xs font-medium text-gold hover:underline">{tx(h.action.label)}</button>
+                  <button onClick={h.action.run} className="relative after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] shrink-0 text-xs font-medium text-gold hover:underline">{tx(h.action.label)}</button>
                 )}
                 <button onClick={() => setDismissedHints((d) => [...d, h.key])} className="shrink-0 text-muted-foreground hover:text-foreground" aria-label={tr("إخفاء التلميح")}>
                   <X className="h-3.5 w-3.5" />

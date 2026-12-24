@@ -19,7 +19,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
   };
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className="mt-3 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground">
+      <button type="button" onClick={() => setOpen(true)} className="relative after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] mt-3 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground">
         <Flag className="h-3 w-3" /> {label ?? tr("إبلاغ عن إساءة")}
       </button>
       {open && (

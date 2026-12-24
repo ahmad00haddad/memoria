@@ -14,7 +14,7 @@ export function Term({ k, className = "" }: { k: keyof typeof GLOSSARY; classNam
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button type="button" aria-label={tr("ما معنى هذا؟")} className={`inline-grid h-5 w-5 place-items-center rounded-full text-muted-foreground hover:text-gold align-middle ${className}`}>
+        <button type="button" aria-label={tr("ما معنى هذا؟")} className={`relative after:absolute after:-inset-1 after:content-[''] inline-grid h-5 w-5 place-items-center rounded-full text-muted-foreground hover:text-gold align-middle ${className}`}>
           <HelpCircle className="h-3.5 w-3.5" />
         </button>
       </PopoverTrigger>
