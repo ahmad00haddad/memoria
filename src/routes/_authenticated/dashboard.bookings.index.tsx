@@ -434,7 +434,7 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
               <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2 py-0.5 text-gold"><Paperclip className="h-3 w-3" /> {g(t("العربون وصل — راجعيه"), t("العربون وصل — راجعه"))}</span>
             )}
             {isOverdue(booking) && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-destructive"><AlertTriangle className="h-3 w-3" />{" "}{t("التسليم متأخر")}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-destructive/5 px-2 py-0.5 text-destructive"><AlertTriangle className="h-3 w-3" />{" "}{t("التسليم متأخر")}</span>
             )}
             {conflict && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-800 dark:text-amber-300"><AlertTriangle className="h-3 w-3" />{" "}{t("حجز آخر في نفس اليوم")}</span>

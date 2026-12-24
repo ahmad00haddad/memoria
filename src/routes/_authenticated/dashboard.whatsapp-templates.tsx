@@ -150,7 +150,7 @@ function TemplatesPage() {
       <section className="container-editorial py-12 relative">
         {isLocked && <PremiumLock reason={lockReason} />}
         <BackToDashboard />
-        <div className="flex items-end justify-between mt-2 mb-6">
+        <div className="flex flex-wrap items-end justify-between gap-3 mt-2 mb-6">
           <div>
             <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">قوالب جاهزة</div>
             <h1 className="font-serif text-4xl flex items-center gap-2"><MessageCircle className="h-7 w-7 text-gold" /> رسائل واتساب</h1>
