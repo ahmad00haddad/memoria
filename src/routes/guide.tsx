@@ -1,11 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getLang, dirOf } from "@/i18n";
-import {
-  Search, Calendar, FileSignature, CreditCard, Camera, PackageCheck,
-  UserPlus, Image as ImageIcon, DollarSign, Bell, MessageSquare, Star,
-  ShieldCheck, ArrowLeft, CheckCircle2, ChevronRight, X,
-  Smartphone, HeartHandshake, Clock, Ban, Shield, TrendingUp, Wallet,
-} from "lucide-react";
+import { Calendar, FileSignature, CreditCard, Star, ShieldCheck, ArrowLeft, CheckCircle2, X, Smartphone, HeartHandshake, Clock, Ban, Shield, Wallet } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { DoorHead, DoorIcon, LightSteps, OpenDoor } from "@/components/site/DoorScene";
@@ -27,7 +22,6 @@ export const Route = createFileRoute("/guide")({
 });
 
 type Step = {
-  icon: React.ComponentType<{ className?: string }>;
   title: string;
   body: string;
   bullets?: string[];
@@ -35,34 +29,28 @@ type Step = {
 
 const clientSteps: Step[] = [
   {
-    icon: Search,
     title: "ابحثي عن المصوّرة المناسبة",
     body: "تصفّحي المصوّرات حسب المدينة والتاريخ والسعر والتقييم. شاهدي المعرض والباقات والأسعار قبل أي محادثة.",
     bullets: ["فلترة حسب المدينة والتاريخ والتقييم", "معرض صور حقيقي لكل مصوّرة", "أسعار مكتوبة بدون استفسار مسبق"],
   },
   {
-    icon: Calendar,
     title: "اختاري اليوم وأرسلي الطلب",
     body: "التقويم يعرض الأيام المتاحة فقط. إرسال الطلب مجاني، والتاريخ يبقى محجوزاً لكِ حتى تردّ المصوّرة ضمن مهلتها (24 إلى 72 ساعة).",
     bullets: ["الأيام غير المتاحة لا يمكن اختيارها", "اختيار الباقة يعبّئ الوقت تلقائياً", "السعر والعربون وسياسة الإلغاء واضحة قبل الإرسال"],
   },
   {
-    icon: CreditCard,
     title: "بعد موافقتها: حوّلي العربون",
     body: "حوّلي العربون مباشرة للمصوّرة خلال 48 ساعة (CliQ أو محفظة أو تحويل بنكي) وارفعي صورة الإيصال من صفحة المتابعة. يتأكّد الحجز بعد أن تؤكّد المصوّرة وصول المبلغ. لا حاجة لبطاقة بنكية.",
   },
   {
-    icon: FileSignature,
     title: "وقّعي العقد إن أرسلته المصوّرة",
     body: "بعض المصوّرات يرسلن عقداً رقمياً يحدّد التسليم والخصوصية وسياسة العربون. توقّعينه من هاتفكِ برابط آمن.",
   },
   {
-    icon: Camera,
     title: "يوم العرس",
     body: "كل التفاصيل متفق عليها مسبقاً: المكان، الوقت، الباقة، الإضافات. ركّزي على فرحتكِ، والمصوّرة تعرف دورها بالضبط.",
   },
   {
-    icon: PackageCheck,
     title: "ادفعي المتبقي واستلمي صوركِ",
     body: "بعد العرس تحوّلين باقي المبلغ للمصوّرة، وتستلمين صوركِ في معرض خاص على صفحة المتابعة، ثم تقيّمين التجربة لتساعدي العرائس بعدكِ.",
   },
@@ -70,43 +58,35 @@ const clientSteps: Step[] = [
 
 const photographerSteps: Step[] = [
   {
-    icon: UserPlus,
     title: "سجّلي كمصوّرة",
     body: "أنشئي حسابكِ بدون بطاقة. كل الميزات مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى.",
   },
   {
-    icon: ImageIcon,
     title: "جهّزي ملفكِ",
     body: "نبذة، مدينتكِ، صورة شخصية وغلاف، وطريقة استلام العربون (CliQ أو محفظة أو بنك). وتُنشر صفحتكِ بعد رفع 3 صور على الأقل من أفضل أعمالكِ.",
     bullets: ["رابط مختصر باسمكِ: /photographers/your-name", "رقمكِ لا يظهر للعموم", "تختارين سياسة العربون إذا ألغت العروس"],
   },
   {
-    icon: DollarSign,
     title: "حدّدي الأسعار والباقات",
     body: "أنشئي باقات (نصف يوم، يوم كامل، جاهة، فيديو) بأسعار وعربون واضح، وأضيفي أجرة تنقّل لكل كم خارج مدينتكِ.",
   },
   {
-    icon: Calendar,
     title: "نظّمي تقويمكِ",
     body: "احجبي الأيام التي لا تتوفّرين فيها، أو اربطي Google Calendar لتُغلق أيامكِ المشغولة تلقائياً. لا تصلكِ طلبات على يوم محجوز.",
   },
   {
-    icon: Bell,
     title: "وافقي على الطلبات قبل انتهاء المهلة",
     body: "يصلكِ إشعار فوري بالإيميل أو تيليغرام. توافقين أو تعتذرين خلال المهلة التي تختارينها (24 أو 48 أو 72 ساعة)، ثم تحوّل العروس العربون وتؤكّدين وصوله من تطبيق البنك. المراحل: طلب ← موافقة ← عربون ← مؤكّد ← مكتمل.",
   },
   {
-    icon: MessageSquare,
     title: "تواصلي داخل المنصّة",
     body: "رسائل مباشرة مع كل عروس محفوظة مع الحجز، وعقد رقمي وعروض أسعار.",
   },
   {
-    icon: PackageCheck,
     title: "سلّمي واستلمي المتبقي",
     body: "ارفعي الصور في معرض خاص بالعروس، علّمي الحجز «تم التسليم»، وسجّلي الدفعة الأخيرة. لوحة التحكم تعرض دخلكِ وحجوزاتكِ القادمة.",
   },
   {
-    icon: Star,
     title: "ابني سمعتكِ",
     body: "بعد كل حجز مكتمل تصل العروس رسالة لتقييمكِ. التقييمات تظهر على صفحتكِ، وشارة التوثيق مجانية بعد مراجعة ملفكِ.",
   },
