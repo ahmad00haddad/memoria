@@ -15,10 +15,10 @@ const en = JSON.parse(fs.readFileSync(EN, "utf8"));
 const todo = Object.keys(keys).filter((k) => !(k in en) && (!ONLY || keys[k].some((f) => f.includes(ONLY))) && (!SKIP || !keys[k].every((f) => f.includes(SKIP)))).slice(0, LIMIT);
 console.log(`${todo.length} strings to translate with ${MODEL}`);
 
-const SYSTEM = `You translate the Arabic UI of "Memoria", a Jordanian platform for booking wedding and event photographers, into English.
+const SYSTEM = `You translate the Arabic UI of "Halesse", a Jordanian platform for booking wedding and event photographers, into English.
 Style: elegant, warm, concise — a luxury wedding brand. Natural English, not literal. UI labels stay short (buttons 1-3 words).
 Casing: sentences and descriptions in normal sentence case ("Book a photographer in minutes."); Title Case only for short menu items, buttons and headings of 1-4 words.
-Glossary: ميموريا = Memoria; مصوّرة/مصورة/مصوّر = photographer; العروس/عروس = bride; العميلة = client; عربون = deposit; حجز = booking; باقة = package; لوحة التحكم/لوحتي = dashboard; دينار/د.أ = JOD; الأردن = Jordan; CliQ stays CliQ.
+Glossary: هالِس = Halesse; مصوّرة/مصورة/مصوّر = photographer; العروس/عروس = bride; العميلة = client; عربون = deposit; حجز = booking; باقة = package; لوحة التحكم/لوحتي = dashboard; دينار/د.أ = JOD; الأردن = Jordan; CliQ stays CliQ.
 Arabic often addresses the reader as feminine — use plain "you".
 Rules: keep {0} {1}… placeholders exactly; keep emojis, numbers, URLs, brand names and Latin words; keep the punctuation role (· — : ?). Never add notes.
 Answer ONLY a JSON object mapping each input id to its English text.`;

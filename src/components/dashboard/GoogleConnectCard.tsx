@@ -8,7 +8,7 @@ import { locale } from "@/i18n";
 import { t, tx } from "@/i18n";
 
 // ربط Google Calendar بنقرة واحدة (OAuth): بلا روابط ولا نسخ.
-// يقرأ أوقات الانشغال فقط، ويكتب الحجوزات فوراً في تقويم «Memoria» منفصل.
+// يقرأ أوقات الانشغال فقط، ويكتب الحجوزات فوراً في تقويم «Halesse» منفصل.
 export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
   const fetchStatus = useServerFn(getGoogleStatus);
   const connectUrl = useServerFn(getGoogleConnectUrl);
@@ -88,8 +88,8 @@ export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
         <>
           <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
             {g(
-              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمكِ، وتظهر حجوزاتكِ فوراً في تقويم «Memoria» على هاتفكِ. لا نرى عناوين مواعيدكِ — فقط إن كان الوقت مشغولاً."),
-              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمك، وتظهر حجوزاتك فوراً في تقويم «Memoria» على هاتفك. لا نرى عناوين مواعيدك — فقط إن كان الوقت مشغولاً."),
+              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمكِ، وتظهر حجوزاتكِ فوراً في تقويم «Halesse» على هاتفكِ. لا نرى عناوين مواعيدكِ — فقط إن كان الوقت مشغولاً."),
+              t("نقرة واحدة وتسجيل دخول بحساب Google. نحجب تلقائياً الأيام المشغولة في تقويمك، وتظهر حجوزاتك فوراً في تقويم «Halesse» على هاتفك. لا نرى عناوين مواعيدك — فقط إن كان الوقت مشغولاً."),
             )}
           </p>
           <button onClick={start} disabled={busy} className="inline-flex min-h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-charcoal px-6 text-sm text-ivory disabled:opacity-60 active:scale-95 transition dark:bg-gold dark:text-charcoal">

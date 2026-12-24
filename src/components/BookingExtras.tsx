@@ -250,7 +250,7 @@ export function BookingExtrasPanel({ booking: b, onChange }: { booking: any; onC
               <div className="grid gap-2 sm:grid-cols-2">
                 <input value={subName} onChange={(e) => setSubName(e.target.value)} maxLength={120} placeholder={tr("اسم المصوّرة البديلة")}
                   className="rounded-md border border-border bg-background px-3 py-2 text-sm" />
-                <input value={subLink} onChange={(e) => setSubLink(e.target.value)} maxLength={500} dir="ltr" placeholder={tr("رابط أعمالها (ميموريا أو إنستغرام)")}
+                <input value={subLink} onChange={(e) => setSubLink(e.target.value)} maxLength={500} dir="ltr" placeholder={tr("رابط أعمالها (هالِس أو إنستغرام)")}
                   className="rounded-md border border-border bg-background px-3 py-2 text-sm" />
               </div>
             )}
@@ -329,7 +329,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
         ) : d! <= 2 ? (
           <div className="mb-6 flex items-start gap-2 rounded-2xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300">
             <AlertTriangle className="h-5 w-5 shrink-0" />
-            <span>{tr("لم تؤكّد المصوّرة جاهزيتها بعد. تواصلي معها الآن من الرقم أسفل الصفحة، وإن لم تردّ راسلي فريق ميموريا.")}</span>
+            <span>{tr("لم تؤكّد المصوّرة جاهزيتها بعد. تواصلي معها الآن من الرقم أسفل الصفحة، وإن لم تردّ راسلي فريق هالِس.")}</span>
           </div>
         ) : (
           <div className="mb-6 rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
@@ -358,7 +358,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
                   : tr("المتّفق: {0} صورة معدّلة", [b.photos_promised])}
               </div>
             ) : null}
-            {late && <div className="mt-1 text-xs">{tr("راسلي المصوّرة من أسفل الصفحة، وإن لم تردّ راسلي فريق ميموريا.")}</div>}
+            {late && <div className="mt-1 text-xs">{tr("راسلي المصوّرة من أسفل الصفحة، وإن لم تردّ راسلي فريق هالِس.")}</div>}
           </div>
         );
       })()}
@@ -524,7 +524,7 @@ function ReviewReply({ bookingId }: { bookingId: string }) {
         <div className="flex">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className={`h-3.5 w-3.5 ${i < r.rating ? "fill-gold text-gold" : "text-muted-foreground/40"}`} />)}</div>
       </div>
       {r.comment && <p className="whitespace-pre-wrap text-muted-foreground">{tx(r.comment)}</p>}
-      {!r.is_published && <p className="mt-1 text-xs text-muted-foreground">{tr("بانتظار مراجعة فريق ميموريا قبل النشر.")}</p>}
+      {!r.is_published && <p className="mt-1 text-xs text-muted-foreground">{tr("بانتظار مراجعة فريق هالِس قبل النشر.")}</p>}
       {r.photographer_reply ? (
         <div className="mt-3 rounded-lg bg-secondary/50 p-3">
           <div className="mb-1 text-xs text-muted-foreground">{tr("ردّك المنشور")}</div>
@@ -553,7 +553,7 @@ export function ClientHistory({ bookingId }: { bookingId: string }) {
   const warn = h.bride_cancelled >= 2;
   return (
     <div className={`rounded-xl p-3 text-xs ${warn ? "bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-300" : "bg-secondary/50 text-muted-foreground"}`}>
-      <div className="font-medium">{tr("سجل هذا الرقم على ميموريا (آخر سنة)")}</div>
+      <div className="font-medium">{tr("سجل هذا الرقم على هالِس (آخر سنة)")}</div>
       <div className="mt-0.5">
         {[
           h.completed ? tr("{0} حجز مكتمل", [h.completed]) : null,

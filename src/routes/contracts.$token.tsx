@@ -16,9 +16,9 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/contracts/$token")({
   head: () => ({
     meta: [
-      { title: t("توقيع عقد التصوير — ميموريا") },
+      { title: t("توقيع عقد التصوير — هالِس") },
       { name: "description", content: t("راجعي عقد جلسة التصوير ووقّعيه إلكترونياً بأمان.") },
-      { property: "og:title", content: t("توقيع عقد التصوير — ميموريا") },
+      { property: "og:title", content: t("توقيع عقد التصوير — هالِس") },
       { property: "og:description", content: t("راجعي عقد جلسة التصوير ووقّعيه إلكترونياً بأمان.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

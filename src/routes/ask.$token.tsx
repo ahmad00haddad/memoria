@@ -10,7 +10,7 @@ import { t, tx, locale } from "@/i18n";
 
 // صفحة العروس الخاصة بسؤالها قبل الحجز: تقرأ الرد هنا (تتحدّث كل 30 ثانية)
 export const Route = createFileRoute("/ask/$token")({
-  head: () => ({ meta: [{ title: "سؤالكِ للمصوّرة — ميموريا" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "سؤالكِ للمصوّرة — هالِس" }, { name: "robots", content: "noindex" }] }),
   component: AskPage,
 });
 

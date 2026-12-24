@@ -536,7 +536,7 @@ export const submitReviewByToken = createServerFn({ method: "POST" })
       const { data: full } = await (supabaseAdmin as any).from("bookings")
         .select("verified_via, client_email, client_phone").eq("id", booking.id).maybeSingle();
       if (full?.verified_via === "manual") {
-        throw new Error(tr("التقييم متاح للحجوزات التي تمّت عبر ميموريا فقط."));
+        throw new Error(tr("التقييم متاح للحجوزات التي تمّت عبر هالِس فقط."));
       }
       const { phoneKey } = await import("@/lib/verification.server");
       const { data: au } = await supabaseAdmin.auth.admin.getUserById(booking.photographer_id);

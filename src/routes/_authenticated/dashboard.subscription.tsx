@@ -130,7 +130,7 @@ function SubscriptionPage() {
     const u = new URL(window.location.href);
     const result = u.searchParams.get("payment");
     if (result) {
-      if (result === "success") toast.success(t("اشتراكك فعّال ✓ شكراً لثقتك بميموريا"));
+      if (result === "success") toast.success(t("اشتراكك فعّال ✓ شكراً لثقتك بهالِس"));
       else if (result === "failed") toast.error(g(t("لم تكتمل عملية الدفع. يمكنكِ المحاولة مجدداً."), t("لم تكتمل عملية الدفع. يمكنك المحاولة مجدداً.")));
       else toast.message(t("نتحقّق من الدفعة… سيتحدّث الاشتراك خلال دقائق."));
       u.searchParams.delete("payment");
@@ -422,7 +422,7 @@ function ZbooniPayCard({ planName, planLabel, amount, starting, onPay }: {
       </div>
       <ol className="text-sm space-y-1.5 text-muted-foreground mb-5 list-decimal list-inside">
         <li>{g(t("اضغطي الزر لفتح صفحة باقة"), t("اضغط الزر لفتح صفحة باقة"))} <span className="text-foreground font-semibold">{tx(planName)}</span>{" "}{t("({0}) على زبوني.", [planLabel])}</li>
-        <li>{g(t("ادفعي"), t("ادفع"))} <span className="text-foreground font-semibold">{t("{0} د.أ", [amount])}</span>{" "}{t("بنفس بريدك المسجّل في Memoria.")}</li>
+        <li>{g(t("ادفعي"), t("ادفع"))} <span className="text-foreground font-semibold">{t("{0} د.أ", [amount])}</span>{" "}{t("بنفس بريدك المسجّل في Halesse.")}</li>
         <li>{g(t("ارجعي هنا واضغطي «نعم، دفعت»."), t("ارجع هنا واضغط «نعم، دفعت»."))}</li>
       </ol>
       <button

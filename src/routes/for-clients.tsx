@@ -9,9 +9,9 @@ import { useState } from "react";
 export const Route = createFileRoute("/for-clients")({
   head: () => ({
     meta: [
-      { title: t("للعملاء — لماذا Memoria؟ | حجز مصوّرات الأعراس بثقة") },
+      { title: t("للعملاء — لماذا Halesse؟ | حجز مصوّرات الأعراس بثقة") },
       { name: "description", content: t("اعثري على مصوّرة عرسك في الأردن، شاهدي الأعمال والأسعار المكتوبة، واحجزي مع تتبّع لطلبكِ من الموافقة حتى تسليم الصور.") },
-      { property: "og:title", content: t("للعملاء — لماذا Memoria؟") },
+      { property: "og:title", content: t("للعملاء — لماذا Halesse؟") },
       { property: "og:description", content: t("حجز مصوّرات الأعراس في الأردن بأسعار وشروط واضحة قبل الدفع.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/for-clients" }],
@@ -47,7 +47,7 @@ function ForClientsPage() {
           <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">{t("للعميلة")}</div>
           <h1 className="font-serif text-4xl sm:text-5xl leading-tight mb-4"><RevealWords lines={[t("احجزي مصوّرة عرسكِ"), t("بسعر واتفاق واضحين")]} /></h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {t("Memoria منصّة متخصّصة في مصوّرات الأعراس في الأردن. ترين السعر وسياسة الإلغاء قبل التحويل، ويبقى إيصال العربون وتفاصيل الاتفاق محفوظة في صفحة حجزكِ.")}
+            {t("Halesse منصّة متخصّصة في مصوّرات الأعراس في الأردن. ترين السعر وسياسة الإلغاء قبل التحويل، ويبقى إيصال العربون وتفاصيل الاتفاق محفوظة في صفحة حجزكِ.")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
@@ -60,7 +60,7 @@ function ForClientsPage() {
         <section className="container-editorial pb-16">
           <div className="text-center mb-12">
             <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار Memoria")}</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار Halesse")}</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => {

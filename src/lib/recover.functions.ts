@@ -62,7 +62,7 @@ export const recoverTrackingLinks = createServerFn({ method: "POST" })
       return t("- حجزك مع {0} بتاريخ {1}: {2}/track/{3}", [pName, b.event_date, base, b.client_tracking_token]);
     }).join("\n\n");
 
-    const emailHtml = t("<div dir=\"rtl\" style=\"font-family: sans-serif;\"> <h2>مرحباً {0}،</h2> <p>طلبتم استرداد روابط التتبع لحجوزاتكم النشطة على منصة Memoria.</p> <p>إليكم روابط الحجوزات الخاصة بكم:</p> <pre style=\"background: #f4f4f5; padding: 16px; border-radius: 8px;\">{1}</pre> <p>نتمنى لكم مناسبة سعيدة!</p> </div>", [bookings[0].client_name, linksList]);
+    const emailHtml = t("<div dir=\"rtl\" style=\"font-family: sans-serif;\"> <h2>مرحباً {0}،</h2> <p>طلبتم استرداد روابط التتبع لحجوزاتكم النشطة على منصة Halesse.</p> <p>إليكم روابط الحجوزات الخاصة بكم:</p> <pre style=\"background: #f4f4f5; padding: 16px; border-radius: 8px;\">{1}</pre> <p>نتمنى لكم مناسبة سعيدة!</p> </div>", [bookings[0].client_name, linksList]);
 
     // 1. أرسل بريداً إذا كان البريد متوفراً وطابق البحث
     const clientEmail = bookings[0].client_email;
@@ -72,7 +72,7 @@ export const recoverTrackingLinks = createServerFn({ method: "POST" })
         // لا ننتظر إرسال البريد (fire-and-forget جزئي لتثبيت وقت الاستجابة)
         sendEmail({
           to: clientEmail,
-          subject: t("روابط تتبع حجوزاتك — Memoria"),
+          subject: t("روابط تتبع حجوزاتك — Halesse"),
           html: emailHtml,
           template: "recover_tracking_links",
         }).catch(e => console.error("[recover] failed to send email", e));
@@ -93,7 +93,7 @@ export const recoverTrackingLinks = createServerFn({ method: "POST" })
           "recover_links",
           {
             client_name: bookings[0].client_name,
-            photographer_name: "Memoria Support",
+            photographer_name: "Halesse Support",
             event_date: String(bookings[0].event_date),
             tracking_url: trackingUrl,
           }

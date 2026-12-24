@@ -7,9 +7,9 @@ import { t } from "@/i18n";
 export const Route = createFileRoute("/game")({
   head: () => ({
     meta: [
-      { title: t("اهربي يا عروس — Memoria · ميموريا") },
-      { name: "description", content: t("لعبة ميموريا: اهربي من العريس واكسري رقمك القياسي، ثم شاركي نتيجتك.") },
-      { property: "og:title", content: t("اهربي يا عروس — Memoria") },
+      { title: t("اهربي يا عروس — Halesse · هالِس") },
+      { name: "description", content: t("لعبة هالِس: اهربي من العريس واكسري رقمك القياسي، ثم شاركي نتيجتك.") },
+      { property: "og:title", content: t("اهربي يا عروس — Halesse") },
       { property: "og:description", content: t("اهربي من العريس واكسري رقمك القياسي.") },
     ],
   }),

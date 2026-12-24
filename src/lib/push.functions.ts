@@ -26,6 +26,6 @@ export const sendTestPush = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { sendPushToUser } = await import("@/lib/push.server");
-    await sendPushToUser(context.userId, { title: "ميموريا", body: "✅ الإشعارات شغّالة. هيك رح يوصلك كل طلب جديد.", link: "/dashboard" });
+    await sendPushToUser(context.userId, { title: "هالِس", body: "✅ الإشعارات شغّالة. هيك رح يوصلك كل طلب جديد.", link: "/dashboard" });
     return { ok: true };
   });

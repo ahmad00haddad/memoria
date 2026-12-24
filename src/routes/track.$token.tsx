@@ -44,9 +44,9 @@ import { StepUpBox } from "@/components/StepUpBox";
 export const Route = createFileRoute("/track/$token")({
   head: () => ({
     meta: [
-      { title: t("متابعة حجزك — ميموريا") },
+      { title: t("متابعة حجزك — هالِس") },
       { name: "description", content: t("تابعي حالة حجز التصوير، الدفعات، والصور خطوة بخطوة.") },
-      { property: "og:title", content: t("متابعة حجزك — ميموريا") },
+      { property: "og:title", content: t("متابعة حجزك — هالِس") },
       { property: "og:description", content: t("تابعي حالة حجز التصوير، الدفعات، والصور خطوة بخطوة.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

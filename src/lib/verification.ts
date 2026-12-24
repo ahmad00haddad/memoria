@@ -1,5 +1,5 @@
 import { t } from "@/i18n";
-// What "verified" means on Memoria. One list, used by the photographer's
+// What "verified" means on Halesse. One list, used by the photographer's
 // dashboard (what's missing), the request endpoint (refuses incomplete
 // requests) and the admin review (what was checked). The admin then confirms
 // the parts a machine can't: that the work and the identity are genuinely hers.

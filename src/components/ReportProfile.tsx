@@ -45,12 +45,12 @@ export function ReportProfile({ photographerId }: { photographerId: string }) {
             {done ? (
               <div className="py-6 text-center">
                 <h2 id="report-title" className="font-serif text-xl">{tr("وصلنا بلاغكِ، شكراً لكِ")}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{tr("فريق ميموريا يراجعه الآن، وإن ثبت نخفي الصفحة فوراً ونتواصل معكِ.")}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{tr("فريق هالِس يراجعه الآن، وإن ثبت نخفي الصفحة فوراً ونتواصل معكِ.")}</p>
               </div>
             ) : (
               <div className="space-y-3">
                 <h2 id="report-title" className="font-serif text-xl">{tr("الإبلاغ عن هذه الصفحة")}</h2>
-                <p className="text-xs text-muted-foreground">{tr("يصل البلاغ لفريق ميموريا مباشرة، ولا تعرف صاحبة الصفحة من أرسله.")}</p>
+                <p className="text-xs text-muted-foreground">{tr("يصل البلاغ لفريق هالِس مباشرة، ولا تعرف صاحبة الصفحة من أرسله.")}</p>
                 <div className="space-y-1.5">
                   {REASONS.map((r) => (
                     <label key={r.v} className="flex cursor-pointer items-center gap-2 text-sm">

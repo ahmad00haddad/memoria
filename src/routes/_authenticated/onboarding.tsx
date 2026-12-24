@@ -22,7 +22,7 @@ export const Route = createFileRoute("/_authenticated/onboarding")({
   component: Onboarding,
   head: () => ({
     meta: [
-      { title: tr("إعداد حسابك — Memoria") },
+      { title: tr("إعداد حسابك — Halesse") },
       { name: "description", content: tr("خطوات سريعة لإكمال ملف المصوّرة قبل استقبال أول حجز.") },
       { name: "robots", content: "noindex,nofollow" },
     ],
@@ -55,7 +55,7 @@ const PKG_TEMPLATES = [
 ];
 
 const STEPS_ = () => [
-  { icon: Sparkles, title: g(tr("مرحباً بكِ في Memoria"), tr("مرحباً بك في Memoria")), desc: tr("٤ خطوات قصيرة تستغرق أقل من ٥ دقائق — بعدها ملفك جاهز لاستقبال أول حجز.") },
+  { icon: Sparkles, title: g(tr("مرحباً بكِ في Halesse"), tr("مرحباً بك في Halesse")), desc: tr("٤ خطوات قصيرة تستغرق أقل من ٥ دقائق — بعدها ملفك جاهز لاستقبال أول حجز.") },
   { icon: Camera, title: tr("معلوماتك الأساسية"), desc: g(tr("الاسم الذي يراه العميل، اسم المستخدم للرابط، والمدينة. بعد هذه الخطوة يكون لديك رابط ملف خاص بكِ."), tr("الاسم الذي يراه العميل، اسم المستخدم للرابط، والمدينة. بعد هذه الخطوة يكون لديك رابط ملف خاص بك.")) },
   { icon: DollarSign, title: tr("أول باقة أسعار"), desc: g(tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لكِ باب الحجوزات."), tr("بدون باقة لن يستطيع العميل رؤية أسعارك أو طلب الحجز — خطوة واحدة تفتح لك باب الحجوزات.")) },
   { icon: Wallet, title: tr("الدفع والعربون"), desc: tr("أين تستلمين العربون، وماذا يحدث له إذا ألغت العروس.") },

@@ -1,4 +1,4 @@
-// Memoria Service Worker — PWA caching + offline support
+// Halesse Service Worker — PWA caching + offline support
 // Version: 5.0 (wedding redesign; never cache cross-origin/API responses)
 
 const CACHE_NAME = "memoria-v9";
@@ -172,7 +172,7 @@ self.addEventListener("push", (event) => {
     const { title, body, icon, badge, url, actions } = event.data.json();
     const acts = Array.isArray(actions) ? actions.slice(0, 2) : [];
     event.waitUntil(
-      self.registration.showNotification(title || "Memoria", {
+      self.registration.showNotification(title || "Halesse", {
         body: body || "",
         icon: icon || "/app-icon-192.png",
         badge: badge || "/app-icon-192.png",

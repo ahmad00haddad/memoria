@@ -13,10 +13,10 @@ import { t, tx } from "@/i18n";
 export const Route = createFileRoute("/app")({
   head: () => ({
     meta: [
-      { title: t("حمّل تطبيق Memoria على هاتفك | Memoria") },
+      { title: t("حمّل تطبيق Halesse على هاتفك | Halesse") },
       {
         name: "description",
-        content: t("ثبّتي Memoria كتطبيق على هاتفك (iPhone أو Android) أو على سطح المكتب — يعمل دون متجر، بسرعة، ومع أيقونة على الشاشة الرئيسية."),
+        content: t("ثبّتي Halesse كتطبيق على هاتفك (iPhone أو Android) أو على سطح المكتب — يعمل دون متجر، بسرعة، ومع أيقونة على الشاشة الرئيسية."),
       },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/app" }],
@@ -48,13 +48,13 @@ const platformHeadline: Record<Platform, string> = {
   ios: "ثبّتيه على iPhone في 3 خطوات",
   android: "ثبّتيه على Android بنقرة واحدة",
   desktop: "ثبّته على سطح المكتب",
-  other: "ثبّت تطبيق Memoria",
+  other: "ثبّت تطبيق Halesse",
 };
 
 const iosSteps = [
   { icon: Share2, label: "اضغطي على زر المشاركة", desc: "زر السهم للأعلى في شريط Safari السفلي" },
   { icon: Plus, label: "اختاري «إضافة إلى الشاشة الرئيسية»", desc: "مرّري للأسفل في قائمة المشاركة حتى تجديه" },
-  { icon: Home, label: "اضغطي «إضافة» وانتهى", desc: "ستظهر أيقونة Memoria على شاشتك الرئيسية" },
+  { icon: Home, label: "اضغطي «إضافة» وانتهى", desc: "ستظهر أيقونة Halesse على شاشتك الرئيسية" },
 ];
 
 const desktopSteps = [
@@ -118,7 +118,7 @@ function AppDownloadPage() {
               </motion.div>
               <h2 className="font-serif text-3xl">{t("التطبيق جاهز!")}</h2>
               <p className="text-muted-foreground">
-                {t("يمكنك الآن فتح Memoria مباشرة من شاشتك الرئيسية")}
+                {t("يمكنك الآن فتح Halesse مباشرة من شاشتك الرئيسية")}
               </p>
               <Link
                 to="/"

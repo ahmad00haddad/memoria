@@ -6,9 +6,9 @@ import { t as tr, tx, locale } from "@/i18n";
 export const Route = createFileRoute("/refund-policy")({
   head: () => ({
     meta: [
-      { title: tr("سياسة الإلغاء — Memoria · ميموريا") },
-      { name: "description", content: tr("كيف يعمل الإلغاء على منصّة ميموريا: العربون حسب سياسة كل مصوّرة، والاشتراك غير قابل للاسترداد.") },
-      { property: "og:title", content: tr("سياسة الإلغاء والاسترداد — Memoria") },
+      { title: tr("سياسة الإلغاء — Halesse · هالِس") },
+      { name: "description", content: tr("كيف يعمل الإلغاء على منصّة هالِس: العربون حسب سياسة كل مصوّرة، والاشتراك غير قابل للاسترداد.") },
+      { property: "og:title", content: tr("سياسة الإلغاء والاسترداد — Halesse") },
       { property: "og:description", content: tr("العربون يُدفع مباشرة للمصوّرة ويُسترد حسب سياستها المعلنة، والاشتراك غير قابل للاسترداد.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/refund-policy" },
     ],
@@ -28,7 +28,7 @@ function RefundPolicyPage() {
 
         <section className="space-y-5 sm:space-y-6 leading-relaxed sm:leading-loose">
           <Block t={tr("1. مبدأ عام")}>
-            {tr("ميموريا منصّة تنظيمية لإدارة الحجوزات.")}{" "}<strong>{tr("المنصّة لا تستلم أموال الحجز ولا تحتفظ بها")}</strong>{tr("؛ العربون يُحوَّل مباشرة من العميلة إلى حساب المصوّرة (CliQ أو تحويل بنكي)، والعقد يُبرم مباشرة بينهما.")}
+            {tr("هالِس منصّة تنظيمية لإدارة الحجوزات.")}{" "}<strong>{tr("المنصّة لا تستلم أموال الحجز ولا تحتفظ بها")}</strong>{tr("؛ العربون يُحوَّل مباشرة من العميلة إلى حساب المصوّرة (CliQ أو تحويل بنكي)، والعقد يُبرم مباشرة بينهما.")}
           </Block>
           <Block t={tr("2. إلغاء من قِبل العميلة")}>
             {tr("قبل تحويل العربون تلغين دون أي التزام. بعد التحويل")}{" "}<strong>{tr("يُطبَّق ما أعلنته المصوّرة في صفحتها")}</strong>{tr(": لا يُرجَع العربون، أو يُرجَع جزء منه، أو يُرجَع كاملاً. تظهر لكِ هذه السياسة وتوافقين عليها قبل التحويل، وتبقى مسجّلة مع حجزك.")}

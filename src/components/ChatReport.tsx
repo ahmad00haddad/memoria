@@ -29,7 +29,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
             {done ? (
               <div className="py-4 text-center">
                 <h2 className="font-serif text-xl">{tr("وصلنا بلاغكِ")}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{tr("فريق ميموريا يراجعه ويتواصل معكِ. الطرف الآخر لا يعرف بالبلاغ.")}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{tr("فريق هالِس يراجعه ويتواصل معكِ. الطرف الآخر لا يعرف بالبلاغ.")}</p>
               </div>
             ) : (
               <div className="space-y-3">

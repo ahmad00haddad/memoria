@@ -572,7 +572,7 @@ export const adminCancelBooking = createServerFn({ method: "POST" })
       const { notifyBride } = await import("@/lib/notify.server");
       await notifyBride(data.booking_id, {
         subject: "بخصوص حجزكِ",
-        title: "أُلغي الحجز من إدارة ميموريا",
+        title: "أُلغي الحجز من إدارة هالِس",
         lines: [
           `أُلغي حجزكِ بتاريخ ${booking.event_date}.`,
           `السبب: ${data.reason}`,

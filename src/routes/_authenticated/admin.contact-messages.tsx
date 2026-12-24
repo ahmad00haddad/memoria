@@ -144,7 +144,7 @@ function AdminContactMessages() {
 
               <div className="flex flex-wrap gap-2">
                 <a
-                  href={selectedMsg.email ? t("mailto:{0}?subject=ردّ على رسالتك — Memoria", [selectedMsg.email]) : `https://wa.me/${waNumber(selectedMsg.phone)}`}
+                  href={selectedMsg.email ? t("mailto:{0}?subject=ردّ على رسالتك — Halesse", [selectedMsg.email]) : `https://wa.me/${waNumber(selectedMsg.phone)}`}
                   target={selectedMsg.email ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   onClick={() => updateStatus.mutate({ id: selectedMsg.id, status: "replied", admin_notes: notes })}

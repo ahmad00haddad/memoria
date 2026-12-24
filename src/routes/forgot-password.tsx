@@ -12,7 +12,7 @@ export const Route = createFileRoute("/forgot-password")({
   component: ForgotPasswordPage,
   head: () => ({
     meta: [
-      { title: t("استعادة كلمة المرور | Memoria") },
+      { title: t("استعادة كلمة المرور | Halesse") },
       { name: "description", content: t("أرسلي رابط استعادة كلمة المرور إلى بريدك الإلكتروني.") },
       { name: "robots", content: "noindex" },
     ],

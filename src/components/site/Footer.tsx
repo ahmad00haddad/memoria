@@ -46,14 +46,14 @@ export function Footer() {
       <DrawRule className="absolute inset-x-0 top-0 h-px bg-border/60" duration={1.8} />
       <div className="container-editorial py-8 sm:py-12 grid gap-0 sm:gap-8 sm:grid-cols-5 text-sm">
         <div className="pb-4 sm:pb-0">
-          <div className="font-serif text-xl mb-2">Memoria <span className="text-muted-foreground text-base">{t("· ميموريا")}</span></div>
+          <div className="font-serif text-xl mb-2">Halesse <span className="text-muted-foreground text-base">{t("· هالِس")}</span></div>
           <p className="text-muted-foreground leading-relaxed sm:hidden">{t("ذاكرة يومكِ، تُحفظ بأمان.")}</p>
           <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ذاكرة يومكِ، محفوظة بأمان. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
           <p className="text-xs text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>
         </div>
         <FooterSection id="clients" title={t("للعرائس")} open={openSection === "clients"} onToggle={toggle}>
             <li><Link to="/search" className="inline-block py-1.5 hover:text-gold">{t("ابحثي عن مصوّرة")}</Link></li>
-            <li><Link to="/for-clients" className="inline-block py-1.5 hover:text-gold">{t("لماذا ميموريا")}</Link></li>
+            <li><Link to="/for-clients" className="inline-block py-1.5 hover:text-gold">{t("لماذا هالِس")}</Link></li>
             <li><Link to="/faq" className="inline-block py-1.5 hover:text-gold">{t("الأسئلة الشائعة")}</Link></li>
             <li className="hidden sm:list-item"><Link to="/app" className="inline-block py-1.5 hover:text-gold">{t("ثبّتي التطبيق")}</Link></li>
             <li><Link to="/guide" className="inline-block py-1.5 hover:text-gold">{t("كيف يعمل النظام")}</Link></li>
@@ -94,7 +94,7 @@ export function Footer() {
           <Link to="/refund-policy" className="inline-block py-1.5 hover:text-gold">{t("سياسة الإلغاء والاسترداد")}</Link>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
-          <span>{t("© {0} Memoria · ميموريا. صُمِّم بعناية في إربد.", [new Date().getFullYear()])}</span>
+          <span>{t("© {0} Halesse · هالِس. صُمِّم بعناية في إربد.", [new Date().getFullYear()])}</span>
           <span className="sm:hidden text-foreground/80">{t("تصميم وتطوير:")}{" "}<a href="https://haddad-dev.lovable.app/" target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 hover:text-gold underline underline-offset-2">{t("أحمد حداد")}</a></span>
         </div>
         <div className="hidden sm:block mt-1.5 text-foreground/80">

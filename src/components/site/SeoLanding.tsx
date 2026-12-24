@@ -43,7 +43,7 @@ export function seoHead(opts: { title: string; description: string; url: string;
         description,
         url,
         areaServed: areaName ? { "@type": "City", name: areaName } : { "@type": "Country", name: t("الأردن") },
-        provider: { "@type": "Organization", name: "Memoria", url: crumbs[0]?.url },
+        provider: { "@type": "Organization", name: "Halesse", url: crumbs[0]?.url },
       }),
     ],
   };
@@ -78,7 +78,7 @@ export function SeoLanding(props: {
           {props.paragraphs.map((p, i) => (
             <p key={i} className="leading-relaxed sm:leading-loose mb-4 sm:mb-5">{tx(p)}</p>
           ))}
-          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على Memoria")}</h2>
+          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على Halesse")}</h2>
           <p className="leading-relaxed sm:leading-loose mb-5">{t("{0} للتفاصيل الكاملة اقرئي", [HOW_BOOKING])}{" "}<Link to="/guide" className="text-gold underline">{t("دليل الحجز")}</Link>.</p>
 
           <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-3 sm:mb-4">{props.cityLabel ? t("مصوّرات في {0}", [props.cityLabel]) : t("مصوّرات منشورة")}</h2>

@@ -177,7 +177,7 @@ function CalendarPage() {
   const exportUrl = exportToken ? `${typeof window !== "undefined" ? window.location.origin : ""}/api/public/ical/${exportToken}` : "";
   const webcalUrl = exportUrl.replace(/^https?:/, "webcal:");
   const googleSubscribeUrl = exportUrl ? `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcalUrl)}` : "#";
-  const outlookSubscribeUrl = exportUrl ? `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(exportUrl)}&name=${encodeURIComponent("Memoria")}` : "#";
+  const outlookSubscribeUrl = exportUrl ? `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(exportUrl)}&name=${encodeURIComponent("Halesse")}` : "#";
   const copyExport = async () => {
     if (!exportUrl) return;
     try {
@@ -297,7 +297,7 @@ function CalendarPage() {
               <h3 className="font-serif text-lg">{t("١. إظهار حجوزاتي في تقويم الهاتف")}</h3>
             </div>
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-              {g(t("نقرة واحدة واختاري تطبيقكِ. الحجوزات والأيام المحجوبة تظهر كتقويم «Memoria» منفصل للقراءة فقط."), t("نقرة واحدة واختر تطبيقك. الحجوزات والأيام المحجوبة تظهر كتقويم «Memoria» منفصل للقراءة فقط."))}
+              {g(t("نقرة واحدة واختاري تطبيقكِ. الحجوزات والأيام المحجوبة تظهر كتقويم «Halesse» منفصل للقراءة فقط."), t("نقرة واحدة واختر تطبيقك. الحجوزات والأيام المحجوبة تظهر كتقويم «Halesse» منفصل للقراءة فقط."))}
             </p>
             <div className="grid gap-2 sm:grid-cols-3">
               <a href={googleSubscribeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-charcoal px-4 text-sm text-ivory hover:opacity-90 active:scale-95 transition dark:bg-gold dark:text-charcoal">

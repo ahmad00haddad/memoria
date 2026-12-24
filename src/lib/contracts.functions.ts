@@ -42,11 +42,11 @@ export const signContract = createServerFn({ method: "POST" })
         const { sendEmail, tplMessage } = await import("@/lib/email.server");
         const base = process.env.PUBLIC_APP_URL || "https://memoria-production.ahmad000haddad.workers.dev";
         const m = tplMessage({
-          subject: "تم توقيع عقد حجزكِ — ميموريا",
+          subject: "تم توقيع عقد حجزكِ — هالِس",
           title: "تم توقيع العقد",
           lines: [
             `وُقِّع عقد حجزكِ بتاريخ ${bk.event_date} باسم: ${data.client_name}.`,
-            "إن لم تكوني أنتِ من وقّع، راسلي فريق ميموريا فوراً من صفحة الحجز.",
+            "إن لم تكوني أنتِ من وقّع، راسلي فريق هالِس فوراً من صفحة الحجز.",
           ],
           cta: bk.client_tracking_token ? { label: "فتح صفحة الحجز", url: `${base}/track/${bk.client_tracking_token}` } : undefined,
         });

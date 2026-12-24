@@ -729,7 +729,7 @@ function draw(){
   hud(c);overlay(c);
 }
 /* ============ مشاركة النتيجة (صورة ستوري 1080x1920) ============ */
-const SITE_NAME='Memoria · ميموريا';
+const SITE_NAME='Halesse · هالِس';
 const SITE_URL='https://memoria-jo.lovable.app/';
 const shareBtn=document.getElementById('share');
 function makeShareImage(){

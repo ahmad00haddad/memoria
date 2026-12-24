@@ -6,8 +6,8 @@ import { t as tr, tx, locale } from "@/i18n";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: tr("سياسة الخصوصية — Memoria") },
-      { name: "description", content: tr("كيف نجمع بياناتك ونستخدمها ونحميها على منصة Memoria لحجوزات مصوّرات الأعراس في الأردن.") },
+      { title: tr("سياسة الخصوصية — Halesse") },
+      { name: "description", content: tr("كيف نجمع بياناتك ونستخدمها ونحميها على منصة Halesse لحجوزات مصوّرات الأعراس في الأردن.") },
     ],
     links: [{ rel: "canonical", href: "https://memoria-production.ahmad000haddad.workers.dev/privacy" }],
   }),

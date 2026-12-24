@@ -20,14 +20,14 @@ import { t as tr, tx, locale } from "@/i18n";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: tr("Memoria · ميموريا | حجز مصوّرات المناسبات في الأردن") },
+      { title: tr("Halesse · هالِس | حجز مصوّرات المناسبات في الأردن") },
       { name: "description", content: tr("احجزي مصوّرة لعرسكِ أو مناسبتكِ في الأردن. سعر كل باقة مكتوب، والعربون تحوّلينه للمصوّرة مباشرة، والتقييمات لا تُكتب إلا بعد حجز مكتمل.") },
-      { property: "og:title", content: tr("Memoria · ميموريا | تصوير المناسبات") },
+      { property: "og:title", content: tr("Halesse · هالِس | تصوير المناسبات") },
       { property: "og:description", content: tr("احجزي مصوّرة مناسبتكِ بعد أن ترين أسعارها وأيامها المتاحة وتقييمات عرائس حجزن قبلكِ.") },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: tr("Memoria · ميموريا") },
+      { name: "twitter:title", content: tr("Halesse · هالِس") },
       { name: "twitter:description", content: tr("اختاري مصوّرتكِ واعرفي أيامها المتاحة.") },
       { property: "og:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
       { name: "twitter:image", content: "https://memoria-production.ahmad000haddad.workers.dev/og-default.png" },
@@ -59,7 +59,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
           <Camera className="h-6 w-6 text-charcoal" />
         </div>
         <div>
-          <div className="font-serif text-xl tracking-wide">Memoria <span className="text-muted-foreground text-base">{tr("ميموريا")}</span></div>
+          <div className="font-serif text-xl tracking-wide">Halesse <span className="text-muted-foreground text-base">{tr("هالِس")}</span></div>
           <div className="text-[11px] uppercase ltr:tracking-[0.2em] text-muted-foreground">{tr("ذاكرة يومكِ · الأردن")}</div>
         </div>
       </div>
@@ -298,7 +298,7 @@ function Landing() {
             animate="visible"
             className="flex items-center gap-4 text-muted-foreground mb-6 sm:mb-10 lg:mb-14"
           >
-            <span className="eyebrow">Memoria</span>
+            <span className="eyebrow">Halesse</span>
             <DrawRule onMount delay={0.3} duration={1.1} className="h-px flex-1 max-w-24 bg-gold/40" />
             <span className="text-xs">{tr("إربد · الأردن")}</span>
           </motion.div>
@@ -619,7 +619,7 @@ function Landing() {
         >
           <div className="flex items-end justify-between gap-6 mb-8 sm:mb-12 flex-wrap">
             <div>
-              <div className="eyebrow mb-3">{tr("مختارات ميموريا")}</div>
+              <div className="eyebrow mb-3">{tr("مختارات هالِس")}</div>
               <h2 className="font-serif text-4xl sm:text-5xl">{tr("مصوّرات اخترناهنّ لكِ")}</h2>
             </div>
             <Link to="/search" className="group/all relative text-sm pb-1 hover:text-gold transition-colors">

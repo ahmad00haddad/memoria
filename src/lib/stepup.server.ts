@@ -44,7 +44,7 @@ export async function issueStepUpCode(token: string, purpose: StepPurpose) {
   if (!(await allow(`stepup:${bk.id}`, "stepup_hour", 5, 3600))) throw new Error(TOO_MANY);
 
   const { sixDigits, isEmailConfigured } = await import("@/lib/verification.server");
-  if (!isEmailConfigured()) throw new Error("الإرسال بالإيميل غير متاح حالياً. راسلي فريق ميموريا.");
+  if (!isEmailConfigured()) throw new Error("الإرسال بالإيميل غير متاح حالياً. راسلي فريق هالِس.");
   const code = sixDigits();
   await admin.from("bride_action_codes").insert({
     booking_id: bk.id, purpose, code_hash: await sha(`${bk.id}:${purpose}:${code}`),
@@ -53,7 +53,7 @@ export async function issueStepUpCode(token: string, purpose: StepPurpose) {
 
   const { sendEmail, tplMessage } = await import("@/lib/email.server");
   const m = tplMessage({
-    subject: `رمز تأكيد ${PURPOSE_TEXT[purpose]} — ميموريا`,
+    subject: `رمز تأكيد ${PURPOSE_TEXT[purpose]} — هالِس`,
     title: "رمز التأكيد",
     lines: [
       `مرحباً ${bk.client_name || ""}،`.trim(),
@@ -62,7 +62,7 @@ export async function issueStepUpCode(token: string, purpose: StepPurpose) {
     ],
   });
   const r = await sendEmail({ to: bk.client_email, subject: m.subject, html: m.html, template: "bride_step_up", related_booking_id: bk.id });
-  if (!r.ok) throw new Error("تعذّر إرسال الرمز إلى بريدكِ. راسلي فريق ميموريا ونكمل لكِ العملية.");
+  if (!r.ok) throw new Error("تعذّر إرسال الرمز إلى بريدكِ. راسلي فريق هالِس ونكمل لكِ العملية.");
   return { required: true as const, hint: maskEmail(bk.client_email) };
 }
 

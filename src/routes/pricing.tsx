@@ -14,9 +14,9 @@ import { PRICES, FREE_DAYS, GRACE_DAYS, PRO_PHOTOS, type Period } from "@/lib/pl
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: t("الباقات والأسعار — Memoria · ميموريا") },
-      { name: "description", content: t("باقات اشتراك مرنة للمصوّرات على منصّة ميموريا — بدون عمولة على الحجوزات، وأدوات كاملة لإدارة الأعمال.") },
-      { property: "og:title", content: t("الباقات والأسعار — Memoria") },
+      { title: t("الباقات والأسعار — Halesse · هالِس") },
+      { name: "description", content: t("باقات اشتراك مرنة للمصوّرات على منصّة هالِس — بدون عمولة على الحجوزات، وأدوات كاملة لإدارة الأعمال.") },
+      { property: "og:title", content: t("الباقات والأسعار — Halesse") },
       { property: "og:description", content: t("اشتراك ثابت شهري أو سنوي، بدون نسبة من حجوزاتك.") },
       { property: "og:url", content: "https://memoria-production.ahmad000haddad.workers.dev/pricing" },
     ],
@@ -105,7 +105,7 @@ function PricingPage() {
           {/* الاشتراك */}
           <div className="relative rounded-xl border border-gold bg-card p-6 sm:p-8 shadow-soft">
             <div className="text-xs uppercase ltr:tracking-[0.25em] text-gold mb-2">{t("بعد الفترة المجانية")}</div>
-            <h3 className="font-serif text-2xl mb-1">{t("اشتراك ميموريا")}</h3>
+            <h3 className="font-serif text-2xl mb-1">{t("اشتراك هالِس")}</h3>
             {proOffer ? (
               <>
                 <PromoViewed offer={proOffer.offer} />

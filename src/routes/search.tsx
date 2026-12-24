@@ -56,7 +56,7 @@ export const Route = createFileRoute("/search")({
   component: SearchPage,
   head: () => ({
     meta: [
-      { title: tr("مصوّرات أعراس في الأردن — ابحثي واحجزي | Memoria") },
+      { title: tr("مصوّرات أعراس في الأردن — ابحثي واحجزي | Halesse") },
       {
         name: "description",
         content:

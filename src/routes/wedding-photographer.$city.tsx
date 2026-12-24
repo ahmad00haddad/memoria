@@ -22,7 +22,7 @@ export const Route = createFileRoute("/wedding-photographer/$city")({
       areaName: c.name,
       faqs: c.faqs,
       crumbs: [
-        { name: "Memoria", url: SITE_URL },
+        { name: "Halesse", url: SITE_URL },
         { name: t("مصورات الأعراس"), url: `${SITE_URL}/search` },
         { name: c.name, url },
       ],

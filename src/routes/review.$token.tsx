@@ -16,9 +16,9 @@ import { t as tr, tx } from "@/i18n";
 export const Route = createFileRoute("/review/$token")({
   head: () => ({
     meta: [
-      { title: tr("قيّمي تجربتك — ميموريا") },
+      { title: tr("قيّمي تجربتك — هالِس") },
       { name: "description", content: tr("شاركي رأيك في جلسة التصوير وساعدي غيرك على الاختيار.") },
-      { property: "og:title", content: tr("قيّمي تجربتك — ميموريا") },
+      { property: "og:title", content: tr("قيّمي تجربتك — هالِس") },
       { property: "og:description", content: tr("شاركي رأيك في جلسة التصوير وساعدي غيرك على الاختيار.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

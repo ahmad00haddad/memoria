@@ -11,7 +11,7 @@ export const Route = createFileRoute("/reset-password")({
   component: ResetPasswordPage,
   head: () => ({
     meta: [
-      { title: t("إعادة تعيين كلمة المرور | Memoria") },
+      { title: t("إعادة تعيين كلمة المرور | Halesse") },
       { name: "description", content: t("اختاري كلمة مرور جديدة لحسابكِ.") },
       { name: "robots", content: "noindex" },
     ],

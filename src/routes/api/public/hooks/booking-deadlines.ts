@@ -364,7 +364,7 @@ export const Route = createFileRoute("/api/public/hooks/booking-deadlines")({
                   subject: "تنبيه: تغيّرت طرق استلام العربون في حسابك",
                   title: "تغيّرت طرق استلام العربون",
                   lines: [
-                    `تغيّرت بيانات استلام العربون في حسابك على ميموريا (${new Date(ev.created_at).toLocaleString("ar-JO", { timeZone: "Asia/Amman" })}).`,
+                    `تغيّرت بيانات استلام العربون في حسابك على هالِس (${new Date(ev.created_at).toLocaleString("ar-JO", { timeZone: "Asia/Amman" })}).`,
                     list.length ? `الطرق الحالية: ${list.join("، ")}` : "لم تعد هناك أي طريقة لاستلام العربون.",
                     "إذا كنتِ أنتِ: تجاهلي هذه الرسالة.",
                     "إذا لم تكوني أنتِ: غيّري كلمة المرور فوراً، وصحّحي البيانات، وراسلينا، فالعرائس قد يحوّلن لحساب غيرك.",

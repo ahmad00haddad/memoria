@@ -104,7 +104,7 @@ export function PwaInstallPrompt() {
           <div className="flex-1">
             <h2 className="font-serif text-sm font-bold flex items-center gap-2">
               <Download className="h-4 w-4 text-gold" />
-              {t("أضيفي ميموريا لهاتفك")}
+              {t("أضيفي هالِس لهاتفك")}
             </h2>
             {isIOS ? (
               <p className="text-[11px] text-ivory/80 mt-1 leading-tight flex items-center gap-1 flex-wrap">

@@ -11,7 +11,7 @@ async function hookSecret() {
 }
 
 // Webhook من قاعدة البيانات (trigger + pg_net) عند إنشاء/تعديل أي حجز:
-// يكتب الحجز فوراً في تقويم «Memoria» على Google إن كانت المصوّرة مربوطة.
+// يكتب الحجز فوراً في تقويم «Halesse» على Google إن كانت المصوّرة مربوطة.
 export const Route = createFileRoute("/api/public/hooks/booking-changed")({
   server: {
     handlers: {

@@ -11,8 +11,8 @@ import { t } from "@/i18n";
 export const Route = createFileRoute("/recover")({
   head: () => ({
     meta: [
-      { title: t("استرداد رابط الحجز — Memoria") },
-      { name: "description", content: t("استعيدي روابط تتبع حجوزاتك على منصة ميموريا.") },
+      { title: t("استرداد رابط الحجز — Halesse") },
+      { name: "description", content: t("استعيدي روابط تتبع حجوزاتك على منصة هالِس.") },
     ],
   }),
   component: RecoverPage,

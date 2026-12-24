@@ -20,7 +20,7 @@ export const Route = createFileRoute("/occasion/$type")({
       serviceName: o.h1,
       faqs: o.faqs,
       crumbs: [
-        { name: "Memoria", url: SITE_URL },
+        { name: "Halesse", url: SITE_URL },
         { name: t("المناسبات"), url: `${SITE_URL}/search` },
         { name: o.name, url },
       ],
