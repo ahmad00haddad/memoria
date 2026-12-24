@@ -56,6 +56,47 @@ test("search reads q, minPrice and maxPrice from the address", async ({ page }) 
   await expect(card).toBeVisible({ timeout: 30_000 });
 });
 
+test.describe("bride gallery", () => {
+  let b: Awaited<ReturnType<typeof approvedBooking>>;
+  const pay = (page: Page) => page.getByRole("button", { name: /أكملي الدفع النهائي/ });
+  test.beforeEach(async () => {
+    b = await approvedBooking(readSeed().lookId, far());
+    const now = new Date().toISOString();
+    must(await db.from("bookings").update({ status: "confirmed", deposit_sent_at: now, deposit_confirmed_at: now }).eq("id", b.id));
+    await deliveryGallery(readSeed().lookId, b.id);
+  });
+  const photo = (page: Page) => page.getByRole("heading", { name: "صور الاختبار" }).locator("xpath=..").locator(".grid > div").first();
+
+  test("no pay button while the remaining amount is not shown", async ({ page }) => {
+    await open(page, `/track/${b.track}`);
+    await expect(photo(page)).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator("#balance-step")).toHaveCount(0);
+    await expect(pay(page)).toHaveCount(0);
+  });
+
+  test("the pay button leads to the remaining amount", async ({ page }) => {
+    must(await db.from("bookings").update({ production_stage: "editing" }).eq("id", b.id));
+    await open(page, `/track/${b.track}`);
+    await pay(page).first().click();
+    await expect(page.locator("#balance-step")).toBeInViewport({ timeout: 10_000 });
+    await expect(page.locator("#balance-step")).toContainText("باقي المبلغ: ٧٥");
+  });
+
+  test("on a phone the pay button is clear of the tab bar", async ({ page }) => {
+    await page.setViewportSize(PHONE);
+    must(await db.from("bookings").update({ production_stage: "editing" }).eq("id", b.id));
+    await open(page, `/track/${b.track}`);
+    const sticky = pay(page).last(), bar = page.locator("nav.vt-bottom-nav > *");
+    await expect(sticky).toBeVisible({ timeout: 30_000 });
+    await expect(bar).toBeInViewport();
+    const [s, n] = [(await sticky.boundingBox())!, (await bar.boundingBox())!];
+    expect(s.y + s.height).toBeLessThanOrEqual(n.y);
+    await sticky.click();
+    await expect(page.locator("#balance-step")).toBeInViewport({ timeout: 10_000 });
+  });
+
+});
+
 test("home page in English by address has no hydration mismatch", async ({ page }) => {
   await open(page, "/?lang=en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");

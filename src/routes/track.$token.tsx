@@ -1,4 +1,5 @@
 import { createFileRoute, useParams } from "@tanstack/react-router";
+import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
 import { jordanToday } from "@/lib/validation";
 import { PageLoader } from "@/components/ui/loading";
@@ -661,7 +662,7 @@ function TrackingPage() {
         )}
 
         {showBalanceDue && (
-          <div className="rounded-2xl border border-gold/40 bg-gold/5 p-5 mb-6 text-sm">
+          <div id="balance-step" className="scroll-mt-24 rounded-2xl border border-gold/40 bg-gold/5 p-5 mb-6 text-sm">
             <div className="font-serif text-lg mb-1">{t("باقي المبلغ: {0} د.أ", [remainingDue.toLocaleString(locale("ar-JO"))])} <Term k="balance" /></div>
             <p className="text-muted-foreground mb-3">{t(PM ? "حوّلي باقي المبلغ للمصوّر بنفس طريقة العربون، حتى تحفظي حقّه وحقّكِ وتستلمي صورك. بعض المصوّرين يسلّمون الصور بعد وصول المبلغ فقط." : "حوّلي باقي المبلغ للمصوّرة بنفس طريقة العربون، حتى تحفظي حقّها وحقّكِ وتستلمي صورك. بعض المصوّرات يسلّمن الصور بعد وصول المبلغ فقط.")}</p>
             <PaymentMethodsView methods={payMethods} amount={remainingDue || undefined} reference={String(token).slice(0, 8).toUpperCase()} />
@@ -763,7 +764,7 @@ function TrackingPage() {
 
         <p className="text-center text-xs text-muted-foreground mt-6 sm:mt-8">{t("هذا الرابط خاص بكِ — احفظيه للعودة لاحقاً ولا تشاركيه حفاظاً على خصوصية صورك.")}</p>
 
-        <ClientGallery token={token} />
+        <ClientGallery token={token} canPay={showBalanceDue} />
         <ClientChat token={token} clientName={b.client_name} PM={PM} />
       </section>
 
@@ -865,7 +866,9 @@ function Info({ label, v }: { label: string; v: any }) {
   );
 }
 
-function ClientGallery({ token }: { token: string }) {
+function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
+  const navHidden = useHideOnScroll();
+  const goToBalance = () => document.getElementById("balance-step")?.scrollIntoView({ behavior: "smooth", block: "start" });
   const fetchG = useServerFn(getGalleryByToken);
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
@@ -935,22 +938,22 @@ function ClientGallery({ token }: { token: string }) {
               {t("أكملي الدفع النهائي للوصول إلى صورك الكاملة بجودة عالية وبدون علامة مائية")}
             </p>
           </div>
-          <button
+          {canPay && <button
             className="shrink-0 bg-primary text-primary-foreground text-sm font-medium
                        px-5 py-2 rounded-md hover:opacity-90 transition-opacity
                        whitespace-nowrap"
-            onClick={() => {}}
+            onClick={goToBalance}
           >
             {t("أكملي الدفع النهائي")}
-          </button>
+          </button>}
         </motion.div>
       )}
 
-      {/* Sticky mobile payment CTA */}
-      {!finalPaid && data.photos && data.photos.length > 0 && (
-        <div className="md:hidden fixed bottom-0 start-0 end-0 z-40 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-md border-t border-border">
+      {/* Sticky mobile payment CTA — يرتفع فوق شريط التنقّل ما دام الشريط ظاهراً */}
+      {canPay && !finalPaid && data.photos && data.photos.length > 0 && (
+        <div className={`md:hidden fixed bottom-0 start-0 end-0 z-40 p-4 ${navHidden ? "pb-[calc(1rem+env(safe-area-inset-bottom))]" : "pb-[calc(6rem+env(safe-area-inset-bottom))]"} bg-background/95 backdrop-blur-md border-t border-border`}>
           <button
-            onClick={() => {}}
+            onClick={goToBalance}
             className="w-full bg-primary text-primary-foreground font-medium py-3 rounded-md active:scale-[0.98] transition-transform"
           >
             {t("أكملي الدفع النهائي ✦")}
