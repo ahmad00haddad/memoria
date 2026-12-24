@@ -461,7 +461,7 @@ html:not([data-pfont], :has([data-pf-page])) :is(.btn-sheen::before, .bg-gold::a
 html:not([data-pfont], :has([data-pf-page])) .shimmer-once { animation: none; background: none; color: var(--gold-ink); }
 html:not([data-pfont], :has([data-pf-page])) .calligraphy-write { -webkit-mask-image: none; mask-image: none; transition: none; }
 /* Arabic letters are joined, so spacing them out breaks words */
-html[dir="rtl"]:not([data-pfont], :has([data-pf-page])) [class*="tracking-"]:not([dir="ltr"], [dir="ltr"] *) { letter-spacing: 0; }
+html[dir="rtl"]:not([data-pfont], :has([data-pf-page])) :is([class*="tracking-"], .eyebrow):not([dir="ltr"], [dir="ltr"] *) { letter-spacing: 0; }
 
 /* Gold focus ring for inputs */
 .input-gold:focus {
