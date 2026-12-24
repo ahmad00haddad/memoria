@@ -239,7 +239,7 @@ function BookingDetail() {
     setActionLoading("link");
     try {
       await saveDeliveryFn({ data: { booking_id: id, link } });
-      toast.success(tr("سُلّمت الصور 🤍 وصل الرابط للعميلة"));
+      toast.success(tr("حُفظ الرابط، ويظهر للعميلة في صفحة متابعة حجزها"));
       load();
     } catch (e: any) {
       toast.error(e.message || tr("فشل حفظ الرابط"));
