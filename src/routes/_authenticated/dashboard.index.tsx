@@ -86,7 +86,7 @@ function NumStat({
       variants={fadeUp}
       initial={compact && intro ? "hidden" : compact ? false : undefined}
       animate={compact ? "visible" : undefined}
-      className={`min-w-0 rounded-2xl bg-card/60 ring-1 ring-border/70 transition-colors hover:ring-gold/40 ${compact ? "p-4" : "p-6"}`}
+      className={`min-w-0 rounded-xl bg-card/60 ring-1 ring-border/70 transition-colors hover:ring-gold/40 ${compact ? "p-4" : "p-6"}`}
     >
       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 [&_svg]:h-4 [&_svg]:w-4">{tx(icon)}<span>{tx(label)}</span></div>
       <div className="flex items-end justify-between gap-3">
@@ -94,7 +94,7 @@ function NumStat({
         {tx(extra)}
       </div>
       {sub && (
-        <div className={`mt-3 text-xs truncate ${subTone === "down" ? "text-amber-700 dark:text-amber-400" : subTone === "up" ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}`}>
+        <div className={`mt-3 text-xs truncate ${subTone === "down" ? "text-amber-800 dark:text-amber-300" : subTone === "up" ? "text-emerald-800 dark:text-emerald-300" : "text-muted-foreground"}`}>
           {tx(sub)}
         </div>
       )}
@@ -120,7 +120,7 @@ function SubscriptionBanner({ sub }: { sub: any }) {
   const c = config[sub.status] ?? config.trial;
 
   return (
-    <div className={`mb-8 rounded-2xl border p-4 ps-5 flex items-center justify-between gap-4 ${c.bg}`}>
+    <div className={`mb-8 rounded-xl border p-4 ps-5 flex items-center justify-between gap-4 ${c.bg}`}>
       <div className="flex items-center gap-3">
         {tx(c.icon)}
         <div className="text-sm font-medium">{tx(c.text)}</div>
@@ -168,7 +168,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
     <div className="mb-10">
       {/* Header */}
       <div className="mb-6 text-center">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{tr("خطوات البداية")}</div>
+        <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-2">{tr("خطوات البداية")}</div>
         <h2 className="font-serif text-3xl mb-1">{tr("٣ خطوات وملفك جاهز ✨")}</h2>
         <p className="text-sm text-muted-foreground">{tr("تستغرق أقل من ٥ دقائق")}</p>
         {/* شريط التقدم */}
@@ -185,7 +185,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
         {steps.map((s, i) => {
           const isActive = i === activeIdx;
           return (
-            <div key={s.num} className={`relative rounded-2xl border p-6 transition ${
+            <div key={s.num} className={`relative rounded-xl border p-6 transition ${
               s.done
                 ? "border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/50 dark:bg-emerald-950/20"
                 : isActive
@@ -205,11 +205,11 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
               <h3 className="font-medium text-base mb-1.5 leading-snug">{tx(s.title)}</h3>
               <p className="text-xs text-muted-foreground mb-5 leading-relaxed">{tx(s.why)}</p>
               {s.done ? (
-                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-medium">
+                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
                   <CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("اكتملت ✓")}
                 </span>
               ) : isActive ? (
-                <Link to={s.to} className="inline-flex items-center gap-2 bg-charcoal text-ivory text-sm px-5 py-2.5 rounded-sm hover:opacity-90 transition-opacity active:scale-95 transition-transform duration-200">
+                <Link to={s.to} className="inline-flex items-center gap-2 bg-charcoal text-ivory text-sm px-5 py-2.5 rounded-md hover:opacity-90 transition-opacity active:scale-95 transition-transform duration-200">
                   {tx(s.cta)} <ArrowLeft className="h-3.5 w-3.5" />
                 </Link>
               ) : null}
@@ -237,7 +237,7 @@ function QuickStart({ profile, pricingCount, hasCliq, onDismiss }: { profile: an
   const next = steps.find((s) => !s.done);
 
   return (
-    <div className="mb-8 rounded-2xl ring-1 ring-border/70 bg-card p-4 sm:p-5">
+    <div className="mb-8 rounded-xl ring-1 ring-border/70 bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="flex items-center gap-2">
           <ListChecks className="h-4 w-4 text-gold" />
@@ -254,7 +254,7 @@ function QuickStart({ profile, pricingCount, hasCliq, onDismiss }: { profile: an
       </div>
       {!next ? (
         <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 text-sm text-emerald-600 dark:text-emerald-400">
+          <span className="flex items-center gap-2 text-sm text-emerald-800 dark:text-emerald-300">
             <PartyPopper className="h-4 w-4" />{" "}{g(tr("صفحتك منشورة وجاهزة لاستقبال الطلبات. شاركي رابطها على إنستغرام."), tr("صفحتك منشورة وجاهزة لاستقبال الطلبات. شارك رابطها على إنستغرام."))}
           </span>
           <button onClick={onDismiss} className="min-h-10 px-2 text-xs text-muted-foreground hover:text-foreground underline">{tr("إخفاء")}</button>
@@ -290,12 +290,12 @@ function DashboardSkeleton() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-32 w-full rounded-sm" />
+            <Skeleton key={i} className="h-32 w-full rounded-xl" />
           ))}
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <Skeleton key={i} className="min-h-[190px] w-full rounded-sm" />
+            <Skeleton key={i} className="min-h-[190px] w-full rounded-xl" />
           ))}
         </div>
       </section>
@@ -315,7 +315,7 @@ function Card({ title, desc, cta, to, external, disabled, icon, badge, badgeText
     : urgent
       ? "bg-card ring-gold/60"
       : "bg-card ring-border/70";
-  const sharedClassName = `group relative flex flex-col overflow-hidden rounded-2xl p-6 ring-1 transition duration-500 ${tone} ${feature ? "min-h-[260px]" : "min-h-[190px]"} ${disabled ? "cursor-not-allowed opacity-55" : "hover:-translate-y-0.5 hover:shadow-elegant hover:ring-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"} ${className}`;
+  const sharedClassName = `group relative flex flex-col overflow-hidden rounded-xl p-6 ring-1 transition duration-500 ${tone} ${feature ? "min-h-[260px]" : "min-h-[190px]"} ${disabled ? "cursor-not-allowed opacity-55" : "hover:-translate-y-0.5 hover:shadow-elegant hover:ring-gold/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"} ${className}`;
 
   const cardContent = (
     <div className="relative z-10 flex h-full flex-1 flex-col" onMouseEnter={() => !disabled && playSound('tick')}>
@@ -325,7 +325,7 @@ function Card({ title, desc, cta, to, external, disabled, icon, badge, badgeText
         </div>
         {badgeText && (
           <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] ${urgent ? "bg-gold/15 text-gold" : feature ? "bg-ivory/10 text-ivory/70" : "bg-secondary text-muted-foreground"}`}>
-            {(badge || urgent) && <span className="h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />}
+            {(badge || urgent) && <span className="h-1.5 w-1.5 rounded-full bg-gold" />}
             {tx(badgeText)}
           </span>
         )}
@@ -333,7 +333,7 @@ function Card({ title, desc, cta, to, external, disabled, icon, badge, badgeText
 
       <h3 className={`font-serif mb-1.5 ${feature ? "text-3xl" : "text-xl"}`}>{tx(title)}</h3>
       <p className={`text-sm leading-relaxed ${feature ? "text-ivory/70 max-w-sm dark:text-muted-foreground" : "text-muted-foreground"}`}>{tx(desc)}</p>
-      {hint && <p className={`mt-2 text-xs ${feature ? "text-gold" : "text-muted-foreground/80"}`}>{tx(hint)}</p>}
+      {hint && <p className={`mt-2 text-xs ${feature ? "text-gold" : "text-muted-foreground"}`}>{tx(hint)}</p>}
 
       {figures && figures.length > 0 && (
         <div className="mt-8 grid grid-cols-2 gap-6 border-t border-current/10 pt-6">
@@ -740,7 +740,7 @@ function Dashboard() {
             <div className="text-center mt-4">
               <button
                 onClick={() => setShowAllCards((v) => !v)}
-                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-sm px-5 py-2 hover:bg-secondary transition-colors active:scale-95 duration-200"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md px-5 py-2 hover:bg-secondary transition-colors active:scale-95 duration-200"
               >
                 {showAllCards ? tr("إخفاء الأدوات الإضافية") : tr("عرض كل الأدوات")}
                 <ArrowLeft className={`h-3.5 w-3.5 transition-transform ${showAllCards ? "rotate-90" : "-rotate-90"}`} />
@@ -758,7 +758,7 @@ function Dashboard() {
             </div>
 
             {!hasAnyStats && profile?.is_published && profile?.username && (
-              <div className="mb-10 rounded-2xl border border-gold/30 bg-gold/5 p-5 text-sm leading-relaxed flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mb-10 rounded-xl border border-gold/30 bg-gold/5 p-5 text-sm leading-relaxed flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <strong>{g(tr("ملفكِ منشور وجاهز."), tr("ملفك منشور وجاهز."))}</strong> {g(tr("ضعي"), tr("ضع"))}{" "}{tr("رابطه في بايو إنستجرام لتبدأ العرائس بالحجز مباشرة.")}
                   <div className="mt-1 text-xs text-muted-foreground" dir="ltr">{publicUrl.replace(/^https?:\/\//, "")}</div>
@@ -772,7 +772,7 @@ function Dashboard() {
               <div className="mb-12">
                 <motion.div variants={staggerContainer} initial={intro ? "hidden" : false} animate="visible" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <NumStat
-                    icon={<TrendingUp className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />}
+                    icon={<TrendingUp className="h-5 w-5 text-gold" />}
                     label={tr("إيرادات هذا الشهر")}
                     value={stats.monthRevenue}
                     suffix={tr("د.أ")}
@@ -782,14 +782,14 @@ function Dashboard() {
                   />
                   <div className={showMoreStats ? "contents" : "hidden sm:contents"}>
                   <NumStat
-                    icon={<DollarSign className="h-5 w-5 text-amber-600" />}
+                    icon={<DollarSign className="h-5 w-5 text-gold" />}
                     label={tr("عرابين معلّقة")}
                     value={stats.pendingDepositsAmount}
                     suffix={tr("د.أ")}
                     sub={stats.pendingDepositNames?.length ? tr("من {0}", [stats.pendingDepositNames.join("، ")]) : tr("لا عرابين معلّقة")}
                   />
                   <NumStat
-                    icon={<Send className="h-5 w-5 text-violet-600 dark:text-violet-400" />}
+                    icon={<Send className="h-5 w-5 text-gold" />}
                     label={tr("تسليمات خلال ٧ أيام")}
                     value={stats.deliveriesDueSoon}
                     sub={stats.deliveriesDueSoon > 0 ? g(tr("تابعيها في لوحة الإنتاج"), tr("تابعها في لوحة الإنتاج")) : tr("لا تسليمات قريبة")}
@@ -808,8 +808,8 @@ function Dashboard() {
                     >
                       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
                         <NumStat compact icon={<Calendar className="h-4 w-4 text-gold" />} label={tr("حجوزات مؤكّدة")} value={stats.confirmed} />
-                        <NumStat compact icon={<Clock className="h-4 w-4 text-amber-600" />} label={tr("بانتظار العربون")} value={stats.pending} />
-                        <NumStat compact icon={<Calendar className="h-4 w-4 text-blue-600" />} label={tr("مناسبات خلال ٣٠ يوماً")} value={stats.upcoming30} />
+                        <NumStat compact icon={<Clock className="h-4 w-4 text-gold" />} label={tr("بانتظار العربون")} value={stats.pending} />
+                        <NumStat compact icon={<Calendar className="h-4 w-4 text-gold" />} label={tr("مناسبات خلال ٣٠ يوماً")} value={stats.upcoming30} />
                         <NumStat compact icon={<Star className="h-4 w-4 text-gold" />} label={tr("التقييم ({0})", [stats.reviews])} value={stats.avgRating} fractionDigits={1} fallback={stats.avgRating ? undefined : "—"} />
                       </div>
                     </motion.div>
@@ -828,7 +828,7 @@ function Dashboard() {
             )}
 
             {delivery && (
-              <div className="mb-4 rounded-2xl border border-border bg-card px-4 py-3 sm:p-4 text-sm">
+              <div className="mb-4 rounded-xl border border-border bg-card px-4 py-3 sm:p-4 text-sm">
                 <strong className="block">{tr("معدّل تسليمك: ~{0} يوماً", [delivery.days])}</strong>
                 {/* الشرح للشاشات الكبيرة فقط؛ الهاتف يكتفي بالرقم */}
                 <span className="hidden sm:inline text-muted-foreground">

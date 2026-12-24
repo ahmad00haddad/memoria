@@ -54,13 +54,13 @@ export function PushOptIn() {
   const dismiss = () => { setState("hidden"); try { localStorage.setItem(dismissKey(), "1"); } catch { /* ignore */ } };
 
   return (
-    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-gold/40 bg-gold/5 p-4">
+    <div className="mb-6 flex items-center gap-3 rounded-xl border border-gold/40 bg-gold/5 p-4">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><Bell className="h-5 w-5" /></span>
       <div className="min-w-0 flex-1">
         <div className="text-sm font-medium">{g(t("لا تفوّتي أي طلب"), t("لا تفوّت أي طلب"))}</div>
         <div className="text-xs text-muted-foreground">{t("إشعار على هاتفك لحظة وصول طلب أو عربون")}</div>
       </div>
-      <button type="button" onClick={enable} disabled={state === "busy"} className="min-h-10 shrink-0 rounded-full bg-gold px-4 text-sm font-medium text-charcoal disabled:opacity-60">{t("تفعيل")}</button>
+      <button type="button" onClick={enable} disabled={state === "busy"} className="min-h-10 shrink-0 rounded-full border border-gold/60 px-4 text-sm font-medium text-foreground hover:bg-gold/15 disabled:opacity-60">{t("تفعيل")}</button>
       <button type="button" onClick={dismiss} aria-label={t("إغلاق")} className="grid h-10 w-8 shrink-0 place-items-center text-muted-foreground"><X className="h-4 w-4" /></button>
     </div>
   );
