@@ -151,7 +151,7 @@ export function Header() {
         )}
         <Link to="/notifications" aria-label={t("الإشعارات")} className="relative grid h-10 w-10 place-items-center text-muted-foreground">
           <Bell className="h-5 w-5" />
-          {unreadNotifs > 0 && <span key={unreadNotifs} className="elastic-dot absolute end-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[10px] text-white">{unreadNotifs > 9 ? "9+" : unreadNotifs}</span>}
+          {unreadNotifs > 0 && <span key={unreadNotifs} className="elastic-dot absolute end-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[10px] text-destructive-foreground">{unreadNotifs > 9 ? "9+" : unreadNotifs}</span>}
         </Link>
       </div>
     )}

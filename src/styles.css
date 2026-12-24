@@ -204,6 +204,7 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
   --secondary-foreground: #FAF7F2;
   --muted: #3A302B;
   --muted-foreground: #CDBFB3;
+  --destructive-foreground: #241D1A;
   --accent: #463A33;
   --accent-foreground: #FAF7F2;
   --border: rgb(250 247 242 / 0.12);
@@ -215,6 +216,8 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
 
   /* dark grounds take champagne everywhere; only a champagne or ivory ground needs clay */
   & :is(.bg-secondary, .bg-secondary\/80, .bg-secondary\/70, .bg-secondary\/60, .bg-secondary\/50, .bg-secondary\/40, .bg-muted, .bg-accent, .bg-card, .bg-background, .bg-popover, .bg-charcoal, .bg-gold\/5, .bg-gold\/10, .bg-gold\/15, .bg-gold\/20, .bg-gold\/25) { --gold-ink: #C9AC92; --gold-text: #C9AC92; }
+  /* espresso buttons sit on espresso cards here, so they get a hairline edge */
+  & :is(a, button).bg-charcoal { box-shadow: inset 0 0 0 1px rgb(250 247 242 / 0.18); }
   & .bg-ivory { --gold-ink: #8A6A54; --gold-text: #8A6A54; }
   & .bg-primary { --gold-ink: #2E2622; --gold-text: #2E2622; }
 }

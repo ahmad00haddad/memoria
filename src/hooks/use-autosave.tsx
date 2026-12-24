@@ -72,7 +72,7 @@ export function AutosaveChip({ status, retry }: { status: AutosaveStatus; retry:
           transition={{ type: "spring", stiffness: 500, damping: 18 }}
           className="pointer-events-none fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-50 flex justify-center sm:top-20"
         >
-          <div key={status} role="status" className={`elastic-bump pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs shadow-lg ${status === "error" ? "bg-destructive text-white" : "bg-charcoal text-ivory dark:bg-gold dark:text-charcoal"}`}>
+          <div key={status} role="status" className={`elastic-bump pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs shadow-lg ${status === "error" ? "bg-destructive text-destructive-foreground" : "bg-charcoal text-ivory dark:bg-gold dark:text-charcoal"}`}>
             {status === "saving" && <><Loader2 className="h-3.5 w-3.5 animate-spin" />{t("يُحفظ…")}</>}
             {status === "saved" && <><Check className="elastic-pop h-3.5 w-3.5" />{t("حُفظ")}</>}
             {status === "error" && <><AlertCircle className="h-3.5 w-3.5" />{t("تعذّر الحفظ")}<button type="button" onClick={retry} className="ms-1 underline">{t("إعادة")}</button></>}
