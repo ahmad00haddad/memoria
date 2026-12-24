@@ -15,7 +15,7 @@ export const sendGalleryDeliveredEmail = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { userId } = context as any;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { sendEmail } = await import("@/lib/email.server");
+    const { sendEmail, emailHeader } = await import("@/lib/email.server");
 
     const { data: bk } = await supabaseAdmin
       .from("bookings")
@@ -50,22 +50,20 @@ export const sendGalleryDeliveredEmail = createServerFn({ method: "POST" })
 
     const photographerName = prof?.display_name || "المصوّرة";
     const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"></head>
-<body style="margin:0;background:#f7f5f1;font-family:Tahoma,Arial,sans-serif;color:#1a1a1a;">
+<body style="margin:0;background:#FAF7F2;font-family:Tahoma,Arial,sans-serif;color:#2E2622;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="100%" style="max-width:560px;background:#fff;border:1px solid #e6e2d8;border-radius:4px;overflow:hidden;">
-        <tr><td style="padding:24px 28px;border-bottom:1px solid #efece4;">
-          <div style="font-family:Georgia,serif;font-size:22px;color:#a07a32;">Halesse</div>
-        </td></tr>
+      <table role="presentation" width="100%" style="max-width:560px;background:#fff;border:1px solid #E6DACF;border-radius:12px;overflow:hidden;">
+        ${emailHeader()}
         <tr><td style="padding:28px;">
-          <h1 style="font-family:Georgia,serif;font-size:22px;margin:0 0 16px;">صورك جاهزة! 🎉</h1>
+          <h1 style="font-size:22px;margin:0 0 16px;">صورك جاهزة! 🎉</h1>
           <p>مرحباً ${bk.client_name || "عميلتنا"},</p>
           <p>يسعدنا إعلامك بأن صور حجزك مع <strong>${photographerName}</strong> بتاريخ <strong>${bk.event_date}</strong> أصبحت جاهزة!</p>
-          ${bk.selection_link ? `<p style="margin:16px 0;"><a href="${bk.selection_link}" style="background:#a07a32;color:#fff;text-decoration:none;padding:12px 24px;border-radius:3px;display:inline-block;">عرض الصور</a></p>` : ''}
-          ${trackUrl ? `<p style="font-size:13px;color:#7a7466;">يمكنك متابعة تفاصيل حجزك من هنا: <a href="${trackUrl}" style="color:#a07a32;">${trackUrl}</a></p>` : ''}
-          ${reviewUrl ? `<p style="margin-top:20px;padding:16px;background:#faf8f3;border-radius:4px;font-size:13px;">نتمنى أنك راضية عن التجربة! <a href="${reviewUrl}" style="color:#a07a32;font-weight:600;">اتركي تقييمك هنا</a> — رأيك يساعد العرائس الأخريات.</p>` : ''}
+          ${bk.selection_link ? `<p style="margin:16px 0;"><a href="${bk.selection_link}" style="background:#2E2622;color:#FAF7F2;text-decoration:none;padding:12px 24px;border-radius:24px;display:inline-block;">عرض الصور</a></p>` : ''}
+          ${trackUrl ? `<p style="font-size:13px;color:#735643;">يمكنك متابعة تفاصيل حجزك من هنا: <a href="${trackUrl}" style="color:#8A6A54;">${trackUrl}</a></p>` : ''}
+          ${reviewUrl ? `<p style="margin-top:20px;padding:16px;background:#FAF7F2;border-radius:12px;font-size:13px;">نتمنى أنك راضية عن التجربة! <a href="${reviewUrl}" style="color:#8A6A54;font-weight:600;">اتركي تقييمك هنا</a> — رأيك يساعد العرائس الأخريات.</p>` : ''}
         </td></tr>
-        <tr><td style="padding:16px 28px;background:#faf8f3;border-top:1px solid #efece4;font-size:11px;color:#8a8472;text-align:center;">
+        <tr><td style="padding:16px 28px;background:#FAF7F2;border-top:1px solid #F3EAE2;font-size:11px;color:#735643;text-align:center;">
           رسالة آلية من Halesse — لا داعي للرد مباشرة.
         </td></tr>
       </table>
