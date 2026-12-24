@@ -366,7 +366,7 @@ function PricingMgr() {
                 </button>
               )}
               <div className="flex items-start justify-between gap-3 mb-5">
-                <div className="flex gap-2">
+                <div className="flex min-w-0 flex-wrap gap-2">
                   <select aria-label={t("نوع الخدمة")} value={r.service} onChange={(e) => upd(i, "service", e.target.value)} className="rounded-full bg-secondary px-3 py-1.5 text-xs outline-none ring-1 ring-transparent focus:ring-gold/50">
                     <option value="photography">{t("تصوير فوتوغرافي")}</option>
                     <option value="cinematic_video">{t("فيديو سينمائي")}</option>
@@ -378,7 +378,7 @@ function PricingMgr() {
                     <option value="addon">{t("إضافة")}</option>
                   </select>
                 </div>
-                <div className="flex gap-1">
+                <div className="flex shrink-0 gap-1">
                   <button onClick={() => duplicate(i)} aria-label={t("نسخ الباقة")} title={t("نسخ الباقة")} className="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                     <Copy className="h-4 w-4" />
                   </button>

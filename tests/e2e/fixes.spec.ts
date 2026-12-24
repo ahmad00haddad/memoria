@@ -56,6 +56,22 @@ test.describe("dashboard", () => {
     await expect(hint).toHaveCount(1); // الباقة الثانية ما زالت ناقصة
   });
 
+  test.describe("on a phone", () => {
+    test.use({ viewport: PHONE });
+
+    for (const lang of ["ar", "en"]) test(`packages: nothing sticks out of the card or the page (${lang})`, async ({ page }) => {
+      await open(page, `/dashboard/pricing?lang=${lang}`);
+      await page.locator("#pricing-list button").nth(1).click();
+      const del = page.getByRole("button", { name: lang === "ar" ? "حذف الباقة" : /delete package/i });
+      await expect(del).toBeVisible({ timeout: 30_000 });
+      await page.waitForTimeout(600);
+      const r = await del.evaluate((el) => {
+        const b = el.getBoundingClientRect(), c = el.closest(".group")!.getBoundingClientRect();
+        return { inside: b.left >= c.left && b.right <= c.right, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      });
+      expect(r).toEqual({ inside: true, sideways: 0 });
+    });
+  });
 });
 
 test("search reads q, minPrice and maxPrice from the address", async ({ page }) => {
