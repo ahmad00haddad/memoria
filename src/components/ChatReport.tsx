@@ -22,7 +22,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setOpen(false)}>
-          <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} className="elastic-modal relative w-full max-w-md rounded-xl border border-border bg-background p-6 shadow-2xl">
+          <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} className="elastic-modal relative w-full max-w-md rounded-xl border border-border bg-background p-6 shadow-elegant">
             <button onClick={() => setOpen(false)} aria-label={tr("إغلاق")} className="absolute end-3 top-3 text-muted-foreground"><X className="h-5 w-5" /></button>
             {done ? (
               <div className="py-4 text-center">
@@ -35,7 +35,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
                 <p className="text-xs text-muted-foreground">{tr("كلام مسيء، ضغط أو تهديد، طلب دفع خارج المنصّة، أو رابط مشبوه. الرسائل محفوظة عندنا، فاكتبي باختصار ماذا حدث.")}</p>
                 <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={2000} placeholder={tr("ماذا حدث؟")}
                   className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm" />
-                <button onClick={submit} disabled={busy || text.trim().length < 5} className="w-full rounded-full bg-charcoal py-2.5 text-sm text-ivory disabled:opacity-50">{tr("إرسال البلاغ")}</button>
+                <button onClick={submit} disabled={busy || text.trim().length < 5} className="w-full rounded-full bg-charcoal py-2.5 text-sm text-ivory dark:ring-1 dark:ring-gold/40 disabled:opacity-50">{tr("إرسال البلاغ")}</button>
               </div>
             )}
           </div>

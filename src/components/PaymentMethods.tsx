@@ -4,7 +4,7 @@ import { g } from "@/hooks/use-gender";
 import { t as tr, tx, locale } from "@/i18n";
 import { JO_BANKS, WALLETS, emptyMethod, isUsable, missingFields, type PaymentKind, type PaymentMethod } from "@/lib/payment-methods";
 
-const input = "w-full rounded-sm border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50";
+const input = "w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold/50";
 
 const KIND_LABEL: Record<PaymentKind, string> = { cliq: "CliQ", wallet: "محفظة إلكترونية", bank: "تحويل بنكي" };
 const KIND_ICON: Record<PaymentKind, typeof Zap> = { cliq: Zap, wallet: Smartphone, bank: Landmark };
@@ -64,7 +64,7 @@ export function PaymentMethodsEditor({ value, onChange }: { value: PaymentMethod
               </Field>
               <Field label="ملاحظة (اختياري)"><input className={input} value={m.note ?? ""} onChange={(e) => set(i, { note: e.target.value })} placeholder={tr("مثلاً: اكتبي اسمكِ في ملاحظة التحويل")} /></Field>
             </div>
-            {incomplete && <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">{tr("ناقص: {0}", [missing.map((x) => tr(x)).join("، ")])}</p>}
+            {incomplete && <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{tr("ناقص: {0}", [missing.map((x) => tr(x)).join("، ")])}</p>}
           </div>
         );
       })}
@@ -88,7 +88,7 @@ function Row({ label, value, ltr }: { label: string; value?: string; ltr?: boole
   return (
     <div className="flex items-center justify-between gap-3 py-1.5">
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">{tx(label)}</div>
+        <div className="text-[10px] uppercase ltr:tracking-[0.15em] text-muted-foreground">{tx(label)}</div>
         <div className={`break-all ${ltr ? "font-mono text-base" : "text-sm"}`} dir={ltr ? "ltr" : undefined}>{tx(value)}</div>
       </div>
       <CopyButton value={value} label={tr("نسخ")} />
@@ -114,7 +114,7 @@ export function PaymentMethodsView({ methods, amount, reference }: { methods: Pa
   ].filter(Boolean) as string[];
   return (
     <div className="space-y-3">
-      <div className="rounded-sm border border-amber-400/60 bg-amber-50/60 p-3 text-sm dark:border-amber-800/60 dark:bg-amber-950/20">
+      <div className="rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm dark:border-amber-500/40">
         <div className="mb-1.5 flex items-center gap-1.5 font-medium text-amber-800 dark:text-amber-300"><ShieldAlert className="h-4 w-4" />{tr("قبل أن تحوّلي — التحويل لا يُسترجع")}</div>
         <ol className="list-decimal space-y-1 ps-5 text-[13px] leading-relaxed">
           {checks.map((c, i) => <li key={i}>{tx(c)}</li>)}
@@ -124,7 +124,7 @@ export function PaymentMethodsView({ methods, amount, reference }: { methods: Pa
       {list.map((m, i) => {
         const Icon = KIND_ICON[m.kind];
         return (
-          <div key={i} className="rounded-sm border border-border bg-card p-3">
+          <div key={i} className="rounded-md border border-border bg-card p-3">
             <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-medium text-gold"><Icon className="h-3.5 w-3.5" />{m.kind === "wallet" && m.provider ? tx(m.provider) : tx(KIND_LABEL[m.kind])}</div>
             {m.kind === "cliq" && <><Row label="CliQ alias" value={m.alias} ltr /><Row label="البنك أو المحفظة" value={m.provider} /></>}
             {m.kind === "wallet" && <Row label="رقم المحفظة" value={m.number} ltr />}
