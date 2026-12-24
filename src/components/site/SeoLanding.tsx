@@ -91,7 +91,7 @@ export function SeoLanding(props: {
               {list.map((p, i) => (
                 // على الهاتف: أول ٣ مصوّرات فقط، والزر تحتها يفتح الكل
                 <li key={p.username} className={i >= 3 ? "hidden sm:block" : ""}>
-                  <Link to="/photographers/$username" params={{ username: p.username }} className="block rounded-sm border border-border bg-card p-4 hover:border-gold/40 transition">
+                  <Link to="/photographers/$username" params={{ username: p.username }} className="block rounded-xl border border-border bg-card p-4 hover:border-gold/40 transition">
                     <div className="font-serif text-lg">{tx(p.display_name)}</div>
                     <div className="text-xs text-muted-foreground mt-1">{[p.city, p.tagline].filter(Boolean).join(" · ")}</div>
                   </Link>
@@ -100,7 +100,7 @@ export function SeoLanding(props: {
             </ul>
           )}
           {list.length > 0 && (
-            <a href={searchHref} className="inline-block mt-5 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90">  
+            <a href={searchHref} className="inline-block mt-5 bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal">  
               {props.cityLabel ? t("كل المصوّرات في {0}", [props.cityLabel]) : t("ابحثي عن مصوّرة")}  
             </a>
           )}
@@ -108,7 +108,7 @@ export function SeoLanding(props: {
           <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-3 sm:mb-4">{t("أسئلة شائعة")}</h2>
           <div className="space-y-3">
             {props.faqs.map((f) => (
-              <details key={f.q} className="rounded-sm border border-border bg-card p-4">
+              <details key={f.q} className="rounded-xl border border-border bg-card p-4">
                 <summary className="cursor-pointer font-medium">{tx(f.q)}</summary>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{tx(f.a)}</p>
               </details>

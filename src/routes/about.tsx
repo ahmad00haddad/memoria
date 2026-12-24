@@ -24,7 +24,7 @@ function AboutPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-16 max-w-3xl">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("من نحن")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("من نحن")}</div>
         <h1 className="font-serif text-4xl sm:text-5xl mb-4 sm:mb-6"><RevealWords lines={[t("ذاكرة يومكِ، تُحفظ بأمان.")]} /></h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed sm:leading-loose mb-8 sm:mb-12">
           {t("ميموريا منصّة أردنية متخصّصة، أُسّست لتنظيم رحلة حجز مصوّرات الأعراس من البحث حتى التسليم — بعيداً عن فوضى الرسائل، الأسعار الغامضة، والمواعيد المتداخلة.")}
@@ -48,7 +48,7 @@ function AboutPage() {
           </Block>
         </section>
 
-        <section className="mt-10 sm:mt-16 rounded-2xl border border-border/60 bg-card p-5 sm:p-8">
+        <section className="mt-10 sm:mt-16 rounded-xl border border-border/60 bg-card p-5 sm:p-8">
           <h2 className="font-serif text-2xl mb-4 sm:mb-6">{t("الكيان والتواصل")}</h2>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold" /><span>{t("إربد، المملكة الأردنية الهاشمية")}</span></li>

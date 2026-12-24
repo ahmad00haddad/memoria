@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { RevealWords, RiseIn } from "@/components/site/Reveal";
-import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, Receipt, ArrowLeft, Sparkles } from "lucide-react";
+import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, Receipt, ArrowLeft } from "lucide-react";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
 
@@ -44,22 +44,22 @@ function ForClientsPage() {
       <Header />
       <main>
         <section className="container-editorial py-16 sm:py-24 text-center">
-          <div className="text-xs uppercase tracking-[0.3em] text-gold mb-3">{t("للعميلة")}</div>
+          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-3">{t("للعميلة")}</div>
           <h1 className="font-serif text-4xl sm:text-5xl leading-tight mb-4"><RevealWords lines={[t("احجزي مصوّرة عرسكِ"), t("بسعر واتفاق واضحين")]} /></h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {t("Memoria منصّة متخصّصة في مصوّرات الأعراس في الأردن. ترين السعر وسياسة الإلغاء قبل التحويل، ويبقى إيصال العربون وتفاصيل الاتفاق محفوظة في صفحة حجزكِ.")}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+            <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
               {t("ابدئي البحث الآن")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
-            <Link to="/guide" className="border border-border px-6 py-3 rounded-sm hover:bg-secondary">{t("كيف يعمل الحجز؟")}</Link>
+            <Link to="/guide" className="border border-border px-6 py-3 rounded-full hover:bg-secondary">{t("كيف يعمل الحجز؟")}</Link>
           </div>
         </section>
 
         <section className="container-editorial pb-16">
           <div className="text-center mb-12">
-            <div className="text-xs uppercase tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
+            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
             <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار Memoria")}</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -67,8 +67,8 @@ function ForClientsPage() {
               const Icon = f.icon;
               return (
                 <RiseIn key={f.title} index={i}>
-                <div className="group h-full rounded-sm border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
-                  <div className="grid h-11 w-11 place-items-center rounded-sm bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
+                <div className="group h-full rounded-xl border border-border bg-card p-6 hover:border-gold/40 hover:shadow-elegant transition">
+                  <div className="grid h-11 w-11 place-items-center rounded-md bg-gold/10 text-gold mb-4 transition-colors duration-500 group-hover:bg-gold group-hover:text-charcoal">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-serif text-xl mb-2">{tx(f.title)}</h3>
@@ -92,10 +92,9 @@ function ForClientsPage() {
 
         <section className="bg-secondary/40 py-16">
           <div className="container-editorial text-center">
-            <Sparkles className="h-10 w-10 text-gold mx-auto mb-4" />
             <h2 className="font-serif text-3xl mb-3">{t("جاهزة لتجدي مصوّرتك؟")}</h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("ابدئي البحث الآن وقارني الأعمال والأسعار والتوفّر في مكان واحد.")}</p>
-            <Link to="/search" className="bg-gold text-charcoal px-8 py-3 rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+            <Link to="/search" className="bg-gold text-charcoal px-8 py-3 rounded-full hover:opacity-90 inline-flex items-center gap-2">
               {t("ابحثي عن مصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
           </div>

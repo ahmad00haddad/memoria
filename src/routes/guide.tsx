@@ -3,7 +3,7 @@ import { getLang, dirOf } from "@/i18n";
 import {
   Search, Calendar, FileSignature, CreditCard, Camera, PackageCheck,
   UserPlus, Image as ImageIcon, DollarSign, Bell, MessageSquare, Star,
-  ShieldCheck, Sparkles, ArrowLeft, CheckCircle2, ChevronRight, X,
+  ShieldCheck, ArrowLeft, CheckCircle2, ChevronRight, X,
   Smartphone, HeartHandshake, Clock, Ban, Shield, TrendingUp, Wallet,
 } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -118,15 +118,15 @@ function StepCard({ step, index, accent }: { step: Step; index: number; accent: 
   const ring = accent === "primary" ? "ring-primary/20 bg-primary/5" : "ring-accent/30 bg-accent/10";
   const iconBg = accent === "primary" ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground";
   return (
-    <div className={`relative rounded-2xl border bg-card p-6 shadow-sm ring-1 ${ring}`}>
+    <div className={`relative rounded-xl border bg-card p-6 ${ring}`}>
       <div className={`absolute -top-4 start-6 flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${iconBg}`}>
         {index + 1}
       </div>
       <div className="mb-3 flex items-center gap-3">
-        <div className="rounded-lg bg-background p-2 ring-1 ring-border">
+        <div className="rounded-md bg-background p-2 ring-1 ring-border">
           <Icon className="h-5 w-5 text-foreground" />
         </div>
-        <h3 className="text-lg font-bold text-foreground">{step.title.replace(/^[٠-٩]+\.\s*/, "")}</h3>
+        <h3 className="text-lg font-semibold text-foreground">{step.title.replace(/^[٠-٩]+\.\s*/, "")}</h3>
       </div>
       <p className="text-sm leading-7 text-muted-foreground">{tx(step.body)}</p>
       {step.bullets && (
@@ -152,18 +152,18 @@ function GuidePage() {
       {/* الشريط العلوي المشترك — كان مفقوداً في هذه الصفحة فيتعذّر الرجوع */}
       <Header />
       {/* Hero */}
-      <header className="border-b bg-gradient-to-b from-primary/5 to-background">
+      <header className="border-b bg-background">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <Link
             to="/"
-            className="mb-4 inline-flex items-center gap-1.5 rounded-sm border border-input bg-background px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
+            className="mb-4 inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-accent"
           >
             <ChevronRight className="h-4 w-4" />{" "}{t("العودة للرئيسية")}
           </Link>
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-            <Sparkles className="h-3.5 w-3.5" />{" "}{t("دليل شامل خطوة بخطوة")}
+            {t("دليل شامل خطوة بخطوة")}
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="text-3xl font-medium text-foreground sm:text-5xl">
             <RevealWords lines={[t("كيف يعمل")]} />{" "}
             <motion.span
               className="inline-block text-primary"
@@ -178,10 +178,10 @@ function GuidePage() {
             {t("رحلتان واضحتان: واحدة للعروس التي تبحث عن مصوّرة تثق بها، وواحدة للمصوّرة التي تريد تنظيم عملها. اختاري رحلتكِ وابدئي.")}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/search" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+            <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
               {t("ابحثي عن مصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
-            <Link to="/login" className="inline-flex items-center gap-2 rounded-lg border border-input bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-accent">
+            <Link to="/login" className="inline-flex items-center gap-2 rounded-full border border-input bg-background px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-accent">
               {t("سجّلي كمصوّرة")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
           </div>
@@ -213,7 +213,7 @@ function GuidePage() {
             <Search className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{t("رحلة العروس")}</h2>
+            <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("رحلة العروس")}</h2>
             <p className="text-sm text-muted-foreground">{t("من البحث عن مصوّرة إلى استلام صور العمر")}</p>
           </div>
         </div>
@@ -230,7 +230,7 @@ function GuidePage() {
               <Camera className="h-6 w-6 text-foreground" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{t("رحلة المصوّرة")}</h2>
+              <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">{t("رحلة المصوّرة")}</h2>
               <p className="text-sm text-muted-foreground">{t("من التسجيل إلى إدارة عمل احترافي متكامل")}</p>
             </div>
           </div>
@@ -247,7 +247,7 @@ function GuidePage() {
             <TrendingUp className="h-3.5 w-3.5" />
             {t("لماذا Memoria أفضل؟")}
           </div>
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
+          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
             {t("الفرق بيننا وبين")}{" "}<span className="text-primary">{t("إنستغرام")}</span>{" "}{t("و")}<span className="text-primary">{t("واتساب")}</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
@@ -267,7 +267,7 @@ function GuidePage() {
           </button>
         </div>
         <div className={`${showCompare ? "mt-6" : "hidden"} sm:block sm:mt-0`}>
-        <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <div className="overflow-hidden rounded-xl border bg-card">
           {/* Header row */}
           <div className="grid grid-cols-3 border-b bg-muted/40 text-sm font-semibold text-foreground">
             <div className="border-e px-4 py-3 text-center sm:py-4">{t("النقطة")}</div>
@@ -330,11 +330,11 @@ function GuidePage() {
                 <span className="sm:hidden">{row.label.split(" ").slice(0, 2).join(" ")}</span>
               </div>
               <div className="flex items-start gap-2 border-e px-4 py-4 text-foreground/90">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
                 <span>{tx(row.us)}</span>
               </div>
               <div className="flex items-start gap-2 px-4 py-4 text-muted-foreground">
-                <X className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
+                <X className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-300" />
                 <span>{tx(row.them)}</span>
               </div>
             </div>
@@ -347,11 +347,11 @@ function GuidePage() {
             { icon: Smartphone, title: t("تجربة موحّدة"), body: t("لا حاجة للتنقّل بين تطبيقات — كل شيء من البحث حتى التسليم في مكان واحد.") },
             { icon: Ban, title: t("لا مضايقات"), body: t("رقمكِ لا يظهر للعموم، وكل طلب يصلكِ بتفاصيله كاملة.") },
           ].map((card) => (
-            <div key={card.title} className="rounded-xl border bg-card p-5 shadow-sm">
-              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+            <div key={card.title} className="rounded-xl border bg-card p-5">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10">
                 <card.icon className="h-5 w-5 text-primary" />
               </div>
-              <h4 className="text-base font-bold text-foreground">{tx(card.title)}</h4>
+              <h4 className="text-base font-semibold text-foreground">{tx(card.title)}</h4>
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{tx(card.body)}</p>
             </div>
           ))}
@@ -361,11 +361,11 @@ function GuidePage() {
 
       {/* Trust footer */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
-        <div className="rounded-2xl border bg-card p-6 sm:p-10">
+        <div className="rounded-xl border bg-card p-6 sm:p-10">
           <div className="flex items-start gap-4">
             <ShieldCheck className="h-8 w-8 shrink-0 text-primary" />
             <div>
-              <h3 className="text-xl font-bold text-foreground">{t("حماية للطرفين")}</h3>
+              <h3 className="text-xl font-semibold text-foreground">{t("حماية للطرفين")}</h3>
               <p className="mt-2 text-sm leading-7 text-muted-foreground">
                 {t("أسعار مكتوبة، تقويم لا يقبل الحجز المزدوج، سياسة عربون معلنة، إيصالات محفوظة، وتقييمات فقط من عرائس أتممن الحجز.")}
               </p>

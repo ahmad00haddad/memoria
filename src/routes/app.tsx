@@ -122,7 +122,7 @@ function AppDownloadPage() {
               </p>
               <Link
                 to="/"
-                className="bg-charcoal text-ivory px-8 py-3 rounded-sm font-medium hover:opacity-90 transition-opacity"
+                className="bg-charcoal text-ivory px-8 py-3 rounded-full font-medium hover:opacity-90 transition-opacity dark:bg-gold dark:text-charcoal"
               >
                 {t("ابدئي الآن")}
               </Link>
@@ -160,7 +160,7 @@ function AppDownloadPage() {
             { icon: Zap, label: t("سريع جداً") },
             { icon: Bell, label: t("إشعارات فورية") },
           ].map(({ icon: Icon, label }) => (
-            <div key={label} className="border border-border rounded-sm py-3 px-2 flex flex-col items-center gap-1.5">
+            <div key={label} className="border border-border rounded-xl py-3 px-2 flex flex-col items-center gap-1.5">
               <Icon className="h-4 w-4 text-gold" />
               <span className="text-muted-foreground">{tx(label)}</span>
             </div>
@@ -181,7 +181,7 @@ function AppDownloadPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-4 border border-border rounded-sm p-4"
+                className="flex items-start gap-4 border border-border rounded-xl p-4"
               >
                 <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gold/10 text-gold flex items-center justify-center text-sm font-bold">
                   {index + 1}
@@ -212,7 +212,7 @@ function AppDownloadPage() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="border border-border rounded-sm p-6 flex flex-col items-center gap-4 text-center"
+              className="border border-border rounded-xl p-6 flex flex-col items-center gap-4 text-center"
             >
               <div className="w-14 h-14 rounded-full bg-gold/10 flex items-center justify-center">
                 <Download className="h-6 w-6 text-gold" />
@@ -235,12 +235,12 @@ function AppDownloadPage() {
                 <button
                   onClick={triggerInstall}
                   disabled={busy}
-                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
+                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-full disabled:opacity-60 transition-opacity"
                 >
                   {busy ? t("جاري التثبيت…") : t("ثبّت التطبيق")}
                 </button>
               ) : (
-                <p className="text-xs text-muted-foreground border border-dashed border-border rounded-sm px-4 py-3 w-full">
+                <p className="text-xs text-muted-foreground border border-dashed border-border rounded-xl px-4 py-3 w-full">
                   {t("افتحي الصفحة في Chrome ثم اختاري «إضافة إلى الشاشة الرئيسية» من القائمة ⋮")}
                 </p>
               )}
@@ -262,7 +262,7 @@ function AppDownloadPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-4 border border-border rounded-sm p-4"
+                className="flex items-start gap-4 border border-border rounded-xl p-4"
               >
                 <span className="flex-shrink-0 w-7 h-7 rounded-full bg-gold/10 text-gold flex items-center justify-center text-sm font-bold">
                   {index + 1}
@@ -291,7 +291,7 @@ function AppDownloadPage() {
                 <button
                   onClick={triggerInstall}
                   disabled={busy}
-                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-sm disabled:opacity-60 transition-opacity"
+                  className="w-full bg-gold text-charcoal font-medium py-3 rounded-full disabled:opacity-60 transition-opacity"
                 >
                   {busy ? t("جاري التثبيت…") : t("ثبّت التطبيق الآن")}
                 </button>
