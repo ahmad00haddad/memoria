@@ -56,6 +56,18 @@ test.describe("dashboard", () => {
     await expect(hint).toHaveCount(1); // الباقة الثانية ما زالت ناقصة
   });
 
+  test("cancelled bookings are not listed as upcoming", async ({ page }) => {
+    const id = readSeed().lookId;
+    const live = await approvedBooking(id, far());
+    const gone = await approvedBooking(id, far());
+    must(await db.from("bookings").update({ client_name: "قائمة اختبار" }).eq("id", live.id));
+    must(await db.from("bookings").update({ client_name: "ملغاة اختبار", status: "cancelled" }).eq("id", gone.id));
+    await open(page, "/dashboard/calendar");
+    const list = page.getByRole("heading", { name: "الحجوزات القادمة" }).locator("xpath=following-sibling::div[1]");
+    await expect(list.getByText("قائمة اختبار")).toBeVisible({ timeout: 30_000 });
+    await expect(list.getByText("ملغاة اختبار")).toHaveCount(0);
+  });
+
   test.describe("on a phone", () => {
     test.use({ viewport: PHONE });
 
