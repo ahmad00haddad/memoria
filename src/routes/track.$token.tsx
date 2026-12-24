@@ -626,7 +626,7 @@ function TrackingPage() {
               <input type="text" placeholder={t("اسم صاحب الحساب الذي حوّلتِ منه (مطلوب)")} required value={note}
                         onChange={(e) => setNote(e.target.value)}
                         className="border border-border rounded-md px-3 py-2 text-sm bg-background" />
-              <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 text-sm transition-colors ${pickedFile ? "border-gold/60 bg-card" : "border-border hover:border-gold/40"}`}>
+              <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 text-sm transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background ${pickedFile ? "border-gold/60 bg-card" : "border-border hover:border-gold/40"}`}>
                 <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only"
                        onChange={(e) => setPickedFile(e.target.files?.[0] ?? null)} />
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary">
