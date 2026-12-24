@@ -90,7 +90,7 @@ BEGIN
   SELECT _photographer_id,
          'رسالة عامة',
          'general',
-         'مرحباً {{client_name}}، تحديث من ميموريا بخصوص حجزك مع {{photographer_name}}.',
+         'مرحباً {{client_name}}، تحديث من هالِس بخصوص حجزك مع {{photographer_name}}.',
          6
   WHERE NOT EXISTS (
     SELECT 1 FROM whatsapp_templates
@@ -101,7 +101,7 @@ $$;
 
 -- 2) القوالب المحفوظة: فقط ما بقي مطابقاً للنص الافتراضي القديم حرفياً. أي نص عدّلته المصوّرة لا يُمسّ.
 UPDATE public.whatsapp_templates
-SET body = 'مرحباً {{client_name}}، تحديث من ميموريا بخصوص حجزك مع {{photographer_name}}.'
+SET body = 'مرحباً {{client_name}}، تحديث من هالِس بخصوص حجزك مع {{photographer_name}}.'
 WHERE body = 'مرحباً {{client_name}}، تحديث من EliteCapture بخصوص حجزك مع {{photographer_name}}.';
 
 COMMIT;
