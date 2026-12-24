@@ -121,7 +121,7 @@ function PricingPage() {
             ) : (
               <>
                 <div className="text-4xl font-serif my-4 tabular-nums">
-                  {yearly && <span className="me-2 text-xl text-muted-foreground line-through decoration-gold/70">{PRICES.pro.monthly * 12}</span>}
+                  {yearly && <span className="mx-2 text-xl text-muted-foreground line-through decoration-gold/70">{PRICES.pro.monthly * 12}</span>}
                   {yearly ? PRICES.pro.yearly : PRICES.pro.monthly} <span className="text-xl font-sans">{t("د.أ")}</span> <span className="text-sm text-muted-foreground">{per}</span>
                 </div>
                 {yearly ? (

@@ -4,7 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { DoorHero, DoorIcon, OpenDoor } from "@/components/site/DoorScene";
 import doorBride from "@/assets/door-bride-tall.jpg";
 import { RiseIn } from "@/components/site/Reveal";
-import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, Receipt, ArrowLeft } from "lucide-react";
+import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, ReceiptText, ArrowLeft } from "lucide-react";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/for-clients")({
 // الأهم أولاً: ثلاثة أسباب، والباقي خلف زر
 const FEATURES = [
   { icon: Search, title: "السعر واليوم قبل أي رسالة", desc: "الباقات بأسعارها والأيام المحجوزة ظاهرة على صفحة المصوّرة، فلا تسألين «كم؟» و«هل أنتِ متاحة؟»." },
-  { icon: Receipt, title: "إثبات عربون موثّق", desc: "ارفعي إثبات تحويل العربون مباشرة من رابط التتبع. المصوّرة ترى الإشعار فوراً وتؤكّد." },
+  { icon: ReceiptText, title: "إثبات عربون موثّق", desc: "ارفعي إثبات تحويل العربون مباشرة من رابط التتبع. المصوّرة ترى الإشعار فوراً وتؤكّد." },
   { icon: Eye, title: "تتبّع كامل لحجزكِ", desc: "صفحة تتبّع خاصة بكِ ترين فيها مرحلة الحجز: بانتظار العربون، مؤكّد، يوم التصوير، قيد التحرير، جاهز للتسليم." },
   { icon: Shield, title: "شارة توثيق واضحة", desc: "لا يظهر في البحث إلا من أكملت إعداد ملفها واشتراكها فعّال. وشارة «موثّقة» تظهر لمن راجعنا هويتها وأعمالها، ولا تُشترى مع أي باقة، ويمكنكِ عرض الموثّقات وحدهنّ بفلتر واحد." },
   { icon: Search, title: "ابحثي بسهولة", desc: "فلترة دقيقة حسب المدينة والسعر والتقييم والتوفّر في تاريخ معيّن وفريق العمل — حتى لا تضيّعي وقتك." },
