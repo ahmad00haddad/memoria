@@ -46,8 +46,8 @@ export function WeddingCountdown({ eventDate, startTime, photographerName, steps
   const done = steps.filter((x) => x.done).length;
 
   return (
-    <section aria-label={tr("العدّ التنازلي ليوم العرس")} className="mb-6 sm:mb-8 overflow-hidden rounded-2xl border border-gold/30 bg-gradient-to-b from-gold/10 to-transparent p-5 text-center sm:p-8">
-      <div className="text-xs tracking-[0.3em] text-gold">{isToday ? tr("اليوم يومكِ") : tr("العدّ التنازلي ليومكِ")}</div>
+    <section aria-label={tr("العدّ التنازلي ليوم العرس")} className="mb-6 sm:mb-8 overflow-hidden rounded-2xl border border-border bg-card p-5 text-center sm:p-8">
+      <div className="text-xs ltr:tracking-[0.2em] text-gold">{isToday ? tr("اليوم يومكِ") : tr("العدّ التنازلي ليومكِ")}</div>
 
       {isToday ? (
         <motion.p
@@ -65,9 +65,9 @@ export function WeddingCountdown({ eventDate, startTime, photographerName, steps
             { v: p.m, l: tr("دقيقة") },
             { v: p.s, l: tr("ثانية") },
           ].map((u) => (
-            <div key={u.l} className="w-[4.5rem] rounded-xl bg-background/70 py-3 ring-1 ring-border sm:w-24">
+            <div key={u.l} className="w-[4.5rem] rounded-xl bg-background py-3 ring-1 ring-border sm:w-24">
               <div className="font-serif text-3xl tabular-nums sm:text-4xl" aria-live={u.l === "يوم" ? "polite" : "off"}>
-                <span key={u.v} className="elastic-bump">{u.v.toLocaleString(locale("ar-JO"))}</span>
+                <span key={u.v} className="tabular-nums">{u.v.toLocaleString(locale("ar-JO"))}</span>
               </div>
               <div className="mt-1 text-xs text-muted-foreground">{tx(u.l)}</div>
             </div>

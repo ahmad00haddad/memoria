@@ -61,15 +61,15 @@ function ClientError({ error, reset }: any) {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <div className="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-6">
-        <div className="h-24 w-24 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center">
-          <AlertTriangle className="h-12 w-12 text-red-500" />
+        <div className="h-24 w-24 bg-destructive/10 rounded-full flex items-center justify-center">
+          <AlertTriangle className="h-12 w-12 text-destructive" />
         </div>
         <div className="space-y-2 max-w-md">
           <h1 className="font-serif text-3xl">{t("عذراً! رابط التتبع واجه مشكلة")}</h1>
           <p className="text-muted-foreground">{t("الرابط غير صحيح أو حدث خطأ في النظام.")}</p>
         </div>
         <div className="flex gap-4">
-          <button onClick={reset} className="inline-flex items-center gap-2 bg-charcoal text-ivory px-6 py-3 rounded-sm hover:opacity-90 transition">
+          <button onClick={reset} className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-md hover:opacity-90 transition">
             <RefreshCcw className="h-4 w-4" />{" "}{t("تحديث الصفحة")}
           </button>
         </div>
@@ -206,7 +206,7 @@ function TrackingPage() {
             const ok = await confirm({ title: t("التحويل لواتساب"), description: t("سيتم نقلك لتطبيق واتساب للتواصل مع المصورة."), confirmText: t("حسناً") });
             if (ok) window.open(`https://wa.me/${String(b.photographer.whatsapp).replace(/\D/g, "")}`, "_blank");
           }}
-             className="inline-block bg-charcoal text-ivory px-5 py-2 rounded-sm">{t("تواصل عبر واتساب")}</button>
+             className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-md">{t("تواصل عبر واتساب")}</button>
         )}
       </div>
       <Footer />
@@ -383,14 +383,14 @@ function TrackingPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <section className="container-editorial py-5 sm:py-10 max-w-4xl">
-        <div className="text-xs uppercase tracking-[0.3em] text-gold mb-1">{t("تتبع الحجز")}</div>
+        <div className="text-xs uppercase ltr:tracking-[0.2em] text-gold mb-1">{t("تتبع الحجز")}</div>
         <h1 className="font-serif text-3xl mb-1">
           {new Date().getHours() < 12 ? t("صباح الخير") : t("مساء الخير")}{t("، {0}", [b.client_name])}
         </h1>
         <p className="text-muted-foreground text-sm mb-4">{t("حجز مع {0} (@{1})", [ph.display_name, ph.username])}</p>
 
         {b.verify && b.status !== "cancelled" && (
-          <div className="mb-6">
+          <div className="mb-6 [&>div]:rounded-xl [&_:is(a,button,input)]:rounded-md [&_.bg-charcoal]:bg-primary [&_.bg-charcoal]:text-primary-foreground">
             <VerifyBookingPanel
               token={token}
               verify={b.verify}
@@ -419,9 +419,9 @@ function TrackingPage() {
             return { title: t("اكتمل حجزك"), body: t("شكراً لثقتك. رأيك يساعد عرائس أخريات."), cta: t(PM ? "قيّمي المصوّر" : "قيّمي المصوّرة"), target: "review-step" };
           })();
           return (
-            <div className="mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory grain-overlay dark:bg-card dark:text-foreground dark:ring-1 dark:ring-gold/30">
+            <div className="mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory isolate dark:bg-card dark:text-foreground dark:ring-1 dark:ring-border">
               <div className="relative z-10 p-5 sm:p-8">
-                <div className="mb-2 text-xs tracking-wide text-gold">{t("أنتِ هنا")}</div>
+                <div className="mb-2 text-xs ltr:tracking-wide text-gold">{t("أنتِ هنا")}</div>
                 <h2 className="font-serif text-2xl sm:text-3xl leading-tight text-balance">{tx(here.title)}</h2>
                 <p className="mt-2 max-w-lg text-sm text-ivory/70 dark:text-muted-foreground">{tx(here.body)}</p>
                 {here.cta && here.target && (
@@ -477,14 +477,14 @@ function TrackingPage() {
 
         {/* رابط تسليم الصور الخارجي (Drive / WeTransfer / Dropbox) */}
         {b.delivery_link && (
-          <div id="delivery-link" className="scroll-mt-24 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
+          <div id="delivery-link" className="scroll-mt-24 rounded-2xl border border-emerald-600/25 bg-emerald-600/10 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
             <h2 className="font-serif text-lg mb-1">{t("صورك جاهزة للتحميل")}</h2>
             <p className="text-sm text-muted-foreground mb-3">{t(PM ? "أرسل لكِ المصوّر رابط تحميل الصور بجودتها الكاملة." : "أرسلت لكِ المصوّرة رابط تحميل الصور بجودتها الكاملة.")}</p>
             <a
               href={b.delivery_link}
               target="_blank"
               rel="noreferrer"
-              className="inline-block bg-charcoal text-ivory px-5 py-2 rounded-sm text-sm"
+              className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-md text-sm"
             >
               {t("تحميل الصور")}
             </a>
@@ -495,7 +495,7 @@ function TrackingPage() {
 
           {/* Sneak Peek Gamification */}
           {b.sneak_peek_url && (
-            <div className="rounded-sm border border-border bg-card overflow-hidden mb-6 relative">
+            <div className="rounded-xl border border-border bg-card overflow-hidden mb-6 relative">
               <div className="p-5 border-b border-border/50 bg-secondary/20 flex items-center gap-2">
                 <ImageIcon className="h-5 w-5 text-gold" />
                 <h2 className="font-serif text-lg font-bold">{t("لمحة من صورك!")}</h2>
@@ -516,8 +516,8 @@ function TrackingPage() {
                   </div>
                 )}
                 {(b.final_paid_at || remainingDue <= 0) && (
-                  <div className="absolute top-4 start-4 bg-background/80 backdrop-blur-sm p-2 rounded-full animate-bounce">
-                    <Unlock className="h-5 w-5 text-emerald-500" />
+                  <div className="absolute top-4 start-4 bg-background/80 backdrop-blur-sm p-2 rounded-full">
+                    <Unlock className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                   </div>
                 )}
               </div>
@@ -543,7 +543,7 @@ function TrackingPage() {
           {b.status !== "cancelled" && <BrideEmailFix token={token} />}
           {Array.isArray(b.addons) && b.addons.length > 0 && (
             <div className="border-t border-border pt-3 mb-3">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-2">{t("تفاصيل الباقة")}</div>
+              <div className="text-[10px] uppercase ltr:tracking-[0.2em] text-muted-foreground mb-2">{t("تفاصيل الباقة")}</div>
               <ul className="space-y-1">
                 {b.addons.map((it: any, i: number) => {
                   const qty = Number(it.qty || 1);
@@ -566,7 +566,7 @@ function TrackingPage() {
           </div>
           {b.package_snapshot && hasFacts(b.package_snapshot) && (
             <div className="border-t border-border pt-3 mt-3">
-              <div className="mb-2 text-xs uppercase tracking-[0.2em] text-muted-foreground">{t("باقتكِ كما طلبتِها — {0}", [b.package_snapshot.label])}</div>
+              <div className="mb-2 text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("باقتكِ كما طلبتِها — {0}", [b.package_snapshot.label])}</div>
               <PackageFacts d={b.package_snapshot} compact gender={b.package_snapshot.gender} />
               <p className="mt-2 text-[11px] text-muted-foreground">{t(PM ? "محفوظة من لحظة طلبكِ ولا تتغيّر بتعديل المصوّر لباقاته." : "محفوظة من لحظة طلبكِ ولا تتغيّر بتعديل المصوّرة لباقاتها.")}</p>
             </div>
@@ -589,7 +589,7 @@ function TrackingPage() {
             </div>
             <p className="text-sm mb-4">{t("حوّلي مبلغ")}{" "}<span className="font-semibold">{t("{0} د.أ", [Number(b.deposit_amount).toLocaleString(locale("ar-JO"))])}</span>{" "}{t("ثم ارفعي إثبات التحويل أدناه.")}</p>
 
-            <div className="mb-4 rounded-sm border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 p-3 text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
+            <div className="mb-4 rounded-md border border-amber-500/50 bg-amber-500/10 dark:border-amber-500/40 p-3 text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
               <div className="font-medium">{t("قبل التحويل، اقرئي هذا:")} <Term k="refund" /></div>
               <p>{refundLine()}</p>
               <p>{postponeNote}</p>
@@ -601,7 +601,7 @@ function TrackingPage() {
             </div>
 
 
-            <div className="mb-3 rounded-sm border border-border bg-background/60 p-3 text-xs leading-relaxed text-muted-foreground">
+            <div className="mb-3 rounded-md border border-border bg-background/60 p-3 text-xs leading-relaxed text-muted-foreground">
               <div className="mb-1 font-medium text-foreground">{t("قبل التحويل، اطمئني بدقيقة:")}</div>
               <ul className="list-disc space-y-0.5 ps-4">
                 <li>{t(PM ? "الاسم على الحساب يطابق اسم المصوّر." : "الاسم على الحساب يطابق اسم المصوّرة.")}</li>
@@ -613,16 +613,16 @@ function TrackingPage() {
 
             <div className="mb-3" onClickCapture={() => setPayTouched(true)}><PaymentMethodsView methods={payMethods} amount={Number(b.deposit_amount) || undefined} reference={String(token).slice(0, 8).toUpperCase()} /></div>
             {payTouched && (
-              <div className="mb-3 rounded-sm border border-gold bg-gold/10 p-3 text-sm font-medium">{t(PM ? "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى يثبّت المصوّر حجزكِ بسرعة." : "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى تثبّت المصوّرة حجزكِ بسرعة.")}</div>
+              <div className="mb-3 rounded-md border border-gold bg-gold/10 p-3 text-sm font-medium">{t(PM ? "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى يثبّت المصوّر حجزكِ بسرعة." : "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى تثبّت المصوّرة حجزكِ بسرعة.")}</div>
             )}
 
             <div className="grid gap-3">
               <input type="text" placeholder={t("رقم العملية المرجعي (مطلوب)")} required value={reference}
                      onChange={(e) => setReference(e.target.value)}
-                     className="border border-border rounded-sm px-3 py-2 text-sm bg-background" />
+                     className="border border-border rounded-md px-3 py-2 text-sm bg-background" />
               <input type="text" placeholder={t("اسم صاحب الحساب الذي حوّلتِ منه (مطلوب)")} required value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        className="border border-border rounded-sm px-3 py-2 text-sm bg-background" />
+                        className="border border-border rounded-md px-3 py-2 text-sm bg-background" />
               <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 text-sm transition-colors ${pickedFile ? "border-gold/60 bg-card" : "border-border hover:border-gold/40"}`}>
                 <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only"
                        onChange={(e) => setPickedFile(e.target.files?.[0] ?? null)} />
@@ -635,7 +635,7 @@ function TrackingPage() {
                 </span>
               </label>
               <button onClick={onSendDeposit} disabled={uploading || !termsOk}
-                      className="bg-gold text-charcoal py-3 rounded-sm font-medium hover:opacity-90 disabled:opacity-75 inline-flex items-center justify-center gap-2">
+                      className="bg-primary text-primary-foreground py-3 rounded-md font-medium hover:opacity-90 disabled:opacity-75 inline-flex items-center justify-center gap-2">
                 <Upload className="h-4 w-4" /> {uploading ? t("جاري الإرسال…") : t("تم إرسال العربون")}
               </button>
               {!termsOk && !uploading && <p className="text-center text-xs text-muted-foreground">{t("أشّري «قرأت وفهمت» على الشروط أعلاه حتى يتفعّل الزر.")}</p>}
@@ -646,13 +646,13 @@ function TrackingPage() {
 
         {/* Bride cancellation — free before the deposit; after it the photographer's declared policy applies */}
         {canCancel && (
-          <div className="rounded-sm border border-border bg-card p-4 mb-6 text-sm">
+          <div className="rounded-xl border border-border bg-card p-4 mb-6 text-sm">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <div className="font-medium">{depositPaid ? t("تحتاجين لإلغاء الحجز؟") : t("تحتاجين لإلغاء الطلب؟")}</div>
                 <div className="text-xs text-muted-foreground">{depositPaid ? refundLine() : t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</div>
               </div>
-              <button onClick={onClientCancel} className="text-destructive border border-destructive/30 px-3 py-2 rounded-sm hover:bg-destructive/10 inline-flex items-center gap-2 shrink-0">
+              <button onClick={onClientCancel} className="text-destructive border border-destructive/30 px-3 py-2 rounded-md hover:bg-destructive/10 inline-flex items-center gap-2 shrink-0">
                 <XCircle className="h-4 w-4" />{" "}{depositPaid ? t("إلغاء الحجز") : t("إلغاء الطلب")}
               </button>
             </div>
@@ -669,13 +669,13 @@ function TrackingPage() {
         )}
 
         {b.status === "cancelled" && (
-          <div className="rounded-sm border border-destructive/30 bg-destructive/5 p-4 mb-6 text-sm">
+          <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 mb-6 text-sm">
             <div className="font-medium text-destructive mb-1">{t("تم إلغاء هذا الحجز")}</div>
             {b.cancellation_reason && <div className="mb-1">{t("السبب:")}{" "}{tx(b.cancellation_reason)}</div>}
             {!b.deposit_sent_at && <div className="text-muted-foreground">{t("لم يُدفع أي مبلغ على هذا الطلب.")}</div>}
             {b.deposit_sent_at && !Number(b.refund_amount || 0) && <div className="text-muted-foreground">{t("حسب سياسة العربون التي وافقتِ عليها، لا يُرجَع العربون في هذه الحالة.")}</div>}
             {!b.deposit_sent_at && b.event_date >= jordanToday() && (
-              <a href={`/search?date=${b.event_date}`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2 text-sm font-medium text-charcoal">{t("مصوّرات متاحات بنفس التاريخ")}</a>
+              <a href={`/search?date=${b.event_date}`} className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground">{t("مصوّرات متاحات بنفس التاريخ")}</a>
             )}
             {Number(b.refund_amount || 0) > 0 && (
               <div>
@@ -695,10 +695,10 @@ function TrackingPage() {
 
         {/* Delivered → mark received */}
         {!!b.delivered_at && !b.client_received_at && (
-          <div className="rounded-sm border border-emerald-200 bg-emerald-50 p-5 mb-6">
+          <div className="rounded-xl border border-emerald-600/25 bg-emerald-600/10 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
             <h2 className="font-serif text-xl mb-2">{t("تم تسليم الصور")}</h2>
             <p className="text-sm mb-3">{t("إذا استلمتِ الصور بشكل كامل، اضغطي للتأكيد.")}</p>
-            <button onClick={onReceived} className="bg-emerald-600 text-white px-4 py-2 rounded-sm text-sm inline-flex items-center gap-2">
+            <button onClick={onReceived} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4" />{" "}{t("تأكيد استلام الصور")}
             </button>
           </div>
@@ -706,14 +706,14 @@ function TrackingPage() {
 
         {/* Completed → review link */}
         {!!b.client_received_at && !b.has_review && (
-          <div id="review-step" className="scroll-mt-24 rounded-2xl border border-gold/30 bg-gold/5 p-5 mb-6 shadow-sm">
+          <div id="review-step" className="scroll-mt-24 rounded-2xl border border-gold/30 bg-gold/5 p-5 mb-6">
             <h2 className="font-serif text-xl mb-2 text-gold">{t("شكراً لثقتك! 🌟")}</h2>
             <p className="text-sm mb-3">{t("يسعدنا أن تكون تجربتك رائعة.")}</p>
-            <div className="mb-4 bg-background border border-border p-3 rounded-sm text-xs text-muted-foreground flex items-start gap-2">
+            <div className="mb-4 bg-background border border-border p-3 rounded-md text-xs text-muted-foreground flex items-start gap-2">
               <span className="text-lg">💡</span>
               <p><strong>{t("تلميح:")}</strong>{" "}{t("دقيقة واحدة لتقييم المصورة ستصنع فارقاً حقيقياً وتساعد عشرات العرائس الأخريات في قرارهن!")}</p>
             </div>
-            <Link to="/review/$token" params={{ token }} className="bg-charcoal text-ivory px-4 py-2 rounded-sm text-sm inline-flex items-center gap-2">
+            <Link to="/review/$token" params={{ token }} className="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm inline-flex items-center gap-2">
               {t("قيّمي المصورة")}
             </Link>
           </div>
@@ -721,16 +721,16 @@ function TrackingPage() {
 
         {/* Notes — على الهاتف مطوية خلف عنوانها */}
         <MobileCollapse label={t("ملاحظاتي")}>
-        <div className="rounded-sm border border-border bg-card p-5 mb-6">
+        <div className="rounded-xl border border-border bg-card p-5 mb-6">
           <h2 className="font-serif text-lg mb-3 inline-flex items-center gap-2"><MessageSquare className="h-4 w-4" />{" "}{t("ملاحظاتي")}</h2>
           {b.client_notes && (
-            <div className="bg-secondary/40 rounded-sm p-3 text-sm whitespace-pre-line mb-3">{tx(b.client_notes)}</div>
+            <div className="bg-secondary/40 rounded-md p-3 text-sm whitespace-pre-line mb-3">{tx(b.client_notes)}</div>
           )}
           <textarea placeholder={t("أضيفي ملاحظة جديدة…")} value={newNote} rows={3}
                     onChange={(e) => setNewNote(e.target.value)}
-                    className="w-full border border-border rounded-sm px-3 py-2 text-sm bg-background" />
+                    className="w-full border border-border rounded-md px-3 py-2 text-sm bg-background" />
           <button onClick={onAddNote} disabled={!newNote.trim()}
-                  className="mt-2 bg-charcoal text-ivory px-4 py-2 rounded-sm text-sm disabled:opacity-50">
+                  className="mt-2 bg-charcoal text-ivory px-4 py-2 rounded-md dark:ring-1 dark:ring-gold/40 text-sm disabled:opacity-50">
             {t("إرسال ملاحظة")}
           </button>
         </div>
@@ -749,8 +749,8 @@ function TrackingPage() {
         <BrideExtras b={b} token={token} onChange={load} />
 
         {/* Photographer contact */}
-        <div className="rounded-sm border border-border bg-card p-5 text-sm">
-          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">{t("للتواصل عند الحاجة")}</div>
+        <div className="rounded-xl border border-border bg-card p-5 text-sm">
+          <div className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground mb-2">{t("للتواصل عند الحاجة")}</div>
           <div className="space-y-1">
             {ph.whatsapp && <div>{t("واتساب:")}{" "}<button className="text-gold underline" onClick={async () => {
               const ok = await confirm({ title: t("التحويل لواتساب"), description: t("سيتم نقلك لتطبيق واتساب للتواصل مع المصورة."), confirmText: t("حسناً") });
@@ -770,17 +770,17 @@ function TrackingPage() {
       {/* ✅ Dialog إلغاء الطلب — بديل window.prompt يعمل في PWA وكل المتصفحات */}
       {showCancelDialog && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-2xl max-w-md w-full p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-elegant max-w-md w-full p-6">
             <h2 id="cancel-dialog-title" className="font-serif text-xl mb-2">{depositPaid ? t("إلغاء الحجز") : t("إلغاء طلب الحجز")}</h2>
             <p className="text-sm text-muted-foreground mb-4">
               {t("سيتم إلغاء الحجز نهائياً ويُفتح التاريخ لغيرك.")}
             </p>
 
             {/* سياسة الاسترداد */}
-            <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3 mb-4 text-sm">
+            <div className="bg-amber-500/10 border border-amber-500/50 dark:border-amber-500/40 rounded-md p-3 mb-4 text-sm">
               <p className="font-medium text-amber-800 dark:text-amber-300 mb-1">{t("سياسة العربون:")}</p>
               {depositPaid ? (
-                <div className="space-y-1.5 text-amber-700 dark:text-amber-400">
+                <div className="space-y-1.5 text-amber-800 dark:text-amber-300">
                   <p>{refundLine()}</p>
                   <p>{platformNote}</p>
                   <label className="flex items-start gap-2 pt-1 font-medium text-amber-900 dark:text-amber-200 cursor-pointer">
@@ -789,7 +789,7 @@ function TrackingPage() {
                   </label>
                 </div>
               ) : (
-                <p className="text-amber-700 dark:text-amber-400">{t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</p>
+                <p className="text-amber-800 dark:text-amber-300">{t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</p>
               )}
             </div>
 
@@ -847,7 +847,7 @@ function MobileCollapse({ label, children }: { label: string; children: React.Re
   return (
     <div className="sm:contents">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
-        className="sm:hidden mb-6 flex w-full items-center justify-between rounded-sm border border-border bg-card px-5 py-3.5 text-sm">
+        className="sm:hidden mb-6 flex w-full items-center justify-between rounded-xl border border-border bg-card px-5 py-3.5 text-sm">
         <span className="font-serif text-lg">{label}</span>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
@@ -859,7 +859,7 @@ function MobileCollapse({ label, children }: { label: string; children: React.Re
 function Info({ label, v }: { label: string; v: any }) {
   return (
     <div>
-      <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{tx(label)}</div>
+      <div className="text-[10px] uppercase ltr:tracking-[0.2em] text-muted-foreground">{tx(label)}</div>
       <div className="font-medium">{v ?? "—"}</div>
     </div>
   );
@@ -909,11 +909,11 @@ function ClientGallery({ token }: { token: string }) {
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [token]);
 
   if (loading) return null;
-  if (data?.expired) return <div className="mt-8 rounded-sm border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{t("انتهت صلاحية معرض الصور.")}</div>;
+  if (data?.expired) return <div className="mt-8 rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm text-amber-900 dark:border-amber-500/40 dark:text-amber-200">{t("انتهت صلاحية معرض الصور.")}</div>;
   if (!data?.gallery) return null;
 
   return (
-    <div className="mt-8 rounded-sm border border-border bg-card p-5">
+    <div className="mt-8 rounded-xl border border-border bg-card p-5">
       <h2 className="font-serif text-xl mb-4 flex items-center gap-2"><ImageIcon className="h-5 w-5 text-gold" /> {data.gallery.title || t("معرض الصور")}</h2>
 
       {/* Payment Status Banner */}
@@ -922,7 +922,7 @@ function ClientGallery({ token }: { token: string }) {
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 p-4 rounded-sm border border-gold/30 bg-gold/5
+          className="mb-6 p-4 rounded-md border border-gold/30 bg-gold/5
                      flex flex-col sm:flex-row items-start sm:items-center
                      justify-between gap-3"
         >
@@ -936,8 +936,8 @@ function ClientGallery({ token }: { token: string }) {
             </p>
           </div>
           <button
-            className="shrink-0 bg-[var(--gold)] text-charcoal text-sm font-medium
-                       px-5 py-2 rounded-sm hover:opacity-90 transition-opacity
+            className="shrink-0 bg-primary text-primary-foreground text-sm font-medium
+                       px-5 py-2 rounded-md hover:opacity-90 transition-opacity
                        whitespace-nowrap"
             onClick={() => {}}
           >
@@ -951,7 +951,7 @@ function ClientGallery({ token }: { token: string }) {
         <div className="md:hidden fixed bottom-0 start-0 end-0 z-40 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur-md border-t border-border">
           <button
             onClick={() => {}}
-            className="w-full bg-[var(--gold)] text-charcoal font-medium py-3 rounded-sm active:scale-[0.98] transition-transform"
+            className="w-full bg-primary text-primary-foreground font-medium py-3 rounded-md active:scale-[0.98] transition-transform"
           >
             {t("أكملي الدفع النهائي ✦")}
           </button>
@@ -963,7 +963,7 @@ function ClientGallery({ token }: { token: string }) {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
-          className="mb-6 p-4 rounded-sm border border-emerald-500/20
+          className="mb-6 p-4 rounded-md border border-emerald-500/20
                      bg-emerald-500/5 text-center"
         >
           <span className="text-sm font-medium">
@@ -974,7 +974,7 @@ function ClientGallery({ token }: { token: string }) {
           )}
           {data.gallery?.allow_downloads && data.photos.length > 1 && (
             <button onClick={downloadAll} disabled={dlProgress !== null}
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-charcoal px-5 py-2 text-xs text-ivory disabled:opacity-60">
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-xs text-primary-foreground disabled:opacity-60">
               <Download className="h-3.5 w-3.5" />
               {dlProgress !== null ? t("جاري التحميل {0} من {1}", [dlProgress, data.photos.length]) : t("حمّلي الكل ({0} صورة)", [data.photos.length])}
             </button>
@@ -987,7 +987,7 @@ function ClientGallery({ token }: { token: string }) {
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 gap-2">
           {data.photos.map((p: any, idx: number) => (
-            <div key={p.id} className="elastic-press relative group aspect-square bg-secondary rounded-sm overflow-hidden cursor-pointer" onClick={() => setLightboxIdx(idx)} style={{ touchAction: 'manipulation' }}>
+            <div key={p.id} className="elastic-press relative group aspect-square bg-secondary rounded-md overflow-hidden cursor-pointer" onClick={() => setLightboxIdx(idx)} style={{ touchAction: 'manipulation' }}>
               {/* Fix #3: استخدام thumbnail_url المضغوط في الشبكة — أداء أسرع بكثير */}
               {(p.thumbnail_url || p.url) && (
                 <img
@@ -1095,23 +1095,23 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
   };
 
   return (
-    <div className="mt-8 rounded-sm border border-border bg-card p-5">
+    <div className="mt-8 rounded-xl border border-border bg-card p-5">
       <h2 id="chat-step" className="scroll-mt-24 font-serif text-xl mb-4 flex items-center gap-2"><MessageSquare className="h-5 w-5 text-gold" />{" "}{t(PM ? "المحادثة مع المصوّر" : "المحادثة مع المصوّرة")}</h2>
       <div className="space-y-2 max-h-96 overflow-y-auto mb-4">
         {msgs.length === 0 && <p className="text-sm text-muted-foreground">{t("ابدئي المحادثة بإرسال رسالة.")}</p>}
         {msgs.map((m) => {
           const mine = !m.sender_id; // client messages have null sender_id
           return (
-            <div key={m.id} className={`p-3 rounded-sm ${mine ? "bg-charcoal text-ivory ms-8" : "bg-secondary me-8"}`}>
+            <div key={m.id} className={`p-3 rounded-md ${mine ? "bg-charcoal text-ivory dark:bg-accent ms-8" : "bg-secondary me-8"}`}>
               <div className="text-[10px] opacity-70 mb-1 flex items-center gap-1.5">
                 <span>{mine ? clientName : (m.sender_name || (PM ? t("المصوّر") : t("المصوّرة")))} · {new Date(m.created_at).toLocaleString(locale("ar-JO"))}</span>
                 {mine && (
-                  <span className={m.read_at ? "text-blue-400" : "text-ivory/50"} title={m.read_at ? t("مقروءة") : t("مرسلة")}>✓✓</span>
+                  <span className={m.read_at ? "text-blue-300" : "text-ivory/90"} title={m.read_at ? t("مقروءة") : t("مرسلة")}>✓✓</span>
                 )}
               </div>
               <div className="text-sm whitespace-pre-wrap">{tx(m.body)}</div>
               {!mine && externalHosts(m.body).length > 0 && (
-                <div className="mt-1.5 text-[11px] text-amber-700 dark:text-amber-400">
+                <div className="mt-1.5 text-[11px] text-amber-800 dark:text-amber-300">
                   {t("رابط خارجي ({0}). لا تدخلي فيه بيانات بطاقة أو كلمة سر، والدفع فقط بالطرق الظاهرة في هذه الصفحة.", [externalHosts(m.body).join("، ")])}
                 </div>
               )}
@@ -1120,8 +1120,8 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
         })}
       </div>
       <div className="flex gap-2">
-        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="flex-1 border border-border rounded-sm px-3 py-2 bg-background text-sm" />
-        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory px-4 rounded-sm inline-flex items-center gap-2 disabled:opacity-50">
+        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
+        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory px-4 rounded-md dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
           <SendIcon className="h-4 w-4" />{" "}{t("إرسال")}
         </button>
       </div>
