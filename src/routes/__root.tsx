@@ -44,7 +44,7 @@ function DoorMark() {
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={dirOf(getLang())}>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 pt-10 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10" dir={dirOf(getLang())}>
       <div className="max-w-md text-center">
         <DoorMark />
         <h1 className="mt-6 font-serif text-5xl text-foreground tabular-nums">404</h1>
@@ -82,7 +82,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4" dir={dirOf(getLang())}>
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 pt-10 pb-[calc(7rem+env(safe-area-inset-bottom))] md:pb-10" dir={dirOf(getLang())}>
       <div className="max-w-md text-center">
         <DoorMark />
         <h1 className="mt-6 font-serif text-2xl text-foreground">
