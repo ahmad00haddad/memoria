@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Flag, X } from "lucide-react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { t as tr } from "@/i18n";
 
 // رابط هادئ تحت المحادثة: "إبلاغ عن إساءة" — يصل للإدارة فوراً، والطرف الآخر لا يعرف
@@ -9,6 +10,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
   const [done, setDone] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const box = useDialogFocus(open, () => setOpen(false), busy);
   const submit = async () => {
     setBusy(true);
     try { await send(text); setDone(true); }
@@ -22,7 +24,7 @@ export function ChatReport({ send, label }: { send: (details: string) => Promise
       </button>
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setOpen(false)}>
-          <div role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()} className="elastic-modal relative w-full max-w-md rounded-xl border border-border bg-background p-6 shadow-elegant">
+          <div ref={box} role="dialog" aria-modal="true" aria-label={tr("إبلاغ عن إساءة")} onClick={(e) => e.stopPropagation()} className="elastic-modal relative w-full max-w-md rounded-xl border border-border bg-background p-6 shadow-elegant">
             <button onClick={() => setOpen(false)} aria-label={tr("إغلاق")} className="absolute end-3 top-3 text-muted-foreground"><X className="h-5 w-5" /></button>
             {done ? (
               <div className="py-4 text-center">

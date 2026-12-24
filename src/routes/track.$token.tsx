@@ -3,6 +3,7 @@ import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
 import { jordanToday } from "@/lib/validation";
 import { PageLoader } from "@/components/ui/loading";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { Header } from "@/components/site/Header";
 import { VerifyBookingPanel } from "@/components/VerifyBookingPanel";
 import { Footer } from "@/components/site/Footer";
@@ -151,6 +152,8 @@ function TrackingPage() {
   const [cancelAck, setCancelAck] = useState(false);
   const [termsOk, setTermsOk] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
+  const closeCancelDialog = () => { setShowCancelDialog(false); setCancelReason(""); setCancelAck(false); };
+  const cancelBox = useDialogFocus(showCancelDialog, closeCancelDialog, cancelLoading);
   const fileRef = useRef<HTMLInputElement>(null);
   // حارس polling: لا نستبدل الحالة أثناء تفاعل المستخدم مع رفع/إلغاء/دفع
   const busyRef = useRef(false);
@@ -770,7 +773,7 @@ function TrackingPage() {
       {/* ✅ Dialog إلغاء الطلب — بديل window.prompt يعمل في PWA وكل المتصفحات */}
       {showCancelDialog && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-elegant max-w-md w-full p-6">
+          <div ref={cancelBox} role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-elegant max-w-md w-full p-6">
             <h2 id="cancel-dialog-title" className="font-serif text-xl mb-2">{depositPaid ? t("إلغاء الحجز") : t("إلغاء طلب الحجز")}</h2>
             <p className="text-sm text-muted-foreground mb-4">
               {t("سيتم إلغاء الحجز نهائياً ويُفتح التاريخ لغيرك.")}
@@ -817,7 +820,7 @@ function TrackingPage() {
 
             <div className="flex gap-3 justify-end">
               <button
-                onClick={() => { setShowCancelDialog(false); setCancelReason(""); setCancelAck(false); }}
+                onClick={closeCancelDialog}
                 disabled={cancelLoading}
                 className="px-4 py-2 text-sm border border-border rounded-md hover:bg-muted transition-colors disabled:opacity-50"
               >

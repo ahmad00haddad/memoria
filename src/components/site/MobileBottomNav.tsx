@@ -1,4 +1,5 @@
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { lazy, Suspense, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
@@ -92,6 +93,7 @@ export function MobileBottomNav() {
 
 function QuickActions({ open, onClose }: { open: boolean; onClose: () => void }) {
   const nav = useNavigate();
+  const box = useDialogFocus(open, onClose);
   const { userId } = useAuthState();
   // أفعال قصيرة تُنجز في نافذة من الأسفل دون مغادرة الصفحة
   const [sheet, setSheet] = useState<"booking" | "block" | null>(null);
@@ -143,7 +145,9 @@ function QuickActions({ open, onClose }: { open: boolean; onClose: () => void })
           />
           <motion.div
             key="sheet"
+            ref={box}
             role="dialog"
+            aria-modal="true"
             aria-label={t("إجراءات سريعة")}
             className="md:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-3xl border-t border-border bg-background px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]"
             initial={{ y: "100%" }}

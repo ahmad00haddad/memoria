@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getLang, dirOf } from "@/i18n";
 import { g } from "@/hooks/use-gender";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -62,6 +63,7 @@ export function ManualBookingSheet({ open, onClose, onCreated }: { open: boolean
     event_date: "", start_time: "18:00", end_time: "23:00",
     venue_name: "", rule_id: "", total_price: "", deposit_amount: "", deposit_received: false, notes: "",
   });
+  const box = useDialogFocus(open, onClose, saving);
   const upd = (k: keyof typeof f, v: any) => setF((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
@@ -138,7 +140,7 @@ export function ManualBookingSheet({ open, onClose, onCreated }: { open: boolean
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center" onClick={() => !saving && onClose()} dir={dirOf(getLang())}>
-      <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-card p-5 shadow-xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+      <div ref={box} role="dialog" aria-modal="true" aria-label={t("حجز يدوي")} className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-card p-5 shadow-xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-serif text-2xl">{done ? t("انضاف الحجز") : t("حجز يدوي")}</h2>
           <button onClick={onClose} aria-label={t("إغلاق")} className="rounded-full p-1.5 text-muted-foreground hover:bg-secondary"><X className="h-5 w-5" /></button>
