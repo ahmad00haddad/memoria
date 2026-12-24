@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getLang, dirOf } from "@/i18n";
 import { g } from "@/hooks/use-gender";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { supabase } from "@/integrations/supabase/client";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -51,6 +52,7 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(false);
+  const box = useDialogFocus(open, () => setOpen(false));
 
   useEffect(() => {
     if (!open) return;
@@ -118,13 +120,13 @@ export function WhatsAppQuickSend({ booking }: { booking: Booking }) {
 
       {open && (
         <div className="fixed inset-0 z-50 bg-black/60 grid place-items-center p-4" onClick={() => setOpen(false)}>
-          <div className="bg-card border border-border rounded-md w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+          <div ref={box} role="dialog" aria-modal="true" aria-label={tr("إرسال رسالة واتساب")} className="bg-card border border-border rounded-md w-full max-w-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between p-4 border-b border-border">
               <div className="flex items-center gap-2">
                 <MessageCircle className="h-5 w-5 text-emerald-700 dark:text-emerald-300" />
                 <h3 className="font-serif text-xl">{tr("إرسال رسالة واتساب")}</h3>
               </div>
-              <button onClick={() => setOpen(false)} className="p-1 hover:bg-secondary rounded-md"><X className="h-5 w-5" /></button>
+              <button onClick={() => setOpen(false)} aria-label={tr("إغلاق")} className="p-1 hover:bg-secondary rounded-md"><X className="h-5 w-5" /></button>
             </div>
 
             <div className="p-4 space-y-4">

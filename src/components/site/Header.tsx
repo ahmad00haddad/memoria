@@ -162,7 +162,9 @@ export function Header() {
           : "bg-background/60 backdrop-blur-md border-transparent py-2"
       }`}
     >
-      <div className="container-editorial flex items-center justify-between">
+      {/* الشعار بلا تصغير، والأزرار تنزل تحته فقط إذا لم يتّسع السطر */}
+      <div className="container-editorial flex items-center justify-between max-sm:flex-wrap">
+        <div className="flex max-sm:min-w-min max-sm:grow max-sm:basis-0 max-sm:[&_img]:max-w-none">
         <Link to="/" className="elastic-press-soft flex items-center gap-2 group">
           <img src="/favicon.svg" alt="" width={36} height={36} className="h-9 w-9 transition-transform duration-700 ease-out group-hover:rotate-[25deg] group-hover:scale-105" />
           <div className="leading-tight">
@@ -170,7 +172,8 @@ export function Header() {
             <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{t("ذاكرة يومكِ · الأردن")}</div>
           </div>
         </Link>
-        <nav className="flex items-center gap-1 sm:gap-2 text-sm">
+        </div>
+        <nav className="ms-auto flex items-center gap-1 max-sm:flex-wrap max-sm:justify-end sm:gap-2 text-sm">
           {/* ── روابط تكيّفية حسب دور الزائر ── */}
           {authed && isPhotographer ? (
             // ── مصوّرة مسجّلة: أدوات عملها بدل روابط العرائس ──

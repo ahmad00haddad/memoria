@@ -464,7 +464,7 @@ export function BrideEditDetails({ b, token, onChange }: { b: any; token: string
   const timeEditable = !!b.needs_approval && !b.approved_at;
 
   if (!open) return (
-    <button onClick={() => setOpen(true)} className="mb-4 text-xs text-gold underline">{tr(timeEditable ? "تعديل العنوان أو الوقت" : "تعديل العنوان")}</button>
+    <button onClick={() => setOpen(true)} className="relative after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-[''] mb-4 text-xs text-gold underline">{tr(timeEditable ? "تعديل العنوان أو الوقت" : "تعديل العنوان")}</button>
   );
   const onSave = async () => {
     setBusy(true);

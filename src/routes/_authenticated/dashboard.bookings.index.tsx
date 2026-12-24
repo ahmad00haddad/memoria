@@ -234,8 +234,8 @@ function BookingsList() {
       <main className="max-w-2xl mx-auto px-4 py-8 space-y-5 pb-24">
         <BackToDashboard />
 
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-baseline gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-min grow basis-0 items-baseline gap-3">
             <h1 className="font-serif text-3xl">{t("الحجوزات")}</h1>
             <span className="text-xs text-muted-foreground tabular-nums">{arCount(list.length, t("حجز واحد"), t("حجزان"), t("حجوزات"), t("حجزاً"))}</span>
           </div>

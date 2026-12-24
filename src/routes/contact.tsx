@@ -154,7 +154,7 @@ function Item({ icon: Icon, label, children, className = "flex" }: { icon: typeo
       <div className="shrink-0 grid h-10 w-10 place-items-center rounded-md bg-secondary">
         <Icon className="h-4 w-4 text-gold" />
       </div>
-      <div>
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <div className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground mb-1">{tx(label)}</div>
         <div className="text-sm leading-relaxed">{children}</div>
       </div>

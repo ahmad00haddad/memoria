@@ -43,7 +43,7 @@ export function MobileTabBar() {
       to={to as any}
       aria-label={label}
       title={label}
-      className={`elastic-press relative flex h-14 items-center justify-center gap-1.5 rounded-full transition-colors duration-300 ${active ? "px-4 text-charcoal" : "w-14 text-ivory/70 hover:text-ivory"}`}
+      className={`elastic-press relative flex h-[56px] items-center justify-center gap-[6px] rounded-full transition-colors duration-300 ${active ? "min-w-0 px-[16px] text-charcoal" : "w-[56px] shrink-0 text-ivory/70 hover:text-ivory"}`}
     >
       {active && (
         <motion.span
@@ -58,7 +58,7 @@ export function MobileTabBar() {
           initial={{ opacity: 0, x: 6 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.25, delay: 0.08 }}
-          className="relative whitespace-nowrap text-[13px] font-medium"
+          className="relative truncate text-[13px] font-medium"
         >
           {label}
         </motion.span>
@@ -70,8 +70,8 @@ export function MobileTabBar() {
   const showPhotog = !showClient && (visitorRole === "photographer" || isPhotographer);
 
   return (
-    <nav className={`vt-bottom-nav sm:hidden fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-4 pointer-events-none transition-transform duration-300 ease-out ${navHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"}`}>
-      <div className="pointer-events-auto flex items-center justify-around gap-1 rounded-full border border-white/10 bg-charcoal/95 p-1.5 shadow-[0_10px_30px_-8px_rgba(46,38,34,0.35)] backdrop-blur-md">
+    <nav className={`vt-bottom-nav sm:hidden fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 flex justify-center px-[16px] pointer-events-none transition-transform duration-300 ease-out ${navHidden ? "translate-y-[calc(100%+2rem)]" : "translate-y-0"}`}>
+      <div className="pointer-events-auto flex max-w-[calc(100vw-6px)] items-center justify-around gap-[4px] rounded-full border border-white/10 bg-charcoal/95 p-[6px] shadow-[0_10px_30px_-8px_rgba(46,38,34,0.35)] backdrop-blur-md">
         {tab("/", tr("الرئيسية"), Home, isActive("/"))}
         {showClient && tab("/search", tr("البحث"), Search, isActive("/search"))}
         {showClient && tab("/guide", tr("كيف يعمل"), HelpCircle, isActive("/guide"))}

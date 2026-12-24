@@ -4,6 +4,7 @@ import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
 import { jordanToday } from "@/lib/validation";
 import { PageLoader } from "@/components/ui/loading";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { Header } from "@/components/site/Header";
 import { VerifyBookingPanel } from "@/components/VerifyBookingPanel";
 import { Footer } from "@/components/site/Footer";
@@ -152,6 +153,8 @@ function TrackingPage() {
   const [cancelAck, setCancelAck] = useState(false);
   const [termsOk, setTermsOk] = useState(false);
   const [cancelLoading, setCancelLoading] = useState(false);
+  const closeCancelDialog = () => { setShowCancelDialog(false); setCancelReason(""); setCancelAck(false); };
+  const cancelBox = useDialogFocus(showCancelDialog, closeCancelDialog, cancelLoading);
   const fileRef = useRef<HTMLInputElement>(null);
   // حارس polling: لا نستبدل الحالة أثناء تفاعل المستخدم مع رفع/إلغاء/دفع
   const busyRef = useRef(false);
@@ -617,14 +620,14 @@ function TrackingPage() {
               <div className="mb-3 rounded-md border border-gold bg-gold/10 p-3 text-sm font-medium">{t(PM ? "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى يثبّت المصوّر حجزكِ بسرعة." : "حوّلتِ؟ لا تنسي رفع صورة الإيصال هنا 👇 حتى تثبّت المصوّرة حجزكِ بسرعة.")}</div>
             )}
 
-            <div className="grid gap-3">
+            <div className="grid grid-cols-1 gap-3">
               <input type="text" placeholder={t("رقم العملية المرجعي (مطلوب)")} required value={reference}
                      onChange={(e) => setReference(e.target.value)}
                      className="border border-border rounded-md px-3 py-2 text-sm bg-background" />
               <input type="text" placeholder={t("اسم صاحب الحساب الذي حوّلتِ منه (مطلوب)")} required value={note}
                         onChange={(e) => setNote(e.target.value)}
                         className="border border-border rounded-md px-3 py-2 text-sm bg-background" />
-              <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 text-sm transition-colors ${pickedFile ? "border-gold/60 bg-card" : "border-border hover:border-gold/40"}`}>
+              <label className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed p-4 text-sm transition-colors focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-background ${pickedFile ? "border-gold/60 bg-card" : "border-border hover:border-gold/40"}`}>
                 <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only"
                        onChange={(e) => setPickedFile(e.target.files?.[0] ?? null)} />
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary">
@@ -648,8 +651,8 @@ function TrackingPage() {
         {/* Bride cancellation — free before the deposit; after it the photographer's declared policy applies */}
         {canCancel && (
           <div className="rounded-xl border border-border bg-card p-4 mb-6 text-sm">
-            <div className="flex items-center justify-between gap-3">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-20 flex-1">
                 <div className="font-medium">{depositPaid ? t("تحتاجين لإلغاء الحجز؟") : t("تحتاجين لإلغاء الطلب؟")}</div>
                 <div className="text-xs text-muted-foreground">{depositPaid ? refundLine() : t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</div>
               </div>
@@ -771,7 +774,7 @@ function TrackingPage() {
       {/* ✅ Dialog إلغاء الطلب — بديل window.prompt يعمل في PWA وكل المتصفحات */}
       {showCancelDialog && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-elegant max-w-md w-full p-6">
+          <div ref={cancelBox} role="dialog" aria-modal="true" aria-labelledby="cancel-dialog-title" className="bg-background border border-border rounded-xl shadow-elegant max-w-md w-full p-6">
             <h2 id="cancel-dialog-title" className="font-serif text-xl mb-2">{depositPaid ? t("إلغاء الحجز") : t("إلغاء طلب الحجز")}</h2>
             <p className="text-sm text-muted-foreground mb-4">
               {t("سيتم إلغاء الحجز نهائياً ويُفتح التاريخ لغيرك.")}
@@ -818,7 +821,7 @@ function TrackingPage() {
 
             <div className="flex gap-3 justify-end">
               <button
-                onClick={() => { setShowCancelDialog(false); setCancelReason(""); setCancelAck(false); }}
+                onClick={closeCancelDialog}
                 disabled={cancelLoading}
                 className="px-4 py-2 text-sm border border-border rounded-md hover:bg-muted transition-colors disabled:opacity-50"
               >
@@ -1134,9 +1137,9 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
           );
         })}
       </div>
-      <div className="flex gap-2">
-        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
-        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory px-4 rounded-md dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
+      <div className="flex flex-wrap gap-2">
+        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="min-w-[min(7rem,100%)] flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
+        <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory min-h-9 px-4 rounded-md dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
           <SendIcon className="h-4 w-4" />{" "}{t("إرسال")}
         </button>
       </div>

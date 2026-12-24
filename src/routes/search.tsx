@@ -299,7 +299,8 @@ function SearchPage() {
                   </Drawer.Trigger>
                   <Drawer.Portal>
                     <Drawer.Overlay className="fixed inset-0 bg-black/40 backdrop-blur-md z-40 transition duration-300" />
-                    <Drawer.Content className="fixed bottom-0 end-0 start-0 z-50 rounded-t-2xl bg-background border-t border-border pb-safe">
+                    {/* vaul يترك التركيز على زر الفتح، فلا يبدأ حبس Tab داخل النافذة */}
+                    <Drawer.Content onOpenAutoFocus={(e) => (e.currentTarget as HTMLElement).focus()} className="fixed bottom-0 end-0 start-0 z-50 rounded-t-2xl bg-background border-t border-border pb-safe outline-none">
                       <div className="mx-auto w-12 h-1.5 rounded-full bg-border mt-3 mb-4" />
                       <div className="px-4 pb-6 space-y-4 max-h-[80vh] overflow-y-auto">
                         <h2 className="text-base font-semibold mb-2">{tr("الفلاتر")}</h2>

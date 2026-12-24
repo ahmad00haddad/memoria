@@ -270,7 +270,7 @@ function Field({ label, name, type, autoComplete, required }: { label: string; n
         autoComplete={autoComplete}
         required={required}
         onKeyUp={(e) => setCaps(e.getModifierState?.("CapsLock") ?? false)}
-        className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ps-3 pe-10" dir="ltr"
+        className={`mt-1 w-full rounded-md border border-input bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ps-3 pe-10 ${isPassword ? "rtl:pl-10 rtl:pr-3" : ""}`} dir="ltr"
       />
       {isPassword && (
         <button

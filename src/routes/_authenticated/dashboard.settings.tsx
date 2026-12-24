@@ -2,6 +2,7 @@ import { SwitchTrack } from "@/components/ui/switch-track";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useAutosave, AutosaveChip } from "@/hooks/use-autosave";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { useServerFn } from "@tanstack/react-start";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -50,6 +51,7 @@ function SettingsPage() {
   const [savedBiz, setSavedBiz] = useState<Biz>(DEFAULT_BIZ);
   const [matching, setMatching] = useState(false);
   const [mobilePreview, setMobilePreview] = useState(false);
+  const previewBox = useDialogFocus(mobilePreview, () => setMobilePreview(false));
 
   useEffect(() => {
     (async () => {
@@ -366,12 +368,14 @@ function SettingsPage() {
       )}
       <AnimatePresence>
         {mobilePreview && previewSrc && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="lg:hidden fixed inset-0 z-50 flex flex-col bg-background">
+          <motion.div ref={previewBox} role="dialog" aria-modal="true" aria-label={tr("معاينة حيّة")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="lg:hidden fixed inset-0 z-50 flex flex-col bg-background">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <span className="text-sm">{tr("معاينة حيّة")}</span>
               <button type="button" onClick={() => setMobilePreview(false)} aria-label={tr("إغلاق")} className="grid h-9 w-9 place-items-center rounded-full hover:bg-secondary"><X className="h-5 w-5" /></button>
             </div>
-            <LivePreview src={previewSrc} settings={s} fill />
+            <LivePreview src={previewSrc} settings={s} fill onEscape={() => setMobilePreview(false)} />
+            {/* ما بعد الإطار: يعيد التركيز لأول النافذة بدل الخروج منها */}
+            <span tabIndex={0} data-focus-end onFocus={() => previewBox.current?.querySelector("button")?.focus()} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -400,7 +404,7 @@ function SettingsPage() {
 }
 
 /** الصفحة العامة الحقيقية داخل إطار، تستقبل الإعدادات غير المحفوظة عبر postMessage. */
-function LivePreview({ src, settings, fill = false }: { src: string; settings: PageSettings; fill?: boolean }) {
+function LivePreview({ src, settings, fill = false, onEscape }: { src: string; settings: PageSettings; fill?: boolean; onEscape?: () => void }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const send = () => ref.current?.contentWindow?.postMessage({ type: "memoria:page-settings", settings }, window.location.origin);
   useEffect(send, [settings]);
@@ -409,7 +413,11 @@ function LivePreview({ src, settings, fill = false }: { src: string; settings: P
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
   });
-  if (fill) return <iframe ref={ref} src={src} title="preview" className="w-full flex-1 border-0" onLoad={send} />;
+  if (fill) return <iframe ref={ref} src={src} title="preview" className="w-full flex-1 border-0" onLoad={() => {
+    send();
+    // مفاتيح الإطار لا تصل لهذه الصفحة
+    ref.current?.contentWindow?.addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.defaultPrevented) onEscape?.(); });
+  }} />;
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-card" style={{ width: 340, height: 640 }}>
       <iframe ref={ref} src={src} title="preview" onLoad={send}
