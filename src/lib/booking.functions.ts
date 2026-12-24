@@ -744,11 +744,12 @@ export const confirmBookingAfterDeposit = createServerFn({ method: "POST" })
 
     // Notify the client (if they have an account linked)
     if (bk.client_user_id) {
-      await supabase.from("notifications").insert({
+      // بالخادم: صلاحيات المصوّرة لا تسمح بالكتابة في إشعارات غيرها
+      await adminW.from("notifications").insert({
         user_id: bk.client_user_id,
         title: tr("تأكيد الحجز"),
         body: tr("تم تأكيد حجزك بعد استلام العربون."),
-        link: `/dashboard/bookings/${bk.id}`,
+        link: bk.client_tracking_token ? `/track/${bk.client_tracking_token}` : null,
       });
     }
     // Send confirmation email to client (fire-and-forget).

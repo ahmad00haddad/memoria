@@ -8,6 +8,7 @@ import {
   FileText, TrendingUp, CheckCircle2, XCircle, Clock,
   BarChart3, MessageSquare, Award, RefreshCw,
 } from "lucide-react";
+import { PushOptIn } from "@/components/dashboard/PushOptIn";
 import { PageLoader } from "@/components/ui/loading";
 import { toast } from "sonner";
 import { locale } from "@/i18n";
@@ -55,6 +56,7 @@ function AdminDashboard() {
 
   return (
     <div className="space-y-8">
+      <PushOptIn general />
       {staleJobs.length > 0 && (
         <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
           {t("مهام مجدولة متوقفة:")} {staleJobs.join("، ")}

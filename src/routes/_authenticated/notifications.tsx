@@ -8,6 +8,7 @@ import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { Bell, CheckCheck, ChevronLeft } from "lucide-react";
 import { ListSkeleton } from "@/components/ui/loading";
+import { PushOptIn } from "@/components/dashboard/PushOptIn";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ageLabel } from "@/components/dashboard/focus";
 import { locale } from "@/i18n";
@@ -98,6 +99,8 @@ function NotificationsPage() {
             </button>
           )}
         </div>
+
+        <PushOptIn always general />
 
         {items.length > 0 && (
           <div className="mb-6 inline-flex gap-1 rounded-full bg-secondary p-1 text-xs">

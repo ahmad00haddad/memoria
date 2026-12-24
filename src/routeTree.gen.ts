@@ -85,6 +85,7 @@ import { Route as ApiPublicHooksBookingDeadlinesRouteImport } from './routes/api
 import { Route as ApiPublicHooksEmailRemindersRouteImport } from './routes/api/public/hooks/email-reminders'
 import { Route as ApiPublicHooksHeartbeatRouteImport } from './routes/api/public/hooks/heartbeat'
 import { Route as ApiPublicHooksIcalSyncRouteImport } from './routes/api/public/hooks/ical-sync'
+import { Route as ApiPublicHooksNotificationCreatedRouteImport } from './routes/api/public/hooks/notification-created'
 import { Route as ApiPublicHooksPaymentRouteImport } from './routes/api/public/hooks/payment'
 import { Route as ApiPublicHooksPaytabsRouteImport } from './routes/api/public/hooks/paytabs'
 import { Route as ApiPublicHooksTelegramRouteImport } from './routes/api/public/hooks/telegram'
@@ -506,6 +507,12 @@ const ApiPublicHooksIcalSyncRoute = ApiPublicHooksIcalSyncRouteImport.update({
   path: '/api/public/hooks/ical-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHooksNotificationCreatedRoute =
+  ApiPublicHooksNotificationCreatedRouteImport.update({
+    id: '/api/public/hooks/notification-created',
+    path: '/api/public/hooks/notification-created',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksPaymentRoute = ApiPublicHooksPaymentRouteImport.update({
   id: '/api/public/hooks/payment',
   path: '/api/public/hooks/payment',
@@ -607,6 +614,7 @@ export interface FileRoutesByFullPath {
   '/api/public/hooks/email-reminders': typeof ApiPublicHooksEmailRemindersRoute
   '/api/public/hooks/heartbeat': typeof ApiPublicHooksHeartbeatRoute
   '/api/public/hooks/ical-sync': typeof ApiPublicHooksIcalSyncRoute
+  '/api/public/hooks/notification-created': typeof ApiPublicHooksNotificationCreatedRoute
   '/api/public/hooks/payment': typeof ApiPublicHooksPaymentRoute
   '/api/public/hooks/paytabs': typeof ApiPublicHooksPaytabsRoute
   '/api/public/hooks/telegram': typeof ApiPublicHooksTelegramRoute
@@ -686,6 +694,7 @@ export interface FileRoutesByTo {
   '/api/public/hooks/email-reminders': typeof ApiPublicHooksEmailRemindersRoute
   '/api/public/hooks/heartbeat': typeof ApiPublicHooksHeartbeatRoute
   '/api/public/hooks/ical-sync': typeof ApiPublicHooksIcalSyncRoute
+  '/api/public/hooks/notification-created': typeof ApiPublicHooksNotificationCreatedRoute
   '/api/public/hooks/payment': typeof ApiPublicHooksPaymentRoute
   '/api/public/hooks/paytabs': typeof ApiPublicHooksPaytabsRoute
   '/api/public/hooks/telegram': typeof ApiPublicHooksTelegramRoute
@@ -770,6 +779,7 @@ export interface FileRoutesById {
   '/api/public/hooks/email-reminders': typeof ApiPublicHooksEmailRemindersRoute
   '/api/public/hooks/heartbeat': typeof ApiPublicHooksHeartbeatRoute
   '/api/public/hooks/ical-sync': typeof ApiPublicHooksIcalSyncRoute
+  '/api/public/hooks/notification-created': typeof ApiPublicHooksNotificationCreatedRoute
   '/api/public/hooks/payment': typeof ApiPublicHooksPaymentRoute
   '/api/public/hooks/paytabs': typeof ApiPublicHooksPaytabsRoute
   '/api/public/hooks/telegram': typeof ApiPublicHooksTelegramRoute
@@ -854,6 +864,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/email-reminders'
     | '/api/public/hooks/heartbeat'
     | '/api/public/hooks/ical-sync'
+    | '/api/public/hooks/notification-created'
     | '/api/public/hooks/payment'
     | '/api/public/hooks/paytabs'
     | '/api/public/hooks/telegram'
@@ -933,6 +944,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/email-reminders'
     | '/api/public/hooks/heartbeat'
     | '/api/public/hooks/ical-sync'
+    | '/api/public/hooks/notification-created'
     | '/api/public/hooks/payment'
     | '/api/public/hooks/paytabs'
     | '/api/public/hooks/telegram'
@@ -1016,6 +1028,7 @@ export interface FileRouteTypes {
     | '/api/public/hooks/email-reminders'
     | '/api/public/hooks/heartbeat'
     | '/api/public/hooks/ical-sync'
+    | '/api/public/hooks/notification-created'
     | '/api/public/hooks/payment'
     | '/api/public/hooks/paytabs'
     | '/api/public/hooks/telegram'
@@ -1063,6 +1076,7 @@ export interface RootRouteChildren {
   ApiPublicHooksEmailRemindersRoute: typeof ApiPublicHooksEmailRemindersRoute
   ApiPublicHooksHeartbeatRoute: typeof ApiPublicHooksHeartbeatRoute
   ApiPublicHooksIcalSyncRoute: typeof ApiPublicHooksIcalSyncRoute
+  ApiPublicHooksNotificationCreatedRoute: typeof ApiPublicHooksNotificationCreatedRoute
   ApiPublicHooksPaymentRoute: typeof ApiPublicHooksPaymentRoute
   ApiPublicHooksPaytabsRoute: typeof ApiPublicHooksPaytabsRoute
   ApiPublicHooksTelegramRoute: typeof ApiPublicHooksTelegramRoute
@@ -1604,6 +1618,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHooksIcalSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/notification-created': {
+      id: '/api/public/hooks/notification-created'
+      path: '/api/public/hooks/notification-created'
+      fullPath: '/api/public/hooks/notification-created'
+      preLoaderRoute: typeof ApiPublicHooksNotificationCreatedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/payment': {
       id: '/api/public/hooks/payment'
       path: '/api/public/hooks/payment'
@@ -1807,6 +1828,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHooksEmailRemindersRoute: ApiPublicHooksEmailRemindersRoute,
   ApiPublicHooksHeartbeatRoute: ApiPublicHooksHeartbeatRoute,
   ApiPublicHooksIcalSyncRoute: ApiPublicHooksIcalSyncRoute,
+  ApiPublicHooksNotificationCreatedRoute:
+    ApiPublicHooksNotificationCreatedRoute,
   ApiPublicHooksPaymentRoute: ApiPublicHooksPaymentRoute,
   ApiPublicHooksPaytabsRoute: ApiPublicHooksPaytabsRoute,
   ApiPublicHooksTelegramRoute: ApiPublicHooksTelegramRoute,

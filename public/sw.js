@@ -176,7 +176,7 @@ async function networkFirstWithOffline(request) {
 self.addEventListener("push", (event) => {
   if (!event.data) return;
   try {
-    const { title, body, icon, badge, url, actions } = event.data.json();
+    const { title, body, icon, badge, url, actions, tag } = event.data.json();
     const acts = Array.isArray(actions) ? actions.slice(0, 2) : [];
     event.waitUntil(
       self.registration.showNotification(title || "Halesse", {
@@ -185,6 +185,7 @@ self.addEventListener("push", (event) => {
         badge: badge || "/app-icon-192.png",
         dir: "rtl",
         lang: "ar",
+        ...(tag ? { tag } : {}),
         data: { url: url || "/", actions: Object.fromEntries(acts.map((a) => [a.action, a.url])) },
         actions: acts.length ? acts.map((a) => ({ action: a.action, title: a.title })) : (url ? [{ action: "open", title: "فتح" }] : []),
       })
