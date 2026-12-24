@@ -1,6 +1,6 @@
 // رحلة الحجز كاملة، من البحث حتى التقييم، كما تعملها العروس والمصوّرة. بعد كل خطوة نفحص القاعدة نفسها.
 import { test, expect, open, watch, finish } from "./fixtures";
-import { booking, db, readSeed } from "./db";
+import { booking, db, PREFIX, readSeed } from "./db";
 import type { Browser, BrowserContext, Page } from "@playwright/test";
 
 test.describe.configure({ mode: "serial" });
