@@ -1123,7 +1123,7 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
         })}
       </div>
       <div className="flex gap-2">
-        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
+        <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t("اكتبي رسالة…")} className="min-w-0 flex-1 border border-border rounded-md px-3 py-2 bg-background text-sm" />
         <button onClick={send} disabled={sending || !text.trim()} className="bg-charcoal text-ivory px-4 rounded-md dark:ring-1 dark:ring-gold/40 inline-flex items-center gap-2 disabled:opacity-50">
           <SendIcon className="h-4 w-4" />{" "}{t("إرسال")}
         </button>
