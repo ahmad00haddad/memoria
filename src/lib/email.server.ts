@@ -77,7 +77,7 @@ export async function sendEmail(argsIn: SendArgs): Promise<{ ok: boolean; id?: s
         from: FROM,
         to: [args.to],
         subject: args.subject,
-        html: args.html,
+        html: framed(args.html),
       }),
     });
     const body: any = await res.json().catch(() => ({}));
@@ -109,24 +109,57 @@ export async function sendEmail(argsIn: SendArgs): Promise<{ ok: boolean; id?: s
 }
 
 // ---------- Shared layout ----------
+const markCells = () => `<td><img src="${appBase()}/app-icon-192.png" width="40" height="40" alt="" style="display:block;border-radius:10px;"></td>
+              <td width="12"></td>`;
+
+/** رأس كل الرسائل. الأيقونة إلها خلفيتها الغامقة فبتضل واضحة بأي وضع، والاسم نص فبيظهر حتى لو الصور محجوبة. */
+export function emailHeader() {
+  return `<tr><td style="padding:22px 28px;border-bottom:1px solid #F3EAE2;">
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+              ${markCells()}
+              <td><div style="font-size:20px;color:#2E2622;">Halesse</div><div style="font-size:12px;color:#735643;margin-top:2px;">منصة مصوّرات الأعراس والمناسبات</div></td>
+            </tr></table>
+          </td></tr>`;
+}
+
+/** الرسائل القصيرة (رمز التأكيد، استرجاع الروابط، عروض السعر) بتنبعت كمقطع بس: منحطها بنفس الإطار، وباتجاه المقطع نفسه.
+ * الرأس هون الاسم بس، لأن المقطع ممكن يكون إنجليزي. */
+export function framed(html: string) {
+  if (/^\s*<!doctype/i.test(html)) return html;
+  const dir = /^\s*<div dir="ltr"/.test(html) ? "ltr" : "rtl";
+  return `<!doctype html><html dir="${dir}"><head><meta charset="utf-8"></head>
+  <body style="margin:0;background:#FAF7F2;font-family:Tahoma,Arial,sans-serif;color:#2E2622;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;padding:32px 12px;">
+      <tr><td align="center">
+        <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #E6DACF;border-radius:12px;overflow:hidden;">
+          <tr><td style="padding:22px 28px;border-bottom:1px solid #F3EAE2;">
+            <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+              ${markCells()}
+              <td style="font-size:20px;color:#2E2622;">Halesse</td>
+            </tr></table>
+          </td></tr>
+          <tr><td style="padding:28px;">${html}</td></tr>
+        </table>
+      </td></tr>
+    </table>
+  </body></html>`;
+}
+
 function layout(title: string, inner: string, cta?: { label: string; url: string }) {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head>
-  <body style="margin:0;background:#f7f5f1;font-family:Tahoma,Arial,sans-serif;color:#1a1a1a;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f1;padding:32px 12px;">
+  <body style="margin:0;background:#FAF7F2;font-family:Tahoma,Arial,sans-serif;color:#2E2622;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAF7F2;padding:32px 12px;">
       <tr><td align="center">
-        <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #e6e2d8;border-radius:4px;overflow:hidden;">
-          <tr><td style="padding:24px 28px;border-bottom:1px solid #efece4;">
-            <div style="font-family:Georgia,serif;font-size:22px;color:#a07a32;letter-spacing:0.5px;">Halesse</div>
-            <div style="font-size:12px;color:#7a7466;margin-top:4px;">منصة مصوّرات الأعراس والمناسبات</div>
-          </td></tr>
+        <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border:1px solid #E6DACF;border-radius:12px;overflow:hidden;">
+          ${emailHeader()}
           <tr><td style="padding:28px;">
-            <h1 style="font-family:Georgia,serif;font-size:22px;margin:0 0 16px;color:#1a1a1a;">${escapeHtml(title)}</h1>
-            <div style="font-size:15px;line-height:1.8;color:#2a2a2a;">${inner}</div>
+            <h1 style="font-size:22px;margin:0 0 16px;color:#2E2622;">${escapeHtml(title)}</h1>
+            <div style="font-size:15px;line-height:1.8;color:#2E2622;">${inner}</div>
             ${cta ? `<div style="margin-top:28px;text-align:center;">
-              <a href="${escapeAttr(cta.url)}" style="display:inline-block;background:#a07a32;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:3px;font-size:14px;font-weight:600;">${escapeHtml(cta.label)}</a>
+              <a href="${escapeAttr(cta.url)}" style="display:inline-block;background:#2E2622;color:#FAF7F2;text-decoration:none;padding:12px 28px;border-radius:24px;font-size:14px;font-weight:600;">${escapeHtml(cta.label)}</a>
             </div>` : ""}
           </td></tr>
-          <tr><td style="padding:16px 28px;background:#faf8f3;border-top:1px solid #efece4;font-size:11px;color:#8a8472;text-align:center;">
+          <tr><td style="padding:16px 28px;background:#FAF7F2;border-top:1px solid #F3EAE2;font-size:11px;color:#735643;text-align:center;">
             هذه رسالة آلية من Halesse — لا داعي للرد عليها مباشرة.
           </td></tr>
         </table>
@@ -164,10 +197,10 @@ export function tplNewBookingForPhotographer(args: {
       <p>مرحباً ${escapeHtml(args.photographer_name)},</p>
       <p>وصل طلب حجز جديد إلى حسابك:</p>
       <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
-        <tr><td style="padding:8px 0;color:#7a7466;width:120px;">العميلة:</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(args.client_name)}</td></tr>
-        <tr><td style="padding:8px 0;color:#7a7466;">الباقة:</td><td style="padding:8px 0;">${escapeHtml(args.service_label)}</td></tr>
-        <tr><td style="padding:8px 0;color:#7a7466;">التاريخ:</td><td style="padding:8px 0;">${escapeHtml(args.event_date)} – ${escapeHtml(args.start_time)}</td></tr>
-        <tr><td style="padding:8px 0;color:#7a7466;">الإجمالي:</td><td style="padding:8px 0;font-weight:600;color:#a07a32;">${args.total.toFixed(2)} د.أ</td></tr>
+        <tr><td style="padding:8px 0;color:#735643;width:120px;">العميلة:</td><td style="padding:8px 0;font-weight:600;">${escapeHtml(args.client_name)}</td></tr>
+        <tr><td style="padding:8px 0;color:#735643;">الباقة:</td><td style="padding:8px 0;">${escapeHtml(args.service_label)}</td></tr>
+        <tr><td style="padding:8px 0;color:#735643;">التاريخ:</td><td style="padding:8px 0;">${escapeHtml(args.event_date)} – ${escapeHtml(args.start_time)}</td></tr>
+        <tr><td style="padding:8px 0;color:#735643;">الإجمالي:</td><td style="padding:8px 0;font-weight:600;color:#8A6A54;">${args.total.toFixed(2)} د.أ</td></tr>
       </table>
       <p>لديكِ <strong>24 ساعة</strong> لقبول الطلب أو رفضه. التاريخ محجوز لهذه العروس حتى تردّي، وبعد المهلة يُلغى الطلب تلقائياً.</p>`,
       { label: "فتح الحجز", url: `${appBase()}/dashboard/bookings/${args.booking_id}` }),
@@ -184,7 +217,7 @@ export function tplBookingReceivedForClient(args: {
       <p>مرحباً ${escapeHtml(args.client_name)},</p>
       <p>استلمنا طلب حجزك مع <strong>${escapeHtml(args.photographer_name)}</strong> بتاريخ <strong>${escapeHtml(args.event_date)}</strong>.</p>
       <p>المبلغ الإجمالي: <strong>${args.total.toFixed(2)} د.أ</strong><br>
-      العربون المطلوب لتثبيت الحجز: <strong style="color:#a07a32;">${args.deposit.toFixed(2)} د.أ</strong></p>
+      العربون المطلوب لتثبيت الحجز: <strong style="color:#8A6A54;">${args.deposit.toFixed(2)} د.أ</strong></p>
       <p>التاريخ محجوز لكِ الآن. المصوّرة ستراجع طلبك خلال <strong>${args.approval_hours ?? 24} ساعة</strong>، وبعد موافقتها تظهر لكِ تفاصيل دفع العربون في صفحة المتابعة. لا تحوّلي أي مبلغ قبل موافقتها.</p>`,
       { label: "متابعة الحجز", url: `${appBase()}/track/${args.track_token}` }),
   };
@@ -291,8 +324,8 @@ export function tplBookingCancelled(args: {
     const refundBlock = args.refund_amount <= 0
       ? ""
       : args.deposit_confirmed === false
-        ? `<p>المصوّرة لم تؤكّد وصول العربون لحسابها. إن كان التحويل (<strong style="color:#a07a32;">${args.refund_amount.toFixed(2)} د.أ</strong>) قد وصلها فعليها إرجاعه كاملاً لكِ؛ احتفظي بإيصال التحويل.</p>`
-        : `<p>بما أن الإلغاء من المصوّرة، عليها إرجاع العربون كاملاً لكِ مباشرة: <strong style="color:#a07a32;">${args.refund_amount.toFixed(2)} د.أ</strong>.</p>`;
+        ? `<p>المصوّرة لم تؤكّد وصول العربون لحسابها. إن كان التحويل (<strong style="color:#8A6A54;">${args.refund_amount.toFixed(2)} د.أ</strong>) قد وصلها فعليها إرجاعه كاملاً لكِ؛ احتفظي بإيصال التحويل.</p>`
+        : `<p>بما أن الإلغاء من المصوّرة، عليها إرجاع العربون كاملاً لكِ مباشرة: <strong style="color:#8A6A54;">${args.refund_amount.toFixed(2)} د.أ</strong>.</p>`;
     return {
       subject: "تم إلغاء حجزك",
       html: layout("تم إلغاء الحجز", `
@@ -320,7 +353,7 @@ export function tplBookingCancelled(args: {
 export function tplDepositRefunded(clientName: string, amount: number, eventDate: string) {
   return layout("تم استرداد العربون ✓", `
     <p>مرحباً ${escapeHtml(clientName)},</p>
-    <p>نودّ إبلاغك بأنّه تم استرداد العربون بقيمة <strong style="color:#a07a32;">${amount.toFixed(2)} د.أ</strong> بنجاح.</p>
+    <p>نودّ إبلاغك بأنّه تم استرداد العربون بقيمة <strong style="color:#8A6A54;">${amount.toFixed(2)} د.أ</strong> بنجاح.</p>
     <p>كان العربون مرتبطاً بحجزك بتاريخ <strong>${escapeHtml(eventDate)}</strong>.</p>
     <p>يُرجى مراجعة حسابك البنكي خلال 3-5 أيام عمل لتأكيد وصول المبلغ.</p>
     <p>شكراً لاستخدامك Halesse.</p>`);

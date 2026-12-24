@@ -163,12 +163,12 @@ async function notifyNewBooking(bookingId: string, via: string, offerAccepted = 
 export async function sendEmailCode(args: { to: string; client_name: string; code: string; booking_id: string }) {
   const { sendEmail } = await import("@/lib/email.server");
   const html = `
-    <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#222">
+    <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;color:#2E2622">
       <h2 style="margin:0 0 12px">رمز تأكيد حجزك</h2>
       <p>مرحباً ${escapeHtml(args.client_name)}،</p>
       <p>لتأكيد طلب الحجز على هالِس، أدخلي هذا الرمز في صفحة الحجز:</p>
-      <div style="font-size:32px;letter-spacing:8px;font-weight:bold;text-align:center;background:#f6f1e7;border-radius:8px;padding:16px;margin:16px 0">${args.code}</div>
-      <p style="color:#777;font-size:13px">الرمز صالح لمدة ${VERIFY_WINDOW_MINUTES} دقيقة. إذا لم تطلبي حجزاً تجاهلي هذه الرسالة.</p>
+      <div style="font-size:32px;letter-spacing:8px;font-weight:bold;text-align:center;background:#F3EAE2;border-radius:12px;padding:16px;margin:16px 0">${args.code}</div>
+      <p style="color:#735643;font-size:13px">الرمز صالح لمدة ${VERIFY_WINDOW_MINUTES} دقيقة. إذا لم تطلبي حجزاً تجاهلي هذه الرسالة.</p>
     </div>`;
   return sendEmail({
     to: args.to, subject: `رمز تأكيد حجزك: ${args.code}`, html,
