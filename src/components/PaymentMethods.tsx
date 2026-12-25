@@ -35,7 +35,7 @@ export function PaymentMethodsEditor({ value, onChange }: { value: PaymentMethod
         const missing = missingFields(m);
         const incomplete = missing.length > 0;
         return (
-          <div key={i} className={`rounded-xl border p-4 ${incomplete ? "border-amber-300/70 dark:border-amber-800/60" : "border-border"}`}>
+          <div key={i} className={`rounded-xl border p-4 ${incomplete ? "border-foreground/60" : "border-border"}`}>
             <div className="mb-3 flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-sm font-medium"><Icon className="h-4 w-4 text-gold" />{tx(KIND_LABEL[m.kind])}</span>
               <button type="button" onClick={() => remove(i)} aria-label={tr("حذف هذه الطريقة")} className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-destructive"><Trash2 className="h-4 w-4" /></button>
@@ -64,7 +64,7 @@ export function PaymentMethodsEditor({ value, onChange }: { value: PaymentMethod
               </Field>
               <Field label="ملاحظة (اختياري)"><input className={input} value={m.note ?? ""} onChange={(e) => set(i, { note: e.target.value })} placeholder={tr("مثلاً: اكتبي اسمكِ في ملاحظة التحويل")} /></Field>
             </div>
-            {incomplete && <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{tr("ناقص: {0}", [missing.map((x) => tr(x)).join("، ")])}</p>}
+            {incomplete && <p className="mt-2 text-xs text-foreground">{tr("ناقص: {0}", [missing.map((x) => tr(x)).join("، ")])}</p>}
           </div>
         );
       })}
@@ -114,8 +114,8 @@ export function PaymentMethodsView({ methods, amount, reference }: { methods: Pa
   ].filter(Boolean) as string[];
   return (
     <div className="space-y-3">
-      <div className="rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm dark:border-amber-500/40">
-        <div className="mb-1.5 flex items-center gap-1.5 font-medium text-amber-800 dark:text-amber-300"><ShieldAlert className="h-4 w-4" />{tr("قبل أن تحوّلي — التحويل لا يُسترجع")}</div>
+      <div className="rounded-md border border-foreground/60 bg-card p-3 text-sm">
+        <div className="mb-1.5 flex items-center gap-1.5 font-medium text-foreground"><ShieldAlert className="h-4 w-4" />{tr("قبل أن تحوّلي — التحويل لا يُسترجع")}</div>
         <ol className="list-decimal space-y-1 ps-5 text-[13px] leading-relaxed">
           {checks.map((c, i) => <li key={i}>{tx(c)}</li>)}
         </ol>
