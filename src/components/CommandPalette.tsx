@@ -101,7 +101,7 @@ export function CommandPalette() {
                   <Calendar className="me-2 text-muted-foreground" />
                   <span className="flex-1 truncate">{tx(b.client_name)}</span>
                   <span className="ms-2 text-xs text-muted-foreground">
-                    {b.event_date ? new Date(b.event_date).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "short" }) : ""} · {STATUS[b.status] ?? b.status}
+                    {b.event_date ? new Date(b.event_date).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "short" }) : ""} · {tx(STATUS[b.status] ?? b.status)}
                   </span>
                 </CommandItem>
               ))}

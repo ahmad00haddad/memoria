@@ -201,7 +201,7 @@ function TemplatesPage() {
 
 // المحرّر يعرض المتغيرات بكلمات مفهومة [اسم العميلة] ويحفظها كرموز {{client_name}}
 const toFriendly = (body: string) => VARIABLES.reduce((acc, v) => acc.split(v.k).join(`[${tx(v.desc)}]`), body ?? "");
-const fromFriendly = (text: string) => VARIABLES.reduce((acc, v) => acc.split(`[${tx(v.desc)}]`).join(v.k), text ?? "");
+const fromFriendly = (text: string) => VARIABLES.reduce((acc, v) => acc.split(`[${tx(v.desc)}]`).join(v.k).split(`[${v.desc}]`).join(v.k), text ?? "");
 
 function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
   t: any; dirty: boolean; justSaved: boolean; onChange: (patch: any) => void; onSave: () => void; onRemove: () => void;

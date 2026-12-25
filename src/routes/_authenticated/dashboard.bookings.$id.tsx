@@ -607,7 +607,7 @@ function BookingDetail() {
                   transition={{ opacity: { duration: 0.2 }, scale: { type: "spring", stiffness: 420, damping: 22 } }}
                   className={`rounded-full px-3 py-1 text-xs font-medium ${statusTone[b.status] ?? "bg-secondary"}`}
                 >
-                  {b.needs_approval && !b.approved_at && b.status === "pending_deposit" ? tr("بانتظار موافقتك") : statusLabels[b.status] ?? b.status}
+                  {b.needs_approval && !b.approved_at && b.status === "pending_deposit" ? tr("بانتظار موافقتك") : tx(statusLabels[b.status] ?? b.status)}
                 </motion.span>
               </AnimatePresence>
             </div>

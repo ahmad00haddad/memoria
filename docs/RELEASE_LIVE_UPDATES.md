@@ -10,11 +10,14 @@
 - التحديث الحي للحجوزات والرسائل والإشعارات.
 
 ## الترتيب
+0. النسخة الحية ما زالت `afa086ab`، وmain = الفرع (fast-forward)، ووسم `live-before-live-updates` على الكود الحي الحالي.
 1. الكود أولاً (`npm run deploy:prod`). يعمل عادي والتحديث الحي ما زال مطفياً.
 2. فحص الموقع الحي.
 3. ملف القاعدة `supabase/migrations/20261225120000_live_updates.sql` على الإنتاج.
 4. التأكد: `select tablename from pg_publication_tables where pubname='supabase_realtime'` يعطي الجداول الثلاثة، و`pubdelete` = false.
 
 ## الرجوع
-- القاعدة: `ALTER PUBLICATION supabase_realtime DROP TABLE public.bookings, public.messages, public.notifications;`
-- الكود: `npx wrangler rollback afa086ab-f156-432f-a8b4-c68f52350827`
+**الترتيب مهم:** إذا تطبّق ملف القاعدة، يُرجَّع هو أولاً ثم الكود. الكود القديم مع التحديث الحي يعرض طلبات غير مؤكدة الرقم. لا يُرجَّع الكود وحده.
+
+1. القاعدة: `ALTER PUBLICATION supabase_realtime DROP TABLE public.bookings, public.messages, public.notifications;`
+2. الكود: `npx wrangler rollback afa086ab-f156-432f-a8b4-c68f52350827`

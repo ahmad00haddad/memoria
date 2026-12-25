@@ -103,6 +103,13 @@ for (const [i, theme] of THEMES.entries()) {
       await open(page, `/photographers/${FIXED}?lang=${lang}`);
       await expect(page.locator("#book")).toBeVisible();
       await settle(page);
+      // أول زيارة: التمرير قد يسبق جاهزية الصفحة، فتبقى صور المعرض مخفية. نرجع لها كما تفعل الزائرة
+      const hidden = () => page.evaluate(() => [...document.querySelectorAll("section .group.relative.block")].filter((e) => getComputedStyle(e).opacity !== "1").length);
+      if (await hidden()) {
+        console.log(`${theme} ${lang} ${width}: gallery scrolled past before the page was ready, scrolling again`);
+        await settle(page);
+        await expect.poll(hidden).toBe(0);
+      }
       const file = `tests/e2e/shots/themes/${theme}-${lang}-${width}.json`;
       const now = await styles(page);
       expect(now.length).toBeGreaterThan(100);
