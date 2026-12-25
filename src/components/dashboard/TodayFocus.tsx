@@ -9,7 +9,7 @@ import { t, tx } from "@/i18n";
 
 const toneDot: Record<FocusItem["tone"], string> = {
   urgent: "bg-gold",
-  soon: "bg-amber-500",
+  soon: "bg-gold/60",
   info: "bg-muted-foreground/50",
 };
 
@@ -48,7 +48,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             className="relative overflow-hidden rounded-xl bg-charcoal text-ivory p-6 sm:p-8 grain-overlay dark:bg-[linear-gradient(160deg,color-mix(in_oklab,var(--gold)_16%,var(--card)),var(--card)_70%)] dark:text-foreground dark:ring-1 dark:ring-gold/30"
           >
             <CardLight />
-            <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:pe-36">
               <div className="min-w-0">
                 <div className="mb-2 flex items-center gap-2 text-xs tracking-wide rtl:tracking-normal text-gold">
                   <span className="relative flex h-2 w-2">
@@ -77,7 +77,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             animate={{ opacity: 1 }}
             className="flex items-center gap-4 rounded-xl border border-border bg-card p-6"
           >
-            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
+            <div className="grid h-14 w-10 shrink-0 place-items-center rounded-t-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] pt-2 text-[#2E2622]">
               <CheckCircle2 className="h-5 w-5" />
             </div>
             <div>

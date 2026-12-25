@@ -20,6 +20,7 @@ import { hapticVibrate } from "@/lib/utils";
 import { daysFromToday, relativeDay, ageLabel } from "@/components/dashboard/focus";
 import { Inbox, Search, CheckCircle2, MessageCircle, ChevronLeft, Paperclip, AlertTriangle, History, X, Plus } from "lucide-react";
 import { ManualBookingSheet } from "@/components/dashboard/ManualBookingSheet";
+import { DateDoor } from "@/components/DateDoor";
 import { locale } from "@/i18n";
 import { t, tx } from "@/i18n";
 import { arCount } from "@/lib/ar-count";
@@ -37,9 +38,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  pending_deposit: "bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  pending_deposit: "border border-gold/50 text-foreground",
   quote: "bg-secondary text-foreground",
-  confirmed: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+  confirmed: "bg-[#C9AC92] text-[#2E2622]",
   cancelled: "bg-red-500/10 text-red-800 dark:text-red-300",
   completed: "bg-gold/10 text-gold",
 };
@@ -307,7 +308,7 @@ function BookingsList() {
             <EmptyState icon={Inbox} title={t("لا حجوزات بعد")} description={g(t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلكِ إشعار. أسرع طريق لأول طلب: شاركي رابط صفحتك في إنستغرام وواتساب."), t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلك إشعار. أسرع طريق لأول طلب: شارك رابط صفحتك في إنستغرام وواتساب."))} action={<ShareLinkButton />} />
           ) : (
             <div className="rounded-xl border border-dashed border-border py-12 text-center">
-              <CheckCircle2 className="mx-auto mb-3 h-8 w-8 text-emerald-600" />
+              <CheckCircle2 className="mx-auto mb-3 h-8 w-8 text-gold" />
               <div className="font-serif text-xl">{filter === "action" ? t("لا شيء يحتاج إجراء") : t("لا نتائج هنا")}</div>
               <p className="mt-1 text-sm text-muted-foreground">{query ? t("لا حجز يطابق «{0}»", [q]) : t("كل شيء مرتّب في هذا القسم.")}</p>
               <button onClick={() => { setFilter("all"); setQ(""); }} className="mt-4 rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{t("عرض كل الحجوزات")}</button>
@@ -387,12 +388,12 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
     >
       {/* خلفيات السحب */}
       {canConfirm && (
-        <motion.div style={{ opacity: confirmOpacity }} className="absolute inset-0 flex items-center justify-end gap-2 bg-emerald-700 px-5 text-sm font-medium text-white">
+        <motion.div style={{ opacity: confirmOpacity }} className="absolute inset-0 flex items-center justify-end gap-2 bg-[#8A6A54] px-5 text-sm font-medium text-white">
           <CheckCircle2 className="h-5 w-5" />{" "}{t("تأكيد العربون")}
         </motion.div>
       )}
       {canWa && (
-        <motion.div style={{ opacity: waOpacity }} className="absolute inset-0 flex items-center justify-start gap-2 bg-[#25D366] px-5 text-sm font-medium text-white">
+        <motion.div style={{ opacity: waOpacity }} className="absolute inset-0 flex items-center justify-start gap-2 bg-charcoal px-5 text-sm font-medium text-ivory">
           {t("واتساب")}{" "}<MessageCircle className="h-5 w-5" />
         </motion.div>
       )}
@@ -416,8 +417,9 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
         transition={showHint ? { delay: 0.8, duration: 1.1, ease: "easeInOut" } : undefined}
       >
         <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="font-medium truncate"><Highlight text={tx(name)} query={query} /></div>
+          {booking.event_date && <DateDoor date={booking.event_date} status={booking.status} />}
+          <div className="min-w-0 flex-1 self-end pb-1">
+            <div className="truncate font-serif text-lg leading-snug"><Highlight text={tx(name)} query={query} /></div>
             <div className="mt-0.5 text-xs text-muted-foreground">
               {booking.event_date ? new Date(booking.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "short", day: "numeric", month: "long" }) : "—"}
               {d !== null && d >= 0 && d <= 30 && booking.status !== "cancelled" && <span className={d <= 3 ? "text-gold" : ""}> · {relativeDay(d)}</span>}
@@ -429,7 +431,7 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
         </div>
 
         {(canConfirm || conflict || isOverdue(booking) || pendingAge !== null || (booking.status === "cancelled" && booking.cancellation_reason)) && (
-          <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+          <div className="flex flex-wrap gap-1.5 border-t border-border py-3 text-[11px]">
             {canConfirm && (
               <span className="inline-flex items-center gap-1 rounded-full bg-gold/15 px-2 py-0.5 text-gold"><Paperclip className="h-3 w-3" /> {g(t("العربون وصل — راجعيه"), t("العربون وصل — راجعه"))}</span>
             )}
@@ -437,10 +439,10 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
               <span className="inline-flex items-center gap-1 rounded-full bg-destructive/5 px-2 py-0.5 text-destructive"><AlertTriangle className="h-3 w-3" />{" "}{t("التسليم متأخر")}</span>
             )}
             {conflict && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-800 dark:text-amber-300"><AlertTriangle className="h-3 w-3" />{" "}{t("حجز آخر في نفس اليوم")}</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-gold/10 px-2 py-0.5 text-foreground"><AlertTriangle className="h-3 w-3" />{" "}{t("حجز آخر في نفس اليوم")}</span>
             )}
             {pendingAge !== null && (
-              <span className={`rounded-full px-2 py-0.5 ${pendingAge > 3 ? "bg-amber-500/10 text-amber-800 dark:text-amber-300" : "bg-secondary text-muted-foreground"}`}>{t("الطلب {0}", [ageLabel(booking.created_at)])}
+              <span className={`rounded-full px-2 py-0.5 ${pendingAge > 3 ? "bg-gold/10 text-foreground" : "bg-secondary text-muted-foreground"}`}>{t("الطلب {0}", [ageLabel(booking.created_at)])}
               </span>
             )}
             {booking.status === "cancelled" && booking.cancellation_reason && (
@@ -449,7 +451,7 @@ function BookingRow({ booking, query, conflict, fresh, showHint, onHintSeen, onC
           </div>
         )}
 
-        <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+        <div className="flex items-center justify-between border-t border-border pt-3">
           <span className="text-sm font-semibold tabular-nums" title={t("الأساسي {0} + التنقّل {1}", [booking.base_price ?? 0, booking.travel_fee ?? 0])}>
             {booking.total_price ? t("{0} د.أ", [Number(booking.total_price).toLocaleString(locale("ar-JO"))]) : "—"}
           </span>

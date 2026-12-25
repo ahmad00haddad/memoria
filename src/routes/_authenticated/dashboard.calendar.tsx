@@ -1,3 +1,4 @@
+import { DateDoor } from "@/components/DateDoor";
 import { SwitchTrack } from "@/components/ui/switch-track";
 import { friendlyError } from "@/lib/friendlyErrors";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
@@ -279,7 +280,7 @@ function CalendarPage() {
 
         <details className="group rounded-xl border border-border bg-card mb-4">
           <summary className="flex cursor-pointer list-none items-center justify-between p-5 font-serif text-lg">
-            <span>{t("مزامنة مع Google / Apple")}{" "}{autoSync && <span className="ms-2 rounded-full bg-emerald-100 px-2 py-0.5 font-sans text-[11px] text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">{t("تلقائية")}</span>}</span>
+            <span>{t("مزامنة مع Google / Apple")}{" "}{autoSync && <span className="ms-2 rounded-full bg-gold/25 px-2 py-0.5 font-sans text-[11px] text-foreground">{t("تلقائية")}</span>}</span>
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180" />
           </summary>
           <div className="px-5 pb-5">
@@ -344,12 +345,12 @@ function CalendarPage() {
               </button>
             </div>
             {icalUrl.trim() && !/\/private-[^/]+\/basic\.ics/i.test(icalUrl) && /calendar\.google\.com/i.test(icalUrl) && (
-              <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{g(t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."), t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."))}</p>
+              <p className="mt-2 text-xs text-foreground">{g(t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."), t("يبدو أن هذا العنوان العام وليس السرّي — العنوان السرّي يحتوي على «private-»."))}</p>
             )}
 
             {/* حالة الربط */}
             {icalUrl.trim() && (status || lastSync) && (
-              <div className={`mt-4 rounded-xl border p-3 text-sm ${status && !status.ok ? "border-destructive/40 bg-destructive/10" : "border-emerald-300/60 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30"}`}>
+              <div className={`mt-4 rounded-xl border p-3 text-sm ${status && !status.ok ? "border-destructive/40 bg-destructive/10" : "border-gold/40 bg-gold/25"}`}>
                 {status && !status.ok ? (
                   <>
                     <div className="font-medium text-destructive">{t("فشلت آخر مزامنة")}</div>
@@ -357,8 +358,8 @@ function CalendarPage() {
                   </>
                 ) : (
                   <>
-                    <div className="font-medium text-emerald-800 dark:text-emerald-300">{t("✓ مربوط ويعمل")}</div>
-                    <div className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+                    <div className="font-medium text-foreground">{t("✓ مربوط ويعمل")}</div>
+                    <div className="text-xs text-foreground mt-0.5">
                       {typeof status?.blocked === "number" && <>{t("{0} يوماً محجوباً من Google ·", [status.blocked])}{" "}</>}{t("آخر مزامنة {0}", [new Date(status?.at ?? lastSync!).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })])}
                     </div>
                   </>
@@ -433,12 +434,13 @@ function CalendarPage() {
           {upcoming.length === 0
             ? <p className="p-4 text-sm text-muted-foreground">{t("لا حجوزات قادمة.")}{" "}{g(t("إذا كان عندكِ موعد خارج المنصّة، احجبي يومه من التقويم أعلاه حتى لا يصلكِ طلب عليه."), t("إذا كان عندك موعد خارج المنصّة، احجب يومه من التقويم أعلاه حتى لا يصلك طلب عليه."))}</p>
             : upcoming.map((b, i) => (
-              <div key={i} className="flex items-center justify-between p-3 border-b border-border last:border-0">
-                <div>
-                  <div className="text-sm">{new Date(b.event_date).toLocaleDateString(locale("ar-JO"))} · {b.start_time?.slice(0,5)}–{b.end_time?.slice(0,5)}</div>
-                  <div className="text-xs text-muted-foreground">{tx(b.client_name)}</div>
+              <div key={i} className="flex items-center gap-4 border-b border-border px-4 pt-4 last:border-0">
+                <DateDoor date={b.event_date} status={b.status} />
+                <div className="min-w-0 flex-1 self-end pb-3">
+                  <div className="truncate font-serif text-lg leading-snug">{tx(b.client_name)}</div>
+                  <div className="text-xs text-muted-foreground">{new Date(b.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long" })} · {b.start_time?.slice(0,5)}–{b.end_time?.slice(0,5)}</div>
                 </div>
-                <span className="text-xs px-2 py-1 bg-secondary rounded-full">{({ quote: t("عرض سعر"), pending_deposit: t("بانتظار العربون"), confirmed: t("مؤكّد"), completed: t("مكتمل"), cancelled: t("ملغى") } as Record<string, string>)[b.status] ?? b.status}</span>
+                <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs">{({ quote: t("عرض سعر"), pending_deposit: t("بانتظار العربون"), confirmed: t("مؤكّد"), completed: t("مكتمل"), cancelled: t("ملغى") } as Record<string, string>)[b.status] ?? b.status}</span>
               </div>
             ))}
         </div>

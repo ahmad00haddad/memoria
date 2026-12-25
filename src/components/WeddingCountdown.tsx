@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { DayDoor } from "@/components/DateDoor";
 import { locale, t as tr, tx } from "@/i18n";
 import { jordanToday } from "@/lib/validation";
-import { useIntro } from "@/lib/intro";
 
 // كم بقي ليوم العرس، مرسوماً باب: كلما اقترب اليوم طال ضوؤه. وبجانبه قائمة تجهيز تكتمل من حالة الحجز.
 // يظهر فقط قبل الموعد (وفي يومه) ولحجز غير ملغى.
@@ -13,13 +12,7 @@ type Props = {
   steps: { label: string; done: boolean; target?: string }[];
 };
 
-const dayWord = (d: number) => {
-  const r = d % 100;
-  return d <= 2 ? tr("يوم") : r >= 3 && r <= 10 ? tr("أيام") : tr("يوماً");
-};
-
 export function WeddingCountdown({ eventDate, photographerName, steps }: Props) {
-  const intro = useIntro();
   // يبدأ null كي يطابق رسم الخادم، ثم يحسبه المتصفح بتاريخ عمّان
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
@@ -33,8 +26,6 @@ export function WeddingCountdown({ eventDate, photographerName, steps }: Props) 
   if (!(days >= 0)) return null;
   const isToday = days === 0;
   const done = steps.filter((x) => x.done).length;
-  // نصف سنة وأبعد: ضوء قصير. يوم العرس: يملأ الأرض
-  const reach = 0.28 + 0.72 * (1 - Math.min(days, 180) / 180);
 
   return (
     <section aria-label={tr("العدّ التنازلي ليوم العرس")} className="mb-6 grid overflow-hidden rounded-2xl border border-border bg-card sm:mb-8 sm:grid-cols-2">
@@ -44,39 +35,7 @@ export function WeddingCountdown({ eventDate, photographerName, steps }: Props) 
           {tr("مع {0} ·", [photographerName])}{" "}
           {new Date(`${eventDate}T12:00:00+03:00`).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long" })}
         </p>
-        <div dir="ltr" className="relative mt-6 h-[190px] sm:h-[250px]">
-          <svg viewBox="0 0 360 250" preserveAspectRatio="xMinYMax meet" aria-hidden className="absolute bottom-0 left-0 h-full w-full overflow-visible">
-            <defs>
-              <linearGradient id="day-door" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#EBDDD1" />
-                <stop offset="1" stopColor="#C9AC92" />
-              </linearGradient>
-              <linearGradient id="day-light" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#C9AC92" stopOpacity="0.6" />
-                <stop offset="1" stopColor="#C9AC92" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <motion.path
-              d="M150 92C152 172 220 236 400 250H150Z" fill="url(#day-light)"
-              initial={intro ? { scaleX: 0 } : false}
-              animate={{ scaleX: reach }}
-              style={{ originX: 0, originY: 1 }}
-              transition={{ duration: 1.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <path d="M14 250V86a68 68 0 0 1 136 0v164z" fill="url(#day-door)" />
-            <path d="M2 -6V250M2 86a80 80 0 0 1 160 0v26" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="text-foreground/70" />
-            <g textAnchor="middle" fill="#2E2622" className="font-serif">
-              {isToday ? (
-                <text x="82" y="150" fontSize="34">{tr("مبروك")}</text>
-              ) : (
-                <>
-                  <text x="82" y="146" fontSize={days > 99 ? 58 : 70} className="tabular-nums">{days.toLocaleString(locale("ar-JO"))}</text>
-                  <text x="82" y="180" fontSize="18">{dayWord(days)}</text>
-                </>
-              )}
-            </g>
-          </svg>
-        </div>
+        <DayDoor days={days} className="mt-6 h-[190px] sm:h-[250px]" />
       </div>
 
       {/* قائمة التجهيز */}

@@ -66,8 +66,8 @@ const statusLabels: Record<string, string> = {
 
 const statusTone: Record<string, string> = {
   quote: "bg-secondary text-muted-foreground",
-  pending_deposit: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300",
-  confirmed: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300",
+  pending_deposit: "border border-gold/50 text-foreground",
+  confirmed: "bg-[#C9AC92] text-[#2E2622]",
   completed: "bg-gold/15 text-gold",
   cancelled: "bg-destructive/10 text-destructive",
 };
@@ -620,7 +620,7 @@ function BookingDetail() {
             {b.status !== "cancelled" && Number(b.total_price) > 0 && (
               <div className="mt-1.5 text-sm">
                 {b.final_paid_at || remaining <= 0
-                  ? <span className="text-emerald-800 dark:text-emerald-300">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString(locale("ar-JO"))])}</span>
+                  ? <span className="text-foreground">{tr("مدفوع بالكامل · {0} د.أ", [Number(b.total_price).toLocaleString(locale("ar-JO"))])}</span>
                   : <span><span className="text-muted-foreground">{tr("المتبقي")}</span>{" "}<strong className="font-serif text-base tabular-nums">{tr("{0} د.أ", [remaining.toLocaleString(locale("ar-JO"))])}</strong>{" "}<span className="text-muted-foreground">{tr("من {0}", [Number(b.total_price).toLocaleString(locale("ar-JO"))])}</span></span>}
               </div>
             )}
@@ -772,7 +772,7 @@ function BookingDetail() {
                             confirmed: b.status === "confirmed" || b.status === "completed", trackUrl,
                             contractUrl: contract?.sign_token && contract?.status !== "signed" ? `${origin}/contracts/${contract.sign_token}` : null,
                           }))}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-3 py-1 text-xs font-medium text-white hover:opacity-90"
+                          className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-xs font-medium text-foreground hover:bg-secondary"
                         >{tr("رابط المتابعة على واتساب")}</button>
                       </span>
                     )} />
@@ -824,15 +824,15 @@ function BookingDetail() {
                     <hr className="border-border" />
                     <Row k={tr("العربون")} v={
                       <span className="inline-flex items-center gap-1.5">
-                        {b.status === "confirmed" || b.status === "completed" ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : <Clock className="h-3.5 w-3.5 text-amber-600" />}
+                        {b.status === "confirmed" || b.status === "completed" ? <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> : <Clock className="h-3.5 w-3.5 text-gold" />}
                         {tr("{0} د.أ", [b.deposit_amount])}</span>
                     } />
                     <Row k={tr("المتبقي")} v={
                       <span className="inline-flex items-center gap-1.5">
-                        {b.final_paid_at ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : null}
+                        {b.final_paid_at ? <CheckCircle2 className="h-3.5 w-3.5 text-gold" /> : null}
                         {tr("{0} د.أ", [remaining.toLocaleString(locale("ar-JO"))])}</span>
                     } bold />
-                    {b.final_paid_at && <div className="text-xs text-emerald-800 dark:text-emerald-300">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
+                    {b.final_paid_at && <div className="text-xs text-foreground">{tr("استُلم المتبقي في {0}", [new Date(b.final_paid_at).toLocaleDateString(locale("ar-JO"))])}</div>}
                     {!b.final_paid_at && remaining > 0 && (b.status === "confirmed" || b.status === "completed") && (
                       <button onClick={markFinalPaid} disabled={actionLoading === "final"} className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-gold/50 hover:text-gold transition-colors active:scale-95 disabled:opacity-60">
                         <Banknote className="h-4 w-4" />{" "}{tr("تسجيل استلام المتبقي (تحويل أو كاش)")}
@@ -856,7 +856,7 @@ function BookingDetail() {
                     <div className="rounded-xl border border-border bg-card p-6 text-sm">
                       <h2 className="font-serif text-xl mb-1">{tr("إثبات العربون")}</h2>
                       {b.status === "pending_deposit" && (
-                        <p className="mb-3 rounded-xl bg-amber-50 p-3 text-xs leading-relaxed text-amber-900 dark:bg-amber-950/20 dark:text-amber-300">
+                        <p className="mb-3 rounded-xl bg-gold/10 p-3 text-xs leading-relaxed text-foreground">
                           <strong>{g(tr("لا تعتمدي على صورة الإيصال."), tr("لا تعتمد على صورة الإيصال."))}</strong> {g(tr("الصور سهلة التزوير — افتحي تطبيق البنك وتأكّدي أن مبلغ"), tr("الصور سهلة التزوير — افتح تطبيق البنك وتأكّد أن مبلغ"))} <strong>{tr("{0} د.أ", [b.deposit_amount])}</strong>{" "}{tr("وصل فعلاً لحسابك قبل الضغط على التأكيد.")}
                         </p>
                       )}
@@ -873,7 +873,7 @@ function BookingDetail() {
                           <motion.img layoutId="proof-image" src={proofUrl} alt={tr("إثبات تحويل العربون")} className="max-h-60 w-full object-contain" />
                         </button>
                       ) : (
-                        <p className="rounded-xl bg-amber-50 p-3 text-amber-900 dark:bg-amber-950/20 dark:text-amber-300">{g(tr("أشارت العميلة إلى التحويل بدون إيصال. تحقّقي من حسابك قبل التأكيد."), tr("أشارت العميلة إلى التحويل بدون إيصال. تحقّق من حسابك قبل التأكيد."))}</p>
+                        <p className="rounded-xl bg-gold/10 p-3 text-foreground">{g(tr("أشارت العميلة إلى التحويل بدون إيصال. تحقّقي من حسابك قبل التأكيد."), tr("أشارت العميلة إلى التحويل بدون إيصال. تحقّق من حسابك قبل التأكيد."))}</p>
                       )}
                     </div>
                     </MobileCollapse>
@@ -920,7 +920,7 @@ function BookingDetail() {
                         >
                           <div className="text-sm whitespace-pre-wrap leading-relaxed">{tx(m.body)}</div>
                           {!mine && externalHosts(m.body).length > 0 && (
-                            <div className="mt-1.5 text-[11px] text-amber-800 dark:text-amber-300">{tr("رابط خارجي ({0}). لا تفتحيه إن لم تتوقّعيه، ولا تدخلي فيه أي كلمة سر.", [externalHosts(m.body).join("، ")])}</div>
+                            <div className="mt-1.5 text-[11px] text-foreground">{tr("رابط خارجي ({0}). لا تفتحيه إن لم تتوقّعيه، ولا تدخلي فيه أي كلمة سر.", [externalHosts(m.body).join("، ")])}</div>
                           )}
                           <div className="mt-1 flex items-center gap-1.5 text-[10px] opacity-80">
                             <span>{new Date(m.created_at).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })}</span>
@@ -981,7 +981,7 @@ function BookingDetail() {
           >
             <motion.img layoutId="proof-image" src={proofUrl} alt={tr("إثبات تحويل العربون")} className="max-h-[85vh] max-w-full rounded-xl object-contain" />
             {b.status === "pending_deposit" && (
-              <p className="absolute top-6 inset-x-4 mx-auto max-w-md rounded-xl bg-amber-500/90 px-4 py-2 text-center text-xs text-charcoal" onClick={(e) => e.stopPropagation()}>
+              <p className="absolute top-6 inset-x-4 mx-auto max-w-md rounded-xl bg-[#C9AC92] px-4 py-2 text-center text-xs text-charcoal" onClick={(e) => e.stopPropagation()}>
                 {g(tr("تأكّدي من تطبيق البنك أن المبلغ وصل فعلاً — الإيصال وحده لا يكفي."), tr("تأكّد من تطبيق البنك أن المبلغ وصل فعلاً — الإيصال وحده لا يكفي."))}
               </p>
             )}
@@ -1082,8 +1082,8 @@ function ContractCard({ contract, templates, busy, onGenerate, isBasic }: { cont
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             {contract.status === "signed"
-              ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("موقَّع")}</span>
-              : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs text-amber-800 dark:bg-amber-500/15 dark:text-amber-300"><Clock className="h-3.5 w-3.5" />{" "}{tr("بانتظار توقيع العميلة")}</span>}
+              ? <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-3 py-1 text-xs text-foreground"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("موقَّع")}</span>
+              : <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/10 px-3 py-1 text-xs text-foreground"><Clock className="h-3.5 w-3.5" />{" "}{tr("بانتظار توقيع العميلة")}</span>}
           </div>
           {contract.status === "signed" && contract.signed_at && (
             <div className="text-muted-foreground">{tr("وقّعته {0} في {1}", [contract.client_name, new Date(contract.signed_at).toLocaleString(locale("ar-JO"))])}</div>
@@ -1116,8 +1116,8 @@ function Row({ k, v, bold }: any) {
 
 function PrivacyBadge({ level }: { level?: string }) {
   const map: Record<string, { icon: any; t: string; c: string }> = {
-    public: { icon: <Eye className="h-3.5 w-3.5" />, t: tr("نشر ترويجي كامل"), c: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20" },
-    no_publish: { icon: <EyeOff className="h-3.5 w-3.5" />, t: tr("النشر بإذنها فقط"), c: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20" },
+    public: { icon: <Eye className="h-3.5 w-3.5" />, t: tr("نشر ترويجي كامل"), c: "bg-gold/25 text-foreground border-gold/40" },
+    no_publish: { icon: <EyeOff className="h-3.5 w-3.5" />, t: tr("النشر بإذنها فقط"), c: "bg-gold/10 text-foreground border-gold/40" },
     private_only: { icon: <Lock className="h-3.5 w-3.5" />, t: tr("خصوصية تامة"), c: "bg-secondary text-foreground border-border" },
   };
   const x = map[level ?? "public"] ?? map.public;
@@ -1213,7 +1213,7 @@ function ProductionPanel({ b, busy, onSetStage, onDeliver, onSaveLink, onSaveDel
 function DeliveryCountdown({ b }: { b: any }) {
   if (b.delivered_at) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20 flex items-center gap-2">
+      <div className="rounded-xl border border-gold/40 bg-gold/25 p-4 text-sm text-foreground flex items-center gap-2">
         <CheckCircle2 className="h-4 w-4" />{" "}{tr("سُلِّمت الصور في {0}", [new Date(b.delivered_at).toLocaleDateString(locale("ar-JO"))])}
       </div>
     );
@@ -1223,7 +1223,7 @@ function DeliveryCountdown({ b }: { b: any }) {
   const days = daysFromToday(b.delivery_due_at);
   const overdue = days < 0;
   return (
-    <div className={`rounded-xl border p-4 text-sm flex items-center gap-3 ${overdue ? "border-destructive/40 bg-destructive/10 text-destructive" : days <= 7 ? "border-amber-200 bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20" : "border-border bg-card"}`}>
+    <div className={`rounded-xl border p-4 text-sm flex items-center gap-3 ${overdue ? "border-destructive/40 bg-destructive/10 text-destructive" : days <= 7 ? "border-gold/40 bg-gold/10 text-foreground" : "border-border bg-card"}`}>
       <Clock className="h-4 w-4 shrink-0" />
       <div>
         <div className="font-medium">{overdue ? tr("التسليم متأخر {0} {1}", [Math.abs(days), Math.abs(days) === 1 ? "يوماً" : "أيام"]) : tr("التسليم {0}", [relativeDay(days)])}</div>

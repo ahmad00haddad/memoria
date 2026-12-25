@@ -43,7 +43,8 @@ import { PushOptIn } from "@/components/dashboard/PushOptIn";
 import { missingDisclosures } from "@/components/PackageFacts";
 import { NotifyChannelsCard } from "@/components/dashboard/NotifyChannelsCard";
 import { ToolIndex, Sparkline, sortTools, type Tool } from "@/components/dashboard/ToolIndex";
-import { computeFocusItems, type FocusItem } from "@/components/dashboard/focus";
+import { NextWeddings } from "@/components/DateDoor";
+import { computeFocusItems, daysFromToday, type FocusItem } from "@/components/dashboard/focus";
 import { openCommandPalette } from "@/components/command-event";
 import { Search } from "lucide-react";
 import { locale } from "@/i18n";
@@ -86,7 +87,7 @@ function NumStat({
       variants={fadeUp}
       initial={compact && intro ? "hidden" : compact ? false : undefined}
       animate={compact ? "visible" : undefined}
-      className={`min-w-0 rounded-xl bg-card/60 ring-1 ring-border/70 transition-colors hover:ring-gold/40 ${compact ? "p-4" : "p-6"}`}
+      className={`min-w-0 border-t border-gold/50 ${compact ? "py-4" : "py-5"}`}
     >
       <div className="flex items-center gap-2 text-xs text-muted-foreground mb-3 [&_svg]:h-4 [&_svg]:w-4">{tx(icon)}<span>{tx(label)}</span></div>
       <div className="flex items-end justify-between gap-3">
@@ -94,7 +95,7 @@ function NumStat({
         {tx(extra)}
       </div>
       {sub && (
-        <div className={`mt-3 text-xs truncate ${subTone === "down" ? "text-amber-800 dark:text-amber-300" : subTone === "up" ? "text-emerald-800 dark:text-emerald-300" : "text-muted-foreground"}`}>
+        <div className={`mt-3 text-xs truncate ${subTone === "down" ? "text-foreground" : subTone === "up" ? "text-foreground" : "text-muted-foreground"}`}>
           {tx(sub)}
         </div>
       )}
@@ -112,8 +113,8 @@ function SubscriptionBanner({ sub }: { sub: any }) {
 
   const config: Record<string, { icon: any; bg: string; text: string; cta: string }> = {
     trial: { icon: <Sparkles className="h-5 w-5 text-gold" />, bg: "bg-gold/10 border-gold/40 dark:bg-gold/5", text: sub.first_deposit_at ? tr("وصلك أول عربون — متبقّي {0} يوماً لتفعيل الاشتراك", [daysLeft]) : tr("مجاناً حتى أول عربون — متبقّي {0} يوماً كحد أقصى", [daysLeft]), cta: g(tr("اشتركي الآن"), tr("اشترك الآن")) },
-    active: { icon: <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />, bg: "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/40 dark:border-emerald-900/50 dark:text-emerald-400", text: tr("اشتراك نشط - ينتهي بعد {0} يومًا", [daysLeft]), cta: tr("إدارة الاشتراك") },
-    pending_review: { icon: <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400" />, bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50 dark:text-amber-400", text: tr("بانتظار مطابقة الدفعة — نفعّل اشتراكك عادةً خلال ساعات"), cta: tr("حالة الاشتراك") },
+    active: { icon: <CheckCircle2 className="h-5 w-5 text-gold" />, bg: "bg-gold/25 border-gold/40", text: tr("اشتراك نشط - ينتهي بعد {0} يومًا", [daysLeft]), cta: tr("إدارة الاشتراك") },
+    pending_review: { icon: <Clock className="h-5 w-5 text-gold" />, bg: "bg-gold/10 border-gold/40", text: tr("بانتظار مطابقة الدفعة — نفعّل اشتراكك عادةً خلال ساعات"), cta: tr("حالة الاشتراك") },
     expired: { icon: <AlertTriangle className="h-5 w-5 text-destructive dark:text-red-400" />, bg: "bg-destructive/10 border-destructive/40 dark:bg-red-950/40 dark:border-red-900", text: g(tr("انتهى اشتراكك — جدّدي للاستمرار"), tr("انتهى اشتراكك — جدّد للاستمرار")), cta: g(tr("جدّدي الاشتراك"), tr("جدّد الاشتراك")) },
     canceled: { icon: <AlertTriangle className="h-5 w-5 text-muted-foreground" />, bg: "bg-secondary border-border", text: tr("اشتراكك ملغى"), cta: tr("إعادة التفعيل") },
   };
@@ -187,7 +188,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
           return (
             <div key={s.num} className={`relative rounded-xl border p-6 transition ${
               s.done
-                ? "border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/50 dark:bg-emerald-950/20"
+                ? "border-gold/40 bg-gold/15"
                 : isActive
                   ? "border-gold/50 bg-gold/5 shadow-elegant"
                   : "border-border bg-card opacity-40 pointer-events-none"
@@ -195,7 +196,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
               {/* رقم الخطوة */}
               <div className={`inline-flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold mb-4 ${
                 s.done
-                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400"
+                  ? "bg-gold/25 text-foreground"
                   : isActive
                     ? "bg-gold/20 text-gold"
                     : "bg-secondary text-muted-foreground"
@@ -205,7 +206,7 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
               <h3 className="font-medium text-base mb-1.5 leading-snug">{tx(s.title)}</h3>
               <p className="text-xs text-muted-foreground mb-5 leading-relaxed">{tx(s.why)}</p>
               {s.done ? (
-                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+                <span className="inline-flex items-center gap-1.5 text-xs text-foreground font-medium">
                   <CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("اكتملت ✓")}
                 </span>
               ) : isActive ? (
@@ -254,7 +255,7 @@ function QuickStart({ profile, pricingCount, hasCliq, onDismiss }: { profile: an
       </div>
       {!next ? (
         <div className="flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2 text-sm text-emerald-800 dark:text-emerald-300">
+          <span className="flex items-center gap-2 text-sm text-foreground">
             <PartyPopper className="h-4 w-4" />{" "}{g(tr("صفحتك منشورة وجاهزة لاستقبال الطلبات. شاركي رابطها على إنستغرام."), tr("صفحتك منشورة وجاهزة لاستقبال الطلبات. شارك رابطها على إنستغرام."))}
           </span>
           <button onClick={onDismiss} className="min-h-10 px-2 text-xs text-muted-foreground hover:text-foreground underline">{tr("إخفاء")}</button>
@@ -521,7 +522,14 @@ function Dashboard() {
     const newReviews = since ? (rvs ?? []).filter((r: any) => new Date(r.created_at).getTime() > since).length : 0;
     const focus = computeFocusItems(all.filter((b) => b.status !== "cancelled"), s);
 
-    const computedStats = { confirmed, pending, completed, revenue, avgRating: avg, reviews: rvs?.length ?? 0, monthRevenue, lastMonthRevenue, revenueSeries, upcoming30, pendingDepositsAmount, pendingDepositNames, deliveriesDueSoon, focus, newBookings, newReviews };
+    // الأعراس المؤكّدة القادمة، الأقرب أولاً
+    const nextEvents = all
+      .filter((b) => b.status === "confirmed" && b.event_date && daysFromToday(b.event_date) >= 0)
+      .sort((a, b) => String(a.event_date).localeCompare(String(b.event_date)))
+      .slice(0, 3)
+      .map((b) => ({ id: b.id, client_name: b.client_name, event_date: b.event_date, status: b.status }));
+
+    const computedStats = { confirmed, pending, completed, revenue, avgRating: avg, reviews: rvs?.length ?? 0, monthRevenue, lastMonthRevenue, revenueSeries, upcoming30, pendingDepositsAmount, pendingDepositNames, deliveriesDueSoon, focus, newBookings, newReviews, nextEvents };
     const loadedProfile = { ...(data ?? {}), ical_token: priv?.ical_token ?? null };
 
     // جلب صامت لبيانات ملفي/الأسعار/الإنتاج حتى تفتح فوراً
@@ -657,7 +665,7 @@ function Dashboard() {
           </div>
           <div className="flex items-center gap-2">
             <button onClick={openCommandPalette} aria-label={tr("بحث")} className="grid h-9 w-9 place-items-center rounded-full border border-border hover:bg-secondary active:scale-95 transition-transform"><Search className="h-4 w-4" /></button>
-            <button onClick={signOut} className="text-sm border border-border px-3 py-1.5 rounded-md hover:bg-secondary active:scale-95 transition-transform duration-200">{tr("خروج")}</button>
+            <button onClick={signOut} aria-label={tr("خروج")} className="grid h-9 w-9 place-items-center rounded-full border border-border hover:bg-secondary active:scale-95 transition-transform"><LogOut className="h-4 w-4 rtl:-scale-x-100" /></button>
           </div>
         </div>
 
@@ -751,6 +759,7 @@ function Dashboard() {
         ) : (
           <>
             <TodayFocus items={todayItems} whatsNew={whatsNewParts.length ? whatsNewParts.join(" · ") : null} />
+            <NextWeddings events={(stats as any).nextEvents} />
 
             {/* على الهاتف: بطاقة تنبيه واحدة فقط في كل مرة (الأولى الظاهرة)، والثانية تظهر بعد التعامل معها */}
             <div className="max-sm:[&>:not(:empty)~:not(:empty)]:hidden">

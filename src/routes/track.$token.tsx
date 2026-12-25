@@ -8,7 +8,6 @@ import { useDialogFocus } from "@/hooks/use-dialog-focus";
 import { Header } from "@/components/site/Header";
 import { VerifyBookingPanel } from "@/components/VerifyBookingPanel";
 import { Footer } from "@/components/site/Footer";
-import { CardLight } from "@/components/site/DoorScene";
 import { useServerFn } from "@tanstack/react-start";
 import {
   getBookingByToken,
@@ -413,7 +412,6 @@ function TrackingPage() {
           })();
           return (
             <div className="relative mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory isolate dark:bg-card dark:text-foreground dark:ring-1 dark:ring-border">
-              <CardLight />
               <div className="relative z-10 p-5 sm:p-8">
                 <div className="mb-2 text-xs ltr:tracking-wide text-gold">{t("أنتِ هنا")}</div>
                 <h2 className="font-serif text-2xl sm:text-3xl leading-tight text-balance">{tx(here.title)}</h2>
@@ -454,7 +452,7 @@ function TrackingPage() {
 
         {/* رابط تسليم الصور الخارجي (Drive / WeTransfer / Dropbox) */}
         {b.delivery_link && (
-          <div id="delivery-link" className="scroll-mt-24 rounded-2xl border border-emerald-600/25 bg-emerald-600/10 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
+          <div id="delivery-link" className="scroll-mt-24 rounded-2xl border border-gold/40 bg-gold/25 p-5 mb-6">
             <h2 className="font-serif text-lg mb-1">{t("صورك جاهزة للتحميل")}</h2>
             <p className="text-sm text-muted-foreground mb-3">{t(PM ? "أرسل لكِ المصوّر رابط تحميل الصور بجودتها الكاملة." : "أرسلت لكِ المصوّرة رابط تحميل الصور بجودتها الكاملة.")}</p>
             <a
@@ -494,7 +492,7 @@ function TrackingPage() {
                 )}
                 {(b.final_paid_at || remainingDue <= 0) && (
                   <div className="absolute top-4 start-4 bg-background/80 backdrop-blur-sm p-2 rounded-full">
-                    <Unlock className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                    <Unlock className="h-5 w-5 text-gold" />
                   </div>
                 )}
               </div>
@@ -513,7 +511,7 @@ function TrackingPage() {
           <div className="grid sm:grid-cols-2 gap-3 mb-4">
             <Info label={t("التاريخ")} v={new Date(b.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long", year: "numeric" })} />
             <Info label={t("الوقت")} v={`${(b.start_time||"").slice(0,5)} - ${(b.end_time||"").slice(0,5)}`} />
-            <Info label={t("الموقع")} v={b.venue_address || "—"} />
+            {b.venue_address && <Info label={t("الموقع")} v={b.venue_address} />}
             <Info label={t("الخدمة")} v={b.service === "photo_video" ? t("صور + فيديو") : b.service === "cinematic_video" ? t("فيديو سينمائي") : t("تصوير")} />
           </div>
           <BrideEditDetails b={b} token={token} onChange={load} />
@@ -566,7 +564,7 @@ function TrackingPage() {
             </div>
             <p className="text-sm mb-4">{t("حوّلي مبلغ")}{" "}<span className="font-semibold">{t("{0} د.أ", [Number(b.deposit_amount).toLocaleString(locale("ar-JO"))])}</span>{" "}{t("ثم ارفعي إثبات التحويل أدناه.")}</p>
 
-            <div className="mb-4 rounded-md border border-amber-500/50 bg-amber-500/10 dark:border-amber-500/40 p-3 text-sm text-amber-900 dark:text-amber-200 space-y-1.5">
+            <div className="mb-4 rounded-md border border-gold/40 bg-gold/10 p-3 text-sm text-foreground space-y-1.5">
               <div className="font-medium">{t("قبل التحويل، اقرئي هذا:")} <Term k="refund" /></div>
               <p>{refundLine()}</p>
               <p>{postponeNote}</p>
@@ -604,7 +602,7 @@ function TrackingPage() {
                 <input ref={fileRef} type="file" accept="image/*,application/pdf" className="sr-only"
                        onChange={(e) => setPickedFile(e.target.files?.[0] ?? null)} />
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-secondary">
-                  {pickedFile ? <CheckCircle2 className="h-5 w-5 text-emerald-600" /> : <Paperclip className="h-5 w-5 text-muted-foreground" />}
+                  {pickedFile ? <CheckCircle2 className="h-5 w-5 text-gold" /> : <Paperclip className="h-5 w-5 text-muted-foreground" />}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium truncate">{pickedFile ? pickedFile.name : t("اختاري صورة الإيصال")}</span>
@@ -672,7 +670,7 @@ function TrackingPage() {
 
         {/* Delivered → mark received */}
         {!!b.delivered_at && !b.client_received_at && (
-          <div className="rounded-xl border border-emerald-600/25 bg-emerald-600/10 p-5 mb-6 dark:bg-emerald-500/10 dark:border-emerald-500/20">
+          <div className="rounded-xl border border-gold/40 bg-gold/25 p-5 mb-6">
             <h2 className="font-serif text-xl mb-2">{t("تم تسليم الصور")}</h2>
             <p className="text-sm mb-3">{t("إذا استلمتِ الصور بشكل كامل، اضغطي للتأكيد.")}</p>
             <button onClick={onReceived} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm inline-flex items-center gap-2">
@@ -754,19 +752,19 @@ function TrackingPage() {
             </p>
 
             {/* سياسة الاسترداد */}
-            <div className="bg-amber-500/10 border border-amber-500/50 dark:border-amber-500/40 rounded-md p-3 mb-4 text-sm">
-              <p className="font-medium text-amber-800 dark:text-amber-300 mb-1">{t("سياسة العربون:")}</p>
+            <div className="bg-gold/10 border border-gold/40 rounded-md p-3 mb-4 text-sm">
+              <p className="font-medium text-foreground mb-1">{t("سياسة العربون:")}</p>
               {depositPaid ? (
-                <div className="space-y-1.5 text-amber-800 dark:text-amber-300">
+                <div className="space-y-1.5 text-foreground">
                   <p>{refundLine()}</p>
                   <p>{platformNote}</p>
-                  <label className="flex items-start gap-2 pt-1 font-medium text-amber-900 dark:text-amber-200 cursor-pointer">
+                  <label className="flex items-start gap-2 pt-1 font-medium text-foreground cursor-pointer">
                     <input type="checkbox" className="mt-1 h-4 w-4" checked={cancelAck} onChange={(e) => setCancelAck(e.target.checked)} />
                     <span>{t("فهمت، وأريد الإلغاء.")}</span>
                   </label>
                 </div>
               ) : (
-                <p className="text-amber-800 dark:text-amber-300">{t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</p>
+                <p className="text-foreground">{t("لم تدفعي عربوناً بعد، فالإلغاء بدون أي تبعات.")}</p>
               )}
             </div>
 
@@ -897,7 +895,7 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
   useEffect(() => { load(); /* eslint-disable-next-line */ }, [token]);
 
   if (loading) return null;
-  if (data?.expired) return <div className="mt-8 rounded-xl border border-amber-500/50 bg-amber-500/10 p-4 text-sm text-amber-900 dark:border-amber-500/40 dark:text-amber-200">{t("انتهت صلاحية معرض الصور.")}</div>;
+  if (data?.expired) return <div className="mt-8 rounded-xl border border-gold/40 bg-gold/10 p-4 text-sm text-foreground">{t("انتهت صلاحية معرض الصور.")}</div>;
   if (!data?.gallery) return null;
 
   return (
@@ -951,8 +949,8 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
-          className="mb-6 p-4 rounded-md border border-emerald-500/20
-                     bg-emerald-500/5 text-center"
+          className="mb-6 p-4 rounded-md border border-gold/40
+                     bg-gold/10 text-center"
         >
           <span className="text-sm font-medium">
             {t("🌟 صورك الكاملة بجودة عالية — يمكنك التحميل الآن")}
@@ -1102,7 +1100,7 @@ function ClientChat({ token, clientName, PM = false }: { token: string; clientNa
               </div>
               <div className="text-sm whitespace-pre-wrap">{tx(m.body)}</div>
               {!mine && externalHosts(m.body).length > 0 && (
-                <div className="mt-1.5 text-[11px] text-amber-800 dark:text-amber-300">
+                <div className="mt-1.5 text-[11px] text-foreground">
                   {t("رابط خارجي ({0}). لا تدخلي فيه بيانات بطاقة أو كلمة سر، والدفع فقط بالطرق الظاهرة في هذه الصفحة.", [externalHosts(m.body).join("، ")])}
                 </div>
               )}

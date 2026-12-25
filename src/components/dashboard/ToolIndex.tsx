@@ -91,7 +91,7 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
                 </span>
               ) : isNew ? (
                 // نقطة فقط بلا نص: ٨ شارات «جديد» في شاشة واحدة كانت ضجيجاً
-                <span className="mt-1 h-2 w-2 rounded-full bg-gold" aria-label={g(tr("لم تفتحيها بعد"), tr("لم تفتحها بعد"))} />
+                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-gold" aria-label={g(tr("لم تفتحيها بعد"), tr("لم تفتحها بعد"))} />
               ) : null}
             </div>
             <div className="mt-4 flex items-center justify-between gap-2">
