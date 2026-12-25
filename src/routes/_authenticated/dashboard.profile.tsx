@@ -1,3 +1,4 @@
+import { FillDoor } from "@/components/DoorSteps";
 import { SwitchTrack } from "@/components/ui/switch-track";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAutosave, AutosaveChip } from "@/hooks/use-autosave";
@@ -306,9 +307,9 @@ function ProfilePage() {
         <div className="rounded-xl border border-border bg-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <CompletionRing value={pct} />
+              <CompletionDoor value={pct} />
               <div>
-                <div className="font-medium">{pct === 100 ? tr("ملفك مكتمل") : tr("ملفك مكتمل {0}٪", [pct])}</div>
+                <div className="font-serif text-2xl leading-snug">{pct === 100 ? tr("ملفك مكتمل") : tr("ملفك مكتمل {0}٪", [pct])}</div>
                 <div className="text-xs text-muted-foreground">{pct === 100 ? tr("جاهز ليظهر بأفضل صورة في البحث.") : tr("الملف المكتمل يقنع العروس أسرع.")}</div>
               </div>
             </div>
@@ -317,9 +318,9 @@ function ProfilePage() {
               role="switch"
               aria-checked={!!p.is_published}
               onClick={togglePublish}
-              className={`inline-flex items-center gap-3 rounded-full border px-4 py-2 text-sm transition-colors ${p.is_published ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300" : "border-border"}`}
+              className={`inline-flex items-center gap-3 rounded-full border px-4 py-2 text-sm transition-colors ${p.is_published ? "border-gold/40 bg-gold/25 text-foreground" : "border-border"}`}
             >
-              <SwitchTrack on={!!p.is_published} size="sm" className={p.is_published ? "bg-emerald-500" : "bg-secondary ring-1 ring-border"} thumbClassName="bg-white shadow" />
+              <SwitchTrack on={!!p.is_published} size="sm" className={p.is_published ? "bg-[#8A6A54]" : "bg-secondary ring-1 ring-border"} thumbClassName="bg-white shadow" />
               {p.is_published ? tr("منشور للعرائس") : tr("غير منشور")}
             </button>
           </div>
@@ -338,8 +339,8 @@ function ProfilePage() {
         </div>
 
         <Card id="sec-photos" title={tr("الصور")} done={!!p.avatar_url && !!p.cover_url && portfolioCount >= 3} open={openSections["sec-photos"] ?? true} onToggle={toggle}>
-            <div data-tour="photos" className="grid sm:grid-cols-2 gap-4">
-              <ImgPicker label={tr("الصورة الشخصية")} url={p.avatar_url} onPick={onAvatar} />
+            <div data-tour="photos" className="grid gap-6 sm:grid-cols-[168px_1fr]">
+              <ImgPicker label={tr("الصورة الشخصية")} url={p.avatar_url} onPick={onAvatar} round />
               <ImgPicker label={tr("صورة الغلاف")} url={p.cover_url} onPick={onCover} aspect="aspect-[16/9]" hint={!p.cover_url ? tr("الغلاف أول ما تراه العروس في ملفك") : undefined} />
             </div>
 
@@ -407,7 +408,7 @@ function ProfilePage() {
                   onChange={(e) => setP({ ...p, username: e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, "") })}
                   className="w-full rounded-xl border border-border bg-background px-3 py-2 pe-28"
                 />
-                <span className={`absolute end-3 top-1/2 -translate-y-1/2 text-xs ${usernameState === "taken" ? "text-destructive" : usernameState === "free" ? "text-emerald-800 dark:text-emerald-300" : "text-muted-foreground"}`}>
+                <span className={`absolute end-3 top-1/2 -translate-y-1/2 text-xs ${usernameState === "taken" ? "text-destructive" : usernameState === "free" ? "text-foreground" : "text-muted-foreground"}`}>
                   {usernameState === "checking" ? tr("نتحقّق…") : usernameState === "taken" ? tr("محجوز") : usernameState === "free" ? tr("متاح ✓") : ""}
                 </span>
               </div>
@@ -482,12 +483,12 @@ function ProfilePage() {
                   </p>
 
                   {status === "verified" && (
-                    <div className="rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300">
+                    <div className="rounded-md border border-gold/40 bg-gold/25 px-3 py-2 text-sm text-foreground">
                       ✓ {g(tr("ملفكِ"), tr("ملفك"))}{" "}{tr("موثّق")}{vInfo?.verified_at ? tr("منذ {0}", [new Date(vInfo.verified_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", year: "numeric" })]) : ""}.
                     </div>
                   )}
                   {status === "pending_review" && (
-                    <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                    <div className="rounded-md border border-gold/40 bg-gold/10 px-3 py-2 text-sm text-foreground">
                       {g(tr("طلبكِ قيد المراجعة. سيصلكِ إشعار عند القرار."), tr("طلبك قيد المراجعة. سيصلك إشعار عند القرار."))}
                     </div>
                   )}
@@ -501,7 +502,7 @@ function ProfilePage() {
                     <ul className="space-y-1.5 text-sm">
                       {checks.map((c) => (
                         <li key={c.key} className={`flex items-center gap-2 ${c.ok ? "text-foreground" : "text-muted-foreground"}`}>
-                          <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${c.ok ? "bg-emerald-700 text-white" : "border border-border"}`}>
+                          <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${c.ok ? "bg-[#8A6A54] text-white" : "border border-border"}`}>
                             {c.ok ? "✓" : ""}
                           </span>
                           {tx(c.label)}
@@ -584,7 +585,7 @@ function ProfilePage() {
       </div>
         <div className="hidden lg:block sticky top-24">
           <div className="text-xs font-bold text-muted-foreground mb-3 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span className="w-2 h-2 rounded-full bg-gold"></span>
             {tr("المعاينة الحية (كما تراها العروس)")}
           </div>
           <LivePhonePreview p={p} />
@@ -602,7 +603,7 @@ function ProfilePage() {
         <SheetContent side="bottom" className="h-[92vh] overflow-y-auto rounded-t-2xl px-2">
           <SheetHeader className="px-2 text-start">
             <SheetTitle className="flex items-center gap-2 text-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span className="w-2 h-2 rounded-full bg-gold"></span>
               {tr("كما تراها العروس — تتحدّث مع كل تعديل")}
             </SheetTitle>
           </SheetHeader>
@@ -618,23 +619,11 @@ function ProfilePage() {
   );
 }
 
-function CompletionRing({ value }: { value: number }) {
-  const r = 20, c = 2 * Math.PI * r;
+function CompletionDoor({ value }: { value: number }) {
   return (
-    <div className="relative grid h-14 w-14 place-items-center">
-      <svg viewBox="0 0 48 48" className="h-14 w-14 -rotate-90">
-        <circle cx="24" cy="24" r={r} fill="none" stroke="currentColor" strokeWidth="4" className="text-secondary" />
-        <motion.circle
-          cx="24" cy="24" r={r} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"
-          className={value === 100 ? "text-emerald-500" : "text-gold"}
-          strokeDasharray={c}
-          initial={{ strokeDashoffset: c }}
-          animate={{ strokeDashoffset: c * (1 - value / 100) }}
-          transition={{ type: "spring", stiffness: 90, damping: 11 }}
-        />
-      </svg>
-      <span key={value} className="elastic-bump absolute text-xs font-bold tabular-nums">{tr("{0}٪", [value])}</span>
-    </div>
+    <FillDoor fill={value / 100} className="h-[92px] w-[60px] shrink-0">
+      <span key={value} className={`elastic-bump inline-block font-serif text-xl tabular-nums ${value >= 50 ? "text-[#2E2622]" : "text-foreground"}`}>{tr("{0}٪", [value])}</span>
+    </FillDoor>
   );
 }
 
@@ -642,14 +631,12 @@ function Card({ id, title, done, open, onToggle, children }: { id: string; title
   return (
     <div id={id} className="scroll-mt-24 rounded-xl border border-border bg-card">
       <button type="button" onClick={() => onToggle(id)} aria-expanded={open} className="flex w-full items-center gap-3 p-4 sm:p-6 text-start">
-        <h2 className="font-serif text-xl flex-1">{tx(title)}</h2>
-        <AnimatePresence>
-          {done && (
-            <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="grid h-6 w-6 place-items-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400" title={tr("مكتمل")}>
-              <Check className="h-3.5 w-3.5" />
-            </motion.span>
-          )}
-        </AnimatePresence>
+        {done !== undefined && (
+          <span title={done ? tr("مكتمل") : undefined}>
+            <FillDoor fill={done ? 1 : 0} className="h-[38px] w-[25px] shrink-0">{done && <Check className="mt-1.5 h-3.5 w-3.5 text-[#2E2622]" />}</FillDoor>
+          </span>
+        )}
+        <h2 className="font-serif text-xl flex-1 sm:text-2xl">{tx(title)}</h2>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       <AnimatePresence initial={false}>
@@ -705,7 +692,7 @@ function Area({ label, v, on, hint }: { label: string; v: any; on: (v: string) =
     </label>
   );
 }
-function ImgPicker({ label, url, onPick, aspect = "aspect-square", hint }: any) {
+function ImgPicker({ label, url, onPick, aspect = "aspect-square", hint, round }: any) {
   const ref = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -715,7 +702,7 @@ function ImgPicker({ label, url, onPick, aspect = "aspect-square", hint }: any) 
       <div className="text-sm mb-2">{tx(label)}</div>
       <button
         onClick={() => ref.current?.click()}
-        className={`group relative w-full ${aspect} bg-secondary rounded-xl overflow-hidden border border-border grid place-items-center hover:border-gold/50 transition-colors ${url && loaded ? "img-settle" : ""}`}
+        className={`group relative ${round ? "w-[168px] rounded-full" : "w-full rounded-xl"} ${aspect} bg-secondary overflow-hidden border border-border grid place-items-center hover:border-gold/50 transition-colors ${url && loaded ? "img-settle" : ""}`}
       >
         {url ? (
           <img src={url} onLoad={() => setLoaded(true)} className={`w-full h-full object-cover transition duration-700 ${loaded ? "blur-0" : "blur-md"}`} alt="" />

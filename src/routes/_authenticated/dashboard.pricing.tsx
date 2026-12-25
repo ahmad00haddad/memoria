@@ -258,12 +258,12 @@ function PricingMgr() {
       <section className="container-editorial py-12 max-w-4xl">
         <BackToDashboard />
         <h1 className="font-serif text-4xl mt-2 mb-2">{t("إدارة الأسعار")}</h1>
-        <p className="text-sm text-muted-foreground mb-3">{t("باقات التصوير والفيديو والإضافات كما تظهر للعرائس في ملفك العام.")}</p>
+        <p className="text-sm text-muted-foreground mb-5">{t("باقات التصوير والفيديو والإضافات كما تظهر للعرائس في ملفك العام.")}</p>
         {isBasic && (
           <BasicLimitNote used={rules.filter((r) => r.id && r.package !== "addon").length} max={BASIC_LIMITS.packages} what={t("باقات")} />
         )}
         {isBasic && rules.filter((r) => r.package !== "addon" && r.is_visible !== false).length > BASIC_LIMITS.packages && (
-          <div className="mb-6 rounded-xl border border-amber-400/60 bg-amber-50/50 p-4 text-sm dark:border-amber-800/60 dark:bg-amber-950/20">
+          <div className="mb-6 rounded-xl border border-gold/40 bg-gold/10 p-4 text-sm">
             <strong className="block">{t("بعد انتهاء الاشتراك تظهر {0} باقات فقط للعرائس", [BASIC_LIMITS.packages])}</strong>
             {g(t("عندكِ باقات أكثر من الحد. اختاري أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندكِ. لو ما اخترتِ، تظهر الأرخص.", [BASIC_LIMITS.packages]), t("عندك باقات أكثر من الحد. اختر أي {0} تظهر بزر «ظاهرة للعرائس» على كل باقة، والباقي يبقى محفوظاً عندك. لو ما اخترت، تظهر الأرخص.", [BASIC_LIMITS.packages]))}
           </div>
@@ -312,12 +312,12 @@ function PricingMgr() {
           </div>
         )}
 
-        <button data-tour="add-package" onClick={add} className="mb-6 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-base font-medium text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+        <button data-tour="add-package" onClick={add} className="mb-8 flex w-full items-center justify-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base sm:w-auto font-medium text-charcoal transition hover:opacity-90 active:scale-[0.98]">
           <Plus className="h-5 w-5" />
           {t("إضافة باقة جديدة")}
         </button>
 
-        <div id="pricing-list" className="grid grid-cols-1 scroll-mt-20 gap-3 md:grid-cols-2 md:gap-5">
+        <div id="pricing-list" className="grid grid-cols-1 items-start scroll-mt-20 gap-3 md:grid-cols-2 md:gap-5">
           <AnimatePresence initial={false}>
           {rules.map((r, i) => {
             const price = Number(r.price) || 0;
@@ -335,18 +335,19 @@ function PricingMgr() {
                   layout
                   type="button"
                   onClick={() => setOpenKey(k)}
-                  className="flex w-full min-w-0 items-center gap-3 rounded-xl bg-card p-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
+                  className="flex w-full min-w-0 items-end gap-4 rounded-xl bg-card px-4 pt-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate font-serif text-lg">{r.label ? tx(r.label) : t("باقة بلا اسم")}</div>
+                  {/* السعر يقف في باب: مضوي إذا الباقة جاهزة وظاهرة، وإطار فقط إذا كانت ناقصة أو مخفية */}
+                  <PriceDoor price={price} lit={!incomplete && r.is_visible !== false} />
+                  <div className="min-w-0 flex-1 self-center pb-4">
+                    <div className="truncate font-serif text-xl">{r.label ? tx(r.label) : t("باقة بلا اسم")}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                       <span>{svc} · {kind}</span>
                       {r.is_visible === false && <span>· {t("مخفية")}</span>}
-                      {incomplete && <span className="text-amber-800 dark:text-amber-300">· {t("ناقصة")} — {t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
+                      {incomplete && <span className="text-foreground">{t("ناقصة")} — {t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
                     </div>
                   </div>
-                  <div className="shrink-0 font-serif text-xl tabular-nums">{price} <span className="text-xs">{t("د.أ")}</span></div>
-                  <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  <ChevronDown className="h-4 w-4 shrink-0 self-center text-muted-foreground" />
                 </motion.button>
               );
             }
@@ -395,9 +396,9 @@ function PricingMgr() {
               <div className="grid grid-cols-2 gap-4 mb-5">
                 <div>
                   <label className="block text-xs text-muted-foreground mb-1">{t("السعر (د.أ)")}</label>
-                  <input type="number" min="0" inputMode="decimal" placeholder="0" value={r.price} onChange={(e) => upd(i, "price", e.target.value)} className={`w-full bg-transparent font-serif text-3xl tabular-nums border-b pb-1 outline-none transition-colors focus:border-gold ${odd ? "border-amber-500" : "border-border"}`} />
+                  <input type="number" min="0" inputMode="decimal" placeholder="0" value={r.price} onChange={(e) => upd(i, "price", e.target.value)} className={`w-full bg-transparent font-serif text-3xl tabular-nums border-b pb-1 outline-none transition-colors focus:border-gold ${odd ? "border-foreground" : "border-border"}`} />
                   {odd ? (
-                    <span className="mt-1 block text-[11px] text-amber-800 dark:text-amber-300">{t("هل السعر صحيح؟")}</span>
+                    <span className="mt-1 block text-[11px] text-foreground">{t("هل السعر صحيح؟")}</span>
                   ) : r.package !== "addon" && price > 0 ? (
                     <span className="mt-1 block text-[11px] text-muted-foreground tabular-nums">{t("العربون {0} د.أ", [dep])}</span>
                   ) : null}
@@ -448,9 +449,9 @@ function PricingMgr() {
           })}
           </AnimatePresence>
 
-          <button onClick={add} className="flex min-h-[220px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border text-muted-foreground transition-colors hover:border-gold/60 hover:text-gold">
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-secondary"><Plus className="h-5 w-5" /></span>
-            <span className="text-sm">{t("إضافة باقة جديدة")}</span>
+          <button onClick={add} className="group flex w-full items-end gap-4 rounded-xl border border-dashed border-border px-4 pt-4 text-start text-muted-foreground transition-colors hover:border-gold/60 hover:text-foreground">
+            <span className="grid h-[92px] w-[68px] shrink-0 place-items-center rounded-t-full border border-b-0 border-dashed border-gold/60 pt-3 transition-colors group-hover:bg-gold/15"><Plus className="h-5 w-5" /></span>
+            <span className="self-center pb-4 text-sm">{t("إضافة باقة جديدة")}</span>
           </button>
         </div>
 
@@ -460,6 +461,16 @@ function PricingMgr() {
     </div>
   );
 }
+function PriceDoor({ price, lit }: { price: number; lit: boolean }) {
+  const n = String(price);
+  return (
+    <span className={`flex h-[92px] w-[68px] shrink-0 flex-col items-center justify-center rounded-t-full pt-3 ${lit ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] text-[#2E2622]" : "border border-b-0 border-[#C9AC92] text-foreground"}`}>
+      <span className={`font-serif leading-none tabular-nums ${n.length > 4 ? "text-lg" : n.length > 3 ? "text-2xl" : "text-3xl"}`}>{n}</span>
+      <span className="mt-1.5 text-[11px] leading-none">{t("د.أ")}</span>
+    </span>
+  );
+}
+
 function FeatureEditor({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   // Local rows so a freshly added empty row survives until it's typed in
   const [rows, setRows] = useState<Feature[]>(() => {
@@ -527,10 +538,10 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
   };
   return (
     <div className="mb-5 space-y-3">
-      <label className={`block rounded-xl border p-4 ${r.shooter ? "border-border" : "border-amber-400/70 bg-amber-50/40 dark:border-amber-800/60 dark:bg-amber-950/10"}`}>
+      <label className={`block rounded-xl border p-4 ${r.shooter ? "border-border" : "border-gold/40 bg-gold/10"}`}>
         <span className="mb-1 block text-sm font-medium">{t("من يصوّر فعلياً؟ *")}</span>
         <span className="mb-2 block text-xs text-muted-foreground">{g(t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."), t("أهم ما تسأل عنه العروس. «أنا بنفسي» لا يظهر لها (هو المتوقّع)؛ الخياران الآخران يظهران على الباقة."))}</span>
-        {!r.shooter && <span className="mb-2 block text-xs text-amber-800 dark:text-amber-300">{t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
+        {!r.shooter && <span className="mb-2 block text-xs text-foreground">{t("تُحفظ التعديلات بعد اختيار «من يصوّر»")}</span>}
         <select value={r.shooter ?? ""} onChange={(e) => set("shooter", e.target.value || null)} className={box}>
           <option value="">{g(t("اختاري"), t("اختر"))}</option>
           <option value="me">{t("أنا بنفسي")}</option>
@@ -569,7 +580,7 @@ function DisclosureFields({ r, set }: { r: Rule; set: (k: keyof Rule, v: any) =>
               {t("أعدّل وأسلّم كل الصور الجيدة بعد الفرز")}
             </label>
             {r.all_good_edited && (
-              <p className={`mt-1 ps-6 text-[11px] ${numOrNull(r.deliverable_count) ? "text-muted-foreground" : "text-amber-800 dark:text-amber-300"}`}>
+              <p className={`mt-1 ps-6 text-[11px] ${numOrNull(r.deliverable_count) ? "text-muted-foreground" : "text-foreground"}`}>
                 {numOrNull(r.deliverable_count)
                   ? t("ستظهر للعروس: «{0} صورة معدّلة على الأقل، وكل الصور الجيدة بعد الفرز».", [numOrNull(r.deliverable_count)!])
                   : g(t("نقترح كتابة «عدد الصور المعدّلة» أعلاه كحدّ أدنى مضمون، حتى تعرف العروس ما ينتظرها."), t("نقترح كتابة «عدد الصور المعدّلة» أعلاه كحدّ أدنى مضمون، حتى تعرف العروس ما ينتظرها."))}
