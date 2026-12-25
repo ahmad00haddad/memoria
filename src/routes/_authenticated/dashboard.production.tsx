@@ -1,3 +1,4 @@
+import { FillDoor } from "@/components/DoorSteps";
 import { friendlyError } from "@/lib/friendlyErrors";
 import { PullToRefresh } from "@/components/ui/pull-to-refresh";
 import { getCached, fetchPage, cacheKey } from "@/lib/page-cache";
@@ -61,13 +62,13 @@ export const Route = createFileRoute("/_authenticated/dashboard/production")({
   errorComponent: ProductionError
 });
 
-const STAGES: { key: string; label: string; icon: any; color: string }[] = [
-  { key: "awaiting", label: "بانتظار الجلسة", icon: <Clock className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-border border-x-border border-b-border text-foreground" },
-  { key: "shooting", label: "يوم التصوير", icon: <Camera className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
-  { key: "selecting", label: "اختيار الصور", icon: <ImageIcon className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
-  { key: "editing", label: "قيد التحرير", icon: <Edit3 className="h-4 w-4 text-gold" />, color: "bg-secondary/40 border-t-4 border-t-gold/60 border-x-border border-b-border text-foreground" },
-  { key: "ready", label: "جاهز للتسليم", icon: <Send className="h-4 w-4 text-emerald-800 dark:text-emerald-300" />, color: "bg-secondary/40 border-t-4 border-t-emerald-400 border-x-border border-b-border text-foreground" },
-  { key: "delivered", label: "تم التسليم", icon: <CheckCircle2 className="h-4 w-4 text-muted-foreground" />, color: "bg-card border border-border text-muted-foreground" },
+const STAGES: { key: string; label: string }[] = [
+  { key: "awaiting", label: "بانتظار الجلسة" },
+  { key: "shooting", label: "يوم التصوير" },
+  { key: "selecting", label: "اختيار الصور" },
+  { key: "editing", label: "قيد التحرير" },
+  { key: "ready", label: "جاهز للتسليم" },
+  { key: "delivered", label: "تم التسليم" },
 ];
 
 
@@ -296,8 +297,8 @@ function ProductionBoard() {
         <h1 className="font-serif text-4xl mt-2 mb-6">{tr("متابعة الإنتاج")}</h1>
         <div className="hidden lg:grid gap-4 lg:grid-cols-3 xl:grid-cols-6 mb-8">
           {STAGES.map((s) => (
-            <div key={s.key} className={`rounded-xl border ${s.color} p-3 min-h-[200px]`}>
-              <div className="flex items-center gap-2 text-sm font-semibold mb-3">{tx(s.icon)}<span>{tx(s.label)}</span></div>
+            <div key={s.key} className="min-h-[200px]">
+              <div className="mb-3 flex items-end gap-3 border-b border-border"><FillDoor fill={0} className="h-[52px] w-[34px] shrink-0" /><span className="pb-2 text-sm font-medium">{tx(s.label)}</span></div>
               <div className="space-y-2">
                 <SkeletonCard lines={2} className="border-border/50" />
                 <SkeletonCard lines={2} className="border-border/50 opacity-70" />
@@ -375,33 +376,25 @@ function ProductionBoard() {
             </AnimatePresence>
 
             {editingCount > 3 && (
-              <div className="mb-4 flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
+              <div className="mb-4 flex items-center gap-2 text-xs text-foreground">
                 <Info className="h-3.5 w-3.5" /> {g(tr("لديكِ"), tr("لديك"))} {tr("{0} حجوزات قيد التحرير في وقت واحد — قد يؤخّر ذلك مواعيد التسليم.", [editingCount])}</div>
             )}
 
             {/* Mobile stage selector */}
-            <div className="lg:hidden mb-4 -mx-4 px-4 overflow-x-auto scrollbar-none h-scroll-strip">
-              <div className="flex gap-2 min-w-max pb-2">
-                {STAGES.map((s) => {
-                  const count = byStage(s.key).length;
-                  const isActive = activeStage === s.key;
-                  return (
-                    <button
-                      key={s.key}
-                      onClick={() => setActiveStage(s.key)}
-                      className={`relative shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-xs whitespace-nowrap transition-colors ${isActive ? "border-transparent text-ivory dark:text-charcoal" : "border-border bg-card hover:bg-secondary"}`}
-                    >
-                      {isActive && <motion.span layoutId="prod-stage-pill" className="absolute inset-0 rounded-full bg-charcoal dark:bg-gold" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
-                      <span className="relative inline-flex items-center gap-2">
-                        {tx(s.label)}
-                        <AnimatePresence mode="popLayout" initial={false}>
-                          <motion.span key={count} initial={{ y: -6, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 6, opacity: 0 }} className="tabular-nums opacity-70">{tx(count)}</motion.span>
-                        </AnimatePresence>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            <div className="mb-6 grid grid-cols-6 border-b border-border lg:hidden">
+              {STAGES.map((s) => {
+                const count = byStage(s.key).length;
+                const isActive = activeStage === s.key;
+                return (
+                  <button key={s.key} onClick={() => setActiveStage(s.key)} aria-pressed={isActive} className="relative flex flex-col items-center gap-2 pb-3 pt-1">
+                    <FillDoor fill={count > 0 ? 1 : 0} className="h-[52px] w-[34px]">
+                      <span className={`font-serif text-lg tabular-nums ${count > 0 ? "text-[#2E2622]" : "text-muted-foreground"}`}>{tx(count)}</span>
+                    </FillDoor>
+                    <span className={`flex min-h-[26px] items-start px-0.5 text-center text-[11px] leading-tight ${isActive ? "font-medium text-foreground" : "text-muted-foreground"}`}>{tx(s.label)}</span>
+                    {isActive && <motion.span layoutId="prod-stage-line" className="absolute inset-x-1 -bottom-px h-0.5 bg-foreground" transition={{ type: "spring", stiffness: 500, damping: 34 }} />}
+                  </button>
+                );
+              })}
             </div>
 
             <LayoutGroup>
@@ -409,12 +402,12 @@ function ProductionBoard() {
                 {STAGES.map((s, sIdx) => {
                   const items = byStage(s.key);
                   return (
-                    <div key={s.key} className={`rounded-xl border ${s.color} p-3 min-h-[220px]`}>
-                      <div className="flex items-center gap-2 text-sm font-semibold mb-3">
-                        {tx(s.icon)}<span>{tx(s.label)}</span>
-                        <AnimatePresence mode="popLayout" initial={false}>
-                          <motion.span key={items.length} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} className="ms-auto text-xs bg-background/70 px-2 py-0.5 rounded-full tabular-nums">{tx(items.length)}</motion.span>
-                        </AnimatePresence>
+                    <div key={s.key} className="min-h-[220px]">
+                      <div className="mb-3 flex items-end gap-3 border-b border-border">
+                        <FillDoor fill={items.length > 0 ? 1 : 0} className="h-[52px] w-[34px] shrink-0">
+                          <span className={`font-serif text-lg tabular-nums ${items.length > 0 ? "text-[#2E2622]" : "text-muted-foreground"}`}>{tx(items.length)}</span>
+                        </FillDoor>
+                        <span className="pb-2 text-sm font-medium">{tx(s.label)}</span>
                       </div>
                       <div className="space-y-2">
                         <AnimatePresence mode="popLayout">
@@ -514,10 +507,10 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
       animate={wiggle ? { opacity: 1, scale: 1, x: [-5, 5, -4, 4, 0] } : { opacity: 1, scale: 1, x: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1], layout: { type: "spring", stiffness: 300, damping: 28 } }}
-      className={`relative rounded-xl border bg-card text-foreground ${overdue ? "border-amber-500/60" : "border-border"} ${compact ? "p-3 text-xs" : "p-4 text-sm"} space-y-2`}
+      className={`relative rounded-xl border bg-card text-foreground ${overdue ? "border-destructive/50" : "border-border"} ${compact ? "p-3 text-xs" : "p-4 text-sm"} space-y-2`}
     >
       <div className="flex items-start justify-between gap-2">
-        <Link to="/dashboard/bookings/$id" params={{ id: b.id }} className={`font-medium hover:text-gold ${compact ? "text-sm" : "text-base"}`}>
+        <Link to="/dashboard/bookings/$id" params={{ id: b.id }} className={`font-serif hover:text-gold ${compact ? "text-base" : "text-lg"}`}>
           {tx(b.client_name)}
         </Link>
         {locked && (
@@ -536,7 +529,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
 
       <div className="flex flex-wrap gap-1.5 text-[11px]">
         {due !== null && s.key !== "delivered" && (
-          <span className={`rounded-full px-2 py-0.5 ${overdue ? "bg-amber-500/15 text-amber-800 dark:text-amber-300" : due <= 7 ? "bg-secondary text-foreground" : "bg-secondary text-muted-foreground"}`}>
+          <span className={`rounded-full px-2 py-0.5 ${overdue ? "bg-destructive/10 text-destructive" : due <= 7 ? "bg-secondary text-foreground" : "bg-secondary text-muted-foreground"}`}>
             {overdue ? tr("متأخر {0} {1}", [Math.abs(due), Math.abs(due) === 1 ? "يوماً" : "أيام"]) : tr("التسليم {0}", [relativeDay(due)])}
           </span>
         )}
@@ -553,7 +546,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
               disabled={moving}
               aria-label={tr("المرحلة السابقة")}
               title={g(tr("أرجعي إلى {0}", [STAGES[sIdx - 1].label]), tr("أرجع إلى {0}", [STAGES[sIdx - 1].label]))}
-              className="grid place-items-center rounded-md border border-border px-2.5 py-1.5 hover:bg-secondary disabled:opacity-50"
+              className="grid place-items-center rounded-full border border-border px-2.5 py-1.5 max-lg:min-w-11 hover:bg-secondary disabled:opacity-50"
             >
               <ChevronRight className="h-3.5 w-3.5" />
             </motion.button>
@@ -563,7 +556,7 @@ function StageCard({ b, sIdx, compact, moving, wiggle, lockLeft, onMove }: {
               whileTap={{ scale: 0.96 }}
               onClick={() => onMove(1)}
               disabled={moving}
-              className={`flex-1 inline-flex items-center justify-center gap-1 rounded-md py-1.5 disabled:opacity-60 ${next.key === "delivered" ? "bg-gold text-charcoal" : "bg-charcoal text-ivory dark:bg-secondary dark:text-foreground"} ${compact ? "text-[11px]" : "text-xs"}`}
+              className={`flex-1 inline-flex items-center justify-center gap-1 rounded-full py-1.5 max-lg:min-h-11 disabled:opacity-60 ${next.key === "delivered" ? "bg-gold text-charcoal" : "bg-charcoal text-ivory dark:bg-secondary dark:text-foreground"} ${compact ? "text-[11px]" : "text-xs"}`}
             >
               {moving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <>{tx(next.label)} <ChevronLeft className="h-3.5 w-3.5" /></>}
             </motion.button>

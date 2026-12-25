@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { useIntro } from "@/lib/intro";
 import { t, tx } from "@/i18n";
@@ -23,15 +23,34 @@ export function bookingStages(b: any, approvalLabel: string): BookingStage[] {
   ];
 }
 
+/** One small door holding as much light as `fill` says (0 to 1). */
+export function FillDoor({ fill, className = "", children }: { fill: number; className?: string; children?: ReactNode }) {
+  const id = useId();
+  return (
+    <span className={`relative inline-grid place-items-center ${className}`}>
+      <svg viewBox="0 0 26 40" aria-hidden className="absolute inset-0 h-full w-full">
+        <defs>
+          <clipPath id={id}><path d="M1 39V13a12 12 0 0 1 24 0v26z" /></clipPath>
+        </defs>
+        <g clipPath={`url(#${id})`}>
+          <rect width="26" height="40" fill="#C9AC92" className="transition-transform duration-300" style={{ transform: `translateY(${40 - 40 * Math.min(1, Math.max(0, fill))}px)` }} />
+        </g>
+        <path d="M1 39V13a12 12 0 0 1 24 0v26z" fill="none" stroke="#C9AC92" strokeWidth="1" />
+      </svg>
+      {children && <span className="relative">{children}</span>}
+    </span>
+  );
+}
+
 /** Every stage is a door. A finished one is lit, the current one is opening, the rest wait in outline. */
-export function DoorSteps({ stages, onDark = false, className = "" }: { stages: BookingStage[]; onDark?: boolean; className?: string }) {
+export function DoorSteps({ stages, onDark = false, label, className = "" }: { stages: BookingStage[]; onDark?: boolean; label?: string; className?: string }) {
   const intro = useIntro();
   const [on, setOn] = useState(false);
   useEffect(() => setOn(true), []);
   const current = stages.findIndex((s) => !s.done);
   const wait = onDark ? "text-ivory/25 dark:text-foreground/25" : "text-foreground/20";
   return (
-    <ol className={`grid ${className}`} style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }} aria-label={t("مراحل الحجز")}>
+    <ol className={`grid ${className}`} style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }} aria-label={label ?? t("مراحل الحجز")}>
       {stages.map((s, i) => {
         const now = i === current;
         const light = s.done ? 1 : now ? 0.42 : 0;

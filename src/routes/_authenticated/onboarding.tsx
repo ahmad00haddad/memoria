@@ -1,3 +1,4 @@
+import { DoorSteps } from "@/components/DoorSteps";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { GenderPicker } from "@/components/dashboard/GenderPicker";
@@ -299,18 +300,11 @@ function Onboarding() {
           <button onClick={skip} className="text-xs text-muted-foreground hover:text-foreground">{g(tr("أكملي لاحقاً"), tr("أكمل لاحقاً"))}</button>
         </div>
 
-        <div className="mb-6 flex items-center gap-2">
-          {STEPS_().map((_, i) => (
-            <span key={i} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-secondary">
-              <motion.span
-                className="absolute inset-y-0 start-0 rounded-full bg-gold"
-                initial={false}
-                animate={{ width: i < step ? "100%" : i === step ? "50%" : "0%" }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </span>
-          ))}
-        </div>
+        <DoorSteps
+          label={tr("إعداد الحساب")}
+          className="mb-8 [&_li>span:last-child]:hidden"
+          stages={STEPS_().map((x, i) => ({ key: `setup-${i}`, label: x.title, done: i < step }))}
+        />
 
         <motion.div
           key={shake}
@@ -333,7 +327,7 @@ function Onboarding() {
             </div>
             <div>
               <div className="text-xs text-muted-foreground mb-1">{tr("الخطوة {0} من {1}", [step + 1, STEPS_().length])}</div>
-              <h1 className="font-serif text-2xl leading-tight">{tx(s.title)}</h1>
+              <h1 className="font-serif text-3xl leading-tight">{tx(s.title)}</h1>
               <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{tx(s.desc)}</p>
             </div>
           </div>
@@ -484,7 +478,7 @@ function Onboarding() {
                 <Row k={tr("استلام العربون / واتساب")} v={[...f.methods.filter(isUsable).map((m) => m.kind === "cliq" ? `CliQ ${m.alias}` : m.kind === "wallet" ? `${m.provider} ${m.number}` : `${m.bank || tr("بنك")} ${m.iban || ""}`.trim()), f.whatsapp].filter(Boolean).join(" · ") || "—"} onEdit={() => goTo(3)} />
                 <Row k={tr("العربون إذا ألغت العروس")} v={f.refund_policy === "full" ? tr("يُرجَع كاملاً") : f.refund_policy === "partial" ? tr("يُرجَع {0}%", [f.refund_percent]) : tr("لا يُرجَع")} onEdit={() => goTo(3)} />
               </div>
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40 p-4 text-emerald-800 dark:text-emerald-300 text-sm">
+              <div className="rounded-xl border border-gold/40 bg-gold/10 p-4 text-sm text-foreground">
                 {tr("عند الضغط على \"نشر ملفي\" سيصبح ملفك مرئياً للعملاء ويمكنهم بدء الحجز مباشرة.")}
               </div>
             </div>
@@ -505,7 +499,7 @@ function Onboarding() {
             <button
               onClick={back}
               disabled={step === 0 || saving}
-              className="text-sm px-4 py-2 border border-border rounded-md hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
+              className="min-h-11 text-sm px-4 py-2 border border-border rounded-full hover:bg-secondary disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
             >
               <ArrowRight className="h-4 w-4" />{" "}{tr("السابق")}
             </button>
@@ -513,7 +507,7 @@ function Onboarding() {
               <button
                 onClick={finish}
                 disabled={saving}
-                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
+                className="min-h-11 text-sm px-6 py-2 rounded-full bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eye className="h-4 w-4" />}
                 {tr("نشر ملفي وإنهاء الإعداد")}
@@ -522,7 +516,7 @@ function Onboarding() {
               <button
                 onClick={next}
                 disabled={saving}
-                className="text-sm px-6 py-2 rounded-md bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
+                className="min-h-11 text-sm px-6 py-2 rounded-full bg-charcoal text-ivory dark:bg-gold dark:text-charcoal hover:opacity-90 inline-flex items-center gap-2 disabled:opacity-60"
               >
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {tr("التالي")}{" "}<ArrowLeft className="h-4 w-4" />

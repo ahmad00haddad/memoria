@@ -1,3 +1,5 @@
+import { FillDoor } from "@/components/DoorSteps";
+import { DateDoor } from "@/components/DateDoor";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,7 +11,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { getContractByToken, signContract } from "@/lib/contracts.functions";
 import { toast } from "sonner";
-import { CheckCircle2, ScrollText, Printer } from "lucide-react";
+import { Check, Printer } from "lucide-react";
 import { locale } from "@/i18n";
 import { t, tx } from "@/i18n";
 
@@ -113,34 +115,37 @@ function SignPage() {
       <Header />
       <section className="container-editorial py-6 sm:py-12 max-w-3xl">
         <div className="text-xs uppercase ltr:tracking-[0.2em] text-gold mb-1">{t("عقد تصوير")}</div>
-        <h1 className="font-serif text-4xl mb-2 flex items-center gap-3"><ScrollText className="h-7 w-7 text-gold" /> {tx(photographer?.display_name)}</h1>
-        <div className="mb-6 flex flex-wrap gap-2 text-xs">
-          {booking?.event_date && <span className="rounded-full bg-secondary px-3 py-1">{t("الحفل {0}", [new Date(booking.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long" })])}</span>}
-          {booking?.start_time && <span className="rounded-full bg-secondary px-3 py-1 tabular-nums">{String(booking.start_time).slice(0, 5)}–{String(booking.end_time ?? "").slice(0, 5)}</span>}
-          {booking?.total_price != null && <span className="rounded-full bg-secondary px-3 py-1 tabular-nums">{t("المجموع {0} د.أ", [booking.total_price])}</span>}
-          {booking?.deposit_amount != null && <span className="rounded-full bg-secondary px-3 py-1 tabular-nums">{t("العربون {0} د.أ", [booking.deposit_amount])}</span>}
+        <h1 className="mb-6 font-serif text-4xl">{tx(photographer?.display_name)}</h1>
+        <div className="mb-8 flex items-end gap-5 border-b border-border">
+          {booking?.event_date && <DateDoor date={booking.event_date} status="confirmed" />}
+          <dl className="grid flex-1 grid-cols-2 gap-x-4 gap-y-2 pb-3 text-sm sm:flex sm:gap-10">
+            {booking?.event_date && <Fact k={t("يوم الحفل")} v={new Date(booking.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long" })} />}
+            {booking?.start_time && <Fact k={t("الوقت")} v={`${String(booking.start_time).slice(0, 5)}–${String(booking.end_time ?? "").slice(0, 5)}`} />}
+            {booking?.total_price != null && <Fact k={t("المجموع")} v={t("{0} د.أ", [booking.total_price])} />}
+            {booking?.deposit_amount != null && <Fact k={t("العربون")} v={t("{0} د.أ", [booking.deposit_amount])} />}
+          </dl>
         </div>
 
         {!signed && (
-          <div className="no-print sticky top-[calc(env(safe-area-inset-top,0px)+4rem)] z-20 -mx-4 mb-3 flex items-center gap-3 bg-background/90 px-4 py-2 backdrop-blur">
-            <div className="h-1 flex-1 overflow-hidden rounded-full bg-secondary">
-              <div className="h-full rounded-full bg-gold transition-[width] duration-200" style={{ width: `${readPct}%` }} />
-            </div>
+          <div className="no-print sticky top-[calc(env(safe-area-inset-top,0px)+2.75rem)] sm:top-[calc(env(safe-area-inset-top,0px)+4rem)] z-20 -mx-4 mb-3 flex items-center gap-3 bg-background/90 px-4 py-2 backdrop-blur">
+            {/* الباب يمتلئ ضوءاً كلما تقدّمت القراءة */}
+            <FillDoor fill={readPct / 100} className="h-10 w-[26px] shrink-0" />
+            <span className="flex-1 text-xs tabular-nums text-muted-foreground">{tx(Math.round(readPct))}%</span>
             <button onClick={() => signRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })} className="shrink-0 rounded-full border border-border px-3 py-1 text-xs hover:border-gold/50">
               {readPct >= 95 ? t("إلى التوقيع") : t("تخطّي إلى التوقيع")}
             </button>
           </div>
         )}
 
-        <article ref={articleRef} className="border border-border rounded-2xl p-6 bg-card whitespace-pre-wrap leading-loose text-sm">
+        <article ref={articleRef} className="border border-border rounded-2xl p-6 sm:p-10 bg-card whitespace-pre-wrap leading-loose text-[15px]">
           {tx(contract.body)}
         </article>
 
         {signed ? (
-          <div className="mt-8 border border-emerald-600/25 bg-emerald-600/10 rounded-xl p-6 dark:bg-emerald-500/10 dark:border-emerald-500/20 flex items-center gap-3">
-            <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
-            <div className="flex-1">
-              <div className="font-semibold">{t("تم التوقيع")}</div>
+          <div className="mt-8 flex flex-wrap items-end gap-5 rounded-2xl border border-border bg-card px-6 pt-6">
+            <FillDoor fill={1} className="h-[104px] w-[68px] shrink-0 self-end"><Check className="h-6 w-6 text-[#2E2622]" /></FillDoor>
+            <div className="min-w-0 flex-1 basis-48 pb-6">
+              <div className="font-serif text-2xl">{t("تم التوقيع")}</div>
               <div className="text-sm text-muted-foreground">{t("بواسطة {0} · {1}", [contract.client_name, new Date(contract.signed_at).toLocaleString(locale("ar"))])}</div>
               <div className="font-serif italic text-xl mt-2">{tx(contract.client_signature)}</div>
               {contract.signed_body_sha256 && (
@@ -149,12 +154,12 @@ function SignPage() {
                 </div>
               )}
             </div>
-            <button onClick={() => window.print()} className="print:hidden inline-flex items-center gap-2 border border-emerald-600 text-emerald-800 px-3 py-2 rounded-md hover:bg-emerald-600/10 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/10 text-sm">
+            <button onClick={() => window.print()} className="print:hidden mb-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm hover:bg-secondary">
               <Printer className="h-4 w-4" />{" "}{t("طباعة / حفظ PDF")}
             </button>
           </div>
         ) : (
-          <div ref={signRef} className="mt-8 space-y-4 border border-border rounded-2xl p-6 scroll-mt-28">
+          <div ref={signRef} className="mt-8 space-y-4 border border-border bg-card rounded-2xl p-6 sm:p-10 scroll-mt-28">
             <h2 className="font-serif text-2xl">{t("التوقيع الإلكتروني")}</h2>
             <p className="text-xs text-muted-foreground">{t("يُحفظ التوقيع مع التاريخ والوقت، وله نفس إلزام التوقيع الورقي.")}</p>
             {contract.client_name ? (
@@ -165,7 +170,7 @@ function SignPage() {
             )}
             <div className="relative">
               <input value={signature} onChange={(e) => setSignature(e.target.value)} placeholder={t("اكتبي توقيعك هنا")}
-                className="w-full border border-input rounded-md px-3 pt-2 pb-6 bg-background font-script text-3xl text-gold" />
+                className="w-full border border-input rounded-md px-3 pt-2 pb-6 bg-background font-script text-4xl text-gold" />
               <span className="pointer-events-none absolute inset-x-4 bottom-3 border-b border-dashed border-border" />
             </div>
             <label className="flex items-start gap-2 text-sm">
@@ -181,6 +186,15 @@ function SignPage() {
         )}
       </section>
       <Footer />
+    </div>
+  );
+}
+
+function Fact({ k, v }: { k: string; v: string }) {
+  return (
+    <div>
+      <dt className="text-[11px] text-muted-foreground">{k}</dt>
+      <dd className="tabular-nums">{v}</dd>
     </div>
   );
 }
