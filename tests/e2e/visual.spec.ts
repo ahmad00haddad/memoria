@@ -104,7 +104,7 @@ for (const [i, theme] of THEMES.entries()) {
       await expect(page.locator("#book")).toBeVisible();
       await settle(page);
       // أول زيارة: التمرير قد يسبق جاهزية الصفحة، فتبقى صور المعرض مخفية. نرجع لها كما تفعل الزائرة
-      const hidden = () => page.evaluate(() => [...document.querySelectorAll("section .group.relative.block")].filter((e) => getComputedStyle(e).opacity !== "1").length);
+      const hidden = () => page.evaluate(() => [...document.querySelectorAll("section .cursor-zoom-in, section a.group.relative.block")].filter((e) => getComputedStyle(e).opacity !== "1").length);
       if (await hidden()) {
         console.log(`${theme} ${lang} ${width}: gallery scrolled past before the page was ready, scrolling again`);
         await settle(page);
