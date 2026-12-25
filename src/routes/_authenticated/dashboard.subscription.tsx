@@ -1,3 +1,4 @@
+import { FillDoor } from "@/components/DoorSteps";
 import { Lightbulb } from "lucide-react";
 import { g } from "@/hooks/use-gender";
 import { CopyButton } from "@/components/ui/copy-button";
@@ -323,7 +324,7 @@ function SubscriptionPage() {
                   <button
                     onClick={() => handleConfirmPaid(open.id)}
                     disabled={confirming}
-                    className="w-full inline-flex items-center justify-center gap-2 bg-emerald-700 text-white py-3 rounded-full hover:opacity-90 active:scale-[0.98] transition disabled:opacity-60"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-[#8A6A54] text-white py-3 rounded-full hover:opacity-90 active:scale-[0.98] transition disabled:opacity-60"
                   >
                     {confirming ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                     {confirming ? t("جارٍ التأكيد…") : t("نعم، دفعت")}
@@ -452,10 +453,14 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
     );
   }
 
+  // الأيام المتبقية تملأ الباب ضوءاً
+  const ends = effectiveStatus === "trial" ? new Date(sub.trial_ends_at) : effectiveStatus === "active" ? periodEnds : null;
+  const daysLeft = ends ? Math.max(0, Math.ceil((ends.getTime() - Date.now()) / 86400000)) : null;
+
   const config = {
     trial: { color: "text-gold", bg: "bg-gold/10 border-gold/30", icon: <Clock className="h-5 w-5 text-gold" />, label: t("مجاناً") },
-    active: { color: "text-emerald-800 dark:text-emerald-300", bg: "bg-card border-border", icon: <CheckCircle2 className="h-5 w-5 text-emerald-800 dark:text-emerald-300" />, label: t("نشط") },
-    pending_review: { color: "text-amber-800 dark:text-amber-300", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/40 dark:border-amber-900/50", icon: <Clock className="h-5 w-5 text-amber-800 dark:text-amber-300" />, label: t("قيد المراجعة") },
+    active: { color: "text-foreground", bg: "bg-card border-border", icon: <CheckCircle2 className="h-5 w-5 text-gold" />, label: t("نشط") },
+    pending_review: { color: "text-foreground", bg: "bg-gold/10 border-gold/40", icon: <Clock className="h-5 w-5 text-gold" />, label: t("قيد المراجعة") },
     expired: { color: "text-destructive", bg: "bg-destructive/10 border-destructive/30", icon: <AlertTriangle className="h-5 w-5 text-destructive" />, label: t("منتهي") },
     canceled: { color: "text-muted-foreground", bg: "bg-secondary border-border", icon: <AlertTriangle className="h-5 w-5" />, label: t("ملغى") },
   }[effectiveStatus as 'trial' | 'active' | 'pending_review' | 'expired' | 'canceled'] || { color: 'text-muted-foreground', bg: 'bg-secondary border-border', icon: <AlertTriangle />, label: 'Unknown' };
@@ -463,7 +468,14 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
   return (
     <div className={`rounded-xl border p-6 ${config.bg}`}>
       <div className="flex items-start gap-4">
-        {tx(config.icon)}
+        {daysLeft === null ? tx(config.icon) : (
+          <FillDoor fill={Math.min(1, daysLeft / 30)} className="h-[92px] w-[60px] shrink-0">
+            <span className={`flex flex-col items-center ${daysLeft >= 15 ? "text-[#2E2622]" : "text-foreground"}`}>
+              <span className="font-serif text-2xl leading-none tabular-nums">{daysLeft}</span>
+              <span className="mt-1 text-[10px] leading-none">{t("يوم")}</span>
+            </span>
+          </FillDoor>
+        )}
         <div className="flex-1">
           <div className="text-xs uppercase tracking-[0.25em] rtl:tracking-normal text-muted-foreground mb-1">{t("حالة الاشتراك")}</div>
           <div className={`font-serif text-2xl ${config.color} mb-2`}>
@@ -478,19 +490,8 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
             </div>
           )}
           {effectiveStatus === "active" && periodEnds && (
-            <div className="text-sm">{t("فعّال حتى {0}", [periodEnds.toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long" })])}</div>
+            <div className="text-sm">{t("فعّال حتى {0}", [periodEnds.toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", ...(periodEnds.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) })])}</div>
           )}
-          {(effectiveStatus === "active" || effectiveStatus === "trial") && (() => {
-            const end = effectiveStatus === "trial" ? new Date(sub.trial_ends_at) : periodEnds;
-            if (!end) return null;
-            const left = Math.max(0, (end.getTime() - Date.now()) / 86400000);
-            const pct = Math.max(4, Math.min(100, (left / 30) * 100));
-            return (
-              <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary/60">
-                <div className={`h-full rounded-full transition-all duration-700 ${left <= 3 ? "bg-destructive" : left <= 7 ? "bg-amber-500" : "bg-gold"}`} style={{ width: `${pct}%` }} />
-              </div>
-            );
-          })()}
           {effectiveStatus === "pending_review" && (
             <div className="text-sm">{t("وصلنا إثبات الدفع، والمراجعة تتم عادةً خلال ساعات. ملفك يبقى ظاهراً خلال المراجعة.")}</div>
           )}
@@ -505,8 +506,8 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
 
 function PaymentBadge({ status }: { status: "pending" | "approved" | "rejected" }) {
   const map = {
-    pending: { label: t("قيد المراجعة"), cls: "bg-amber-100 text-amber-800" },
-    approved: { label: t("مُعتمد"), cls: "bg-emerald-100 text-emerald-800" },
+    pending: { label: t("قيد المراجعة"), cls: "bg-gold/10 text-foreground" },
+    approved: { label: t("مُعتمد"), cls: "bg-gold/25 text-foreground" },
     rejected: { label: t("مرفوض"), cls: "bg-destructive/15 text-destructive" },
   }[status];
   return <span className={`text-xs px-2.5 py-1 rounded-md ${map.cls}`}>{tx(map.label)}</span>;

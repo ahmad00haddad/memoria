@@ -154,7 +154,7 @@ function ReportsPage() {
             sub={stats.revenueGrowth !== null
               ? stats.revenueGrowth >= 0 ? t("+{0}٪ عن الشهر الماضي", [stats.revenueGrowth]) : t("{0}٪ عن الشهر الماضي", [stats.revenueGrowth])
               : t("لا شهر سابق للمقارنة")}
-            subColor={stats.revenueGrowth !== null && stats.revenueGrowth >= 0 ? "text-emerald-800 dark:text-emerald-300" : stats.revenueGrowth !== null ? "text-amber-800 dark:text-amber-300" : undefined}
+            subColor={stats.revenueGrowth !== null && stats.revenueGrowth >= 0 ? "text-foreground" : stats.revenueGrowth !== null ? "text-foreground" : undefined}
           />
           <Stat icon={<TrendingUp className="h-5 w-5 text-gold" />} label={t("إيرادات قادمة")} value={t("{0} د.أ", [stats.upcomingRevenue.toFixed(0)])} sub={t("من حجوزات مؤكّدة")} />
           <Stat icon={<Clock className="h-5 w-5 text-gold" />} label={t("عرابين معلّقة")} value={t("{0} د.أ", [stats.pendingDeposits.toFixed(0)])} sub={t("لم تصل بعد")} />
@@ -193,10 +193,10 @@ function ReportsPage() {
                     initial={{ height: 0 }}
                     animate={{ height: `${(m.revenue / peak) * 100}%` }}
                     transition={{ delay: i * 0.04, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`w-full rounded-t-md transition-colors ${isLast ? "bg-gold" : "bg-gold/25 group-hover:bg-gold/50"}`}
+                    className={`w-full max-w-[44px] rounded-t-full transition-colors ${isLast ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" : "bg-gold/55 group-hover:bg-gold/80"}`}
                     style={{ minHeight: m.revenue > 0 ? 4 : 0 }}
                   />
-                  <div className={`text-[10px] whitespace-nowrap ${i % 3 === 2 ? "" : "max-sm:invisible"} ${isLast ? "text-foreground font-medium" : "text-muted-foreground"}`}>{tx(m.label)}</div>
+                  <div className={`text-[10px] whitespace-nowrap ${isLast ? "max-sm:self-end" : ""} ${i % 3 === 2 ? "" : "max-sm:invisible"} ${isLast ? "text-foreground font-medium" : "text-muted-foreground"}`}>{tx(m.label)}</div>
                 </div>
               );
             })}

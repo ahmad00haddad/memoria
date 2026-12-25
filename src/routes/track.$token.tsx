@@ -871,7 +871,7 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
         const ext = (resp.headers.get("content-type") || "image/jpeg").split("/")[1]?.replace(/[^a-z0-9]/gi, "") || "jpg";
         const a = document.createElement("a");
         a.href = href;
-        a.download = `memoria-${String(i + 1).padStart(3, "0")}.${ext}`;
+        a.download = `halesse-${String(i + 1).padStart(3, "0")}.${ext}`;
         document.body.appendChild(a);
         a.click();
         a.remove();

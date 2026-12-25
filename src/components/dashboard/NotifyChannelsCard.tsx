@@ -64,7 +64,7 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
           <Send className="h-4 w-4 shrink-0 text-gold" />
           <span className="flex-1 min-w-0">
             {t("تيليغرام")}
-            <span className="block text-xs text-emerald-800 dark:text-emerald-300">{t("مربوط ✓ — الطلبات توصلك فوراً على تيليغرام")}</span>
+            <span className="block text-xs text-foreground">{t("مربوط ✓ — الطلبات توصلك فوراً على تيليغرام")}</span>
           </span>
           <span className="flex gap-2">
             <button disabled={busy} onClick={() => run(async () => { await test(); toast.success(t("أُرسلت رسالة تجربة — شوفي تيليغرام")); })} className="rounded-full border border-border px-3 py-1.5 text-xs hover:bg-secondary">{t("رسالة تجربة")}</button>
@@ -156,7 +156,7 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
       <div className="mt-3 flex items-center gap-3 rounded-xl bg-card p-3 text-sm">
         <Mail className="h-4 w-4 shrink-0 text-gold" />
         <span className="flex-1 min-w-0 truncate">{t("الإيميل")}{c.email ? ` — ${c.email}` : ""}</span>
-        <span className="inline-flex items-center gap-1 text-xs text-emerald-800 dark:text-emerald-300"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{t("مفعّل دائماً")}</span>
+        <span className="inline-flex items-center gap-1 text-xs text-foreground"><CheckCircle2 className="h-3.5 w-3.5" />{" "}{t("مفعّل دائماً")}</span>
       </div>
 
       {telegram}

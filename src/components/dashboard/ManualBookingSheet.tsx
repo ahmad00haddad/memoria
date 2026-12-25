@@ -148,7 +148,7 @@ export function ManualBookingSheet({ open, onClose, onCreated }: { open: boolean
 
         {done ? (
           <div className="space-y-4">
-            <div className="flex items-start gap-3 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300">
+            <div className="flex items-start gap-3 rounded-xl bg-gold/25 p-3 text-sm text-foreground">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
               <div>
                 {t("الحجز بتقويمك")}{" "}{done.confirmed ? t("ومؤكَّد") : t("وبانتظار العربون")}.

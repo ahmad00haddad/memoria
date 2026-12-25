@@ -97,7 +97,7 @@ export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
           </button>
         </>
       ) : (
-        <div className={`rounded-xl border p-3 text-sm ${s.lastError ? "border-destructive/40 bg-destructive/10" : "border-emerald-300/60 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30"}`}>
+        <div className={`rounded-xl border p-3 text-sm ${s.lastError ? "border-destructive/40 bg-destructive/10" : "border-gold/40 bg-gold/25"}`}>
           {s.lastError ? (
             <>
               <div className="font-medium text-destructive">{t("مشكلة في الربط")}</div>
@@ -105,8 +105,8 @@ export function GoogleConnectCard({ onChanged }: { onChanged?: () => void }) {
             </>
           ) : (
             <>
-              <div className="font-medium text-emerald-800 dark:text-emerald-300">{t("✓ مربوط")}{ s.email ? ` — ${s.email}` : ""}</div>
-              <div className="text-xs text-emerald-800 dark:text-emerald-300 mt-0.5">
+              <div className="font-medium text-foreground">{t("✓ مربوط")}{ s.email ? ` — ${s.email}` : ""}</div>
+              <div className="text-xs text-foreground mt-0.5">
                 {typeof s.busyDays === "number" && <>{t("{0} يوماً مشغولاً محجوباً ·", [s.busyDays])}{" "}</>}
                 {s.lastSyncAt ? t("آخر مزامنة {0}", [new Date(s.lastSyncAt).toLocaleString(locale("ar-JO"), { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" })]) : t("بانتظار أول مزامنة")}
                 {" "}{t("· الحجوزات تُكتب فوراً، والانشغال يُقرأ كل 30 دقيقة")}

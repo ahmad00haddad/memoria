@@ -1,3 +1,4 @@
+import { NumberDoor } from "@/components/DoorSteps";
 import { friendlyError } from "@/lib/friendlyErrors";
 import { useAutosave, AutosaveChip } from "@/hooks/use-autosave";
 import { g } from "@/hooks/use-gender";
@@ -338,7 +339,7 @@ function PricingMgr() {
                   className="flex w-full min-w-0 items-end gap-4 rounded-xl bg-card px-4 pt-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
                 >
                   {/* السعر يقف في باب: مضوي إذا الباقة جاهزة وظاهرة، وإطار فقط إذا كانت ناقصة أو مخفية */}
-                  <PriceDoor price={price} lit={!incomplete && r.is_visible !== false} />
+                  <NumberDoor value={price} unit={t("د.أ")} lit={!incomplete && r.is_visible !== false} />
                   <div className="min-w-0 flex-1 self-center pb-4">
                     <div className="truncate font-serif text-xl">{r.label ? tx(r.label) : t("باقة بلا اسم")}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
@@ -461,16 +462,6 @@ function PricingMgr() {
     </div>
   );
 }
-function PriceDoor({ price, lit }: { price: number; lit: boolean }) {
-  const n = String(price);
-  return (
-    <span className={`flex h-[92px] w-[68px] shrink-0 flex-col items-center justify-center rounded-t-full pt-3 ${lit ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] text-[#2E2622]" : "border border-b-0 border-[#C9AC92] text-foreground"}`}>
-      <span className={`font-serif leading-none tabular-nums ${n.length > 4 ? "text-lg" : n.length > 3 ? "text-2xl" : "text-3xl"}`}>{n}</span>
-      <span className="mt-1.5 text-[11px] leading-none">{t("د.أ")}</span>
-    </span>
-  );
-}
-
 function FeatureEditor({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   // Local rows so a freshly added empty row survives until it's typed in
   const [rows, setRows] = useState<Feature[]>(() => {

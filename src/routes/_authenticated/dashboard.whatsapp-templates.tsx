@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/ui/empty-state";
 import { Lightbulb } from "lucide-react";
 import { g } from "@/hooks/use-gender";
 import { motion } from "framer-motion";
@@ -46,7 +47,7 @@ const SAMPLE: Record<string, string> = {
   "{{deposit_amount}}": "150 د.أ",
   "{{total_price}}": "600 د.أ",
   "{{service}}": "تصوير فوتوغرافي",
-  "{{tracking_url}}": "memoria.app/track/…",
+  "{{tracking_url}}": "halesse/track/…",
 };
 
 const VARIABLES = [
@@ -153,12 +154,12 @@ function TemplatesPage() {
         <div className="flex flex-wrap items-end justify-between gap-3 mt-2 mb-6">
           <div>
             <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">قوالب جاهزة</div>
-            <h1 className="font-serif text-4xl flex items-center gap-2"><MessageCircle className="h-7 w-7 text-gold" /> رسائل واتساب</h1>
+            <h1 className="font-serif text-4xl">رسائل واتساب</h1>
             <p className="text-sm text-muted-foreground mt-2">{g("أنشئي قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.", "أنشئ قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.")}</p>
           </div>
           <div className="flex gap-2">
             {items.length === 0 && (
-              <button onClick={seedDefaults} className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-md hover:bg-secondary active:scale-95 transition-transform duration-200">
+              <button onClick={seedDefaults} className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-full hover:bg-secondary active:scale-95 transition-transform duration-200">
                 <RefreshCw className="h-4 w-4" /> إضافة قوالب جاهزة
               </button>
             )}
@@ -173,9 +174,7 @@ function TemplatesPage() {
         </p>
 
         {items.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border p-12 text-center text-muted-foreground">
-            {g("لا توجد قوالب بعد. اضغطي «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.", "لا توجد قوالب بعد. اضغط «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.")}
-          </div>
+          <EmptyState icon={MessageCircle} title="لا قوالب بعد" description={g("اضغطي «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.", "اضغط «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.")} />
         ) : (
           <div className="grid gap-4">
             <AnimatePresence initial={false}>
@@ -271,7 +270,7 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
               </button>
             ))}
           </div>
-          {long && <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{g("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار.", "الرسائل القصيرة تُقرأ أكثر — حاول الاختصار.")}</p>}
+          {long && <p className="mt-2 text-xs text-foreground">{g("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار.", "الرسائل القصيرة تُقرأ أكثر — حاول الاختصار.")}</p>}
         </div>
 
         {/* معاينة كما تصل في واتساب */}

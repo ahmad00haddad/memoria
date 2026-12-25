@@ -1,3 +1,4 @@
+import { FillDoor } from "@/components/DoorSteps";
 import { friendlyError } from "@/lib/friendlyErrors";
 import { PullToRefresh } from "@/components/ui/pull-to-refresh";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -90,7 +91,7 @@ function NotificationsPage() {
       <section className="container-editorial py-12 pb-28 max-w-3xl">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 className="font-serif text-4xl flex items-center gap-3">
-            <Bell className="h-7 w-7 text-gold" />{" "}{tr("الإشعارات")}
+            {tr("الإشعارات")}
             {unread > 0 && <span className="rounded-full bg-gold px-2.5 py-0.5 font-sans text-sm text-charcoal tabular-nums">{tx(unread)}</span>}
           </h1>
           {unread > 0 && (
@@ -144,7 +145,7 @@ function NotificationsPage() {
                           onClick={() => open(n)}
                           className={`group flex w-full items-start gap-3 p-4 text-start transition-colors hover:bg-secondary/50 ${n.link ? "cursor-pointer" : "cursor-default"}`}
                         >
-                          <span className={`dot-read mt-1.5 h-2 w-2 shrink-0 rounded-full bg-gold ${n.is_read ? "scale-0 opacity-0" : ""}`} aria-label={n.is_read ? undefined : tr("غير مقروء")} />
+                          <span className="shrink-0" role="img" aria-label={n.is_read ? tr("مقروء") : tr("غير مقروء")}><FillDoor fill={n.is_read ? 0 : 1} className={`h-[38px] w-[25px] ${n.is_read ? "opacity-50" : ""}`} /></span>
                           <span className="min-w-0 flex-1">
                             <span className={`block ${n.is_read ? "font-normal" : "font-semibold"}`}>{tx(n.title)}</span>
                             {n.body && <span className="mt-1 block text-sm text-muted-foreground">{tx(n.body)}</span>}

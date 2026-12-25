@@ -47,8 +47,8 @@ export function daysToEvent(eventDate?: string | null) {
 }
 
 const STATUS: Record<string, { t: string; c: string }> = {
-  pending: { t: "بانتظار موافقة العروس", c: "text-amber-800 dark:text-amber-300" },
-  accepted: { t: "موافَق عليه", c: "text-emerald-800 dark:text-emerald-300" },
+  pending: { t: "بانتظار موافقة العروس", c: "text-foreground" },
+  accepted: { t: "موافَق عليه", c: "text-foreground" },
   declined: { t: "مرفوض", c: "text-red-800 dark:text-red-300" },
 };
 
@@ -162,7 +162,7 @@ export function BookingExtrasPanel({ booking: b, onChange }: { booking: any; onC
       {b.status === "completed" && <ReviewReply bookingId={b.id} />}
       {b.status === "confirmed" && d !== null && d >= 0 && (
         b.ready_confirmed_at ? (
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-600/10 p-3 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
+          <div className="flex items-center gap-2 rounded-xl border border-gold/40 bg-gold/25 p-3 text-sm text-foreground">
             <CheckCircle2 className="h-4 w-4 shrink-0" /> {tr("أكّدتِ جاهزيتكِ للموعد، والعروس ترى ذلك.")}
           </div>
         ) : canReady ? (
@@ -323,7 +323,7 @@ export function BrideExtras({ b, token, onChange }: { b: any; token: string; onC
     <>
       {upcoming && d! <= 7 && (
         b.ready_confirmed_at ? (
-          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-emerald-600/25 bg-emerald-600/10 p-4 text-sm text-emerald-800 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300">
+          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-gold/40 bg-gold/25 p-4 text-sm text-foreground">
             <CheckCircle2 className="h-5 w-5 shrink-0" /> {tr("أكّدت المصوّرة أنها جاهزة لموعدكِ.")}
           </div>
         ) : d! <= 2 ? (
@@ -552,7 +552,7 @@ export function ClientHistory({ bookingId }: { bookingId: string }) {
   if (!h || (!h.completed && !h.bride_cancelled)) return null;
   const warn = h.bride_cancelled >= 2;
   return (
-    <div className={`rounded-xl p-3 text-xs ${warn ? "bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-300" : "bg-secondary/50 text-muted-foreground"}`}>
+    <div className={`rounded-xl p-3 text-xs ${warn ? "bg-gold/10 text-foreground" : "bg-secondary/50 text-muted-foreground"}`}>
       <div className="font-medium">{tr("سجل هذا الرقم على هالِس (آخر سنة)")}</div>
       <div className="mt-0.5">
         {[

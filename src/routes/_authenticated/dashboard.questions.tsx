@@ -1,3 +1,6 @@
+import { FillDoor } from "@/components/DoorSteps";
+import { EmptyState } from "@/components/ui/empty-state";
+import { MessageCircleQuestion } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -32,15 +35,17 @@ function QuestionsPage() {
       <Header />
       <section className="container-editorial max-w-2xl py-8">
         <BackToDashboard />
-        <h1 className="mt-4 font-serif text-3xl">{t("أسئلة قبل الحجز")}</h1>
+        <h1 className="mt-4 font-serif text-4xl">{t("أسئلة قبل الحجز")}</h1>
         <p className="mt-1 text-sm text-muted-foreground">{g(t("ردّي بسرعة وباختصار. الأرقام تُخفى تلقائياً، فالحجز يتم من صفحتكِ."), t("ردّ بسرعة وباختصار. الأرقام تُخفى تلقائياً، فالحجز يتم من صفحتك."))}</p>
-        {rows.length === 0 && <p className="mt-8 text-sm text-muted-foreground">{t("لا أسئلة بعد.")}</p>}
+        {rows.length === 0 && <EmptyState className="mt-8" icon={MessageCircleQuestion} title={t("لا أسئلة بعد.")} />}
         <div className="mt-6 space-y-3">
           {rows.map((q) => (
-            <div key={q.id} className={`rounded-xl border p-4 text-sm ${q.answer ? "border-border" : "border-gold/50 bg-gold/5"}`}>
+            <div key={q.id} className={`rounded-xl border bg-card p-5 text-sm ${q.answer ? "border-border" : "border-gold/50"}`}>
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span className="font-medium text-foreground">{tx(q.asker_name)}</span>
-                <span>{new Date(q.created_at).toLocaleString(locale("ar-JO"))}</span>
+                <span className="flex items-center gap-3 font-serif text-lg text-foreground">
+                  <FillDoor fill={q.answer ? 1 : 0} className="h-[38px] w-[25px] shrink-0" />{tx(q.asker_name)}
+                </span>
+                <span>{new Date(q.created_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long" })}</span>
               </div>
               <p className="mt-2 whitespace-pre-wrap">{tx(q.question)}</p>
               {q.answer ? (

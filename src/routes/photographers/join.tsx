@@ -243,7 +243,7 @@ function JoinPage() {
           <div>
             <Field label={tr("اسم المستخدم (بالإنجليزية)")} value={form.username} onChange={(v) => { setUsernameTouched(true); if (/[^a-zA-Z0-9_\s]/.test(v)) toast.error(tr("اسم المستخدم بالأحرف الإنجليزية فقط، مثال: sara_photo"), { id: "username-latin" }); upd("username")(v.toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, "")); }} required placeholder="studio_amman" ltr />
             <div className="mt-1 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground" dir="ltr">{form.username ? `memoria/photographers/${form.username}` : ""}</span>
+              <span className="text-muted-foreground" dir="ltr">{form.username ? `halesse/photographers/${form.username}` : ""}</span>
               <span className={uState === "free" ? "text-emerald-800 dark:text-emerald-300" : uState === "taken" || uState === "invalid" ? "text-destructive" : "text-muted-foreground"}>
                 {uState === "checking" ? tr("نتحقّق…") : uState === "free" ? tr("متاح ✓") : uState === "taken" ? tr("محجوز") : uState === "invalid" ? tr("أحرف إنجليزية وأرقام و _ فقط") : ""}
               </span>

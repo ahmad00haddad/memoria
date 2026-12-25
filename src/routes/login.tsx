@@ -200,7 +200,7 @@ function LoginPage() {
             <span className="text-muted-foreground">{t("يبقى دخولك محفوظاً على هذا الجهاز.")}</span>
             <Link to="/forgot-password" className="text-gold underline">{t("نسيتِ كلمة المرور؟")}</Link>
           </div>
-          {success && <p className="text-sm text-emerald-800 dark:text-emerald-300">{tx(success)}</p>}
+          {success && <p className="text-sm text-foreground">{tx(success)}</p>}
           <button disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
             {loading ? t("ندخلك…") : t("دخول")}
@@ -285,7 +285,7 @@ function Field({ label, name, type, autoComplete, required }: { label: string; n
           {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
         </button>
       )}
-      {isPassword && caps && <span className="mt-1 block text-xs text-amber-800 dark:text-amber-300">{t("زر الأحرف الكبيرة (Caps Lock) مفعّل")}</span>}
+      {isPassword && caps && <span className="mt-1 block text-xs text-foreground">{t("زر الأحرف الكبيرة (Caps Lock) مفعّل")}</span>}
     </label>
   );
 }

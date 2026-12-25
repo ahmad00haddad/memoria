@@ -88,7 +88,12 @@ export function computeReportStats(
   // 7) مقارنة شهرية.
   const startOfThisMonth = new Date(); startOfThisMonth.setDate(1); startOfThisMonth.setHours(0, 0, 0, 0);
   const startOfLastMonth = new Date(startOfThisMonth); startOfLastMonth.setMonth(startOfLastMonth.getMonth() - 1);
-  const thisMonthBks = all.filter((b: any) => b.event_date && new Date(b.event_date) >= startOfThisMonth);
+  const startOfNextMonth = new Date(startOfThisMonth); startOfNextMonth.setMonth(startOfNextMonth.getMonth() + 1);
+  // هذا الشهر فقط: حجوزات الأشهر القادمة تُحسب في «إيرادات قادمة»
+  const thisMonthBks = all.filter((b: any) => {
+    const d = b.event_date ? new Date(b.event_date) : null;
+    return d && d >= startOfThisMonth && d < startOfNextMonth;
+  });
   const lastMonthBks = all.filter((b: any) => {
     const d = b.event_date ? new Date(b.event_date) : null;
     return d && d >= startOfLastMonth && d < startOfThisMonth;
@@ -110,7 +115,8 @@ export function computeReportStats(
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
     months[key] = { label: d.toLocaleDateString(locale("ar-JO"), { month: "short", year: "2-digit" }), revenue: 0, count: 0 };
   }
-  earned.forEach((b: any) => {
+  // الرسم دائماً 12 شهراً، مهما كانت الفترة المختارة فوق
+  all.filter((b: any) => b.status === "completed" || b.status === "confirmed").forEach((b: any) => {
     if (!b.event_date) return;
     const d = new Date(b.event_date);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;

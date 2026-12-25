@@ -65,13 +65,13 @@ export function SubscriptionGuard() {
   const when = s.daysLeft === 0 ? t("اليوم") : s.daysLeft === 1 ? t("غداً") : s.daysLeft === 2 ? t("بعد يومين") : t("بعد {0} أيام", [s.daysLeft]);
 
   return (
-    <div className={`border-b ${expired ? "border-destructive/40 bg-destructive/10" : "border-amber-500/40 bg-amber-50 dark:bg-amber-950/30"}`}>
+    <div className={`border-b ${expired ? "border-destructive/40 bg-destructive/10" : "border-gold/40 bg-gold/10"}`}>
       <div className="container-editorial flex flex-wrap items-center gap-3 py-2.5 sm:items-start sm:py-3">
         {expired
           ? <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
-          : <Clock className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />}
+          : <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" />}
         <div className="min-w-0 flex-1 text-sm leading-relaxed">
-          <div className={`font-semibold ${expired ? "text-destructive" : "text-amber-800 dark:text-amber-300"}`}>
+          <div className={`font-semibold ${expired ? "text-destructive" : "text-foreground"}`}>
             {expired
               ? t("اشتراكك منتهي — ملفك مخفي من البحث")
               : `${s.trial ? t("فترتك المجانية تنتهي") : t("اشتراكك ينتهي")} ${when}`}

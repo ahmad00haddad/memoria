@@ -196,7 +196,7 @@ export function UploadZone({
             />
           </div>
         )}
-        {status === "success" && <CheckCircle2 className="h-4 w-4 text-emerald-500" />}
+        {status === "success" && <CheckCircle2 className="h-4 w-4 text-gold" />}
         {status === "error" && (
           <div className="flex items-center gap-2 text-destructive text-xs">
             <AlertCircle className="h-4 w-4 shrink-0" />
@@ -251,7 +251,7 @@ export function UploadZone({
           ${isDragging ? "jelly-wobble border-gold bg-gold/5 scale-[1.01]" : "border-border hover:border-gold/50 hover:bg-secondary/30"}
           ${status === "uploading" ? "pointer-events-none opacity-70" : ""}
           ${status === "error" ? "border-destructive/50 bg-destructive/5" : ""}
-          ${status === "success" ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20" : ""}
+          ${status === "success" ? "border-gold/40 bg-gold/25" : ""}
         `}
       >
         {status === "uploading" ? (
@@ -268,8 +268,8 @@ export function UploadZone({
           </div>
         ) : status === "success" ? (
           <div className="space-y-2">
-            <CheckCircle2 className="h-8 w-8 text-emerald-500 mx-auto" />
-            <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("تم رفع الملف بنجاح!")}</p>
+            <CheckCircle2 className="h-8 w-8 text-gold mx-auto" />
+            <p className="text-sm font-medium text-foreground">{t("تم رفع الملف بنجاح!")}</p>
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}

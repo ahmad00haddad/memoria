@@ -86,7 +86,7 @@ export const Route = createFileRoute("/api/public/ical/$token")({
         return new Response(lines.map(fold).join("\r\n") + "\r\n", {
           headers: {
             "Content-Type": "text/calendar; charset=utf-8",
-            "Content-Disposition": 'inline; filename="memoria.ics"',
+            "Content-Disposition": 'inline; filename="halesse.ics"',
             "Cache-Control": "no-cache",
           },
         });

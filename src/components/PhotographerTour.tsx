@@ -282,7 +282,7 @@ export function PhotographerTour() {
               </ol>
 
               {done && (
-                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-sm text-emerald-700 dark:text-emerald-300">
+                <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gold/25 px-3 py-1 text-sm text-foreground">
                   <Check className="h-4 w-4" /> {g(tr("أنجزتِها ✓"), tr("أنجزتها ✓"))}
                 </div>
               )}

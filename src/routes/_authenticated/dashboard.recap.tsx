@@ -1,3 +1,5 @@
+import { EmptyState } from "@/components/ui/empty-state";
+import { Sparkles } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState } from "react";
@@ -62,7 +64,7 @@ function RecapPage() {
     setBusy(true);
     try {
       const blob = await makeImage();
-      const file = new File([blob], `memoria-${r.year}.png`, { type: "image/png" });
+      const file = new File([blob], `halesse-${r.year}.png`, { type: "image/png" });
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: t("سنتي {0} مع هالِس", [r.year]) });
       } else {
@@ -102,7 +104,7 @@ function RecapPage() {
         </div>
 
         {r.events === 0 ? (
-          <p className="mt-10 rounded-xl border border-dashed border-border p-8 text-center text-muted-foreground">{t("لا مناسبات مؤكَّدة في {0} بعد. سيمتلئ ملخّصك مع أول حجز.", [yr(r.year)])}</p>
+          <EmptyState className="mt-10" icon={Sparkles} title={t("لا مناسبات مؤكَّدة في {0} بعد. سيمتلئ ملخّصك مع أول حجز.", [yr(r.year)])} />
         ) : (
           <>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -115,10 +117,10 @@ function RecapPage() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={`rounded-xl border border-border bg-card p-4 ${i === 0 ? "col-span-2 border-gold/40 bg-gold/5" : ""}`}
+                  className={i === 0 ? "col-span-2 mx-auto flex h-64 w-44 flex-col items-center justify-center rounded-t-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] px-4 pt-8 text-center text-[#2E2622]" : "rounded-xl border border-border bg-card p-4"}
                 >
-                  <div className={`font-serif ${i === 0 ? "text-5xl text-gold" : "text-2xl"}`}>{tx(f.value)}</div>
-                  <div className="mt-1 text-sm text-muted-foreground">{tx(f.label)}</div>
+                  <div className={`font-serif ${i === 0 ? "text-7xl leading-none" : "text-2xl"}`}>{tx(f.value)}</div>
+                  <div className={i === 0 ? "mt-3 text-sm" : "mt-1 text-sm text-muted-foreground"}>{tx(f.label)}</div>
                 </motion.li>
               ))}
             </ul>
@@ -144,7 +146,7 @@ function download(blob: Blob, year: number) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `memoria-${year}.png`;
+  a.download = `halesse-${year}.png`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
@@ -184,12 +186,23 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
 
   // الرقم الأبرز
   const [hero, ...rest] = list;
-  ctx.fillStyle = gold;
-  ctx.font = `500 260px ${serif}`;
-  ctx.fillText(hero.value, W / 2, 820);
-  ctx.fillStyle = ivory;
-  ctx.font = `500 54px ${sans}`;
-  ctx.fillText(hero.label, W / 2, 910);
+  const dw = 420, dt = 610, db = 940, dx = W / 2 - dw / 2; // الباب والضوء
+  const light = ctx.createLinearGradient(0, dt, 0, db);
+  light.addColorStop(0, "#EBDDD1");
+  light.addColorStop(1, gold);
+  ctx.beginPath();
+  ctx.moveTo(dx, db);
+  ctx.lineTo(dx, dt + dw / 2);
+  ctx.arc(W / 2, dt + dw / 2, dw / 2, Math.PI, 0);
+  ctx.lineTo(dx + dw, db);
+  ctx.closePath();
+  ctx.fillStyle = light;
+  ctx.fill();
+  ctx.fillStyle = "#2E2622";
+  ctx.font = `500 ${hero.value.length > 2 ? 160 : 200}px ${serif}`;
+  ctx.fillText(hero.value, W / 2, 830);
+  ctx.font = `500 40px ${sans}`;
+  ctx.fillText(hero.label, W / 2, 900);
 
   // شبكة 2×3 لبقية الأرقام
   const cells = rest.slice(0, 6);

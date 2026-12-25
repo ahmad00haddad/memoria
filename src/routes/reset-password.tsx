@@ -72,7 +72,7 @@ function ResetPasswordPage() {
                 <span className="mt-2 block">
                   <span className="flex gap-1" aria-hidden>
                     {[0, 1, 2].map((i) => (
-                      <span key={i} className={`h-1 flex-1 rounded-full transition-colors ${i < passwordStrength(password).score ? (passwordStrength(password).score === 1 ? "bg-destructive" : passwordStrength(password).score === 2 ? "bg-amber-500" : "bg-emerald-500") : "bg-secondary"}`} />
+                      <span key={i} className={`h-1 flex-1 rounded-full transition-colors ${i < passwordStrength(password).score ? (passwordStrength(password).score === 1 ? "bg-destructive" : passwordStrength(password).score === 2 ? "bg-gold/60" : "bg-emerald-500") : "bg-secondary"}`} />
                     ))}
                   </span>
                   <span className="mt-1 block text-xs text-muted-foreground">{tx(passwordStrength(password).hint)}</span>
@@ -83,7 +83,7 @@ function ResetPasswordPage() {
               <span className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground">{t("تأكيد كلمة المرور")}</span>
               <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} required minLength={8} autoComplete="new-password"
                 className={`mt-1 w-full rounded-md border bg-background px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-gold/60 ${confirm && confirm !== password ? "border-destructive" : "border-input"}`} />
-              {confirm && <span className={`mt-1 block text-xs ${confirm === password ? "text-emerald-800 dark:text-emerald-300" : "text-destructive"}`}>{confirm === password ? t("متطابقتان ✓") : t("لا تطابق كلمة المرور")}</span>}
+              {confirm && <span className={`mt-1 block text-xs ${confirm === password ? "text-foreground" : "text-destructive"}`}>{confirm === password ? t("متطابقتان ✓") : t("لا تطابق كلمة المرور")}</span>}
             </label>
             <button disabled={loading} className="w-full bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal disabled:opacity-60">
               {loading ? t("جاري الحفظ…") : t("تحديث كلمة المرور")}

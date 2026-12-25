@@ -1,3 +1,4 @@
+import { NumberDoor } from "@/components/DoorSteps";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { g } from "@/hooks/use-gender";
 import { PageLoader } from "@/components/ui/loading";
@@ -68,7 +69,7 @@ function ReferralsPage() {
                 href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-sm text-white transition-transform active:scale-95"
+                className="inline-flex items-center gap-1.5 rounded-full bg-charcoal px-4 py-2 text-sm text-ivory dark:bg-gold dark:text-charcoal transition-transform active:scale-95"
               >
                 <MessageCircle className="h-4 w-4" /> {g(tr("أرسلي بواتساب"), tr("أرسل بواتساب"))}
               </a>
@@ -78,15 +79,13 @@ function ReferralsPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 mb-8">
-          <div className="rounded-xl border border-border bg-card p-6">
-            <Users className="w-5 h-5 text-gold mb-2" />
-            <div className="text-3xl font-serif tabular-nums">{Math.round(joined)}</div>
-            <div className="text-sm text-muted-foreground">{tr("زميلات سجّلن")}{pending > 0 ? tr("· {0} بانتظار الاشتراك", [pending]) : ""}</div>
+          <div className="flex flex-wrap items-end gap-x-4 rounded-xl border border-border bg-card px-5 pt-5">
+            <NumberDoor value={Math.round(joined)} lit={Math.round(joined) > 0} />
+            <div className="min-w-[5rem] flex-1 self-center py-3 text-sm text-muted-foreground">{tr("زميلات سجّلن")}{pending > 0 ? tr("· {0} بانتظار الاشتراك", [pending]) : ""}</div>
           </div>
-          <div className="rounded-xl border border-border bg-card p-6">
-            <Gift className="w-5 h-5 text-gold mb-2" />
-            <div className="text-3xl font-serif tabular-nums">{Math.round(earnedDays)}</div>
-            <div className="text-sm text-muted-foreground">{tr("يوماً مجانياً ربحتِها")}</div>
+          <div className="flex flex-wrap items-end gap-x-4 rounded-xl border border-border bg-card px-5 pt-5">
+            <NumberDoor value={Math.round(earnedDays)} lit={Math.round(earnedDays) > 0} />
+            <div className="min-w-[5rem] flex-1 self-center py-3 text-sm text-muted-foreground">{tr("يوماً مجانياً ربحتِها")}</div>
           </div>
         </div>
 
@@ -97,10 +96,10 @@ function ReferralsPage() {
                 <div className="text-sm">{tr("سجّلت في {0}", [new Date(r.created_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long" })])}
                 </div>
                 {r.reward_granted ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gold/25 px-2.5 py-0.5 text-xs text-foreground">
                     <CheckCircle2 className="h-3.5 w-3.5" />{" "}{tr("أُضيف {0} يوماً", [REWARD_DAYS])}</span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gold/10 px-2.5 py-0.5 text-xs text-foreground">
                     <Clock className="h-3.5 w-3.5" />{" "}{tr("تنتظر أول اشتراك")}
                   </span>
                 )}
@@ -115,8 +114,8 @@ function ReferralsPage() {
 
         <ol className="grid gap-3 text-sm sm:grid-cols-3">
           {[g(tr("أرسلي رابطك لزميلة"), tr("أرسل رابطك لزميلة")), tr("تسجّل وتستخدمها مجاناً حتى أول عربون"), g(tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لكِ", [REWARD_DAYS]), tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لك", [REWARD_DAYS]))].map((t, i) => (
-            <li key={t} className="flex items-start gap-3 rounded-xl bg-secondary/50 p-4">
-              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold/20 text-xs font-bold text-gold">{i + 1}</span>
+            <li key={t} className="flex items-center gap-3 rounded-xl bg-secondary/50 p-4">
+              <span className="grid h-9 w-[26px] shrink-0 place-items-center rounded-t-full bg-gold/25 pt-1 font-serif text-sm text-foreground">{i + 1}</span>
               <span>{tx(t)}</span>
             </li>
           ))}

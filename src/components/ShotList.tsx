@@ -145,7 +145,7 @@ export function ShotList({ bookingId, service }: { bookingId: string; service: s
                 aria-label={tr("تبديل الحالة")}
               >
                 {item.status === "done" ? (
-                  <Check className="h-5 w-5 text-emerald-700 dark:text-emerald-300 animate-pop" />
+                  <Check className="h-5 w-5 text-gold animate-pop" />
                 ) : (
                   <Circle className="h-5 w-5 text-muted-foreground" />
                 )}

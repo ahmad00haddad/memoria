@@ -64,9 +64,9 @@ function RecoverPage() {
         </div>
         
         {success ? (
-          <div className="bg-emerald-600/10 dark:bg-emerald-500/10 border border-emerald-600/25 dark:border-emerald-500/20 rounded-xl p-6 text-center space-y-4">
-            <h3 className="font-serif text-emerald-800 dark:text-emerald-300 text-xl">{t("تم استلام طلبك")}</h3>
-            <p className="text-sm text-emerald-800 dark:text-emerald-300">
+          <div className="bg-gold/25 border border-gold/40 rounded-xl p-6 text-center space-y-4">
+            <h3 className="font-serif text-foreground text-xl">{t("تم استلام طلبك")}</h3>
+            <p className="text-sm text-foreground">
               {t("إذا كان هذا الحساب مسجلاً لدينا ويحتوي على حجوزات نشطة، ستصلك رسالة قريباً تحتوي على روابط التتبع الخاصة بك.")}
             </p>
             <Link to="/" className="inline-block w-full bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90 mt-4 text-sm">

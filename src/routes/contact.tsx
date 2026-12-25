@@ -99,7 +99,7 @@ function ContactPage() {
 
           {sent ? (
             <div className="rounded-xl border border-border/60 bg-card p-8 flex flex-col items-center justify-center text-center gap-4">
-              <CheckCircle className="h-12 w-12 text-emerald-700 dark:text-emerald-300 animate-pop check-draw" />
+              <CheckCircle className="h-12 w-12 text-gold animate-pop check-draw" />
               <h2 className="font-serif text-2xl">{t("تم إرسال رسالتك!")}</h2>
               <p className="text-muted-foreground text-sm">
                 {t("وصلت رسالتك بنجاح. سنتواصل معكِ على البريد الإلكتروني خلال يومي عمل.")}

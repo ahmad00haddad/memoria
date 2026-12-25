@@ -51,7 +51,7 @@ function ForgotPasswordPage() {
         </div>
         {sent ? (
           <div className="bg-card border border-border rounded-xl p-6 text-center">
-            <CheckCircle2 className="h-10 w-10 text-emerald-800 dark:text-emerald-300 mx-auto mb-3" />
+            <CheckCircle2 className="h-10 w-10 text-gold mx-auto mb-3" />
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               {t("أرسلنا رابط إعادة تعيين كلمة المرور إلى")}{" "}<strong dir="ltr">{tx(email)}</strong>{t(". افتحي الرابط من بريدك لإكمال العملية.")}
             </p>

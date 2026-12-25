@@ -86,3 +86,14 @@ export function DoorSteps({ stages, onDark = false, label, className = "" }: { s
     </ol>
   );
 }
+
+/** A number standing in a door: lit when it counts, outline when it waits. */
+export function NumberDoor({ value, unit, lit = true, className = "h-[92px] w-[68px]" }: { value: string | number; unit?: string; lit?: boolean; className?: string }) {
+  const n = String(value);
+  return (
+    <span className={`flex shrink-0 flex-col items-center justify-center rounded-t-full pt-3 ${className} ${lit ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] text-[#2E2622]" : "border border-b-0 border-[#C9AC92] text-foreground"}`}>
+      <span className={`font-serif leading-none tabular-nums ${n.length > 4 ? "text-lg" : n.length > 3 ? "text-2xl" : "text-3xl"}`}>{n}</span>
+      {unit && <span className="mt-1.5 text-[11px] leading-none">{unit}</span>}
+    </span>
+  );
+}
