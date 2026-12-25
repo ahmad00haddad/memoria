@@ -61,7 +61,7 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
     c.telegram.linked ? (
       <div className="mt-2 rounded-xl bg-card p-3 text-sm">
         <div className="flex flex-wrap items-center gap-3">
-          <Send className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" />
+          <Send className="h-4 w-4 shrink-0 text-gold" />
           <span className="flex-1 min-w-0">
             {t("تيليغرام")}
             <span className="block text-xs text-emerald-800 dark:text-emerald-300">{t("مربوط ✓ — الطلبات توصلك فوراً على تيليغرام")}</span>
@@ -85,22 +85,22 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
         </div>
       </div>
     ) : (
-      <div className="mt-2 rounded-xl border border-sky-500/30 bg-card p-4 text-sm">
+      <div className="mt-2 rounded-xl border border-gold/30 bg-card p-4 text-sm">
         <div className="flex items-center gap-2 font-medium">
-          <Send className="h-4 w-4 text-sky-700 dark:text-sky-300" />
+          <Send className="h-4 w-4 text-gold" />
           {t("وصّلي الطلبات على تيليغرام — بدقيقة وحدة")}
         </div>
         <p className="mt-1 text-xs text-muted-foreground">{t("حتى لو كنتِ بالتصوير، الطلب بيوصلك كرسالة على موبايلك وما بيفوتك.")}</p>
 
         <ol className="mt-4 space-y-3">
           <li className="flex gap-3">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">1</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-xs font-bold text-foreground">1</span>
             <div className="flex-1">
-              <div>{t("اضغطي الزر الأزرق")}</div>
+              <div>{t("اضغطي الزر")}</div>
               <button
                 disabled={busy}
                 onClick={start}
-                className="mt-2 inline-flex items-center gap-2 rounded-full bg-sky-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-sky-800 disabled:opacity-60"
+                className="mt-2 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {link ? t("فتح تيليغرام مرة ثانية") : t("فتح تيليغرام والربط")}
@@ -114,18 +114,18 @@ export function NotifyChannelsCard({ promptOnly = false }: { promptOnly?: boolea
             </div>
           </li>
           <li className="flex gap-3">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">2</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-xs font-bold text-foreground">2</span>
             <div>{t("بتفتح محادثة «Halesse هالِس» — اضغطي زر")}{" "}<b>START</b>{" "}{t("(أو «ابدأ») أسفل الشاشة")}</div>
           </li>
           <li className="flex gap-3">
-            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">3</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-secondary text-xs font-bold text-foreground">3</span>
             <div>{t("خلص! بتوصلك رسالة «تم الربط ✅» وبتتحدّث هالصفحة لحالها")}</div>
           </li>
         </ol>
 
         {link && (
           <div className="mt-4 rounded-xl bg-secondary/60 p-3">
-            <div className="flex items-center gap-2 text-xs text-sky-700 dark:text-sky-300">
+            <div className="flex items-center gap-2 text-xs text-gold">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               {t("بانتظار الضغط على START…")}
             </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorHead, LightDoor } from "@/components/site/DoorScene";
 import { PageLoader } from "@/components/ui/loading";
 import { getQuestionByToken } from "@/lib/questions.functions";
 import { t, tx, locale } from "@/i18n";
@@ -33,10 +34,13 @@ function AskPage() {
       <Header />
       <section className="container-editorial max-w-xl py-6 sm:py-12">
         {!q ? (
-          <p className="text-center text-muted-foreground">{t("الرابط غير صالح.")}</p>
+          <div className="text-center">
+            <LightDoor className="mx-auto mb-6 w-11" />
+            <p className="text-muted-foreground">{t("الرابط غير صالح.")}</p>
+          </div>
         ) : (
           <div className="space-y-4">
-            <h1 className="font-serif text-3xl">{t("سؤالكِ لـ {0}", [ph?.display_name ?? ""])}</h1>
+            <DoorHead title={t("سؤالكِ لـ {0}", [ph?.display_name ?? ""])} />
             <div className="rounded-2xl border border-border bg-card p-5 text-sm">
               <div className="mb-1 text-xs text-muted-foreground">{new Date(q.created_at).toLocaleString(locale("ar-JO"))}</div>
               <p className="whitespace-pre-wrap">{tx(q.question)}</p>

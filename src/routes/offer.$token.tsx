@@ -5,6 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Clock, XCircle, Hourglass } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { DoorIcon, LightDoor } from "@/components/site/DoorScene";
 import { PageLoader } from "@/components/ui/loading";
 import { getOfferByToken } from "@/lib/negotiation.functions";
 import { locale } from "@/i18n";
@@ -39,11 +40,11 @@ function OfferPage() {
   if (offer === undefined) return <PageLoader />;
 
   const fmt = (n: number) => Number(n).toLocaleString(locale("ar-JO"));
-  const cfg: Record<string, { icon: any; cls: string; title: string; text: string }> = {
-    pending: { icon: Hourglass, cls: "text-amber-600", title: t("بانتظار ردّ المصوّرة"), text: t("لن يُحجز الموعد إلا بعد موافقتها، وسنراسلكِ على بريدكِ وواتساب.") },
-    accepted: { icon: CheckCircle2, cls: "text-emerald-600", title: t("وافقت المصوّرة على عرضكِ"), text: t("تم إنشاء حجزكِ بالسعر المتفق عليه. تابعي الحجز وأرسلي العربون من صفحة التتبّع.") },
-    declined: { icon: XCircle, cls: "text-destructive", title: t("لم تتم الموافقة على العرض"), text: t("يمكنكِ الحجز بالسعر المعلن من صفحة المصوّرة.") },
-    expired: { icon: Clock, cls: "text-muted-foreground", title: t("انتهت صلاحية العرض"), text: t("لم تردّ المصوّرة خلال المدة المحددة. يمكنكِ إرسال عرض جديد أو الحجز بالسعر المعلن.") },
+  const cfg: Record<string, { icon: any; title: string; text: string }> = {
+    pending: { icon: Hourglass, title: t("بانتظار ردّ المصوّرة"), text: t("لن يُحجز الموعد إلا بعد موافقتها، وسنراسلكِ على بريدكِ وواتساب.") },
+    accepted: { icon: CheckCircle2, title: t("وافقت المصوّرة على عرضكِ"), text: t("تم إنشاء حجزكِ بالسعر المتفق عليه. تابعي الحجز وأرسلي العربون من صفحة التتبّع.") },
+    declined: { icon: XCircle, title: t("لم تتم الموافقة على العرض"), text: t("يمكنكِ الحجز بالسعر المعلن من صفحة المصوّرة.") },
+    expired: { icon: Clock, title: t("انتهت صلاحية العرض"), text: t("لم تردّ المصوّرة خلال المدة المحددة. يمكنكِ إرسال عرض جديد أو الحجز بالسعر المعلن.") },
   };
 
   return (
@@ -52,6 +53,7 @@ function OfferPage() {
       <section className="container-editorial py-6 sm:py-12 max-w-xl mx-auto">
         {!offer ? (
           <div className="text-center">
+            <LightDoor className="mx-auto mb-6 w-11" />
             <h1 className="font-serif text-3xl mb-2">{t("العرض غير موجود")}</h1>
             <p className="text-muted-foreground">{error || t("الرابط غير صحيح.")}</p>
           </div>
@@ -61,10 +63,10 @@ function OfferPage() {
           const discount = offer.listed_price > 0 ? Math.round((1 - offer.offered_price / offer.listed_price) * 100) : 0;
           return (
             <div className="bg-card border border-border rounded-xl p-6 sm:p-8 text-center">
-              <div className="mb-3 flex justify-center"><Icon className={`h-14 w-14 ${c.cls}`} /></div>
+              <DoorIcon icon={Icon} className="mx-auto mb-5 !h-[88px] !w-16 pt-4 [&_svg]:h-7 [&_svg]:w-7" />
               <h1 className="font-serif text-3xl mb-2">{tx(c.title)}</h1>
               <p className="text-muted-foreground mb-5">{tx(c.text)}</p>
-              <div className="rounded-md border border-border bg-secondary/40 p-4 text-start text-sm space-y-1.5 mb-5">
+              <div className="rounded-xl border border-border bg-secondary/40 p-4 text-start text-sm space-y-1.5 mb-5">
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("المصوّرة")}</span><span>{tx(offer.photographer_name)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("الباقة")}</span><span>{tx(offer.package_label)}</span></div>
                 <div className="flex justify-between"><span className="text-muted-foreground">{t("التاريخ")}</span><span>{tx(offer.event_date)}</span></div>
@@ -72,7 +74,7 @@ function OfferPage() {
                 <div className="flex justify-between font-semibold"><span>{t("سعركِ المقترح")}</span><span className="text-gold">{t("{0} د.أ", [fmt(offer.offered_price)])}{" "}{discount > 0 && `(−${discount}%)`}</span></div>
               </div>
               {offer.photographer_note && (
-                <div className="rounded-md border border-gold/30 bg-gold/5 p-3 text-sm text-start mb-5">
+                <div className="rounded-xl border border-gold/30 bg-gold/5 p-3 text-sm text-start mb-5">
                   <div className="text-xs text-gold mb-1">{t("ملاحظة المصوّرة")}</div>
                   {tx(offer.photographer_note)}
                 </div>
@@ -83,7 +85,7 @@ function OfferPage() {
                 </Link>
               )}
               {(offer.status === "declined" || offer.status === "expired") && offer.photographer_username && (
-                <Link to="/photographers/$username" params={{ username: offer.photographer_username }} className="block border border-border py-3 rounded-md hover:bg-secondary">
+                <Link to="/photographers/$username" params={{ username: offer.photographer_username }} className="block border border-border py-3 rounded-full hover:bg-secondary">
                   {t("العودة لصفحة المصوّرة")}
                 </Link>
               )}

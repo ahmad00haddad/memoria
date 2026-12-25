@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/admin/contact-messages")({
 });
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  new:     { label: "جديدة",       color: "bg-blue-100 text-blue-700" },
+  new:     { label: "جديدة",       color: "bg-secondary text-foreground" },
   read:    { label: "مقروءة",      color: "bg-gray-100 text-gray-700" },
   replied: { label: "تم الرد",     color: "bg-green-100 text-green-700" },
   spam:    { label: "سبام",        color: "bg-red-100 text-red-700" },

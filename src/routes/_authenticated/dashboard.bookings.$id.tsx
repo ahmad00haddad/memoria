@@ -1115,7 +1115,7 @@ function PrivacyBadge({ level }: { level?: string }) {
   const map: Record<string, { icon: any; t: string; c: string }> = {
     public: { icon: <Eye className="h-3.5 w-3.5" />, t: tr("نشر ترويجي كامل"), c: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20" },
     no_publish: { icon: <EyeOff className="h-3.5 w-3.5" />, t: tr("النشر بإذنها فقط"), c: "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20" },
-    private_only: { icon: <Lock className="h-3.5 w-3.5" />, t: tr("خصوصية تامة"), c: "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/20" },
+    private_only: { icon: <Lock className="h-3.5 w-3.5" />, t: tr("خصوصية تامة"), c: "bg-secondary text-foreground border-border" },
   };
   const x = map[level ?? "public"] ?? map.public;
   return <div className={`inline-flex items-center gap-1.5 text-xs px-2 py-1 rounded-full border ${x.c}`}>{tx(x.icon)} {tx(x.t)}</div>;

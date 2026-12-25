@@ -127,8 +127,8 @@ function AdminDisputesPage() {
                 </td>
                 <td className="p-3">
                   <span className={`text-xs px-2 py-0.5 rounded-full border ${
-                    d.raised_by_role === "client" ? "bg-blue-50 text-blue-700 border-blue-100" :
-                    d.raised_by_role === "photographer" ? "bg-purple-50 text-purple-700 border-purple-100" :
+                    d.raised_by_role === "client" ? "bg-secondary text-foreground border-border" :
+                    d.raised_by_role === "photographer" ? "bg-gold/20 text-foreground border-gold/40" :
                     "bg-secondary text-muted-foreground"
                   }`}>
                     {d.raised_by_role === "client" ? t("عميل") : d.raised_by_role === "photographer" ? t("مصوّرة") : t("أدمن")}
@@ -248,7 +248,7 @@ function AdminDisputesPage() {
 function DisputeStatusBadge({ status }: { status: DisputeRow["status"] }) {
   const map: Record<DisputeRow["status"], { cls: string; icon: React.ReactNode; label: string }> = {
     open: { cls: "bg-amber-50 text-amber-700 border-amber-200", icon: <AlertCircle className="h-3 w-3" />, label: t("مفتوح") },
-    under_review: { cls: "bg-blue-50 text-blue-700 border-blue-200", icon: <Clock className="h-3 w-3" />, label: t("تحت المراجعة") },
+    under_review: { cls: "bg-secondary text-foreground border-border", icon: <Clock className="h-3 w-3" />, label: t("تحت المراجعة") },
     resolved: { cls: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: <CheckCircle2 className="h-3 w-3" />, label: t("محلول") },
     dismissed: { cls: "bg-secondary text-muted-foreground border-border", icon: <X className="h-3 w-3" />, label: t("مرفوض") },
   };

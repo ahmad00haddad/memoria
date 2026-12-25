@@ -252,7 +252,7 @@ function StatusBadge({ status }: { status: string }) {
     quote: { cls: "bg-secondary text-foreground border-border", icon: <Clock className="h-3 w-3" />, label: t("عرض سعر") },
     pending_deposit: { cls: "bg-amber-50 text-amber-700 border-amber-200", icon: <Clock className="h-3 w-3" />, label: t("بانتظار العربون") },
     confirmed: { cls: "bg-emerald-50 text-emerald-700 border-emerald-200", icon: <CheckCircle2 className="h-3 w-3" />, label: t("مؤكّد") },
-    completed: { cls: "bg-blue-50 text-blue-700 border-blue-200", icon: <CheckCircle2 className="h-3 w-3" />, label: t("مكتمل") },
+    completed: { cls: "bg-secondary text-foreground border-border", icon: <CheckCircle2 className="h-3 w-3" />, label: t("مكتمل") },
     cancelled: { cls: "bg-destructive/10 text-destructive border-destructive/20", icon: <AlertTriangle className="h-3 w-3" />, label: t("ملغى") },
   };
   const c = map[status] ?? map.quote;

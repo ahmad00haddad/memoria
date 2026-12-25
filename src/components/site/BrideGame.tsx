@@ -10,8 +10,8 @@ import { tx, t } from "@/i18n";
    عند مغادرة اللعبة نلغي المستمعين عبر AbortController حتى لا تسرق المفاتيح في باقي الصفحات. */
 
 const GAMES = [
-  { id: "bride", name: "اهربي يا عروس", icon: "👰", bg: "linear-gradient(145deg,#ffc2d9,#c0589b 70%,#7a2f6e)" },
-  { id: "traps", name: "طريق مليان فخاخ", icon: "🪤", bg: "linear-gradient(145deg,#5a2d63,#2b1630 75%)" },
+  { id: "bride", name: "اهربي يا عروس", icon: "👰", bg: "linear-gradient(145deg,#EBDDD1,#C9AC92 75%)" },
+  { id: "traps", name: "طريق مليان فخاخ", icon: "🪤", bg: "linear-gradient(145deg,#8A6A54,#2E2622 85%)" },
 ] as const;
 type GameId = (typeof GAMES)[number]["id"];
 
@@ -92,7 +92,7 @@ export function BrideGame() {
     return (
       <>
         <style>{GAME_CSS}</style>
-        <div data-full className="bride-game z-[80] bg-[#1d0e22]" style={boxStyle} dir={dirOf(getLang())}>
+        <div data-full className="bride-game z-[80] bg-[#2E2622]" style={boxStyle} dir={dirOf(getLang())}>
           {tx(body)}
         </div>
         <button
@@ -154,14 +154,14 @@ export function BrideGame() {
 }
 
 const GAME_CSS = `
-  .bride-game canvas{display:block;border-radius:18px;box-shadow:0 12px 40px rgba(43,22,48,.25),0 0 0 1px hsl(var(--border));touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;max-width:100%;width:100%}
-  .bride-game #rot{display:none;background:#ffd166;color:#4a2150;font-weight:bold;padding:8px 16px;border-radius:12px;font-size:14px;text-align:center}
+  .bride-game canvas{display:block;border-radius:18px;box-shadow:0 12px 40px rgba(46,38,34,.18),0 0 0 1px hsl(var(--border));touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;max-width:100%;width:100%}
+  .bride-game #rot{display:none;background:#EBDDD1;color:#2E2622;padding:8px 16px;border-radius:999px;font-size:13px;text-align:center}
   @media (orientation:portrait) and (max-width:700px){.bride-game #rot{display:block}}
   .bride-game #bar button{font:inherit;color:inherit;background:transparent;border:1px solid hsl(var(--border));border-radius:999px;padding:6px 16px;cursor:pointer;font-size:13px}
   .bride-game #bar button:hover{background:hsl(var(--accent))}
   .bride-game[data-full]{touch-action:none;overscroll-behavior:none;overflow:hidden}
   .bride-game [data-full] #bar,.bride-game [data-full] #rot{display:none!important}
-  .bride-game #share{background:hsl(var(--gold, 40 60% 50%));color:#fff;border-color:transparent;font-weight:bold}
+  .bride-game #share{background:#C9AC92;color:#2E2622;border-color:transparent}
 `;
 
 function CanvasGame({ full }: { full: boolean }) {

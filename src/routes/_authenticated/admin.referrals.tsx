@@ -25,7 +25,7 @@ type Row = {
 const STATUS_LABEL: Record<string, { label: string; cls: string }> = {
   pending: { label: "معلّقة", cls: "bg-amber-100 text-amber-800" },
   completed: { label: "مكتملة", cls: "bg-emerald-100 text-emerald-800" },
-  rewarded: { label: "مكافأة مُمنوحة", cls: "bg-blue-100 text-blue-800" },
+  rewarded: { label: "مكافأة مُمنوحة", cls: "bg-secondary text-foreground" },
 };
 
 function AdminReferrals() {

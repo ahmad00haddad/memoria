@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { LightDoor } from "@/components/site/DoorScene";
 import { submitReviewByToken, getBookingByToken } from "@/lib/booking.functions";
 import { useQuery } from "@tanstack/react-query";
 import { Star } from "lucide-react";
@@ -81,7 +82,8 @@ function ReviewPage() {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="container-editorial py-24 text-center">
-          <h1 className="font-serif text-3xl mb-2 text-destructive">{tr("رابط غير صالح")}</h1>
+          <LightDoor className="mx-auto mb-6 w-11" />
+          <h1 className="font-serif text-3xl mb-2">{tr("رابط غير صالح")}</h1>
           <p className="text-muted-foreground">{tr("هذا الرابط أصبح غير فعّال أو تم حذفه.")}</p>
         </div>
         <Footer />
@@ -95,6 +97,7 @@ function ReviewPage() {
       <div className="min-h-screen bg-background">
         <Header />
         <section className="container-editorial py-6 sm:py-16 max-w-xl text-center">
+          <LightDoor className="mx-auto mb-6 w-11" />
           <h1 className="font-serif text-3xl mb-3">{tr("لا يمكن التقييم بعد")}</h1>
           <p className="text-muted-foreground">{tr("يمكنك تقييم تجربتك بعد تأكيد استلام الصور.")}</p>
         </section>
@@ -107,10 +110,11 @@ function ReviewPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <section className="container-editorial py-6 sm:py-16 max-w-xl">
+        <LightDoor className="mx-auto mb-6 w-11" />
         <h1 className="font-serif text-4xl mb-6 text-center">{tr("قيّمي تجربتك")}</h1>
         {done || (booking as any).has_review ? (
           <div className="rounded-xl border border-border bg-card p-5 sm:p-8 text-center">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 15 }} className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-gold/15 text-3xl text-gold">✓</motion.div>
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 15 }} className="mx-auto mb-4 grid h-[76px] w-[55px] place-items-center rounded-t-full bg-secondary pt-3 text-2xl text-gold">✓</motion.div>
             <p className="font-serif text-2xl">{tr("شكراً لكِ")}</p>
             <p className="mt-1 text-sm text-muted-foreground">{tr("رأيك يساعد عرائس أخريات على اختيار مصوّرتهن.")}</p>
             <Link to="/" className="text-gold underline text-sm mt-4 inline-block">{tr("العودة للرئيسية")}</Link>
@@ -137,7 +141,7 @@ function ReviewPage() {
                 ))}
               </div>
               <motion.div key={hoverRating || rating} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="text-sm font-medium text-gold h-5">
-                {tx({ 1: "سيء جداً 😞", 2: "غير مرضٍ 😕", 3: "جيد 😐", 4: "ممتاز! 😊", 5: "استثنائي! 🌟" }[hoverRating || rating])}
+                {tx({ 1: "سيء جداً", 2: "غير مرضٍ", 3: "جيد", 4: "ممتاز", 5: "استثنائي" }[hoverRating || rating])}
               </motion.div>
             </div>
             <div className="flex flex-wrap justify-center gap-1.5">
@@ -151,7 +155,7 @@ function ReviewPage() {
               placeholder={rating <= 3 ? tr("ما الذي كان يمكن أن يكون أفضل؟ (مطلوب)") : tr("كلمة عن تجربتك (اختياري)")}
               className="w-full border border-border rounded-md px-3 py-2 bg-background" />
             <button onClick={submit} disabled={busy}
-              className="w-full bg-primary text-primary-foreground py-3 rounded-md hover:opacity-90 disabled:opacity-60">
+              className="w-full bg-primary text-primary-foreground py-3 rounded-full hover:opacity-90 disabled:opacity-60">
               {busy ? tr("جاري الإرسال…") : tr("إرسال التقييم")}
             </button>
           </div>

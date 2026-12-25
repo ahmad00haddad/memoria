@@ -157,7 +157,7 @@ function AdminRoles() {
                       {!r.profile && !r.email && <span className="text-muted-foreground text-xs">{t("مستخدم غير معروف")}</span>}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-sm ${r.role === "admin" ? "bg-gold/20 text-gold" : "bg-blue-100 text-blue-800"}`}>
+                      <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-sm ${r.role === "admin" ? "bg-gold/20 text-gold" : "bg-secondary text-foreground"}`}>
                         {r.role === "admin" ? <ShieldAlert className="h-3 w-3" /> : <ShieldCheck className="h-3 w-3" />}
                         {tx(r.role)}
                       </span>

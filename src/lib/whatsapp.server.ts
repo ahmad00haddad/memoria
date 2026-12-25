@@ -190,7 +190,7 @@ function buildDefaultMessage(category: NotificationCategory, vars: TemplateVars)
         `تم إلغاء حجزك مع *${photographer_name}* بتاريخ *${event_date}*.`,
         refund_note ? `\n${refund_note}` : null,
         ``,
-        `لأي استفسار، يُرجى التواصل معنا عبر Halesse.`,
+        `لأي استفسار، يُرجى التواصل معنا عبر هالِس.`,
       ].filter(Boolean).join("\n");
 
     case "recover_links":
@@ -206,7 +206,7 @@ function buildDefaultMessage(category: NotificationCategory, vars: TemplateVars)
       ].filter(Boolean).join("\n");
 
     default:
-      return `مرحباً ${client_name}، تحديث من Halesse بخصوص حجزك مع ${photographer_name}.`;
+      return `مرحباً ${client_name}، تحديث من هالِس بخصوص حجزك مع ${photographer_name}.`;
   }
 }
 

@@ -25,7 +25,7 @@ type Row = {
 
 const ACTION_COLOR: Record<string, string> = {
   "booking.cancel": "bg-red-100 text-red-800",
-  "role.grant": "bg-blue-100 text-blue-800",
+  "role.grant": "bg-secondary text-foreground",
   "role.revoke": "bg-orange-100 text-orange-800",
   "review.approve": "bg-emerald-100 text-emerald-800",
   "review.reject": "bg-red-100 text-red-800",

@@ -140,9 +140,9 @@ function AdminRefundsPage() {
                       <span className="text-muted-foreground">{t("بوّابة الدفع:")}</span>{" "}
                       <span className={`text-xs px-2 py-0.5 rounded-full ${
                         b.deposit_payment_provider === "stripe"
-                          ? "bg-purple-100 text-purple-700"
+                          ? "bg-gold/20 text-foreground"
                           : b.deposit_payment_provider === "hyperpay"
-                          ? "bg-blue-100 text-blue-700"
+                          ? "bg-secondary text-foreground"
                           : "bg-muted text-muted-foreground"
                       }`}>
                         {b.deposit_payment_provider || t("يدوي (CliQ)")}
