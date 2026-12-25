@@ -36,6 +36,7 @@ import {
 } from "@/lib/production.functions";
 import { AlertTriangle } from "lucide-react";
 import { locale } from "@/i18n";
+import { DoorSteps, bookingStages } from "@/components/DoorSteps";
 import { t as tr, tx } from "@/i18n";
 import { usePlan } from "@/hooks/use-plan";
 import { BookingExtrasPanel, ClientHistory } from "@/components/BookingExtras";
@@ -665,6 +666,8 @@ function BookingDetail() {
             </DropdownMenu>
           </div>
         </div>
+
+        {b.status !== "cancelled" && <DoorSteps stages={bookingStages(b, tr("موافقتك"))} className="mt-7" />}
 
         {/* ── شريط الخطوة التالية (ثابت أثناء التمرير) ── */}
         {next && (

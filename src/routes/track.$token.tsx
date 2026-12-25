@@ -29,6 +29,7 @@ import { reportChatByToken } from "@/lib/profile-reports.functions";
 import { parseMethods, type PaymentMethod } from "@/lib/payment-methods";
 import { CheckCircle2, CalendarPlus, LockKeyhole, Unlock, Clock, Upload, Copy, Camera, Image as ImageIcon, Truck, MessageSquare, Download, Send as SendIcon, X, XCircle } from "lucide-react";
 import { Lightbox } from "@/components/Lightbox";
+import { DoorSteps, bookingStages } from "@/components/DoorSteps";
 import { WeddingCountdown } from "@/components/WeddingCountdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -371,18 +372,7 @@ function TrackingPage() {
     if ((ph as any).bank_info) legacy.push({ kind: "bank", note: (ph as any).bank_info });
     return legacy;
   })();
-  const stages = [
-    { key: "request", label: t("طلب الحجز"), done: true, icon: <CheckCircle2 className="h-5 w-5" /> },
-    { key: "approval", label: t(PM ? "موافقة المصوّر" : "موافقة المصوّرة"), done: !awaitingApproval, icon: <CheckCircle2 className="h-5 w-5" /> },
-    { key: "deposit", label: t("إرسال العربون"), done: !!b.deposit_sent_at, icon: <Upload className="h-5 w-5" /> },
-    { key: "confirmed", label: t("تأكيد الحجز"), done: !!b.deposit_confirmed_at || ["confirmed","completed"].includes(b.status), icon: <CheckCircle2 className="h-5 w-5" /> },
-    { key: "shoot", label: t("يوم التصوير"), done: b.production_stage !== "awaiting" || !!b.delivered_at || b.status === "completed", icon: <Camera className="h-5 w-5" /> },
-    ...(Math.max(0, Number(b.total_price || 0) - Number(b.deposit_amount || 0)) > 0
-      ? [{ key: "balance", label: t("باقي المبلغ"), done: !!b.final_paid_at || b.status === "completed", icon: <CheckCircle2 className="h-5 w-5" /> }]
-      : []),
-    { key: "editing", label: t("التحرير"), done: ["editing","delivered","completed"].includes(b.production_stage) || !!b.delivered_at || b.status === "completed", icon: <ImageIcon className="h-5 w-5" /> },
-    { key: "delivered", label: t("التسليم"), done: !!b.delivered_at || b.status === "completed", icon: <Truck className="h-5 w-5" /> },
-  ];
+  const stages = bookingStages(b, t(PM ? "موافقة المصوّر" : "موافقة المصوّرة"));
 
   return (
     <div className="min-h-screen bg-background">
@@ -410,8 +400,6 @@ function TrackingPage() {
         )}
 
         {b.status !== "cancelled" && !b.verify && (() => {
-          const currentIdx = Math.max(0, stages.findIndex((x) => !x.done));
-          const allDone = stages.every((x) => x.done);
           const daysToEvent = b.event_date ? Math.ceil((new Date(b.event_date).getTime() - Date.now()) / 86400000) : null;
           const here = (() => {
             if (awaitingApproval) return { title: t("بانتظار موافقة {0}", [ph.display_name]), body: t(PM ? "التاريخ محجوز لكِ. المصوّر يردّ خلال {0} ساعة كحد أقصى، ويصلك إشعار فور ردّه. لا تحوّلي أي مبلغ قبل موافقته." : "التاريخ محجوز لكِ. المصوّرة تردّ خلال {0} ساعة كحد أقصى، ويصلك إشعار فور ردّها. لا تحوّلي أي مبلغ قبل موافقتها.", [hoursLeft(b.approval_due_at) ?? 24]), cta: null, target: null };
@@ -444,23 +432,7 @@ function TrackingPage() {
                   </button>
                 )}
 
-                {/* خط المراحل: المنجز ذهبي، والحالي ينبض */}
-                <ol className={`mt-6 sm:mt-8 grid gap-1 ${stages.length > 7 ? "grid-cols-8" : "grid-cols-7"}`} aria-label={t("مراحل الحجز")}>
-                  {stages.map((st, i) => {
-                    const current = !allDone && i === currentIdx;
-                    return (
-                      <li key={st.key} className="flex flex-col items-center gap-2 text-center">
-                        <motion.div
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{ delay: 0.1 + i * 0.08, type: "spring", stiffness: 260, damping: 13 }}
-                          className={`h-1 w-full origin-right rounded-full ${st.done ? "bg-gold" : current ? "bg-gold/40" : "bg-ivory/15 dark:bg-border"}`}
-                        />
-                        <span className={`text-[10px] leading-tight ${current ? "" : "hidden sm:inline"} ${current ? "text-gold font-medium" : st.done ? "text-ivory/80 dark:text-foreground" : "text-ivory/60 dark:text-muted-foreground"}`}>{tx(st.label)}</span>
-                      </li>
-                    );
-                  })}
-                </ol>
+                <DoorSteps stages={stages} onDark className="mt-7 sm:mt-9" />
               </div>
             </div>
           );
@@ -469,7 +441,6 @@ function TrackingPage() {
         {b.status !== "cancelled" && !b.verify && b.event_date && (
           <WeddingCountdown
             eventDate={b.event_date}
-            startTime={b.start_time}
             photographerName={ph.display_name}
             steps={[
               { label: t(PM ? "موافقة المصوّر على الطلب" : "موافقة المصوّرة على الطلب"), done: !awaitingApproval },
@@ -540,7 +511,7 @@ function TrackingPage() {
           </summary>
           <div className="px-5 pb-5">
           <div className="grid sm:grid-cols-2 gap-3 mb-4">
-            <Info label={t("التاريخ")} v={b.event_date} />
+            <Info label={t("التاريخ")} v={new Date(b.event_date).toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long", year: "numeric" })} />
             <Info label={t("الوقت")} v={`${(b.start_time||"").slice(0,5)} - ${(b.end_time||"").slice(0,5)}`} />
             <Info label={t("الموقع")} v={b.venue_address || "—"} />
             <Info label={t("الخدمة")} v={b.service === "photo_video" ? t("صور + فيديو") : b.service === "cinematic_video" ? t("فيديو سينمائي") : t("تصوير")} />

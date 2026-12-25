@@ -3,7 +3,7 @@ import { jordanToday } from "@/lib/validation";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { forwardRef, useEffect, useMemo, useState } from "react";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
-import { Search, MapPin, Star, X, SlidersHorizontal, BadgeCheck, Heart } from "lucide-react";
+import { Search, Star, X, SlidersHorizontal, BadgeCheck, Heart } from "lucide-react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -637,7 +637,7 @@ function SearchPage() {
             {tr("تعذّر تحميل النتائج. تحقّق من اتصالك وحاول مجدداً.")}
           </div>
         ) : resultsQ.isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 -mx-4 sm:mx-0">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 sm:gap-x-10 sm:gap-y-14">
             {Array.from({ length: 6 }).map((_, i) => (
               <SkeletonCard key={i} aspectRatio="3/4" />
             ))}
@@ -736,7 +736,7 @@ function SearchPage() {
           // Cards keep their identity across filter changes: the ones that stay glide to
           // their new spot, dropped ones fade out, newcomers arrive in sequence.
           <LayoutGroup>
-            <div className="content-settle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 -mx-4 sm:mx-0">
+            <div className={`content-settle grid gap-x-4 gap-y-10 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14 lg:grid-cols-3 ${displayResults.length === 1 ? "grid-cols-1 px-9 sm:px-0" : "grid-cols-2"}`}>
               <AnimatePresence mode="popLayout" initial={false}>
                 {displayResults.map((p, idx) => (
                   <BentoPhotographerCard key={p.username} p={p} idx={idx} compareList={compareList} setCompareList={setCompareList} />
@@ -827,33 +827,11 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
         params={{ username: p.username }}
         className="block"
       >
-        <motion.div
-          whileHover={{ scale: 1.015, y: -3 }}
-          whileTap={{ scale: 0.985 }}
-          transition={{ type: "spring", stiffness: 380, damping: 28 }}
-          // على الهاتف مربّع حتى تظهر ثلاث مصوّرات تقريباً في الشاشة؛ 3:4 من الشاشات المتوسطة فما فوق
-          className="relative overflow-hidden sm:rounded-xl cursor-pointer group bg-gradient-royal border-b sm:border-0 border-border/5 aspect-square sm:aspect-[3/4]"
-        >
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              playSound('tick');
-              setCompareList(prev => {
-                if (prev.find(c => c.username === p.username)) return prev.filter(c => c.username !== p.username);
-                if (prev.length >= 3) return prev;
-                return [...prev, p];
-              });
-            }}
-            className={`elastic-press absolute top-3 end-[3.75rem] z-20 h-10 px-3 bg-background/50 backdrop-blur-md rounded-full flex items-center justify-center transition shadow-sm text-xs font-medium ${compareList.find(c => c.username === p.username) ? 'bg-gold text-charcoal' : 'hover:bg-background/80 text-foreground'}`}
-          >
-            <span key={String(!!compareList.find(c => c.username === p.username))} className="elastic-bump inline-flex items-center"><BarChart2 className="w-3 h-3 me-1" /> {compareList.find(c => c.username === p.username) ? tr("مقارنة") : tr("قارني")}</span>
-          </button>
-          
+        <motion.div whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className="group relative">
           <button
             onClick={toggleFav}
             aria-label={isFav ? tr("إزالة من المفضّلة") : tr("إضافة للمفضّلة")}
-            className="elastic-press absolute top-3 end-3 z-20 h-10 w-10 bg-background/50 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-background/80 transition shadow-sm"
+            className="elastic-press absolute top-0 end-0 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background transition hover:bg-secondary"
           >
             <motion.div
               initial={false}
@@ -868,73 +846,67 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
               </span>
             )}
           </button>
-          
-          {p.cover_url ? (
-            <ProgressiveImg
-              src={p.cover_url}
-              alt={p.display_name ?? p.username}
-              loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover will-change-transform
-                         group-hover:scale-105"
-            />
-          ) : (
-            <div className="absolute inset-0 grid place-items-center
-                            text-muted-foreground/40 font-serif text-4xl">
-              {(p.display_name ?? p.username).charAt(0)}
-            </div>
-          )}
 
-          {/* Cinematic gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t
-                          from-black/75 via-black/20 to-transparent
-                          opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
-
-          {/* Content */}
-          <div className="absolute bottom-0 end-0 start-0 p-4 sm:p-5">
-            <h3 className="font-serif text-lg sm:text-xl text-white leading-tight truncate flex items-center gap-2">
-              {p.display_name ?? p.username}
-              {p.verification_status === 'verified' && (
-                <VerifiedBadge variant="icon" />
+          {/* الصورة داخل باب هالِس، والخط الرفيع حوله يظهر عند المرور */}
+          <div className="relative">
+            <div aria-hidden className="absolute -inset-x-2 -top-2 bottom-0 rounded-t-full border border-b-0 border-foreground/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:-inset-x-2.5 sm:-top-2.5" />
+            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-secondary">
+              {p.cover_url ? (
+                <ProgressiveImg
+                  src={p.cover_url}
+                  alt={p.display_name ?? p.username}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out will-change-transform group-hover:scale-[1.04]"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center font-serif text-5xl text-gold/50">
+                  {(p.display_name ?? p.username).charAt(0)}
+                </div>
               )}
-            </h3>
-            {p.city && (
-              <p className="text-white/65 text-sm mt-0.5 flex items-center gap-1">
-                <MapPin className="h-3 w-3 shrink-0" />
-                {tx(p.city)}
-              </p>
-            )}
-            <div className="flex items-center gap-2 mt-2 flex-wrap">
-              {p.avg_rating > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs
-                                 bg-black/40 backdrop-blur-sm text-white/90
-                                 px-2 py-0.5 rounded-full">
-                  <Star className="h-3 w-3 fill-gold text-gold" />
-                  {p.avg_rating.toFixed(1)}
-                  {p.review_count > 0 && (
-                    <span className="text-white/70">({tx(p.review_count)})</span>
-                  )}
-                </span>
-              )}
-              {p.min_price != null && (
-                <span className="text-xs text-white/75">{tr("من {0} د.أ", [p.min_price])}</span>
+              {(p.is_featured || p.is_demo) && (
+                <div className="absolute inset-x-2 bottom-3 flex flex-col items-center gap-1.5 text-center text-[11px]">
+                  {p.is_featured && <span className="rounded-full bg-[#C9AC92] px-3 py-0.5 text-[#2E2622]">{tr("مميّز ✦")}</span>}
+                  {p.is_demo && <span className="rounded-full bg-black/60 px-2.5 py-1 text-white">{tr("حساب تجريبي — ليس مصوّرة حقيقية")}</span>}
+                </div>
               )}
             </div>
           </div>
+          <div aria-hidden className="h-px bg-gradient-to-l from-gold to-transparent ltr:bg-gradient-to-r" />
 
-          {p.is_demo && (
-            <div className={`absolute ${p.is_featured ? "top-11" : "top-3"} start-3 z-10 text-[11px] bg-black/60 text-white px-2.5 py-1 rounded-full backdrop-blur-sm`}>
-              {tr("حساب تجريبي — ليس مصوّرة حقيقية")}
+          <div className="pt-4">
+            <h3 className="flex items-center gap-2 font-serif text-lg leading-snug sm:text-2xl">
+              <span className="truncate">{p.display_name ?? p.username}</span>
+              {p.verification_status === 'verified' && <VerifiedBadge variant="icon" />}
+            </h3>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+              {p.city && <span>{tx(p.city)}</span>}
+              {p.avg_rating > 0 && (
+                <span className="inline-flex items-center gap-1 tabular-nums">
+                  <Star className="h-3 w-3 fill-gold text-gold" />
+                  {p.avg_rating.toFixed(1)}
+                  {p.review_count > 0 && <span>({tx(p.review_count)})</span>}
+                </span>
+              )}
             </div>
-          )}
-
-          {/* Featured badge */}
-          {p.is_featured && (
-            <div className="absolute top-3 start-3 text-[11px] uppercase
-                            ltr:tracking-widest bg-gold/90 text-charcoal px-2 py-0.5
-                            rounded-full backdrop-blur-sm">
-              {tr("مميّز ✦")}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              {p.min_price != null ? <span className="text-sm text-foreground sm:text-base">{tr("من {0} د.أ", [p.min_price])}</span> : <span />}
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  playSound('tick');
+                  setCompareList(prev => {
+                    if (prev.find(c => c.username === p.username)) return prev.filter(c => c.username !== p.username);
+                    if (prev.length >= 3) return prev;
+                    return [...prev, p];
+                  });
+                }}
+                className={`elastic-press inline-flex h-9 shrink-0 items-center rounded-full border border-border px-3 text-xs transition ${compareList.find(c => c.username === p.username) ? 'bg-gold text-charcoal border-gold' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'}`}
+              >
+                <span key={String(!!compareList.find(c => c.username === p.username))} className="elastic-bump inline-flex items-center"><BarChart2 className="w-3 h-3 me-1" /> {compareList.find(c => c.username === p.username) ? tr("مقارنة") : tr("قارني")}</span>
+              </button>
             </div>
-          )}
+          </div>
         </motion.div>
       </Link>
     </motion.div>
