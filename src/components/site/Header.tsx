@@ -62,7 +62,7 @@ export function Header() {
       const { count: msgCount } = await supabase
         .from("messages")
         .select("id", { count: "exact", head: true })
-        .neq("sender_id", userId)
+        .or(`sender_id.is.null,sender_id.neq.${userId}`) // رسالة العروس من رابطها بلا sender_id
         .is("read_at", null); // Assuming null read_at means unread and sender is not us.
         
       if (active) {
@@ -76,7 +76,7 @@ export function Header() {
     // ✅ Real-time: الاشتراك في الإشعارات الجديدة فوراً بدون polling
     if (userId) {
       channel = supabase
-        .channel(`notif-badge-${userId}`)
+        .channel(`notif-badge-${userId}-${Date.now()}`)
         .on(
           "postgres_changes",
           {

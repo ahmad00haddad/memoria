@@ -567,7 +567,7 @@ function Dashboard() {
     let alive = true; // خرجنا قبل وصول الجلسة: لا نفتح اشتراكاً لا أحد يغلقه
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session || !alive) return;
-      ch = supabase.channel(`home-bookings-${session.user.id}`)
+      ch = supabase.channel(`home-bookings-${session.user.id}-${Date.now()}`)
         .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `photographer_id=eq.${session.user.id}` }, () => {
           window.clearTimeout(t);
           t = window.setTimeout(() => { loadData().catch(() => {}); }, 800);

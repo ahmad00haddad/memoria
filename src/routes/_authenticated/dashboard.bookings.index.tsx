@@ -125,11 +125,18 @@ function BookingsList() {
         setList(data ?? []);
         setStale(false);
         if (!alive) return;
-        // طلب جديد يدخل القائمة لحظياً مع وهج ذهبي. اسم جديد كل مرة: القديم قد يكون ما زال يُغلق
+        // طلب جديد يدخل القائمة لحظياً مع وهج ذهبي، وتغيّر الحالة يظهر مكانه.
+        // تأكيد الرقم يصل كتعديل، فالطلب غير المؤكد لا يظهر قبله (نفس شرط القراءة أعلاه). اسم جديد كل مرة: القديم قد يكون ما زال يُغلق
         channel = supabase.channel(`bookings-list-${session.user.id}-${Date.now()}`)
-          .on("postgres_changes", { event: "INSERT", schema: "public", table: "bookings", filter: `photographer_id=eq.${session.user.id}` }, (payload) => {
+          .on("postgres_changes", { event: "*", schema: "public", table: "bookings", filter: `photographer_id=eq.${session.user.id}` }, (payload) => {
             const nb = payload.new as any;
-            setList((prev) => (prev.some((x) => x.id === nb.id) ? prev : [nb, ...prev]));
+            if (!nb?.id || !nb.phone_verified_at) return;
+            const known = (cachedBookingsList ?? []).some((x) => x.id === nb.id);
+            const apply = (rows: any[]) => nb.deleted_at ? rows.filter((x) => x.id !== nb.id)
+              : rows.some((x) => x.id === nb.id) ? rows.map((x) => (x.id === nb.id ? { ...x, ...nb } : x)) : [nb, ...rows];
+            cachedBookingsList = apply(cachedBookingsList ?? []);
+            setList(apply);
+            if (known || nb.deleted_at) return;
             setFresh((f) => [...f, nb.id]);
             hapticVibrate("medium");
             setTimeout(() => setFresh((f) => f.filter((x) => x !== nb.id)), 2500);

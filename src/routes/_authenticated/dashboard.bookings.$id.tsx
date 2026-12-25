@@ -184,7 +184,7 @@ function BookingDetail() {
   // Realtime: استقبال الرسائل الجديدة فوراً + تعليم رسائلي كمقروءة
   useEffect(() => {
     if (!id || !uid) return;
-    const ch = supabase.channel(`messages-${id}`)
+    const ch = supabase.channel(`messages-${id}-${Date.now()}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `booking_id=eq.${id}` },
         (payload) => setMsgs((prev) => {
           const n = payload.new as any;
@@ -201,9 +201,9 @@ function BookingDetail() {
     if (tab !== "chat" || !uid) return;
     setUnread(0);
     supabase.from("messages").update({ read_at: new Date().toISOString() })
-      .eq("booking_id", id).is("read_at", null).neq("sender_id", uid).then(() => {});
+      .eq("booking_id", id).is("read_at", null).or(`sender_id.is.null,sender_id.neq.${uid}`).then(() => {});
     requestAnimationFrame(() => chatEndRef.current?.scrollIntoView({ block: "end" }));
-  }, [tab, uid, id]);
+  }, [tab, uid, id, msgs.length]);
 
   useEffect(() => {
     if (tab === "chat") chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
