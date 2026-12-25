@@ -38,6 +38,38 @@ test.describe("dashboard", () => {
     await page.waitForTimeout(2000); // الاشتراك الحي يبدأ بعد قراءة الجلسة؛ الأخطاء تفحصها fixtures
   });
 
+  test("the bookings list is never marked stale for nothing and keeps one live subscription", async ({ page }) => {
+    await approvedBooking(readSeed().lookId, far(), "قائمة ثابتة");
+    const joined = new Set<string>(); // اشتراكات القائمة المفتوحة على الخادم
+    page.on("websocket", (ws) => ws.on("framesent", ({ payload }) => {
+      const topic = /realtime:bookings-list-[\w-]+/.exec(String(payload))?.[0];
+      if (!topic) return;
+      if (String(payload).includes("phx_join")) joined.add(topic);
+      if (String(payload).includes("phx_leave")) joined.delete(topic);
+    }));
+    const calm = async () => {
+      await page.waitForTimeout(4000); // الاشتراك يبدأ بعد وصول القائمة
+      await expect(page.getByText("قائمة ثابتة").first()).toBeVisible();
+      await expect(page.getByText("بيانات غير محدّثة", { exact: false })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: "إعادة المحاولة" })).toHaveCount(0);
+      expect([...joined]).toHaveLength(1);
+    };
+    await open(page, "/dashboard");
+    await page.locator('a[href^="/dashboard/bookings"]').filter({ visible: true }).first().click();
+    await page.waitForURL(/dashboard\/bookings/);
+    await calm();
+    // خروج ورجوع سريع أكثر من مرة، والقائمة ما زالت تُحمَّل
+    await page.route(/rest\/v1\/bookings/, async (r) => { await new Promise((ok) => setTimeout(ok, 700)); await r.continue().catch(() => {}); });
+    for (let i = 0; i < 3; i++) {
+      await page.evaluate(() => window.history.back());
+      await page.waitForTimeout(400);
+      await page.evaluate(() => window.history.forward());
+      await page.waitForTimeout(400);
+    }
+    await expect(page).toHaveURL(/dashboard\/bookings/);
+    await calm();
+  });
+
   test("an incomplete package says when its changes are saved", async ({ page }) => {
     const hint = page.getByText("تُحفظ التعديلات بعد اختيار «من يصوّر»");
     const label = async () => must(await db.from("pricing_rules").select("label").eq("photographer_id", readSeed().lookId).eq("package", "hourly").single()).data.label;

@@ -108,6 +108,7 @@ function BookingsList() {
     } catch { /* ignore */ }
 
     let channel: ReturnType<typeof supabase.channel> | null = null;
+    let alive = true; // خرجنا قبل وصول القائمة: لا نفتح اشتراكاً لا أحد يغلقه
     (async () => {
       try {
         const { data: { session } } = await supabase.auth.getSession();
@@ -123,8 +124,9 @@ function BookingsList() {
         cachedBookingsList = data ?? []; persistBookings(cachedBookingsList);
         setList(data ?? []);
         setStale(false);
-        // طلب جديد يدخل القائمة لحظياً مع وهج ذهبي
-        channel = supabase.channel(`bookings-list-${session.user.id}`)
+        if (!alive) return;
+        // طلب جديد يدخل القائمة لحظياً مع وهج ذهبي. اسم جديد كل مرة: القديم قد يكون ما زال يُغلق
+        channel = supabase.channel(`bookings-list-${session.user.id}-${Date.now()}`)
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "bookings", filter: `photographer_id=eq.${session.user.id}` }, (payload) => {
             const nb = payload.new as any;
             setList((prev) => (prev.some((x) => x.id === nb.id) ? prev : [nb, ...prev]));
@@ -140,7 +142,7 @@ function BookingsList() {
         setLoading(false);
       }
     })();
-    return () => { if (channel) supabase.removeChannel(channel); };
+    return () => { alive = false; if (channel) supabase.removeChannel(channel); };
   }, [nav]);
 
   const handleConfirm = async (id: string) => {

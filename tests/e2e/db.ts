@@ -111,10 +111,10 @@ export async function booking(token: string) {
 }
 
 /** حجز جاهز بمرحلة «بانتظار العربون»، ومعه عقد غير موقّع. */
-export async function approvedBooking(photographerId: string, date: string) {
+export async function approvedBooking(photographerId: string, date: string, clientName = "ريم اختبار") {
   const now = new Date().toISOString();
   const b = await must(db.from("bookings").insert({
-    photographer_id: photographerId, client_name: "ريم اختبار", client_email: `${PREFIX}bride-reload@example.com`, client_phone: "+962790000033",
+    photographer_id: photographerId, client_name: clientName, client_email: `${PREFIX}bride-reload@example.com`, client_phone: "+962790000033",
     service: "photography", event_date: date, start_time: "18:00", end_time: "20:00", base_price: 100, total_price: 100, deposit_amount: 25,
     status: "pending_deposit", needs_approval: true, approved_at: now, phone_verified_at: now,
   }).select("id, client_tracking_token").single(), "insert booking");
