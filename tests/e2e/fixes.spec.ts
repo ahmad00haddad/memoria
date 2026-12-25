@@ -191,7 +191,7 @@ test("the rating word is translated", async ({ page }) => {
   must(await db.from("bookings").update({ status: "completed" }).eq("id", b.id));
   await open(page, `/review/${b.track}?lang=en`);
   const word = page.locator("div.h-5.text-gold");
-  await expect(word).toContainText("🌟", { timeout: 30_000 });
+  await expect(word).toContainText("Exceptional", { timeout: 30_000 });
   for (const n of [1, 2, 3, 4, 5]) {
     await page.locator("button:has(svg.lucide-star)").nth(n - 1).click();
     await page.waitForTimeout(300);

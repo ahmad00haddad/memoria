@@ -243,9 +243,9 @@ function jitterSeg(s){
 function randTheme(L){
   const h=Math.floor((G.lastHue+90+Math.random()*180)%360);G.lastHue=h;
   const dark=Math.random()<(L>8?.4:.1);
-  const theme=dark?{top:'hsl('+h+',50%,18%)',bot:'hsl('+((h+20)%360)+',45%,34%)',mid:'hsl('+h+',35%,28%)',far:'hsl('+h+',32%,22%)'}
-    :{top:'hsl('+h+',75%,86%)',bot:'hsl('+((h+30)%360)+',80%,93%)',mid:'hsl('+h+',45%,72%)',far:'hsl('+h+',40%,58%)'};
-  const pal={carpet:pick(['#a56d47','#2f6fd0','#2f9e6a','#b37f5c','#d08a2f','#96684a']),floor:pick(['#8a4b3a','#605954','#6a5a3a','#3a5a6a','#5c5048']),b1:'hsl('+h+',85%,93%)',b2:'#fff',edge:'hsl('+h+',55%,76%)',dot:'hsl('+h+',80%,80%)'};
+  const theme=dark?{top:'hsl('+h+',21%,18%)',bot:'hsl('+((h+20)%360)+',19%,34%)',mid:'hsl('+h+',15%,28%)',far:'hsl('+h+',13%,22%)'}
+    :{top:'hsl('+h+',32%,86%)',bot:'hsl('+((h+30)%360)+',34%,93%)',mid:'hsl('+h+',19%,72%)',far:'hsl('+h+',17%,58%)'};
+  const pal={carpet:pick(['#a56d47','#2f6fd0','#2f9e6a','#b37f5c','#d08a2f','#96684a']),floor:pick(['#8a4b3a','#605954','#6a5a3a','#3a5a6a','#5c5048']),b1:'hsl('+h+',36%,93%)',b2:'#fff',edge:'hsl('+h+',23%,76%)',dot:'hsl('+h+',34%,80%)'};
   return {theme,pal};
 }
 function planLevel(L){
