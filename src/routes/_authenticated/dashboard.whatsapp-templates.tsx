@@ -1,3 +1,4 @@
+import { t as tr, tx } from "@/i18n";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Lightbulb } from "lucide-react";
 import { g } from "@/hooks/use-gender";
@@ -91,7 +92,7 @@ function TemplatesPage() {
     if (!uid) return;
     const { error } = await supabase.rpc("seed_default_whatsapp_templates", { _photographer_id: uid });
     if (error) return toast.error(error.message);
-    toast.success("تم إضافة القوالب الافتراضية");
+    toast.success(tr("تم إضافة القوالب الافتراضية"));
     load();
   };
 
@@ -99,7 +100,7 @@ function TemplatesPage() {
     if (!uid) return;
     const { error } = await supabase.from("whatsapp_templates").insert({
       photographer_id: uid,
-      name: "قالب جديد",
+      name: tr("قالب جديد"),
       category: "general",
       body: "مرحباً {{client_name}}",
       sort_order: (items[items.length - 1]?.sort_order ?? 0) + 1,
@@ -131,9 +132,9 @@ function TemplatesPage() {
       const { error } = await supabase.from("whatsapp_templates").delete().eq("id", id);
       if (error) { toast.error(error.message); load(); }
     };
-    toast(`حُذف قالب «${t?.name ?? ""}»`, {
+    toast(tr("حُذف قالب «{0}»", [t?.name ?? ""]), {
       duration: 5000,
-      action: { label: "تراجع", onClick: () => { settled = true; setItems(before); } },
+      action: { label: tr("تراجع"), onClick: () => { settled = true; setItems(before); } },
       onAutoClose: commit,
       onDismiss: commit,
     });
@@ -153,28 +154,28 @@ function TemplatesPage() {
         <BackToDashboard />
         <div className="flex flex-wrap items-end justify-between gap-3 mt-2 mb-6">
           <div>
-            <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">قوالب جاهزة</div>
-            <h1 className="font-serif text-4xl">رسائل واتساب</h1>
-            <p className="text-sm text-muted-foreground mt-2">{g("أنشئي قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.", "أنشئ قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز.")}</p>
+            <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-1">{tr("قوالب جاهزة")}</div>
+            <h1 className="font-serif text-4xl">{tr("رسائل واتساب")}</h1>
+            <p className="text-sm text-muted-foreground mt-2">{g(tr("أنشئي قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز."), tr("أنشئ قوالب جاهزة وأرسليها بنقرة من صفحة كل حجز."))}</p>
           </div>
           <div className="flex gap-2">
             {items.length === 0 && (
               <button onClick={seedDefaults} className="inline-flex items-center gap-2 text-sm border border-border px-4 py-2 rounded-full hover:bg-secondary active:scale-95 transition-transform duration-200">
-                <RefreshCw className="h-4 w-4" /> إضافة قوالب جاهزة
+                <RefreshCw className="h-4 w-4" /> {tr("إضافة قوالب جاهزة")}
               </button>
             )}
             <button onClick={addNew} className="inline-flex items-center gap-2 text-sm bg-charcoal text-ivory dark:bg-gold dark:text-charcoal px-4 py-2 rounded-full hover:opacity-90 active:scale-95 transition-transform duration-200">
-              <Plus className="h-4 w-4" /> قالب جديد
+              <Plus className="h-4 w-4" /> {tr("قالب جديد")}
             </button>
           </div>
         </div>
 
         <p className="mb-6 flex items-center gap-2 text-xs text-muted-foreground">
-          <Info className="h-3.5 w-3.5 text-gold" /> {g("انقري", "انقر")} على أي متغيّر تحت القالب لإضافته مكان المؤشّر — يُستبدل تلقائياً ببيانات الحجز عند الإرسال.
+          <Info className="h-3.5 w-3.5 text-gold" /> {g(tr("انقري"), tr("انقر"))} {tr("على أي متغيّر تحت القالب لإضافته مكان المؤشّر — يُستبدل تلقائياً ببيانات الحجز عند الإرسال.")}
         </p>
 
         {items.length === 0 ? (
-          <EmptyState icon={MessageCircle} title="لا قوالب بعد" description={g("اضغطي «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.", "اضغط «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة.")} />
+          <EmptyState icon={MessageCircle} title={tr("لا قوالب بعد")} description={g(tr("اضغطي «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة."), tr("اضغط «إضافة قوالب جاهزة» للبدء بـ 6 قوالب جاهزة."))} />
         ) : (
           <div className="grid gap-4">
             <AnimatePresence initial={false}>
@@ -199,8 +200,8 @@ function TemplatesPage() {
 }
 
 // المحرّر يعرض المتغيرات بكلمات مفهومة [اسم العميلة] ويحفظها كرموز {{client_name}}
-const toFriendly = (body: string) => VARIABLES.reduce((acc, v) => acc.split(v.k).join(`[${v.desc}]`), body ?? "");
-const fromFriendly = (text: string) => VARIABLES.reduce((acc, v) => acc.split(`[${v.desc}]`).join(v.k), text ?? "");
+const toFriendly = (body: string) => VARIABLES.reduce((acc, v) => acc.split(v.k).join(`[${tx(v.desc)}]`), body ?? "");
+const fromFriendly = (text: string) => VARIABLES.reduce((acc, v) => acc.split(`[${tx(v.desc)}]`).join(v.k), text ?? "");
 
 function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
   t: any; dirty: boolean; justSaved: boolean; onChange: (patch: any) => void; onSave: () => void; onRemove: () => void;
@@ -235,7 +236,7 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
         <input
           value={t.name}
           onChange={(e) => onChange({ name: e.target.value })}
-          placeholder="اسم القالب"
+          placeholder={tr("اسم القالب")}
           className="md:col-span-2 rounded-xl border border-border bg-background px-3 py-2 text-sm font-medium focus:border-gold/60 focus:outline-none"
         />
         <select
@@ -243,10 +244,10 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
           onChange={(e) => onChange({ category: e.target.value })}
           className="rounded-xl border border-border bg-background px-3 py-2 text-sm"
         >
-          {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+          {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{tx(c.label)}</option>)}
         </select>
       </div>
-      <p className="mb-3 text-xs text-muted-foreground">يُستخدم: {CATEGORY_HINT_()[t.category] ?? g("متى شئتِ", "متى شئت")}</p>
+      <p className="mb-3 text-xs text-muted-foreground">{tr("يُستخدم:")} {CATEGORY_HINT_()[t.category] ? tx(CATEGORY_HINT_()[t.category]) : g(tr("متى شئتِ"), tr("متى شئت"))}</p>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div>
@@ -266,16 +267,16 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
                 onClick={() => insert(v.k)}
                 className="rounded-full border border-gold/30 bg-gold/5 px-2.5 py-1 text-[11px] text-gold transition-colors hover:bg-gold/15 active:scale-95"
               >
-                + {v.desc}
+                + {tx(v.desc)}
               </button>
             ))}
           </div>
-          {long && <p className="mt-2 text-xs text-foreground">{g("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار.", "الرسائل القصيرة تُقرأ أكثر — حاول الاختصار.")}</p>}
+          {long && <p className="mt-2 text-xs text-foreground">{g(tr("الرسائل القصيرة تُقرأ أكثر — حاولي الاختصار."), tr("الرسائل القصيرة تُقرأ أكثر — حاول الاختصار."))}</p>}
         </div>
 
         {/* معاينة كما تصل في واتساب */}
         <div className="rounded-xl bg-[#e5ddd5] p-4 dark:bg-[#0b141a]">
-          <div className="mb-2 text-[11px] text-black/65 dark:text-white/65">معاينة (ببيانات تجريبية)</div>
+          <div className="mb-2 text-[11px] text-black/65 dark:text-white/65">{tr("معاينة (ببيانات تجريبية)")}</div>
           <motion.div
             key={preview.length}
             initial={{ opacity: 0.85 }}
@@ -289,14 +290,14 @@ function TemplateCard({ t, dirty, justSaved, onChange, onSave, onRemove }: {
 
       <div className="mt-4 flex items-center justify-end gap-2">
         <button onClick={onRemove} className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
-          <Trash2 className="h-3.5 w-3.5" /> حذف
+          <Trash2 className="h-3.5 w-3.5" /> {tr("حذف")}
         </button>
         <button
           onClick={onSave}
           disabled={!dirty && !justSaved}
           className="inline-flex items-center gap-1 rounded-full bg-charcoal px-4 py-1.5 text-xs text-ivory transition-transform active:scale-95 disabled:opacity-40 dark:bg-gold dark:text-charcoal"
         >
-          {justSaved ? <><Check className="h-3.5 w-3.5" /> حُفظ</> : <><Save className="h-3.5 w-3.5" /> {dirty ? "حفظ" : "محفوظ"}</>}
+          {justSaved ? <><Check className="h-3.5 w-3.5" /> {tr("حُفظ")}</> : <><Save className="h-3.5 w-3.5" /> {dirty ? tr("حفظ") : tr("محفوظ")}</>}
         </button>
       </div>
     </motion.div>

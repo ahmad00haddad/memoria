@@ -199,10 +199,10 @@ function drawStory(c: HTMLCanvasElement, r: YearRecap, list: { value: string; la
   ctx.fillStyle = light;
   ctx.fill();
   ctx.fillStyle = "#2E2622";
-  ctx.font = `500 ${hero.value.length > 2 ? 160 : 200}px ${serif}`;
-  ctx.fillText(hero.value, W / 2, 830);
+  ctx.font = `500 ${hero.value.length > 2 ? 140 : 180}px ${serif}`;
+  ctx.fillText(hero.value, W / 2, 790);
   ctx.font = `500 40px ${sans}`;
-  ctx.fillText(hero.label, W / 2, 900);
+  ctx.fillText(hero.label, W / 2, 895);
 
   // شبكة 2×3 لبقية الأرقام
   const cells = rest.slice(0, 6);

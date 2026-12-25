@@ -472,7 +472,7 @@ function StatusCard({ sub, effectiveStatus, isActive, trialDaysLeft, periodEnds 
           <FillDoor fill={Math.min(1, daysLeft / 30)} className="h-[92px] w-[60px] shrink-0">
             <span className={`flex flex-col items-center ${daysLeft >= 15 ? "text-[#2E2622]" : "text-foreground"}`}>
               <span className="font-serif text-2xl leading-none tabular-nums">{daysLeft}</span>
-              <span className="mt-1 text-[10px] leading-none">{t("يوم")}</span>
+              <span className="mt-1 text-[10px] leading-none">{daysLeft >= 3 && daysLeft <= 10 ? t("أيام") : t("يوماً")}</span>
             </span>
           </FillDoor>
         )}

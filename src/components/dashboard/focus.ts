@@ -1,6 +1,6 @@
 import { arCount } from "@/lib/ar-count";
 import { g } from "@/hooks/use-gender";
-import { t } from "@/i18n";
+import { getLang, t } from "@/i18n";
 // يحسب "مهام اليوم" للمصوّرة من بيانات الحجوزات والاشتراك.
 // كل مهمة لها أولوية؛ الأعلى يظهر كـ"مهمة اليوم" والباقي في قائمة مطويّة.
 
@@ -62,7 +62,7 @@ export function ageLabel(iso: string) {
   if (hours < 1) return t("الآن");
   if (hours < 24) return t("منذ {0} ساعة", [hours]);
   const d = Math.floor(hours / 24);
-  return t("منذ {0}", [arCount(d, "يوم", "يومين", "أيام", "يوماً")]);
+  return t("منذ {0}", [arCount(d, t("يوم"), t("يومين"), t("أيام"), t("يوماً"))]);
 }
 
 export function computeFocusItems(bookings: FocusBooking[], sub: any): FocusItem[] {
@@ -108,7 +108,7 @@ export function computeFocusItems(bookings: FocusBooking[], sub: any): FocusItem
       if (d < 0) {
         items.push({
           id: `late-${b.id}`, tone: "urgent", priority: 90 + Math.min(9, -d),
-          title: t("تسليم {0} متأخر {1}", [name, arCount(-d, "يوماً", "يومين", "أيام", "يوماً")]),
+          title: t("تسليم {0} متأخر {1}", [name, arCount(-d, getLang() === "en" ? "day" : "يوماً", t("يومين"), t("أيام"), t("يوماً"))]),
           detail: g(t("حدّثي مرحلة الإنتاج أو تواصلي مع العميلة بموعد جديد"), t("حدّث مرحلة الإنتاج أو تواصل مع العميلة بموعد جديد")),
           cta: g(t("افتحي الحجز"), t("افتح الحجز")), ...link,
         });

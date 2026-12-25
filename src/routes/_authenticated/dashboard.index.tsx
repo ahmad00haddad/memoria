@@ -622,7 +622,7 @@ function Dashboard() {
     { key: "contracts", title: tr("العقود"), to: "/dashboard/contracts", icon: <ScrollText />, hint: tr("توقيع إلكتروني") },
     { key: "offers", title: tr("عروض الأسعار"), to: "/dashboard/offers", icon: <Tag />, hint: tr("أسعار اقترحتها العرائس") },
     { key: "questions", title: tr("أسئلة قبل الحجز"), to: "/dashboard/questions", icon: <HelpCircle />, hint: tr("أسئلة العرائس من صفحتك") },
-    { key: "whatsapp", title: tr("رسائل واتساب"), to: "/dashboard/whatsapp-templates", icon: <MessageCircle />, hint: tr("{0} جاهزة", [arCount(templatesCount, "قالب واحد", "قالبان", "قوالب", "قالباً")]) },
+    { key: "whatsapp", title: tr("رسائل واتساب"), to: "/dashboard/whatsapp-templates", icon: <MessageCircle />, hint: tr("{0} جاهزة", [arCount(templatesCount, tr("قالب واحد"), tr("قالبان"), tr("قوالب"), tr("قالباً"))]) },
     { key: "subscription", title: tr("الاشتراك"), to: "/dashboard/subscription", icon: <CreditCard />, badge: subStatus === "expired" ? tr("منتهي") : subStatus === "trial" ? tr("تجريبي") : undefined, attention: subStatus === "expired", hint: subStatus === "active" ? tr("نشط") : tr("التجديد وإثبات الدفع") },
     { key: "notifications", title: tr("الإشعارات"), to: "/notifications", icon: <Bell />, hint: tr("كل التنبيهات") },
     { key: "recap", title: tr("سنتي"), to: "/dashboard/recap", icon: <Sparkles />, hint: tr("ملخّص للمشاركة على إنستغرام") },
