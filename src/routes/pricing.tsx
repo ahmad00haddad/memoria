@@ -63,7 +63,7 @@ function PricingPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <section className="container-editorial py-12 sm:py-20">
-        <div className="mx-auto mb-10 max-w-[720px] text-center sm:mb-12">
+        <div className="mx-auto mb-10 max-w-[720px] sm:mb-14">
           <div className="inline-flex items-center gap-2 site-meta text-muted-foreground mb-3">
             {t("اشتراك المصوّرات")}
           </div>
@@ -77,7 +77,7 @@ function PricingPage() {
 
         <div className="mx-auto max-w-[720px] text-foreground">
           <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] sm:gap-8">
-            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col">
+            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:justify-start">
               <h2 className="site-title">{t("مجاناً حتى أول عربون")}</h2>
               <div className="flex shrink-0 items-baseline gap-1.5 tabular-nums">
                 <span className="font-serif text-3xl">0</span>
@@ -149,7 +149,7 @@ function PricingPage() {
           </div>
         </div>
 
-        <div className="mx-auto mt-16 max-w-[720px] text-center site-meta text-muted-foreground">
+        <div className="mx-auto mt-14 max-w-[720px] site-meta text-muted-foreground">
           {t("الأسعار للمصوّرات على المنصّة فقط. العملاء يستخدمون الموقع مجانًا.")}
         </div>
       </section>

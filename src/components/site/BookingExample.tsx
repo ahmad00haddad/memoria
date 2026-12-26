@@ -19,7 +19,7 @@ export function BookingExample() {
           params={{ username: "layla-demo" }}
           className="site-action mt-3 inline-flex min-h-11 items-center gap-3 text-foreground underline decoration-foreground/30 underline-offset-8"
         >
-          {tr("شاهدي مثالاً")} <ArrowLeft aria-hidden className="size-4 ltr:rotate-180" />
+          {tr("شاهدي مثالاً")} <ArrowLeft aria-hidden className="size-4" />
         </Link>
       </div>
 

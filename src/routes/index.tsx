@@ -379,7 +379,7 @@ function Landing() {
               </motion.div>
             </motion.div>
 
-            <div className="order-2 flex min-w-0 justify-center pt-4 sm:pt-12 lg:col-span-5">
+            <div className="order-2 flex min-w-0 justify-center pt-11 sm:pt-14 lg:col-span-5">
               <PhotoDoor>
                 <img
                   src={heroImg}
