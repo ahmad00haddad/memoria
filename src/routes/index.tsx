@@ -11,14 +11,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { BrandLogo } from "@/components/site/BrandLogo";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { BookingExample } from "@/components/site/BookingExample";
 import heroImg from "@/assets/hero-bride.jpg";
-import doorBride from "@/assets/door-bride.jpg";
-import doorPhotographer from "@/assets/door-photographer.jpg";
-import { DoorLink, LightSteps, OpenDoor, PhotoDoor } from "@/components/site/DoorScene";
+import { LightSteps, OpenDoor, PhotoDoor } from "@/components/site/DoorScene";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { CountTo, DrawRule, RiseImg, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
+import { DrawRule, RiseImg, useSeen, EASE_DRAW, EASE_OUT } from "@/components/site/Reveal";
 import { t as tr, tx, locale } from "@/i18n";
 
 export const Route = createFileRoute("/")({
@@ -279,24 +278,13 @@ function Landing() {
       <div className="min-h-screen bg-background">
         <Header />
 
-
       {/* Hero: the brand mark at room size, with the bride in its door and its light under the words */}
       <section className="relative overflow-hidden">
-        <div className="container-editorial relative pt-8 lg:pt-10 pb-12 sm:pb-20">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="visible"
-            className="hidden sm:flex items-center gap-4 text-muted-foreground mb-10"
-          >
-            <span className="site-meta text-muted-foreground">Halesse</span>
-            <DrawRule onMount delay={0.3} duration={1.1} className="h-px flex-1 max-w-24 bg-gold/40" />
-            <span className="site-meta">{tr("إربد · الأردن")}</span>
-          </motion.div>
+        <div className="container-editorial relative pt-4 sm:pt-10 pb-12 sm:pb-20">
 
-          <div className="grid gap-12 sm:gap-14 lg:grid-cols-12 items-end lg:items-start">
+          <div className="grid items-center gap-6 sm:gap-12 lg:grid-cols-12">
             <motion.div
-              className="relative z-10 order-1 lg:col-span-7 space-y-6 sm:space-y-8 lg:pb-16"
+              className="relative z-10 order-1 lg:col-span-7 min-w-0 space-y-3 sm:space-y-7"
               variants={staggerContainer}
               initial="hidden"
               animate="visible"
@@ -316,46 +304,46 @@ function Landing() {
               <motion.p variants={fadeUp} className="site-copy max-w-md">
                 {forBride
                   ? tr("اطّلعي على سعر كل باقة والأيام المتاحة قبل أي محادثة، وأرسلي طلب الحجز خلال دقائق.")
-                  : tr("ضعيه في بايو إنستغرام: زبونتكِ ترى باقاتكِ وأيامكِ المتاحة، ترسل الطلب، وترفع إيصال العربون من المكان نفسه.")}
+                  : tr("تختار العروس الباقة والموعد، وبعد موافقتكِ ترفع إيصال العربون من الصفحة نفسها.")}
               </motion.p>
               {forBride && (
                 <motion.form
                   variants={fadeUp}
                   onSubmit={(e) => { e.preventDefault(); goSearch(heroCity, heroDate); }}
-                  className="flex max-w-xl flex-col gap-2 rounded-2xl border border-border bg-card/90 p-2 shadow-soft backdrop-blur sm:flex-row sm:items-center sm:rounded-full"
+                  className="flex max-w-xl flex-col gap-0 sm:gap-2 rounded-2xl border border-border bg-card/90 p-2 shadow-soft backdrop-blur sm:flex-row sm:items-center sm:rounded-full"
                 >
-                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
-                    <span className="text-xs text-muted-foreground shrink-0">{tr("المدينة")}</span>
-                    <select value={heroCity} onChange={(e) => setHeroCity(e.target.value)} className="w-full bg-transparent text-sm text-foreground outline-none [&>option]:bg-background [&>option]:text-foreground">
+                  <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
+                    <span className="text-sm text-muted-foreground shrink-0">{tr("المدينة")}</span>
+                    <select value={heroCity} onChange={(e) => setHeroCity(e.target.value)} className="min-h-11 min-w-0 w-full bg-transparent text-sm text-foreground outline-none [&>option]:bg-background [&>option]:text-foreground">
                       <option value="">{tr("كل المدن")}</option>
                       {cities.map((c) => <option key={c} value={c}>{tx(c)}</option>)}
                     </select>
                   </label>
                   <span className="hidden h-6 w-px bg-border sm:block" />
-                  <label className="flex flex-1 items-center gap-2 rounded-full px-4 py-2 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
-                    <span className="text-xs text-muted-foreground shrink-0">{tr("تاريخ العرس")}</span>
-                    <span className="relative flex-1">
+                  <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 focus-within:bg-secondary/60 focus-within:ring-2 focus-within:ring-ring">
+                    <span className="text-sm text-muted-foreground shrink-0">{tr("تاريخ العرس")}</span>
+                    <span className="relative min-w-0 flex-1">
                       {/* حقل التاريخ يعرض mm/dd/yyyy بلغة المتصفح؛ نخفيه بنص عربي حتى تختار العروس */}
                       {!heroDate && <span className="pointer-events-none absolute inset-y-0 start-0 flex items-center text-sm text-muted-foreground rtl:ps-7">{tr("اختاري اليوم")}</span>}
-                      <input type="date" value={heroDate} min={jordanToday()} onChange={(e) => setHeroDate(e.target.value)} aria-label={tr("تاريخ العرس")} className={`w-full bg-transparent text-sm outline-none ${heroDate ? "" : "text-transparent"}`} />
+                      <input type="date" value={heroDate} min={jordanToday()} onChange={(e) => setHeroDate(e.target.value)} aria-label={tr("تاريخ العرس")} className={`min-h-11 min-w-0 w-full bg-transparent text-sm outline-none ${heroDate ? "" : "text-transparent"}`} />
                     </span>
                   </label>
-                  <button type="submit" className="group inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 site-action text-ivory transition-all hover:gap-3 active:scale-[0.98] dark:bg-gold dark:text-charcoal">
+                  <button type="submit" className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 site-action text-ivory transition-all hover:gap-3 active:scale-[0.98] dark:bg-gold dark:text-charcoal">
                     {heroDate ? tr("المتاحات") : tr("ابحثي")} <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
                   </button>
                 </motion.form>
               )}
               {resume && forBride && (
-                <motion.div variants={fadeUp} className="flex items-center gap-2 text-xs text-muted-foreground">
+                <motion.div variants={fadeUp} className="flex items-center gap-2 text-sm text-muted-foreground">
                   <span>{tr("تابعي بحثك:")}</span>
-                  <button onClick={() => goSearch(resume.city, resume.date)} className="rounded-full border border-dashed border-border px-3 py-1 hover:border-gold/50 hover:text-foreground">{tx(resume.label)}</button>
+                  <button onClick={() => goSearch(resume.city, resume.date)} className="min-h-11 rounded-full border border-dashed border-border px-3 py-1 hover:border-gold/50 hover:text-foreground">{tx(resume.label)}</button>
                 </motion.div>
               )}
-              <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-8 gap-y-4">
+              <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-x-4 gap-y-1 empty:hidden sm:gap-x-8">
                 {authLoading || authed ? (
                   <Link
                     to="/dashboard"
-                    className={visitorRole === "client" ? "hidden" : "inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"}
+                    className={visitorRole === "client" ? "hidden" : "inline-flex items-center gap-2 bg-charcoal text-ivory min-h-11 px-4 py-2 sm:px-7 sm:py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"}
                   >
                     {tr("لوحتي")}
                   </Link>
@@ -363,14 +351,12 @@ function Landing() {
                   <>
                     <Link
                       to="/photographers/join"
-                      className="inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
+                      className="inline-flex items-center gap-2 bg-charcoal text-ivory min-h-11 px-4 py-2 sm:px-7 sm:py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
                     >
                       {tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
                     </Link>
-                    <Link to="/photographers/$username" params={{ username: "layla-demo" }} className="site-action border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
-                      {tr("شاهدي مثالاً")}
-                    </Link>
-                    <Link to="/search" className="site-action border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
+
+                    <Link to="/search" className="site-action inline-flex min-h-11 items-center underline decoration-foreground/40 underline-offset-4">
                       {tr("عروس؟ ابحثي عن مصوّرة")}
                     </Link>
                   </>
@@ -383,7 +369,7 @@ function Landing() {
                     : tr("انتهت الفترة المجانية، ويجب تفعيل الاشتراك للاستمرار في استقبال الحجوزات.")}
                 </motion.div>
               )}
-              <motion.div variants={fadeUp} className="flex items-center gap-6 pt-2 text-sm text-muted-foreground flex-wrap">
+              <motion.div variants={fadeUp} className="flex items-center gap-6 sm:pt-2 text-sm text-muted-foreground flex-wrap">
                 <div className="flex items-center gap-1.5">
                   <Star className="h-3.5 w-3.5 fill-gold text-gold" />
                   {forBride ? tr("التقييم فقط لمن أكملت حجزها") : tr("بدون عمولة على حجوزاتكِ")}
@@ -393,7 +379,7 @@ function Landing() {
               </motion.div>
             </motion.div>
 
-            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-7 pt-16 sm:gap-10 sm:pt-20 lg:pt-12">
+            <div className="order-2 flex min-w-0 justify-center pt-4 sm:pt-12 lg:col-span-5">
               <PhotoDoor>
                 <img
                   src={heroImg}
@@ -405,69 +391,15 @@ function Landing() {
                   className="h-full w-full object-cover object-top"
                 />
               </PhotoDoor>
-              {/* the price stands in the light */}
-              <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative min-w-0 pb-5 sm:pb-8 max-w-[170px] [overflow-wrap:anywhere]">
-                <div className="site-meta text-muted-foreground">{tr("سعر فوري")}</div>
-                <div className="mt-1 font-serif text-3xl sm:text-4xl tabular-nums">~<CountTo onMount locale="en" from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
-                <div className="site-meta text-muted-foreground mt-2">{tr("مثال: 4 ساعات تصوير و50 صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
-              </motion.div>
+
             </div>
           </div>
         </div>
       </section>
 
-      {/* Role chooser */}
       {(!visitorRole || visitorRole === "guest" || isPhotographer) && (
-        <ScrollReveal delay={0.05}>
-        <motion.section
-          className="container-editorial py-12 sm:py-16"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-        >
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-4 lg:pt-16">
-              <div className="site-meta text-muted-foreground mb-3">{tr("ابدأ من هنا")}</div>
-              <h2 className="site-section">{tr("من أنت؟")}</h2>
-              <p className="mt-5 hidden sm:block site-copy max-w-xs">
-                {tr("العروس والمصوّرة تتابعان الحجز من المكان نفسه، من تصفّح المعرض حتى استلام الصور.")}
-              </p>
-            </div>
-            <motion.div variants={fadeUp} className="grid grid-cols-2 items-start gap-5 sm:gap-10 lg:col-span-7 lg:col-start-6">
-              <DoorLink
-                to="/search"
-                img={doorBride}
-                eyebrow={tr("للعملاء")}
-                title={tr("العروس وأهل الزفاف")}
-                desc={tr("قارني بين المصوّرات واعرفي من المتاحة في تاريخ عرسكِ.")}
-                cta={tr("ابحثي عن مصوّرة")}
-              />
-              <div className="lg:mt-16">
-                {!authLoading && !isPhotographer ? (
-                  <DoorLink
-                    to="/photographers/join"
-                    img={doorPhotographer}
-                    eyebrow={tr("للمصوّرات")}
-                    title={tr("مصوّرة محترفة")}
-                    desc={tr("اكتبي باقاتكِ وأسعاركِ واربطي تقويم Google، فلا تصلكِ طلبات إلا على أيامكِ المتاحة.")}
-                    cta={tr("انضمي إلى المنصة")}
-                  />
-                ) : (
-                  <DoorLink
-                    to="/dashboard"
-                    img={doorPhotographer}
-                    eyebrow={tr("للمصوّرات")}
-                    title={tr("حسابك جاهز")}
-                    desc={tr("الباقات والحجوزات والاشتراك تجدينها في لوحة التحكم.")}
-                    cta={tr("افتحي لوحة التحكم")}
-                  />
-                )}
-              </div>
-            </motion.div>
-          </div>
-        </motion.section>
-        </ScrollReveal>
+        <BookingExample />
+
       )}
 
       {/* How: steps on one thread of light, with a sticky heading */}

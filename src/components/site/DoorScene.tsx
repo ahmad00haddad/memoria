@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, Check, type LucideIcon } from "lucide-react";
+import { Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 // The mark's original coordinates. Reserve the full h in layout and let only the light
@@ -175,53 +174,6 @@ export function ArticleRow({ n, title, children }: { n: number; title: ReactNode
         {children && <span className="site-copy mt-2 block text-muted-foreground">{children}</span>}
       </div>
     </div>
-  );
-}
-
-/** A choice you walk through: a photo in a door, with its light on the floor. */
-export function DoorLink({
-  to,
-  img,
-  eyebrow,
-  title,
-  desc,
-  cta,
-}: {
-  to: string;
-  img: string;
-  eyebrow: string;
-  title: string;
-  desc: string;
-  cta: string;
-}) {
-  return (
-    <Link to={to} className="group block">
-      <div className="relative">
-        <div className="relative aspect-[3/4.5] overflow-hidden rounded-t-full bg-muted">
-          <img
-            src={img}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-px bg-border"
-        />
-      </div>
-      <div className="pt-4 sm:pt-6">
-        <div className="site-meta text-muted-foreground">{eyebrow}</div>
-        <h3 className="site-title mt-1">{title}</h3>
-        <p className="site-copy mt-3 hidden max-w-xs sm:block">
-          {desc}
-        </p>
-        <span className="site-action mt-3 inline-flex items-center gap-1.5 sm:mt-5">
-          {cta} <ArrowLeft className="h-4 w-4" />
-        </span>
-      </div>
-    </Link>
   );
 }
 

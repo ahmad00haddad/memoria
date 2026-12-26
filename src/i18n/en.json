@@ -5076,5 +5076,18 @@
  "هذه الميزة مقفلة": "This feature is locked",
  "أنا مصوّر/ة — غيّري الدور": "I'm a Photographer — Change Role",
  "أنا مصوّر/ة": "I'm a Photographer",
- "الإشعارات شغّالة. هيك رح يوصلك كل جديد.": "Notifications are working. This is how everything new will reach you."
+ "الإشعارات شغّالة. هيك رح يوصلك كل جديد.": "Notifications are working. This is how everything new will reach you.",
+ "تختار العروس الباقة والموعد، وبعد موافقتكِ ترفع إيصال العربون من الصفحة نفسها.": "The bride chooses a package and date, then uploads her deposit receipt on the same page once you approve.",
+ "هكذا ترى العروس صفحتكِ": "How brides see your page",
+ "تعرف العروس ما تشمله باقتكِ وكم ستدفع عربونًا قبل أن تطلب الحجز.": "Before requesting a booking, the bride knows what your package includes and how much the deposit will be.",
+ "مثال": "Example",
+ "تصوير الأعراس": "Wedding photography",
+ "باقة الزفاف": "Wedding package",
+ "4 ساعات تصوير و50 صورة معدّلة": "4 hours of photography and 50 edited photos",
+ "حزيران 2027": "June 2027",
+ "العربون (25%)": "Deposit (25%)",
+ "80 د.أ": "80 JOD",
+ "أرسلي طلب الحجز": "Send booking request",
+ "مثال لحجز باقة الزفاف: 4 ساعات تصوير و50 صورة معدّلة مقابل 320 دينارًا أردنيًا، بعربون 25% يعادل 80 دينارًا، مع اختيار الجمعة 18 حزيران وعدم توفّر الثلاثاء 15 حزيران.": "Example wedding booking: 4 hours of photography and 50 edited photos for 320 JOD, with a 25% deposit of 80 JOD. Friday, June 18 is selected and Tuesday, June 15 is unavailable.",
+ "وفّري {0} د.أ سنويًا": "Save {0} JOD per year"
 }
