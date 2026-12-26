@@ -82,7 +82,7 @@ export function DoorHero({
     <section ref={ref} className="relative overflow-hidden">
       <div className="container-editorial grid items-end gap-12 pb-12 pt-10 sm:pb-20 sm:pt-16 lg:grid-cols-12 lg:items-start lg:pt-12">
         <div className="relative z-10 lg:col-span-7 lg:pt-20">
-          <div className="mb-4 text-xs uppercase text-gold ltr:tracking-[0.3em]">{eyebrow}</div>
+          <div className="mb-4 text-xs uppercase text-muted-foreground ltr:tracking-[0.3em]">{eyebrow}</div>
           <h1 className="font-serif text-4xl !leading-[1.35] sm:text-6xl">
             <RevealWords lines={lines} />
           </h1>
