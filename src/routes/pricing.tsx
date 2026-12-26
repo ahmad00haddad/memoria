@@ -77,7 +77,7 @@ function PricingPage() {
 
         <div className="mx-auto max-w-[720px] text-foreground">
           <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] sm:gap-8">
-            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:justify-start">
+            <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1 sm:flex-col sm:items-start sm:justify-start">
               <h2 className="site-title">{t("مجاناً حتى أول عربون")}</h2>
               <div className="flex shrink-0 items-baseline gap-1.5 tabular-nums">
                 <span className="font-serif text-3xl">0</span>
