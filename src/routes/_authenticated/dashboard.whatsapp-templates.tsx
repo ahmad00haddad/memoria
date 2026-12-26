@@ -72,7 +72,7 @@ function TemplatesPage() {
   const [justSaved, setJustSaved] = useState<string | null>(null);
   const confirm = useConfirm();
 
-  const load = async () => {
+  const load = async (gone?: () => boolean) => {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) return nav({ to: "/login" });
     setUid(session.user.id);
@@ -81,12 +81,13 @@ function TemplatesPage() {
       .select("*")
       .eq("photographer_id", session.user.id)
       .order("sort_order");
+    if (gone?.()) return; // a cancelled load must not write over what was typed since
     setItems(data ?? []);
     setSavedBodies(Object.fromEntries((data ?? []).map((t: any) => [t.id, JSON.stringify([t.name, t.category, t.body])])));
     setLoading(false);
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { let gone = false; load(() => gone); return () => { gone = true; }; }, []);
 
   const seedDefaults = async () => {
     if (!uid) return;

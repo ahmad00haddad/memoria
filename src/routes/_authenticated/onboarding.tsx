@@ -83,6 +83,7 @@ function Onboarding() {
   });
 
   useEffect(() => {
+    let gone = false;
     (async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) { nav({ to: "/login" }); return; }
@@ -92,6 +93,7 @@ function Onboarding() {
         (supabase as any).from("photographer_private").select("cliq_alias, whatsapp, payment_methods").eq("user_id", session.user.id).maybeSingle(),
         (supabase as any).from("pricing_rules").select("id, label, price, service, package, hours, deliverable_count, delivery_days, overtime_fee, shooter").eq("photographer_id", session.user.id).limit(1),
       ]);
+      if (gone) return; // a cancelled load must not write over what was typed since
       if ((p as any)?.onboarding_completed_at) { nav({ to: "/dashboard" }); return; }
       const first = rules?.[0] as any;
       setF({
@@ -118,6 +120,7 @@ function Onboarding() {
       setStep(Math.min(Math.max(savedStep, 0), STEPS_().length - 1));
       setLoading(false);
     })();
+    return () => { gone = true; };
   }, [nav]);
 
   const upd = <K extends keyof Form>(k: K, v: Form[K]) => { setFieldErr(null); setF((s) => ({ ...s, [k]: v })); };
