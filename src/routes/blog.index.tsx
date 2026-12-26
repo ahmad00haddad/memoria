@@ -50,7 +50,7 @@ function BlogIndex() {
           {BLOG_POSTS.map((p, i) => (
             <li key={p.slug} className="border-b border-border">
               <Link to="/blog/$slug" params={{ slug: p.slug }} className="group block">
-                <h2><DoorRow n={i + 1} title={tx(p.title)}>{tx(p.excerpt)}</DoorRow></h2>
+                <DoorRow n={i + 1} title={<h2>{tx(p.title)}</h2>}>{tx(p.excerpt)}</DoorRow>
               </Link>
             </li>
           ))}

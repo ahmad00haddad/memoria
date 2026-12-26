@@ -161,7 +161,7 @@ export function DoorHead({
         )}
       </div>
       <div className="shrink-0 pt-7">
-        <LightDoor className="ml-2 w-[46px] sm:ml-3 sm:w-[92px] ltr:mr-6 ltr:sm:mr-24" />
+        <LightDoor className="ml-2 w-[46px] sm:ml-3 sm:w-[92px] ltr:mr-12 ltr:sm:mr-24" />
       </div>
     </div>
   );
@@ -197,18 +197,18 @@ export function DoorIcon({ icon: Icon, className = "" }: { icon: LucideIcon; cla
 }
 
 /** One line of a list: its number in a small door that stands on the line and fills with light. */
-export function DoorRow({ n, title, children }: { n: number; title: string; children?: ReactNode }) {
+export function DoorRow({ n, title, children }: { n: number; title: ReactNode; children?: ReactNode }) {
   return (
-    <span className="flex items-end gap-5 sm:gap-7">
+    <div className="flex items-end gap-5 sm:gap-7">
       <span className="relative grid h-[68px] w-12 shrink-0 place-items-center overflow-hidden rounded-t-full bg-secondary sm:h-[84px] sm:w-[60px]">
         <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-gold/50 transition-transform duration-700 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100" />
         <span dir="ltr" className="relative pt-3 font-serif text-xl tabular-nums sm:text-2xl">{n}</span>
       </span>
-      <span className="min-w-0 flex-1 py-5 sm:py-7">
-        <span className="block font-serif text-xl !leading-[1.5] sm:text-2xl">{title}</span>
+      <div className="min-w-0 flex-1 py-5 sm:py-7">
+        <div className="font-serif text-xl !leading-[1.5] sm:text-2xl">{title}</div>
         {children && <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{children}</span>}
-      </span>
-    </span>
+      </div>
+    </div>
   );
 }
 
