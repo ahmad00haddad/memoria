@@ -133,6 +133,32 @@ function LoginPage() {
     }
   };
 
+  // on a phone the floating bar covers what sits under the button, so the reason stands above it
+  const errBox = (
+          <AnimatePresence initial={false}>
+          {err && (
+            <motion.div key="login-error" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="overflow-hidden">
+            <div role="alert" className="text-sm text-destructive">
+              {friendlyError(err)}
+              {unconfirmed && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const { error } = await supabase.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/dashboard` } });
+                    if (error) toast.error(t("تعذّر إعادة الإرسال الآن"));
+                    else toast.success(t("أعدنا إرسال رابط التفعيل"));
+                  }}
+                  className="ms-2 text-gold underline"
+                >
+                  {t("إعادة إرسال الرابط")}
+                </button>
+              )}
+            </div>
+            </motion.div>
+          )}
+          </AnimatePresence>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -201,6 +227,7 @@ function LoginPage() {
             <Link to="/forgot-password" className="text-gold underline">{t("نسيتِ كلمة المرور؟")}</Link>
           </div>
           {success && <p className="text-sm text-foreground">{tx(success)}</p>}
+          {errBox}
           <button disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
             {loading ? t("ندخلك…") : t("دخول")}
@@ -223,28 +250,7 @@ function LoginPage() {
           </motion.form>
           )}
           </AnimatePresence>
-          <AnimatePresence initial={false}>
-          {err && (
-            <motion.div key="login-error" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="overflow-hidden">
-            <div className="text-sm text-destructive">
-              {friendlyError(err)}
-              {unconfirmed && (
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const { error } = await supabase.auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: `${window.location.origin}/dashboard` } });
-                    if (error) toast.error(t("تعذّر إعادة الإرسال الآن"));
-                    else toast.success(t("أعدنا إرسال رابط التفعيل"));
-                  }}
-                  className="ms-2 text-gold underline"
-                >
-                  {t("إعادة إرسال الرابط")}
-                </button>
-              )}
-            </div>
-            </motion.div>
-          )}
-          </AnimatePresence>
+          {!showEmail && errBox}
           <p className="text-sm text-center text-muted-foreground">
             {t("مصوّرة جديدة؟")}{" "}<Link to="/photographers/join" className="text-gold underline">{t("أنشئي حسابك")}</Link>
           </p>

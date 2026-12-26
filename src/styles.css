@@ -472,12 +472,12 @@ html.dark:not([data-pfont], :has([data-pf-page])) { color-scheme: dark; }
 /* toasts: the card, with a quiet state colour in the text only */
 html:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] {
   --normal-bg: var(--card); --normal-border: var(--border); --normal-text: var(--foreground);
-  --success-bg: var(--card); --success-border: var(--border); --success-text: #065F46;
+  --success-bg: var(--card); --success-border: var(--border); --success-text: var(--foreground);
   --info-bg: var(--card); --info-border: var(--border); --info-text: var(--foreground);
   --warning-bg: var(--card); --warning-border: var(--border); --warning-text: #92400E;
   --error-bg: var(--card); --error-border: var(--border); --error-text: #991B1B;
 }
-html.dark:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] { --success-text: #6EE7B7; --warning-text: #FCD34D; --error-text: #FCA5A5; }
+html.dark:not([data-pfont], :has([data-pf-page])) [data-sonner-toaster][data-sonner-theme] { --warning-text: #FCD34D; --error-text: #FCA5A5; }
 /* dialogs: rounded, clear of the phone's edges, over an espresso veil */
 html:not([data-pfont], :has([data-pf-page])) .dlg-overlay { background: rgb(36 29 26 / 0.55); }
 html:not([data-pfont], :has([data-pf-page])) .dlg { border-radius: 0.75rem; }
@@ -899,3 +899,43 @@ body { font-variant-numeric: tabular-nums; }
     :where(button, [role="button"]) { transition: scale 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
   }
 }
+
+/* Door and light, the small moments ------------------------------------------------ */
+.open-door-move { transition: clip-path 1.6s cubic-bezier(0.22, 1, 0.36, 1), transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease; }
+
+/* waiting: light rises inside a door */
+.light-door {
+  display: block; border-radius: 999px 999px 0 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--gold) 16%, transparent) 55%, transparent) 0 100% / 100% 0% no-repeat, var(--secondary);
+  animation: light-rise 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate both;
+}
+@keyframes light-rise { from { background-size: 100% 12%, auto; } to { background-size: 100% 130%, auto; } }
+
+/* a message: its door fills when something worked, stays an outline when it did not */
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast]:is([data-type="success"], [data-type="error"], [data-type="warning"], [data-type="info"]) [data-icon] {
+  position: relative; width: 17px; height: 25px; margin-inline: 0 6px; flex: none; overflow: hidden;
+  border: 1px solid currentColor; border-radius: 999px 999px 0 0;
+}
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast]:is([data-type="success"], [data-type="error"], [data-type="warning"], [data-type="info"]) [data-icon] > * { display: none; }
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast][data-type="success"] [data-icon] { border-color: var(--gold); }
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast] [data-icon]::before { content: none; }
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast][data-type="success"] [data-icon]::before {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(#EBDDD1, #C9AC92);
+  transform-origin: bottom; animation: door-fill 0.9s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast]:is([data-type="error"], [data-type="warning"]) [data-icon]::before {
+  content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 22%; background: currentColor; opacity: 0.55;
+}
+@keyframes door-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* a question: one door above it, lit unless the answer removes something */
+.dlg-door { display: none; }
+html:not([data-pfont], :has([data-pf-page])) .dlg-door { display: block; width: 34px; height: 51px; margin: 0 auto 6px; border: 1px solid var(--destructive); border-radius: 999px 999px 0 0; }
+html:not([data-pfont], :has([data-pf-page])) .dlg-door-lit { border-color: var(--gold); background: linear-gradient(#EBDDD1, #C9AC92); }
+@media (min-width: 640px) { html:not([data-pfont], :has([data-pf-page])) .dlg-door { margin-inline: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .open-door-move { transition: none; }
+  .light-door { animation: none; background-size: 100% 60%, auto; }
+  html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast][data-type="success"] [data-icon]::before { animation: none; }
+}
+html:not([data-pfont], :has([data-pf-page])) [role="alertdialog"] button { border-radius: 999px; }

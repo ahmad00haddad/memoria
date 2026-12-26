@@ -42,6 +42,46 @@ export function FillDoor({ fill, className = "", children }: { fill: number; cla
   );
 }
 
+/**
+ * One door for a whole journey: it opens a little more with every step, and its light reaches further.
+ * The light runs towards the words: they come before the door, or after it with `start`.
+ * `moment` remembers how open it was on the last visit, so the change since then is what moves.
+ */
+export function OpeningDoor({ open, moment, start = false, className = "h-[108px] w-[72px]", children }: { open: number; moment?: string; start?: boolean; className?: string; children?: ReactNode }) {
+  const id = useId();
+  const key = `halesse.door.${moment}`;
+  const [now, setNow] = useState(() => {
+    if (!moment) return open;
+    try { return Math.min(open, Number(localStorage.getItem(key) ?? 0)); } catch { return open; }
+  });
+  useEffect(() => {
+    if (!moment) return setNow(open);
+    try { localStorage.setItem(key, String(open)); } catch { /* private mode */ }
+    const wait = setTimeout(() => setNow(open), 350);
+    return () => clearTimeout(wait);
+  }, [open, moment, key]);
+  const shut = (1 - Math.min(1, Math.max(0.1, now))) * 50;
+  return (
+    <span className={`relative inline-grid shrink-0 place-items-center ${className}`}>
+      <svg viewBox="0 0 72 108" preserveAspectRatio="none" aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${start ? "rtl:-scale-x-100" : "ltr:-scale-x-100"}`}>
+        <defs>
+          <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="270" y2="0">
+            <stop offset="0" stopColor="#C9AC92" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#C9AC92" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M72 34C73 74 124 98 270 108H72Z" fill={`url(#${id})`}
+          className="open-door-move" style={{ opacity: now, transform: `scaleX(${0.3 + 0.7 * now})` }}
+        />
+        <path d="M0.5 108V36a35.5 35.5 0 0 1 71 0v72" fill="none" stroke="#C9AC92" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span aria-hidden className="open-door-move absolute inset-0 rounded-t-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" style={{ clipPath: `inset(0 ${shut}% 0 ${shut}%)` }} />
+      {children && <span className="open-door-move relative pt-3 text-center text-[#2E2622]" style={{ opacity: now >= open ? 1 : 0 }}>{children}</span>}
+    </span>
+  );
+}
+
 /** Every stage is a door. A finished one is lit, the current one is opening, the rest wait in outline. */
 export function DoorSteps({ stages, onDark = false, label, className = "" }: { stages: BookingStage[]; onDark?: boolean; label?: string; className?: string }) {
   const intro = useIntro();

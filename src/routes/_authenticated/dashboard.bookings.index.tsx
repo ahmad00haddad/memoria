@@ -247,7 +247,7 @@ function BookingsList() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-min grow basis-0 items-baseline gap-3">
             <h1 className="font-serif text-3xl">{t("الحجوزات")}</h1>
-            <span className="text-xs text-muted-foreground tabular-nums">{arCount(list.length, t("حجز واحد"), t("حجزان"), t("حجوزات"), t("حجزاً"))}</span>
+            <span className="text-xs text-muted-foreground tabular-nums">{!loading && arCount(list.length, t("حجز واحد"), t("حجزان"), t("حجوزات"), t("حجزاً"))}</span>
           </div>
           <button
             onClick={() => setManualOpen(true)}
@@ -295,7 +295,7 @@ function BookingsList() {
               >
                 {active && <motion.span layoutId="bookings-filter" className="absolute inset-0 rounded-full bg-charcoal dark:bg-gold" transition={{ type: "spring", stiffness: 500, damping: 30 }} />}
                 <span className="relative">{tx(f.label)}</span>
-                <span className={`relative tabular-nums ${active ? "opacity-80" : "opacity-80"}`}>{tx(n)}</span>
+                <span className={`relative tabular-nums ${active ? "opacity-80" : "opacity-80"}`}>{loading ? "" : tx(n)}</span>
               </button>
             );
           })}

@@ -26,9 +26,9 @@ import { externalHosts } from "@/lib/chat-links";
 import { ChatReport } from "@/components/ChatReport";
 import { reportChatByToken } from "@/lib/profile-reports.functions";
 import { parseMethods, type PaymentMethod } from "@/lib/payment-methods";
-import { CheckCircle2, CalendarPlus, LockKeyhole, Unlock, Clock, Upload, Copy, Camera, Image as ImageIcon, Truck, MessageSquare, Download, Send as SendIcon, X, XCircle } from "lucide-react";
+import { CheckCircle2, ChevronLeft, CalendarPlus, LockKeyhole, Unlock, Clock, Upload, Copy, Camera, Image as ImageIcon, Truck, MessageSquare, Download, Send as SendIcon, X, XCircle } from "lucide-react";
 import { Lightbox } from "@/components/Lightbox";
-import { DoorSteps, bookingStages } from "@/components/DoorSteps";
+import { DoorSteps, FillDoor, OpeningDoor, bookingStages } from "@/components/DoorSteps";
 import { WeddingCountdown } from "@/components/WeddingCountdown";
 import { motion, AnimatePresence } from "framer-motion";
 import { toast } from "sonner";
@@ -413,9 +413,19 @@ function TrackingPage() {
           return (
             <div className="relative mb-6 sm:mb-8 overflow-hidden rounded-2xl bg-charcoal text-ivory isolate dark:bg-card dark:text-foreground dark:ring-1 dark:ring-border">
               <div className="relative z-10 p-5 sm:p-8">
-                <div className="mb-2 text-xs ltr:tracking-wide text-gold">{t("أنتِ هنا")}</div>
-                <h2 className="font-serif text-2xl sm:text-3xl leading-tight text-balance">{tx(here.title)}</h2>
-                <p className="mt-2 max-w-lg text-sm text-ivory/70 dark:text-muted-foreground">{tx(here.body)}</p>
+                <div className="flex items-end gap-5 sm:gap-10">
+                  <div className="relative z-10 min-w-0 flex-1 pb-1">
+                    <div className="mb-2 text-xs ltr:tracking-wide text-gold">{t("أنتِ هنا")}</div>
+                    <h2 className="font-serif text-2xl sm:text-3xl leading-tight text-balance">{tx(here.title)}</h2>
+                    <p className="mt-2 max-w-lg text-sm text-ivory/70 dark:text-muted-foreground">{tx(here.body)}</p>
+                  </div>
+                  {/* بعد يومها يختفي العدّاد، ويكمل هذا الباب: ينفتح أكثر حتى التسليم */}
+                  {(b.delivered_at || b.status === "completed" || (daysToEvent !== null && daysToEvent < 0)) && (
+                                      <OpeningDoor open={(stages.filter((s) => s.done).length + 0.5) / (stages.length + 0.5)} moment={`track.${b.id}`} className="h-[99px] w-[66px] sm:h-[144px] sm:w-[96px]">
+                    {b.delivered_at || b.status === "completed" ? <CheckCircle2 className="mx-auto h-6 w-6 sm:h-8 sm:w-8" strokeWidth={1.5} /> : null}
+                  </OpeningDoor>
+                  )}
+                </div>
                 {here.cta && here.target && (
                   <button
                     onClick={() => document.getElementById(here.target!)?.scrollIntoView({ behavior: "smooth", block: "start" })}
@@ -459,7 +469,7 @@ function TrackingPage() {
               href={b.delivery_link}
               target="_blank"
               rel="noreferrer"
-              className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-md text-sm"
+              className="inline-block bg-primary text-primary-foreground px-5 py-2 rounded-full text-sm"
             >
               {t("تحميل الصور")}
             </a>
@@ -670,7 +680,7 @@ function TrackingPage() {
 
         {/* Delivered → mark received */}
         {!!b.delivered_at && !b.client_received_at && (
-          <div className="rounded-xl border border-gold/40 bg-gold/25 p-5 mb-6">
+          <div className="rounded-2xl border border-border bg-card p-5 mb-6">
             <h2 className="font-serif text-xl mb-2">{t("تم تسليم الصور")}</h2>
             <p className="text-sm mb-3">{t("إذا استلمتِ الصور بشكل كامل، اضغطي للتأكيد.")}</p>
             <button onClick={onReceived} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm inline-flex items-center gap-2">
@@ -682,11 +692,10 @@ function TrackingPage() {
         {/* Completed → review link */}
         {!!b.client_received_at && !b.has_review && (
           <div id="review-step" className="scroll-mt-24 rounded-2xl border border-gold/30 bg-gold/5 p-5 mb-6">
-            <h2 className="font-serif text-xl mb-2 text-gold">{t("شكراً لثقتك! 🌟")}</h2>
+            <h2 className="font-serif text-xl mb-2 text-gold">{t("شكراً لثقتك")}</h2>
             <p className="text-sm mb-3">{t("يسعدنا أن تكون تجربتك رائعة.")}</p>
-            <div className="mb-4 bg-background border border-border p-3 rounded-md text-xs text-muted-foreground flex items-start gap-2">
-              <span className="text-lg">💡</span>
-              <p><strong>{t("تلميح:")}</strong>{" "}{t("دقيقة واحدة لتقييم المصورة ستصنع فارقاً حقيقياً وتساعد عشرات العرائس الأخريات في قرارهن!")}</p>
+            <div className="mb-4 border-s-2 border-gold ps-3 text-xs leading-relaxed text-muted-foreground">
+              <p>{t("دقيقة واحدة لتقييم المصورة ستصنع فارقاً حقيقياً وتساعد عشرات العرائس الأخريات في قرارهن!")}</p>
             </div>
             <Link to="/review/$token" params={{ token }} className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm inline-flex items-center gap-2">
               {t("قيّمي المصورة")}
@@ -712,12 +721,13 @@ function TrackingPage() {
         </MobileCollapse>
 
         {b.contract?.sign_token && b.status !== "cancelled" && (
-          <a id="contract-step" href={`/contracts/${b.contract.sign_token}`} className={`scroll-mt-24 mb-6 flex items-center justify-between gap-3 rounded-2xl border p-5 text-sm ${b.contract.status === "signed" ? "border-border bg-card" : "border-gold bg-gold/10"}`}>
-            <div>
-              <div className="font-semibold">{b.contract.status === "signed" ? t("✅ عقد التصوير موقَّع") : t("✍️ وقّعي عقد التصوير")}</div>
+          <a id="contract-step" href={`/contracts/${b.contract.sign_token}`} className={`scroll-mt-24 mb-6 flex items-center justify-between gap-3 rounded-2xl border px-5 pt-5 text-sm ${b.contract.status === "signed" ? "border-border bg-card" : "border-gold bg-gold/10"}`}>
+            <FillDoor fill={b.contract.status === "signed" ? 1 : 0.25} className="h-[60px] w-[39px] shrink-0 self-end" />
+            <div className="min-w-0 flex-1 pb-5">
+              <div className="font-semibold">{b.contract.status === "signed" ? t("عقد التصوير موقَّع") : t("وقّعي عقد التصوير")}</div>
               <div className="text-xs text-muted-foreground mt-1">{b.contract.status === "signed" ? t("اضغطي لعرض العقد.") : t(PM ? "اقرئي شروط الحجز ووقّعي العقد إلكترونياً — يحمي حقّكِ وحقّ المصوّر." : "اقرئي شروط الحجز ووقّعي العقد إلكترونياً — يحمي حقّكِ وحقّ المصوّرة.")}</div>
             </div>
-            <span className="shrink-0 text-gold">←</span>
+            <ChevronLeft className="mb-5 h-4 w-4 shrink-0 text-gold ltr:rotate-180" />
           </a>
         )}
 
@@ -914,7 +924,6 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
         >
           <div>
             <p className="font-medium text-sm flex items-center gap-2">
-              <span>📸</span>
               <span>{t("صورك جاهزة للمعاينة — بعلامة مائية")}</span>
             </p>
             <p className="text-xs text-muted-foreground mt-1">
@@ -939,7 +948,7 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
             onClick={goToBalance}
             className="w-full bg-primary text-primary-foreground font-medium py-3 rounded-md active:scale-[0.98] transition-transform"
           >
-            {t("أكملي الدفع النهائي ✦")}
+            {t("أكملي الدفع النهائي")}
           </button>
         </div>
       )}
@@ -953,7 +962,7 @@ function ClientGallery({ token, canPay }: { token: string; canPay: boolean }) {
                      bg-gold/10 text-center"
         >
           <span className="text-sm font-medium">
-            {t("🌟 صورك الكاملة بجودة عالية — يمكنك التحميل الآن")}
+            {t("صورك الكاملة بجودة عالية، يمكنكِ التحميل الآن")}
           </span>
           {data.gallery?.expires_at && (
             <div className="mt-1 text-xs text-muted-foreground">{t("المعرض متاح حتى {0}. احفظي نسخة عندكِ.", [new Date(data.gallery.expires_at).toLocaleDateString(locale("ar-JO"), { day: "numeric", month: "long", year: "numeric" })])}</div>

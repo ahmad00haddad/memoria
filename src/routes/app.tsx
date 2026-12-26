@@ -5,8 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { LightDoor } from "@/components/site/DoorScene";
+import { OpeningDoor } from "@/components/DoorSteps";
 import {
-  Smartphone, Download, Share2, Plus, CheckCircle2, Wifi, Zap, Bell,
+  Smartphone, Download, Share2, Plus, Check, CheckCircle2, Wifi, Zap, Bell,
   Apple, Chrome, MonitorSmartphone, ChevronRight, Store, Home,
 } from "lucide-react";
 import { t, tx } from "@/i18n";
@@ -113,9 +114,9 @@ function AppDownloadPage() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.2 }}
-                className="text-7xl"
+                className="flex"
               >
-                🎉
+                <OpeningDoor open={1} moment="app" className="h-[150px] w-[100px]"><Check className="mx-auto h-8 w-8" strokeWidth={1.5} /></OpeningDoor>
               </motion.div>
               <h2 className="font-serif text-3xl">{t("التطبيق جاهز!")}</h2>
               <p className="text-muted-foreground">

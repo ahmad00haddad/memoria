@@ -639,7 +639,7 @@ function SearchPage() {
         ) : resultsQ.isLoading ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 sm:gap-x-10 sm:gap-y-14">
             {Array.from({ length: 6 }).map((_, i) => (
-              <SkeletonCard key={i} aspectRatio="3/4" />
+              <SkeletonCard key={i} delay={i * 0.15} />
             ))}
           </div>
         ) : displayResults.length === 0 && (!hasFilters || citiesQ.data?.length === 0) ? (

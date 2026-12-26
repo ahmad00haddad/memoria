@@ -54,6 +54,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
       <AlertDialog open={open} onOpenChange={(o) => { if (!o) close(false); }}>
         <AlertDialogContent dir={dirOf(getLang())}>
           <AlertDialogHeader>
+            <span aria-hidden className={`dlg-door ${opts?.destructive ? "" : "dlg-door-lit"}`} />
             <AlertDialogTitle>{opts?.title ?? t("تأكيد")}</AlertDialogTitle>
             {opts?.description && <AlertDialogDescription className="whitespace-pre-line">{tx(opts.description)}</AlertDialogDescription>}
           </AlertDialogHeader>

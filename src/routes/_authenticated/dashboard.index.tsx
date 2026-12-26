@@ -5,6 +5,7 @@ import { g } from "@/hooks/use-gender";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { PageLoader } from "@/components/ui/loading";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FillDoor } from "@/components/DoorSteps";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/site/Header";
@@ -170,12 +171,12 @@ function NewUserWelcome({ profile, pricingCount, hasCliq }: { profile: any; pric
       {/* Header */}
       <div className="mb-6 text-center">
         <div className="text-xs uppercase tracking-[0.3em] rtl:tracking-normal text-gold mb-2">{tr("خطوات البداية")}</div>
-        <h2 className="font-serif text-3xl mb-1">{tr("3 خطوات وملفك جاهز ✨")}</h2>
+        <h2 className="font-serif text-3xl mb-1">{tr("3 خطوات وملفك جاهز")}</h2>
         <p className="text-sm text-muted-foreground">{tr("تستغرق أقل من 5 دقائق")}</p>
         {/* شريط التقدم */}
-        <div className="flex items-center justify-center gap-2 mt-4 max-w-[200px] mx-auto">
+        <div className="mx-auto mt-5 flex w-fit items-end gap-4 border-b border-border px-6">
           {steps.map((s, i) => (
-            <div key={i} className={`h-2 flex-1 rounded-full transition-colors duration-500 ${s.done ? "bg-gold" : i === activeIdx ? "bg-gold/40" : "bg-secondary"}`} />
+            <FillDoor key={i} fill={s.done ? 1 : i === activeIdx ? 0.4 : 0} className="h-[60px] w-[39px]" />
           ))}
         </div>
         <p className="text-xs text-muted-foreground mt-2">{tr("{0} من {1} مكتملة", [doneCount, steps.length])}</p>

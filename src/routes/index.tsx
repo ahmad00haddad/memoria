@@ -67,7 +67,7 @@ function RoleGate({ onSelect }: { onSelect: (role: "client" | "photographer" | "
         transition={{ delay: 0.1 }}
         className="text-center mb-10"
       >
-        <h1 className="font-serif text-4xl sm:text-5xl mb-3">{tr("أهلاً بكِ 👋")}</h1>
+        <h1 className="font-serif text-4xl sm:text-5xl mb-3">{tr("أهلاً بكِ")}</h1>
         <p className="text-muted-foreground text-base sm:text-lg max-w-md mx-auto">
           {tr("أخبرينا من أنتِ، ونفتح لكِ الصفحة المناسبة.")}
         </p>

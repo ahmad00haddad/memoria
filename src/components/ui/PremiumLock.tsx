@@ -8,7 +8,7 @@ import { t, tx } from "@/i18n";
 export type LockReason = "expired" | null;
 
 export function PremiumLock({ reason: _reason = "expired" }: { reason?: LockReason }) {
-  const title = t("هذه الميزة مقفلة 🔒");
+  const title = t("هذه الميزة مقفلة");
   const description = t("عذراً، انتهى اشتراكك. يرجى التجديد للوصول إلى هذه الميزة المتقدمة.");
   return (
     <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-background/50 backdrop-blur-[4px] rounded-lg min-h-[400px]">

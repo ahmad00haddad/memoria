@@ -7,7 +7,7 @@ import { g } from "@/hooks/use-gender";
 import { Lightbulb } from "lucide-react";
 import { createFileRoute, Link, useNavigate, ErrorComponentProps } from "@tanstack/react-router";
 import { PageLoader } from "@/components/ui/loading";
-import { SkeletonCard } from "@/components/ui/SkeletonCard";
+import { SkeletonRow } from "@/components/ui/SkeletonCard";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Header } from "@/components/site/Header";
@@ -300,15 +300,16 @@ function ProductionBoard() {
             <div key={s.key} className="min-h-[200px]">
               <div className="mb-3 flex items-end gap-3 border-b border-border"><FillDoor fill={0} className="h-[52px] w-[34px] shrink-0" /><span className="pb-2 text-sm font-medium">{tx(s.label)}</span></div>
               <div className="space-y-2">
-                <SkeletonCard lines={2} className="border-border/50" />
-                <SkeletonCard lines={2} className="border-border/50 opacity-70" />
+                <SkeletonRow />
+                <SkeletonRow delay={0.2} className="opacity-70" />
               </div>
             </div>
           ))}
         </div>
         <div className="lg:hidden space-y-4 mb-8">
-          <SkeletonCard aspectRatio="16/9" lines={3} className="border-border/50" />
-          <SkeletonCard aspectRatio="16/9" lines={3} className="border-border/50 opacity-70" />
+          <SkeletonRow />
+          <SkeletonRow delay={0.2} />
+          <SkeletonRow delay={0.4} className="opacity-70" />
         </div>
       </section>
       <Footer />

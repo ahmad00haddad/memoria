@@ -1,4 +1,4 @@
-import { FillDoor } from "@/components/DoorSteps";
+import { FillDoor, OpeningDoor } from "@/components/DoorSteps";
 import { DateDoor } from "@/components/DateDoor";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { usePhotographerSubject } from "@/hooks/use-photographer-subject";
@@ -142,15 +142,15 @@ function SignPage() {
         </article>
 
         {signed ? (
-          <div className="mt-8 flex flex-wrap items-end gap-5 rounded-2xl border border-border bg-card px-6 pt-6">
-            <FillDoor fill={1} className="h-[104px] w-[68px] shrink-0 self-end"><Check className="h-6 w-6 text-[#2E2622]" /></FillDoor>
-            <div className="min-w-0 flex-1 basis-48 pb-6">
+          <div className="mt-8 flex flex-wrap items-end gap-5 overflow-hidden rounded-2xl border border-border bg-card px-6 pt-6">
+            <OpeningDoor start open={1} moment={`contract.${String(contract.id ?? contract.signed_at).slice(0, 12)}`} className="h-[116px] w-[77px] self-end"><Check className="mx-auto h-6 w-6" /></OpeningDoor>
+            <div className="relative min-w-0 flex-1 basis-48 pb-6">
               <div className="font-serif text-2xl">{t("تم التوقيع")}</div>
               <div className="text-sm text-muted-foreground">{t("بواسطة {0} · {1}", [contract.client_name, new Date(contract.signed_at).toLocaleString(locale("ar"))])}</div>
               <div className="font-serif italic text-xl mt-2">{tx(contract.client_signature)}</div>
               {contract.signed_body_sha256 && (
-                <div className="mt-2 text-[11px] text-muted-foreground break-all" dir="ltr">
-                  {t("بصمة العقد (لا تتغيّر بعد التوقيع):")} <span className="font-mono">{contract.signed_body_sha256}</span>
+                <div className="mt-2 text-[11px] text-muted-foreground">
+                  {t("بصمة العقد (لا تتغيّر بعد التوقيع):")} <span dir="ltr" className="block break-all font-mono rtl:text-right">{contract.signed_body_sha256}</span>
                 </div>
               )}
             </div>

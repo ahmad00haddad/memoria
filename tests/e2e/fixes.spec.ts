@@ -254,3 +254,15 @@ test("onboarding: Enter on a refund option chooses it", async ({ page }) => {
   await page.getByPlaceholder("+9627XXXXXXXX").press("Enter");
   await expect(full).toHaveCount(0);
 });
+
+test("the reason a login failed is not hidden behind the bottom bar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, "/login");
+  await page.getByRole("button", { name: "أو بالبريد الإلكتروني" }).click();
+  await page.locator('input[name="email"]').fill(readSeed().lookEmail);
+  await page.locator('input[name="password"]').fill("wrong-password-1");
+  await page.getByRole("button", { name: "دخول", exact: true }).click();
+  const why = page.getByRole("alert").filter({ hasText: "غير صحيحة" });
+  await expect(why).toBeVisible();
+  await expect.poll(() => why.evaluate((e) => { const r = e.getBoundingClientRect(); return e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); })).toBe(true);
+});
