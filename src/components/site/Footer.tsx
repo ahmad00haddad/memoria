@@ -32,7 +32,8 @@ function FooterSection({ id, title, open, onToggle, children }: { id: string; ti
   );
 }
 
-export function Footer() {
+/** afterDoor: الصفحة تنتهي بباب مفتوح، فالتذييل يكمّل أرضه بلا فراغ ولا توقيع ثانٍ. */
+export function Footer({ afterDoor = false }: { afterDoor?: boolean }) {
   const [openSection, setOpenSection] = useState<string | null>(null);
   const toggle = (id: string) => setOpenSection((cur) => (cur === id ? null : id));
   const { loading: authLoading, authed, isPhotographer } = useAuthState();
@@ -43,17 +44,17 @@ export function Footer() {
   const inApp = /^\/(dashboard|admin|notifications|onboarding|login|forgot-password|reset-password|recover|photographers\/join|track\/|contracts\/|review\/|offer\/|ask\/)/.test(pathname);
 
   return (
-    <footer className={`foot relative mt-12 sm:mt-24 bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
-      {/* التوقيع: الرمز واقف على خط الأرض. يختفي حين تسبقه آخر الصفحة بباب مفتوح، فالباب نفسه هو التوقيع */}
-      {!inApp && (
-        <div className="foot-sign container-editorial flex items-end justify-between gap-6 pt-14 sm:pt-20">
+    <footer className={`foot relative ${afterDoor ? "" : "mt-12 sm:mt-24"} bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
+      {/* التوقيع: الرمز واقف على خط الأرض. بعد الباب المفتوح لا يلزم: الباب نفسه هو التوقيع */}
+      {!inApp && !afterDoor && (
+        <div className="container-editorial flex items-end justify-between gap-6 pt-14 sm:pt-20">
           <p className="pb-8 font-serif text-3xl !leading-[1.4] sm:pb-12 sm:text-6xl">{t("ليومٍ لا يتكرّر.")}</p>
           <BrandMark className="h-36 w-auto shrink-0 text-ivory sm:h-60" />
         </div>
       )}
       <DrawRule className="h-px bg-ivory/20" duration={1.8} />
       <div className="container-editorial py-8 sm:py-12 grid gap-0 sm:gap-8 sm:grid-cols-5 text-sm">
-        <div className="foot-logo pb-4 sm:pb-0">
+        <div className={`pb-4 sm:pb-0 ${afterDoor ? "" : "max-sm:hidden"}`}>
           <BrandLogo onDark className="mb-3" />
           <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ليومٍ لا يتكرّر. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
           <p className="text-xs text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>

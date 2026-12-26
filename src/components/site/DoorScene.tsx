@@ -329,7 +329,7 @@ export function OpenDoor({ title, children }: { title: string; children: ReactNo
   const [ref, on] = useSeen<HTMLElement>(0.35);
   const intro = useIntro();
   return (
-    <section ref={ref} data-night className="relative overflow-hidden bg-charcoal text-ivory">
+    <section ref={ref} className="relative overflow-hidden bg-charcoal text-ivory">
       <div className="container-editorial relative flex min-h-[580px] flex-col pb-[330px] pt-14 sm:min-h-[560px] sm:justify-center sm:py-16">
         <div
           dir="ltr"

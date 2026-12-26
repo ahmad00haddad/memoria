@@ -109,7 +109,7 @@ function ForPhotographersPage() {
           </Link>
         </OpenDoor>
       </main>
-      <Footer />
+      <Footer afterDoor />
     </div>
   );
 }

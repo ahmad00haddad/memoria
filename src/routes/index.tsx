@@ -629,7 +629,7 @@ function Landing() {
         </OpenDoor>
       )}
 
-      <Footer />
+      <Footer afterDoor={!authLoading && !authed} />
       </div>
     </>
   );

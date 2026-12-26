@@ -290,7 +290,7 @@ function GuidePage() {
           </Link>
         </div>
       </OpenDoor>
-      <Footer />
+      <Footer afterDoor />
     </div>
   );
 }

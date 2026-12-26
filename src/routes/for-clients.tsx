@@ -101,7 +101,7 @@ function ForClientsPage() {
           </Link>
         </OpenDoor>
       </main>
-      <Footer />
+      <Footer afterDoor />
     </div>
   );
 }

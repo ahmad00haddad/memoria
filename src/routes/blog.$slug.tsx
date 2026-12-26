@@ -109,7 +109,7 @@ function BlogPostPage() {
           <Link to="/search" className="inline-flex items-center rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">{tr("تصفّحي المصوّرات")}</Link>
         </OpenDoor>
       </main>
-      <Footer />
+      <Footer afterDoor />
     </div>
   );
 }
