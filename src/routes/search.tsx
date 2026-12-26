@@ -119,6 +119,7 @@ function SearchPage() {
   const navigate = useNavigate();
   const router = useRouter();
   // before the first paint: the page we are leaving is still the resolved one
+  useEffect(() => { void import("@/lib/photo-light").catch(() => {}); }, []);
   useLayoutEffect(() => { void walkOut(router.state.resolvedLocation?.pathname ?? ""); }, [router]);
 
   const runSearch = useServerFn(searchPhotographers);

@@ -17,23 +17,42 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 const soft = (x: number) => { const t = clamp(x); return t * t * (3 - 2 * t); };
 const herPage = () => !document.querySelector("[data-door]") && !!document.querySelector("#top[data-pf-page]");
 
+/** Her photo exactly where it was, with the room dimming round it, from the click until the light is ready to draw. */
+function hold(shown: HTMLImageElement, box: Box) {
+  const el = document.createElement("div");
+  el.setAttribute("aria-hidden", "true");
+  el.style.cssText = "position:fixed;inset:0;z-index:8999;pointer-events:none";
+  const room = document.createElement("div");
+  room.style.cssText = "position:absolute;inset:0;background:#B79F8F";
+  const img = shown.cloneNode() as HTMLImageElement;
+  img.removeAttribute("class");
+  img.style.cssText = `position:absolute;left:${box.x}px;top:${box.y}px;width:${box.w}px;height:${box.h}px;object-fit:cover;border-radius:${box.w / 2}px ${box.w / 2}px 0 0`;
+  el.append(room, img);
+  document.body.append(el);
+  room.animate({ opacity: [0, 1] }, { duration: 110, easing: "ease-out" });
+  return el;
+}
+
 /** Call from the link's click; the navigation itself is not touched. */
 export async function walkIn(username: string) {
   const at = doorOf(username);
   const shown = at?.querySelector("img");
   if (!at || !shown?.complete || !shown.naturalWidth || calm()) return;
   const box = boxOf(at), id = ++current;
-  const { photoLight, readable } = await import("./photo-light");
-  const img = await readable(shown.currentSrc || shown.src, 250);
-  if (!img || id !== current) return;
-  const light = photoLight(img);
-  if (!light) return;
-  last = { username, img };
+  const still = hold(shown, box);
+  const light = await import("./photo-light").then(async ({ photoLight, readable }) => {
+    const img = await readable(shown.currentSrc || shown.src, 400);
+    if (!img || id !== current) return null;
+    last = { username, img };
+    return photoLight(img);
+  }).catch(() => null);
+  if (!light) return still.remove();
   document.body.append(light.el);
   const t0 = performance.now();
   let clear = 0;
   const step = (now: number) => {
     const t = Math.max(0, now - t0);
+    if (t > 260 || id !== current) still.remove();
     if (id !== current) return light.end();
     // the light waits for her page, not for its loading shape, but never for long
     if (!clear && t > 900 && (herPage() || t > 3200)) clear = now;
