@@ -15,6 +15,7 @@ import heroImg from "@/assets/hero-bride.jpg";
 import doorBride from "@/assets/door-bride.jpg";
 import doorPhotographer from "@/assets/door-photographer.jpg";
 import { DoorLink, LightSteps, LivingMark, OpenDoor } from "@/components/site/DoorScene";
+import { RoomLight } from "@/components/site/RoomLight";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -422,6 +423,7 @@ function Landing() {
             </div>
           </div>
         </div>
+        <RoomLight opening={intro} aim="[data-mark]" />
       </section>
 
       {/* Role chooser */}

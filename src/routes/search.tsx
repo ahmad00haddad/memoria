@@ -831,7 +831,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
         to="/photographers/$username"
         params={{ username: p.username }}
         className="block"
-        onClick={(e) => { if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) walkIn(p.username, p.cover_url); }}
+        onClick={(e) => { if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) void walkIn(p.username); }}
       >
         <motion.div whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className="group relative">
           <button

@@ -946,24 +946,13 @@ html:not([data-pfont], :has([data-pf-page])) [role="alertdialog"] button { borde
    One lamp for the whole site: the door. <html data-light> is the hour in Amman (lib/living-light.ts). */
 @property --door-high { syntax: "<color>"; inherits: true; initial-value: #EBDDD1; }
 @property --door-low { syntax: "<color>"; inherits: true; initial-value: #C9AC92; }
-@property --air { syntax: "<color>"; inherits: true; initial-value: transparent; }
-@property --spill { syntax: "<number>"; inherits: true; initial-value: 1; }
-@property --halo { syntax: "<number>"; inherits: true; initial-value: 0.3; }
 @property --sun-x { syntax: "<length>"; inherits: true; initial-value: 6px; }
-html { transition: --door-high 2.4s ease, --door-low 2.4s ease, --air 2.4s ease, --spill 2.4s ease, --halo 2.4s ease, --sun-x 2.4s ease; }
-html[data-light="dawn"] { --door-high: #F7EEE6; --door-low: #DDC3AE; --air: rgb(255 240 226 / 0.35); --spill: 1.3; --halo: 0.35; --sun-x: 16px; }
-html[data-light="day"] { --door-high: #F3E9DF; --door-low: #CFB49C; --spill: 0.72; --halo: 0.2; --sun-x: 4px; }
-html[data-light="dusk"] { --door-high: #F3D9C4; --door-low: #CC9F80; --air: rgb(214 130 78 / 0.42); --spill: 1.4; --halo: 0.6; --sun-x: 20px; }
-html[data-light="night"] { --door-high: #F3DFCB; --door-low: #C9A17F; --air: rgb(70 48 60 / 0.3); --spill: 1; --halo: 0.85; --sun-x: 9px; }
+html { transition: --door-high 2.4s ease, --door-low 2.4s ease, --sun-x 2.4s ease; }
+html[data-light="dawn"] { --door-high: #F7EEE6; --door-low: #DDC3AE; --sun-x: 16px; }
+html[data-light="day"] { --door-high: #F3E9DF; --door-low: #CFB49C; --sun-x: 4px; }
+html[data-light="dusk"] { --door-high: #F3D9C4; --door-low: #CC9F80; --sun-x: 20px; }
+html[data-light="night"] { --door-high: #F3DFCB; --door-low: #C9A17F; --sun-x: 9px; }
 .door-fill { background: linear-gradient(var(--door-high), var(--door-low)); }
-.door-spill { transform-box: view-box; transform-origin: 298px 100%; transform: scaleX(var(--spill)); }
-.door-air { position: absolute; inset: 0; background: var(--air); mix-blend-mode: soft-light; pointer-events: none; }
-.door-halo {
-  position: absolute; inset: -18% -42% -6%; pointer-events: none; transition: opacity 1.6s 0.9s ease;
-  background: radial-gradient(closest-side, var(--door-low), transparent); opacity: calc(var(--halo) * 0.5);
-}
-.door-halo-night { inset: -30% -75% -10%; opacity: calc(0.18 + var(--halo) * 0.3); }
-.dark .door-halo:not(.door-halo-night) { opacity: calc(var(--halo) * 0.28); }
 
 /* the one thing on a screen that matters stands in its own light */
 .halo { box-shadow: 0 10px 34px -10px color-mix(in srgb, var(--door-low) 75%, transparent), 0 0 0 0 transparent; transition: box-shadow 0.5s ease, opacity 0.2s ease, transform 0.2s ease; }
@@ -975,4 +964,4 @@ html[data-light="night"] { --door-high: #F3DFCB; --door-low: #C9A17F; --air: rgb
   :is(a, button):is(:hover, :focus-visible) .logo-light { animation: logo-open 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 @keyframes logo-open { from { clip-path: circle(0px at 188px 420px); } to { clip-path: circle(520px at 188px 330px); } }
-@media (prefers-reduced-motion: reduce) { html, .door-halo, .halo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html, .halo { transition: none; } }

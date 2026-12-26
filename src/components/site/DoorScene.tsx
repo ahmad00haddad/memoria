@@ -3,13 +3,12 @@ import { ArrowLeft, Check, type LucideIcon } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 import { useIntro } from "@/lib/intro";
+import { RoomLight } from "@/components/site/RoomLight";
 import { EASE_DRAW, EASE_OUT, RevealWords, useSeen } from "@/components/site/Reveal";
 
 // The brand mark at room size: a door, the thin "h" around it, and the light that runs out of it.
 // Units: the door is 300 x 640. Always drawn the same way round (it is a letter), in Arabic and in English.
 const LINE = "M-32 -96V640M-32 150A182 182 0 0 1 332 150V214";
-// starts at the door's right edge, so it can grow longer or shorter without leaving the door
-const LIGHT = "M298 176C300 360 480 520 900 640H298Z";
 
 /** The mark with a photo in the door. Its width is the door's width; the light and the line reach outside it. */
 export function LivingMark({
@@ -22,37 +21,12 @@ export function LivingMark({
   children: ReactNode;
 }) {
   return (
-    <div dir="ltr" className={`relative aspect-[300/640] ${className}`}>
-      <span aria-hidden className="door-halo" style={drawn ? undefined : { opacity: 0 }} />
+    <div data-mark dir="ltr" className={`relative aspect-[300/640] ${className}`}>
       <svg
         aria-hidden
         viewBox="0 0 300 640"
         className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
       >
-        <defs>
-          <linearGradient
-            id="door-light"
-            gradientUnits="userSpaceOnUse"
-            x1="280"
-            y1="0"
-            x2="880"
-            y2="0"
-          >
-            <stop offset="0" style={{ stopColor: "var(--door-low)" }} stopOpacity="0.62" />
-            <stop offset="0.45" style={{ stopColor: "var(--door-low)" }} stopOpacity="0.26" />
-            <stop offset="1" style={{ stopColor: "var(--door-low)" }} stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <g className="door-spill dark:opacity-50">
-          <motion.path
-            d={LIGHT}
-            fill="url(#door-light)"
-            initial={false}
-            animate={{ opacity: drawn ? 1 : 0, scaleX: drawn ? 1 : 0.35 }}
-            style={{ originX: 0, originY: 1 }}
-            transition={{ duration: 2.2, delay: drawn ? 0.9 : 0, ease: EASE_OUT }}
-          />
-        </g>
         <motion.path
           d={LINE}
           fill="none"
@@ -68,7 +42,6 @@ export function LivingMark({
       </svg>
       <div className="absolute inset-0 overflow-hidden rounded-t-full">
         {children}
-        <span aria-hidden className="door-air" />
       </div>
     </div>
   );
@@ -138,6 +111,7 @@ export function DoorHero({
           {aside && <div className="relative max-w-[170px] pb-5 sm:pb-8">{aside}</div>}
         </div>
       </div>
+      <RoomLight opening aim="[data-mark]" />
     </section>
   );
 }
@@ -323,38 +297,16 @@ export function OpenDoor({ title, children }: { title: string; children: ReactNo
         <div
           dir="ltr"
           aria-hidden
+          data-lamp
           className="pointer-events-none absolute bottom-0 left-[13%] aspect-[300/640] h-[290px] sm:left-[10%] sm:h-[74%]"
         >
-          <span className="door-halo door-halo-night" />
           <svg viewBox="0 0 300 640" className="relative h-full w-auto overflow-visible">
             <defs>
               <linearGradient id="night-door" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" style={{ stopColor: "var(--door-high)" }} />
                 <stop offset="1" style={{ stopColor: "var(--door-low)" }} />
               </linearGradient>
-              <linearGradient
-                id="night-light"
-                gradientUnits="userSpaceOnUse"
-                x1="280"
-                y1="0"
-                x2="1500"
-                y2="0"
-              >
-                <stop offset="0" style={{ stopColor: "var(--door-low)" }} />
-                <stop offset="0.5" style={{ stopColor: "var(--door-low)" }} stopOpacity="0.28" />
-                <stop offset="1" style={{ stopColor: "var(--door-low)" }} stopOpacity="0" />
-              </linearGradient>
             </defs>
-            <g className="door-spill">
-              <motion.path
-                d="M298 176C300 420 560 596 1560 640H298Z"
-                fill="url(#night-light)"
-                initial={false}
-                animate={{ opacity: on ? 1 : 0, scaleX: on ? 1 : 0.2 }}
-                style={{ originX: 0, originY: 1 }}
-                transition={{ duration: intro ? 2 : 0, delay: intro ? 0.5 : 0, ease: EASE_OUT }}
-              />
-            </g>
             <path d="M0 640V150A150 150 0 0 1 300 150V640Z" fill="url(#night-door)" />
             <path
               d={LINE}
@@ -372,6 +324,7 @@ export function OpenDoor({ title, children }: { title: string; children: ReactNo
           <div className="mt-8">{children}</div>
         </div>
       </div>
+      {on && <RoomLight night opening={intro} aim="[data-lamp]" />}
     </section>
   );
 }
