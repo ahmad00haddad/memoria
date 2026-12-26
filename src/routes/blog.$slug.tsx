@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { OpenDoor } from "@/components/site/DoorScene";
+import { DoorHead, DoorRow, OpenDoor } from "@/components/site/DoorScene";
 import { BLOG_POSTS } from "@/content/blog";
 import { SITE_URL } from "@/content/site-url";
 import { locale } from "@/i18n";
@@ -75,10 +75,11 @@ function BlogPostPage() {
           <nav className="text-xs text-muted-foreground mb-4">
             <a href="/blog" className="hover:text-gold">{tr("المدوّنة")}</a>
           </nav>
-          <h1 className="font-serif text-3xl sm:text-4xl leading-tight mb-3">{tx(post.title)}</h1>
-          <time dateTime={post.datePublished} className="text-xs text-muted-foreground">
-            {new Date(post.datePublished).toLocaleDateString(locale("ar-JO"), { year: "numeric", month: "long", day: "numeric" })}
-          </time>
+          <DoorHead title={tx(post.title)}>
+            <time dateTime={post.datePublished} className="text-xs text-muted-foreground">
+              {new Date(post.datePublished).toLocaleDateString(locale("ar-JO"), { year: "numeric", month: "long", day: "numeric" })}
+            </time>
+          </DoorHead>
           {post.sections.map((s) => (
             <section key={s.h}>
               <h2 className="font-serif text-xl sm:text-2xl mt-7 sm:mt-10 mb-2 sm:mb-3">{tx(s.h)}</h2>
@@ -96,10 +97,10 @@ function BlogPostPage() {
           ))}
 
           <h2 className="font-serif text-xl mt-8 sm:mt-12 mb-3 sm:mb-4">{tr("مقالات ذات صلة")}</h2>
-          <ul className="space-y-3">
-            {related.map((r) => (
-              <li key={r.slug}>
-                <Link to="/blog/$slug" params={{ slug: r.slug }} className="text-gold hover:underline">{tx(r.title)}</Link>
+          <ul>
+            {related.map((r, i) => (
+              <li key={r.slug} className="border-b border-border">
+                <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block"><DoorRow n={i + 1} title={tx(r.title)} /></Link>
               </li>
             ))}
           </ul>

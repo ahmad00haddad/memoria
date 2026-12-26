@@ -436,11 +436,7 @@ function ProductionBoard() {
                       {items.map((b) => renderCard(b, sIdx, false))}
                     </AnimatePresence>
                     {items.length === 0 && (
-                      <div className="rounded-xl border border-dashed border-border py-12 text-center">
-                        <Inbox className="mx-auto mb-3 h-8 w-8 text-muted-foreground" />
-                        <p className="font-medium">{tr("لا حجوزات في «{0}»", [s.label])}</p>
-                        <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">{tx(STAGE_EMPTY[s.key])}</p>
-                      </div>
+                      <EmptyState icon={Inbox} title={tr("لا حجوزات في «{0}»", [s.label])} description={tx(STAGE_EMPTY[s.key])} />
                     )}
                   </div>
                 );

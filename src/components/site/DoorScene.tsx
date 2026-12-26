@@ -160,8 +160,8 @@ export function DoorHead({
           <div className="mt-3 max-w-xl leading-loose text-muted-foreground">{children}</div>
         )}
       </div>
-      <div className="hidden shrink-0 pt-7 sm:block">
-        <LightDoor className="ml-3 w-[92px] ltr:mr-24" />
+      <div className="shrink-0 pt-7">
+        <LightDoor className="ml-2 w-[46px] sm:ml-3 sm:w-[92px] ltr:mr-6 ltr:sm:mr-24" />
       </div>
     </div>
   );
@@ -192,6 +192,22 @@ export function DoorIcon({ icon: Icon, className = "" }: { icon: LucideIcon; cla
       className={`grid h-14 w-10 shrink-0 place-items-center rounded-t-full bg-secondary pt-2 ${className}`}
     >
       <Icon className="h-[18px] w-[18px] text-gold" strokeWidth={1.5} />
+    </span>
+  );
+}
+
+/** One line of a list: its number in a small door that stands on the line and fills with light. */
+export function DoorRow({ n, title, children }: { n: number; title: string; children?: ReactNode }) {
+  return (
+    <span className="flex items-end gap-5 sm:gap-7">
+      <span className="relative grid h-[68px] w-12 shrink-0 place-items-center overflow-hidden rounded-t-full bg-secondary sm:h-[84px] sm:w-[60px]">
+        <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-gold/50 transition-transform duration-700 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100" />
+        <span dir="ltr" className="relative pt-3 font-serif text-xl tabular-nums sm:text-2xl">{n}</span>
+      </span>
+      <span className="min-w-0 flex-1 py-5 sm:py-7">
+        <span className="block font-serif text-xl !leading-[1.5] sm:text-2xl">{title}</span>
+        {children && <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{children}</span>}
+      </span>
     </span>
   );
 }
@@ -313,7 +329,7 @@ export function OpenDoor({ title, children }: { title: string; children: ReactNo
   const [ref, on] = useSeen<HTMLElement>(0.35);
   const intro = useIntro();
   return (
-    <section ref={ref} className="relative overflow-hidden bg-charcoal text-ivory">
+    <section ref={ref} data-night className="relative overflow-hidden bg-charcoal text-ivory">
       <div className="container-editorial relative flex min-h-[580px] flex-col pb-[330px] pt-14 sm:min-h-[560px] sm:justify-center sm:py-16">
         <div
           dir="ltr"

@@ -316,12 +316,12 @@ function BookingsList() {
           list.length === 0 ? (
             <EmptyState icon={Inbox} title={t("لا حجوزات بعد")} description={g(t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلكِ إشعار. أسرع طريق لأول طلب: شاركي رابط صفحتك في إنستغرام وواتساب."), t("عندما تطلب عروس موعداً من صفحتك يظهر الطلب هنا فوراً، ويصلك إشعار. أسرع طريق لأول طلب: شارك رابط صفحتك في إنستغرام وواتساب."))} action={<ShareLinkButton />} />
           ) : (
-            <div className="rounded-xl border border-dashed border-border py-12 text-center">
-              <CheckCircle2 className="mx-auto mb-3 h-8 w-8 text-gold" />
-              <div className="font-serif text-xl">{filter === "action" ? t("لا شيء يحتاج إجراء") : t("لا نتائج هنا")}</div>
-              <p className="mt-1 text-sm text-muted-foreground">{query ? t("لا حجز يطابق «{0}»", [q]) : t("كل شيء مرتّب في هذا القسم.")}</p>
-              <button onClick={() => { setFilter("all"); setQ(""); }} className="mt-4 rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{t("عرض كل الحجوزات")}</button>
-            </div>
+            <EmptyState
+              icon={CheckCircle2}
+              title={filter === "action" ? t("لا شيء يحتاج إجراء") : t("لا نتائج هنا")}
+              description={query ? t("لا حجز يطابق «{0}»", [q]) : t("كل شيء مرتّب في هذا القسم.")}
+              action={<button onClick={() => { setFilter("all"); setQ(""); }} className="rounded-full border border-border px-4 py-1.5 text-xs hover:bg-secondary">{t("عرض كل الحجوزات")}</button>}
+            />
           )
         )}
 

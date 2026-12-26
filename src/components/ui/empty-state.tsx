@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { BrandMark } from "@/components/site/BrandLogo";
 
 export function EmptyState({
   icon: Icon,
@@ -9,19 +10,21 @@ export function EmptyState({
   className = "",
 }: {
   icon?: LucideIcon;
-  title: string;
+  title?: string;
   description?: string;
   action?: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={`flex flex-col items-center justify-center text-center py-12 px-6 rounded-xl border border-dashed border-border bg-card/30 ${className}`}>
+    <div className={`flex flex-col items-center justify-center text-center py-12 px-6 ${className}`}>
       {Icon && (
-        <div className="settle-in mb-4 grid h-[76px] w-[55px] place-items-center rounded-t-full bg-secondary pt-3 text-gold">
-          <Icon className="h-6 w-6" />
+        // الرمز نفسه واقف على خطه، والأيقونة داخل بابه
+        <div dir="ltr" className="settle-in relative mb-6 border-b border-border px-9">
+          <BrandMark className="h-28 w-auto text-foreground" />
+          <Icon className="absolute left-[calc(2.25rem+34px)] top-[70px] h-[18px] w-[18px] -translate-x-1/2 text-[#2E2622]" strokeWidth={1.5} />
         </div>
       )}
-      <h3 className="font-serif text-xl text-foreground">{title}</h3>
+      {title && <h3 className="font-serif text-xl text-foreground">{title}</h3>}
       {description && <p className="mt-2 text-sm text-muted-foreground max-w-md leading-relaxed">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>

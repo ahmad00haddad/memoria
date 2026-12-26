@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/ui/empty-state";
 import { Lightbulb } from "lucide-react";
 import { g } from "@/hooks/use-gender";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,7 +13,7 @@ import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { PremiumLock, useSubscriptionLock } from "@/components/ui/PremiumLock";
 import { useServerFn } from "@tanstack/react-start";
-import { Banknote, TrendingUp, Wallet, Clock, CheckCircle2, Download } from "lucide-react";
+import { Banknote, TrendingUp, Wallet, Clock, CheckCircle2, Download, BarChart3 } from "lucide-react";
 import { getReportStats, type ReportStats } from "@/lib/reports.functions";
 import { computeReportStats } from "@/lib/report-stats";
 import { t, tx } from "@/i18n";
@@ -140,9 +141,7 @@ function ReportsPage() {
 
         <div className={`transition-opacity duration-300 ${fetching ? "opacity-50" : "opacity-100"}`}>
         {stats.count === 0 && (
-          <div className="rounded-xl border border-dashed border-border p-12 text-center mb-8">
-            <p className="text-muted-foreground">{g(t("لا حجوزات في هذه الفترة. جرّبي فترة أطول."), t("لا حجوزات في هذه الفترة. جرّب فترة أطول."))}</p>
-          </div>
+          <EmptyState icon={BarChart3} className="mb-4" description={g(t("لا حجوزات في هذه الفترة. جرّبي فترة أطول."), t("لا حجوزات في هذه الفترة. جرّب فترة أطول."))} />
         )}
 
         {/* ٤ أرقام أساسية، والباقي عند الطلب */}

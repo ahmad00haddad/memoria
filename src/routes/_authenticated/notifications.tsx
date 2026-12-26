@@ -131,7 +131,7 @@ function NotificationsPage() {
             }
           />
         ) : shown.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border py-12 text-center text-sm text-muted-foreground">{tr("قرأتِ كل الإشعارات.")}</div>
+          <EmptyState icon={Bell} title={tr("قرأتِ كل الإشعارات.")} />
         ) : (
           <div className="space-y-8">
             {groups.map(([g, list]) => (

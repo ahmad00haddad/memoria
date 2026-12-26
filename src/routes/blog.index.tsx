@@ -1,3 +1,4 @@
+import { DoorRow } from "@/components/site/DoorScene";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -45,12 +46,11 @@ function BlogIndex() {
       <Header />
       <main className="container-editorial max-w-3xl py-8 sm:py-16">
         <DoorHead title={t("المدوّنة")}>{tx(DESC)}</DoorHead>
-        <ul className="space-y-3 sm:space-y-5">
-          {BLOG_POSTS.map((p) => (
-            <li key={p.slug}>
-              <Link to="/blog/$slug" params={{ slug: p.slug }} className="block rounded-xl border border-border bg-card p-4 sm:p-5 hover:border-gold/40 transition">
-                <h2 className="font-serif text-lg sm:text-xl mb-1.5 sm:mb-2">{tx(p.title)}</h2>
-                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 sm:line-clamp-none">{tx(p.excerpt)}</p>
+        <ul>
+          {BLOG_POSTS.map((p, i) => (
+            <li key={p.slug} className="border-b border-border">
+              <Link to="/blog/$slug" params={{ slug: p.slug }} className="group block">
+                <h2><DoorRow n={i + 1} title={tx(p.title)}>{tx(p.excerpt)}</DoorRow></h2>
               </Link>
             </li>
           ))}

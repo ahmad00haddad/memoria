@@ -939,3 +939,11 @@ html:not([data-pfont], :has([data-pf-page])) .dlg-door-lit { border-color: var(-
   html:not([data-pfont], :has([data-pf-page])) [data-sonner-toast][data-type="success"] [data-icon]::before { animation: none; }
 }
 html:not([data-pfont], :has([data-pf-page])) [role="alertdialog"] button { border-radius: 999px; }
+
+/* the footer is the night ground of every page: its text takes the dark tones in both themes */
+.foot { --background: #2E2622; --foreground: #FAF7F2; --muted-foreground: #CDBFB3; --border: rgb(250 247 242 / 0.2); }
+/* after an open door the footer is the same floor, and the door has already signed the page */
+html:has([data-night]) .foot { margin-top: 0; }
+html:has([data-night]) .foot-sign { display: none; }
+/* on a phone the large mark already says the name: no second small logo under it */
+@media (max-width: 639px) { html:not(:has([data-night])) .foot-logo { display: none; } }

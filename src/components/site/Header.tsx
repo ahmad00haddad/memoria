@@ -150,6 +150,10 @@ export function Header() {
             <ChevronRight className="h-5 w-5" />{t("لوحتي")}
           </Link>
         )}
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 grid place-items-center">
+          <img src="/favicon.svg" alt="" width={28} height={28} className="h-7 w-7 dark:hidden" />
+          <img src="/favicon-dark.svg" alt="" width={28} height={28} className="hidden h-7 w-7 dark:block" />
+        </span>
         <Link to="/notifications" aria-label={t("الإشعارات")} className="relative grid h-10 w-10 place-items-center text-muted-foreground">
           <Bell className="h-5 w-5" />
           {unreadNotifs > 0 && <span key={unreadNotifs} className="elastic-dot absolute end-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[10px] text-destructive-foreground">{unreadNotifs > 9 ? "9+" : unreadNotifs}</span>}

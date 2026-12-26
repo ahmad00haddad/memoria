@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/BrandLogo";
 import { arCount } from "@/lib/ar-count";
 import { prefetchDashboardPages, currentUidSync } from "@/lib/page-cache";
 import { Lightbulb, Settings, ScrollText, Tag, HelpCircle, CreditCard, Gift, ExternalLink } from "lucide-react";
@@ -660,7 +661,8 @@ function Dashboard() {
         <section className="container-editorial py-6 sm:py-14 max-w-6xl">
         {/* Mobile Large Title */}
         <div className="sm:hidden mb-6 px-2 flex items-center justify-between">
-          <div>
+          <BrandMark className="me-3 h-12 w-auto shrink-0" />
+          <div className="me-auto">
             <div className="text-xs text-muted-foreground">{greeting()} · {new Date().toLocaleDateString(locale("ar-JO"), { weekday: "long", day: "numeric", month: "long" })}</div>
             <h1 className="font-serif text-3xl font-bold">{tr("اليوم")}</h1>
           </div>

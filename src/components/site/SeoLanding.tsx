@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -89,11 +90,17 @@ export function SeoLanding(props: {
           ) : list.length === 0 ? (
             <WaitlistForm city={props.city} />
           ) : (
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-8">
               {list.map((p, i) => (
-                // على الهاتف: أول ٣ مصوّرات فقط، والزر تحتها يفتح الكل
-                <li key={p.username} className={i >= 3 ? "hidden sm:block" : ""}>
-                  <Link to="/photographers/$username" params={{ username: p.username }} className="block rounded-xl border border-border bg-card p-4 hover:border-gold/40 transition">
+                // على الهاتف: أول ٤ مصوّرات فقط، والزر تحتها يفتح الكل
+                <li key={p.username} className={i >= 4 ? "hidden sm:block" : ""}>
+                  <Link to="/photographers/$username" params={{ username: p.username }} className="group block">
+                    <span className="block aspect-[3/4] overflow-hidden rounded-t-full bg-secondary">
+                      {p.cover_url
+                        ? <img src={p.cover_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]" />
+                        : <span aria-hidden className="grid h-full place-items-center font-serif text-5xl text-gold/50">{(p.display_name ?? p.username).charAt(0)}</span>}
+                    </span>
+                    <span aria-hidden className="mb-3 block h-px bg-gradient-to-l from-gold to-transparent ltr:bg-gradient-to-r" />
                     <div className="font-serif text-lg">{tx(p.display_name)}</div>
                     <div className="text-xs text-muted-foreground mt-1">{[p.city, p.tagline].filter(Boolean).join(" · ")}</div>
                   </Link>
@@ -108,10 +115,10 @@ export function SeoLanding(props: {
           )}
 
           <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-3 sm:mb-4">{t("أسئلة شائعة")}</h2>
-          <div className="space-y-3">
+          <div className="border-t border-border">
             {props.faqs.map((f) => (
-              <details key={f.q} className="rounded-xl border border-border bg-card p-4">
-                <summary className="cursor-pointer font-medium">{tx(f.q)}</summary>
+              <details key={f.q} className="group border-b border-border py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">{tx(f.q)}<ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" /></summary>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{tx(f.a)}</p>
               </details>
             ))}
