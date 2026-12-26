@@ -429,7 +429,7 @@ function TrackingPage() {
                 {here.cta && here.target && (
                   <button
                     onClick={() => document.getElementById(here.target!)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-charcoal transition-transform active:scale-95"
+                    className="halo mt-5 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-charcoal transition-transform active:scale-95"
                   >
                     {tx(here.cta)}
                   </button>

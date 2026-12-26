@@ -622,7 +622,7 @@ function Landing() {
         <OpenDoor title={tr("ليومٍ لا يتكرّر.")}>
           <Link
             to={forBride ? "/search" : "/photographers/join"}
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 halo rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]"
           >
             {forBride ? tr("ابحثي عن مصوّرة") : tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
           </Link>

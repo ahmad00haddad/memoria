@@ -3,20 +3,22 @@ import { t as tr } from "@/i18n";
 
 /**
  * The one-time opening: the calm logo motion from docs/brand/halesse/motion.
- * The h draws itself, the light comes out of its door, then the overlay fades
+ * The h draws itself, the light comes out of its door, then the visitor walks
+ * through it: the door grows past the screen as the overlay fades
  * and the page's own entrance replays through onReveal.
- * Shown on a browser's first visit only (see lib/intro), under 3s, skippable.
+ * Shown on a browser's first visit only (see lib/intro), under 2.5s, skippable.
  *
  * Rendered on the server for first visits and animated with CSS alone, so it
  * starts with the first paint and the page never flashes first.
  */
-const REVEAL_AT = 2400;
-const DONE_AT = 3000;
+const REVEAL_AT = 1600;
+const DONE_AT = 2250;
 
 // logo-animated.svg as it is; the line takes the mark-dark colour on the dark ground
-const CSS = `.hl-s{stroke-dasharray:1;animation:hl-d 1.1s cubic-bezier(.6,0,.2,1) both}.hl-a{animation-delay:.35s}.hl-c{r:420px;animation:hl-l 1.2s 1.05s cubic-bezier(.2,.7,.2,1) both}
+const CSS = `.hl-s{stroke-dasharray:1;animation:hl-d .8s cubic-bezier(.6,0,.2,1) both}.hl-a{animation-delay:.25s}.hl-c{r:420px;animation:hl-l .85s .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes hl-d{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}@keyframes hl-l{from{r:0px}to{r:420px}}
-@media (prefers-reduced-motion:reduce){.hl-s,.hl-c{animation:none}}`;
+.hl-in{transform:scale(11);transition:transform .65s cubic-bezier(.7,0,.3,1)}
+@media (prefers-reduced-motion:reduce){.hl-s,.hl-c{animation:none}.hl-in{transform:none}}`;
 
 export function FirstVisitIntro({ onReveal }: { onReveal: () => void }) {
   const [phase, setPhase] = useState<"play" | "reveal" | "done">("play");
@@ -58,10 +60,10 @@ export function FirstVisitIntro({ onReveal }: { onReveal: () => void }) {
     <div
       aria-hidden
       onClick={() => setPhase((p) => (p === "play" ? "reveal" : p))}
-      className={`fixed inset-0 z-[9999] grid cursor-pointer select-none place-items-center overflow-hidden bg-[#FAF7F2] text-[#2E2622] transition-[opacity,background-color,color] duration-500 dark:bg-[#2E2622] dark:text-[#FAF7F2] ${revealing ? "opacity-0" : ""}`}
+      className={`fixed inset-0 z-[9999] grid cursor-pointer select-none place-items-center overflow-hidden bg-[#FAF7F2] text-[#2E2622] transition-[opacity,background-color,color] duration-500 ${revealing ? "delay-150" : ""} dark:bg-[#2E2622] dark:text-[#FAF7F2] ${revealing ? "opacity-0" : ""}`}
     >
       <style>{CSS}</style>
-      <svg viewBox="0 0 512 512" className="h-[34vmin] min-h-36 w-[34vmin] min-w-36">
+      <svg viewBox="0 0 512 512" className={`h-[34vmin] min-h-36 w-[34vmin] min-w-36 origin-[36%_66%] ${revealing ? "hl-in" : ""}`}>
         <g transform="translate(-14.75 0)">
           <clipPath id="hl-k"><circle className="hl-c" cx="198" cy="262" r="420" /></clipPath>
           <path clipPath="url(#hl-k)" fill="#C9AC92" d="M140 262a58 58 0 0 1 116 0V270C256 372 330 440 470 462H140z" />

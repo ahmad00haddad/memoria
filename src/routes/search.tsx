@@ -1,7 +1,7 @@
 import { useHideOnScroll } from "@/hooks/use-hide-on-scroll";
 import { jordanToday } from "@/lib/validation";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { forwardRef, useEffect, useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-router";
+import { forwardRef, useEffect, useMemo, useState, useLayoutEffect } from "react";
 import { VerifiedBadge } from "@/components/VerifiedBadge";
 import { Search, Star, X, SlidersHorizontal, BadgeCheck, Heart } from "lucide-react";
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
@@ -9,6 +9,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { DoorHead } from "@/components/site/DoorScene";
 import { GridSkeleton } from "@/components/ui/loading";
+import { comingBack, walkIn, walkOut } from "@/lib/door-walk";
 import { SkeletonCard } from "@/components/ui/SkeletonCard";
 import { EmptyState } from "@/components/ui/empty-state";
 import { WaitlistForm } from "@/components/search/WaitlistForm";
@@ -116,6 +117,9 @@ function SearchPage() {
     return () => window.removeEventListener("memoria-favs-change", onFav);
   }, []);
   const navigate = useNavigate();
+  const router = useRouter();
+  // before the first paint: the page we are leaving is still the resolved one
+  useLayoutEffect(() => { void walkOut(router.state.resolvedLocation?.pathname ?? ""); }, [router]);
 
   const runSearch = useServerFn(searchPhotographers);
   const runCities = useServerFn(listPublishedCities);
@@ -804,12 +808,13 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
   };
 
   const ease = [0.22, 1, 0.36, 1] as const;
+  const [back] = useState(comingBack);
   return (
     <motion.div
       ref={ref}
       layout="position"
       className="elastic-press-soft"
-      initial={{ opacity: 0, y: 40, scale: 0.96, filter: "blur(8px)" }}
+      initial={back ? false : { opacity: 0, y: 40, scale: 0.96, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       exit={{ opacity: 0, scale: 0.92, filter: "blur(6px)", transition: { duration: 0.3, ease } }}
       viewport={{ once: true, amount: 0.1 }}
@@ -826,6 +831,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
         to="/photographers/$username"
         params={{ username: p.username }}
         className="block"
+        onClick={(e) => { if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) walkIn(p.username, p.cover_url); }}
       >
         <motion.div whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 380, damping: 28 }} className="group relative">
           <button
@@ -850,7 +856,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
           {/* الصورة داخل باب هالِس، والخط الرفيع حوله يظهر عند المرور */}
           <div className="relative">
             <div aria-hidden className="absolute -inset-x-2 -top-2 bottom-0 rounded-t-full border border-b-0 border-foreground/50 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:-inset-x-2.5 sm:-top-2.5" />
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-secondary">
+            <div data-door={p.username} className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-secondary">
               {p.cover_url ? (
                 <ProgressiveImg
                   src={p.cover_url}

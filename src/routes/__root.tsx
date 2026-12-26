@@ -28,6 +28,7 @@ import { ClientTour } from "@/components/ClientTour";
 const PhotographerTour = lazy(() => import("@/components/PhotographerTour").then((m) => ({ default: m.PhotographerTour })));
 import { IntroContext, markIntroSeen, readIntro } from "@/lib/intro";
 import { FirstVisitIntro } from "@/components/site/FirstVisitIntro";
+import { followLight, lightNow } from "@/lib/living-light";
 import { getLang, dirOf, LANG_COOKIE } from "@/i18n";
 import { t as tr } from "@/i18n";
 
@@ -233,7 +234,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={getLang()} dir={dirOf(getLang())} suppressHydrationWarning>
+    <html lang={getLang()} dir={dirOf(getLang())} data-light={lightNow()} suppressHydrationWarning>
       <head>
         {/* أول شي بالصفحة: إذا فشل تحميل ملف من /assets/ (نشر جديد بدّل الملفات، أو المتصفح احتفظ بنسخة 404/503)
             الصفحة بتعلق على "جارٍ التحميل". نجيب الملفات من جديد متجاوزين الـ cache ونعيد التحميل مرة وحدة بس. */}
@@ -254,6 +255,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+  useEffect(() => followLight(), []);
   const router = useRouter();
 
   useEffect(() => {
