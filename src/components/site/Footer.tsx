@@ -46,7 +46,7 @@ export function Footer({ afterDoor = false }: { afterDoor?: boolean }) {
   const inApp = /^\/(dashboard|admin|notifications|onboarding|login|forgot-password|reset-password|recover|photographers\/join|track\/|contracts\/|review\/|offer\/|ask\/)/.test(pathname);
 
   return (
-    <footer className={`foot relative ${afterDoor ? "" : minimal ? "mt-6" : "mt-12 sm:mt-16"} bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
+    <footer className={`foot ${minimal ? "sticky top-[100vh]" : "relative"} ${afterDoor ? "" : minimal ? "mt-6" : "mt-12 sm:mt-16"} bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
       {!inApp && !afterDoor && !minimal && (
         <div className="container-editorial flex items-center justify-between gap-4 py-7 sm:py-10">
           <p className="font-serif text-[27px] !leading-[1.4] sm:text-[44px]">{t("ليومٍ لا يتكرّر.")}</p>

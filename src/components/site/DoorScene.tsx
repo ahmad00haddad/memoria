@@ -41,7 +41,7 @@ export function LivingMark({
           d="M80 58.5V453.5M80 262a118 118 0 0 1 236 0V292"
           fill="none"
           stroke="currentColor"
-          strokeWidth={night ? 9 : 6}
+          strokeWidth={night ? 9 : children ? 3 : 5}
           strokeLinecap="round"
         />
       </svg>
