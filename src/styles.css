@@ -322,6 +322,14 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
   padding-inline: 1.25rem;
 }
 
+/* Small print in the footer */
+@utility site-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  @media (min-width: 40rem) { font-size: 0.875rem; }
+}
+
 @utility font-script {
   font-family: var(--script);
   font-weight: 400;

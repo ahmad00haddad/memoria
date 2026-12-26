@@ -5,7 +5,6 @@ import { useAuthState } from "@/hooks/use-auth-state";
 import { startTour } from "@/components/ClientTour";
 import { startPhotographerTour } from "@/components/tour-start";
 import { BrandLogo, BrandMark } from "@/components/site/BrandLogo";
-import { DrawRule } from "@/components/site/Reveal";
 import { SUPPORT_WHATSAPP_LABEL, SUPPORT_WHATSAPP_URL } from "@/lib/support";
 import { t } from "@/i18n";
 
@@ -24,8 +23,8 @@ function FooterSection({ id, title, open, onToggle, children }: { id: string; ti
         <span>{title}</span>
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
-      <div className="hidden sm:block text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">{title}</div>
-      <ul id={`footer-${id}`} className={`space-y-2 pb-3 sm:pb-0 ${open ? "block" : "hidden"} sm:block`}>
+      <div className="site-meta hidden sm:block text-muted-foreground mb-3">{title}</div>
+      <ul id={`footer-${id}`} className={`space-y-1 pb-3 sm:pb-0 ${open ? "block" : "hidden"} sm:block`}>
         {children}
       </ul>
     </div>
@@ -40,24 +39,25 @@ export function Footer({ afterDoor = false }: { afterDoor?: boolean }) {
   // داخل أدوات العمل على الهاتف لا نعرض تذييل التسويق: يضيف شاشة تمرير كاملة بلا فائدة
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const nav = useNavigate();
+  // The missing-profile page uses this footer. Published profiles and their previews use PhotographerFooter.
+  const profileFallback = useRouterState({ select: (s) => s.matches.some((m) => m.routeId === "/photographers/$username") });
+  const minimal = profileFallback || /^\/(login|forgot-password|reset-password|recover|photographers\/join)\/?$/.test(pathname);
   // وكذلك صفحات الدخول والتسجيل: نموذج واحد مركّز، والتذييل يشتت
   const inApp = /^\/(dashboard|admin|notifications|onboarding|login|forgot-password|reset-password|recover|photographers\/join|track\/|contracts\/|review\/|offer\/|ask\/)/.test(pathname);
 
   return (
-    <footer className={`foot relative ${afterDoor ? "" : "mt-12 sm:mt-24"} bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
-      {/* التوقيع: الرمز واقف على خط الأرض. بعد الباب المفتوح لا يلزم: الباب نفسه هو التوقيع */}
-      {!inApp && !afterDoor && (
-        <div className="container-editorial flex items-end justify-between gap-6 pt-14 sm:pt-20">
-          <p className="pb-8 font-serif text-3xl !leading-[1.4] sm:pb-12 sm:text-6xl">{t("ليومٍ لا يتكرّر.")}</p>
-          <BrandMark className="h-36 w-auto shrink-0 text-ivory sm:h-60" />
+    <footer className={`foot ${minimal ? "sticky top-[100vh]" : "relative"} ${afterDoor ? "" : minimal ? "mt-6" : "mt-12 sm:mt-16"} bg-charcoal text-ivory ${inApp ? "hidden sm:block" : ""}`}>
+      {!inApp && !afterDoor && !minimal && (
+        <div className="container-editorial flex items-center justify-between gap-4 py-7 sm:py-10">
+          <p className="font-serif text-[27px] !leading-[1.4] sm:text-[44px]">{t("ليومٍ لا يتكرّر.")}</p>
+          <BrandMark className="h-[88px] w-auto shrink-0 text-ivory sm:h-36" />
         </div>
       )}
-      <DrawRule className="h-px bg-ivory/20" duration={1.8} />
-      <div className="container-editorial py-8 sm:py-12 grid gap-0 sm:gap-8 sm:grid-cols-5 text-sm">
+      <div className={minimal ? "hidden" : "container-editorial grid border-t border-ivory/15 py-4 text-sm [overflow-wrap:anywhere] sm:grid-cols-3 sm:gap-6 sm:py-8 lg:grid-cols-5"}>
         <div className={`pb-4 sm:pb-0 ${afterDoor ? "" : "max-sm:hidden"}`}>
-          <BrandLogo onDark className="mb-3" />
+          {(inApp || afterDoor) && <BrandLogo onDark className={afterDoor ? "mb-3 sm:hidden" : "mb-3"} />}
           <p className="text-muted-foreground leading-relaxed hidden sm:block">{t("ليومٍ لا يتكرّر. منصّة لحجز مصوّرات الأعراس والمناسبات في الأردن.")}</p>
-          <p className="text-xs text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>
+          <p className="site-meta text-muted-foreground mt-3 hidden sm:block">{t("للدعم:")}{" "}<a href="mailto:ahmad000haddad@gmail.com" className="inline-block py-1.5 hover:text-gold">ahmad000haddad@gmail.com</a></p>
         </div>
         <FooterSection id="clients" title={t("للعرائس")} open={openSection === "clients"} onToggle={toggle}>
             <li><Link to="/search" className="inline-block py-1.5 hover:text-gold">{t("ابحثي عن مصوّرة")}</Link></li>
@@ -92,9 +92,9 @@ export function Footer({ afterDoor = false }: { afterDoor?: boolean }) {
             <li className="hidden sm:list-item"><Link to="/terms" className="inline-block py-1.5 hover:text-gold">{t("الشروط والأحكام")}</Link></li>
         </FooterSection>
       </div>
-      <div className="border-t border-border/60 py-4 text-center text-xs text-muted-foreground">
+      <div className="site-meta border-t border-border/60 px-4 py-4 text-center text-muted-foreground">
         {/* على الهاتف: الروابط القانونية سطر واحد صغير بدل قائمة كاملة */}
-        <div className="sm:hidden mb-2 flex flex-wrap items-center justify-center gap-x-2">
+        <div className={`${minimal ? "" : "sm:hidden"} mb-2 flex flex-wrap items-center justify-center gap-x-2`}>
           <Link to="/privacy" className="inline-block py-1.5 hover:text-gold">{t("سياسة الخصوصية")}</Link>
           <span aria-hidden>·</span>
           <Link to="/terms" className="inline-block py-1.5 hover:text-gold">{t("الشروط والأحكام")}</Link>
@@ -118,7 +118,7 @@ export function Footer({ afterDoor = false }: { afterDoor?: boolean }) {
         </div>
       </div>
       {/* مساحة للشريط السفلي الثابت على الهاتف كي لا يغطي آخر سطر */}
-      <div aria-hidden className="h-[calc(6rem+env(safe-area-inset-bottom))] sm:hidden" />
+      <div aria-hidden className={minimal ? "h-[env(safe-area-inset-bottom)] sm:hidden" : "h-[calc(6rem+env(safe-area-inset-bottom))] sm:hidden"} />
     </footer>
   );
 }
