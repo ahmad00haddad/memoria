@@ -14,7 +14,7 @@ import { Footer } from "@/components/site/Footer";
 import heroImg from "@/assets/hero-bride.jpg";
 import doorBride from "@/assets/door-bride.jpg";
 import doorPhotographer from "@/assets/door-photographer.jpg";
-import { DoorLink, LightSteps, LivingMark, OpenDoor } from "@/components/site/DoorScene";
+import { DoorLink, LightSteps, OpenDoor, PhotoDoor } from "@/components/site/DoorScene";
 import { useAuthState } from "@/hooks/use-auth-state";
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -393,8 +393,8 @@ function Landing() {
               </motion.div>
             </motion.div>
 
-            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-4 sm:gap-6">
-              <LivingMark className="w-[62%] max-w-[320px]">
+            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-7 pt-16 sm:gap-10 sm:pt-20 lg:pt-12">
+              <PhotoDoor>
                 <img
                   src={heroImg}
                   fetchPriority="high"
@@ -404,7 +404,7 @@ function Landing() {
                   height={1420}
                   className="h-full w-full object-cover object-top"
                 />
-              </LivingMark>
+              </PhotoDoor>
               {/* the price stands in the light */}
               <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative min-w-0 pb-5 sm:pb-8 max-w-[170px] [overflow-wrap:anywhere]">
                 <div className="site-meta text-muted-foreground">{tr("سعر فوري")}</div>

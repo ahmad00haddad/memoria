@@ -3,14 +3,12 @@ import { ArrowLeft, Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 // The mark's original coordinates. Reserve the full h in layout and let only the light
-// extend into the caption. The photograph occupies x=140..256, y=204..462.
+// extend into the caption. Photographs use PhotoDoor below.
 export function LivingMark({
   className = "",
-  children,
   night = false,
 }: {
   className?: string;
-  children?: ReactNode;
   night?: boolean;
 }) {
   const light = night ? "night-light" : "door-light";
@@ -34,22 +32,44 @@ export function LivingMark({
           )}
         </defs>
         <path d="M255 270C256 372 330 440 470 462H255Z" fill={`url(#${light})`} />
-        {!children && (
-          <path d="M140 462V262a58 58 0 0 1 116 0V462Z" fill={night ? "url(#night-door)" : "#C9AC92"} />
-        )}
+        <path d="M140 462V262a58 58 0 0 1 116 0V462Z" fill={night ? "url(#night-door)" : "#C9AC92"} />
         <path
           d="M80 58.5V453.5M80 262a118 118 0 0 1 236 0V292"
           fill="none"
           stroke="currentColor"
-          strokeWidth={night ? 9 : children ? 3 : 5}
+          strokeWidth={night ? 9 : 5}
           strokeLinecap="round"
         />
       </svg>
-      {children && (
-        <div className="absolute inset-x-[calc(70/256*100%)] top-[calc(154/412*100%)] bottom-0 overflow-hidden rounded-t-full">
-          {children}
-        </div>
-      )}
+    </div>
+  );
+}
+
+/** A photograph standing in the door. The door is wider than in the mark so the person stays large;
+ *  its width is the photo's width, and the line and the light reach outside it. */
+export function PhotoDoor({ children }: { children: ReactNode }) {
+  return (
+    <div dir="ltr" className="relative ml-5 aspect-[300/640] w-[52%] max-w-[210px] shrink-0 sm:ml-7 sm:max-w-[250px] lg:max-w-[272px]">
+      <svg aria-hidden viewBox="0 0 300 640" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
+        <defs>
+          <linearGradient id="photo-light" gradientUnits="userSpaceOnUse" x1="280" y1="0" x2="880" y2="0">
+            <stop offset="0" stopColor="#C9AC92" stopOpacity="0.62" />
+            <stop offset="0.45" stopColor="#C9AC92" stopOpacity="0.26" />
+            <stop offset="1" stopColor="#C9AC92" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M298 176C300 360 480 520 900 640H0V600Z" fill="url(#photo-light)" className="dark:opacity-50" />
+        <path
+          d="M-32 -96V640M-32 150A182 182 0 0 1 332 150V214"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          className="text-foreground/70"
+        />
+      </svg>
+      <div className="absolute inset-0 overflow-hidden rounded-t-full">{children}</div>
     </div>
   );
 }
@@ -85,9 +105,9 @@ export function DoorHero({
           </p>
           {children && <div className="mt-8 flex flex-wrap items-center gap-3">{children}</div>}
         </div>
-        <div className="flex items-end gap-4 sm:gap-6 lg:col-span-5 rtl:flex-row-reverse">
-          <LivingMark className="w-[62%] max-w-[320px]">
-            {img && (
+        <div className={`flex items-end lg:col-span-5 rtl:flex-row-reverse ${img ? "gap-7 pt-14 sm:gap-10 lg:pt-12" : "gap-4 sm:gap-6"}`}>
+          {img ? (
+            <PhotoDoor>
               <img
                 src={img}
                 alt={alt}
@@ -95,8 +115,10 @@ export function DoorHero({
                 decoding="async"
                 className="h-full w-full object-cover object-top"
               />
-            )}
-          </LivingMark>
+            </PhotoDoor>
+          ) : (
+            <LivingMark className="w-[62%] max-w-[320px]" />
+          )}
           {aside && <div className="relative min-w-0 max-w-[170px] pb-5 [overflow-wrap:anywhere] sm:pb-8">{aside}</div>}
         </div>
       </div>
