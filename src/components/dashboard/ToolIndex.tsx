@@ -75,14 +75,14 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
       variants={staggerContainer}
       initial="hidden"
       animate="visible"
-      className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
+      className="grid grid-cols-2 gap-x-5 gap-y-2 sm:grid-cols-3 lg:grid-cols-4"
     >
       {tools.map((t) => {
         const isNew = visited !== null && !visited.has(t.key);
         const inner = (
           <>
             <div className="flex items-start justify-between gap-2">
-              <span className="grid h-12 w-9 place-items-center rounded-t-full bg-secondary pt-1.5 text-foreground/70 transition duration-300 group-hover:-translate-y-0.5 group-hover:text-gold [&_svg]:h-[18px] [&_svg]:w-[18px]">
+              <span className="text-muted-foreground group-hover:text-foreground [&_svg]:size-5 [&_svg]:stroke-[1.5]">
                 {tx(t.icon)}
               </span>
               {t.badge ? (
@@ -95,13 +95,13 @@ export function ToolIndex({ tools }: { tools: Tool[] }) {
               ) : null}
             </div>
             <div className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-sm font-medium">{tx(t.title)}</span>
+              <span className="site-action [overflow-wrap:anywhere]">{tx(t.title)}</span>
               <ArrowLeft className="h-3.5 w-3.5 text-muted-foreground opacity-0 transition duration-300 group-hover:-translate-x-0.5 group-hover:text-gold group-hover:opacity-100" />
             </div>
-            {t.hint && <p className="mt-0.5 text-xs text-muted-foreground line-clamp-1">{tx(t.hint)}</p>}
+            {t.hint && <p className="mt-0.5 site-meta text-muted-foreground line-clamp-1">{tx(t.hint)}</p>}
           </>
         );
-        const cls = "group block rounded-xl border border-border bg-card p-4 transition-colors duration-300 hover:border-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+        const cls = "group block h-full border-t border-border py-5 hover:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
         const onClick = () => markVisited(t.key);
         return (
           <motion.div key={t.key} variants={fadeUp}>

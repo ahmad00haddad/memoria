@@ -20,9 +20,9 @@ function PrivacyPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-12 max-w-3xl">
-        <DoorHead eyebrow={tr("سياسة الخصوصية")} title={tr("خصوصيتكِ أمانة")}><span className="text-sm">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</span></DoorHead>
+        <DoorHead eyebrow={tr("سياسة الخصوصية")} title={tr("خصوصيتكِ أمانة")}><span className="site-meta">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</span></DoorHead>
 
-        <section className="prose prose-sm dark:prose-invert max-w-none space-y-5 sm:space-y-6 leading-relaxed sm:leading-loose">
+        <section className="prose prose-sm dark:prose-invert max-w-none site-copy space-y-6 sm:space-y-8">
           <Block t={tr("1. البيانات التي نجمعها")}>
             {tr("عند إرسال طلب حجز نجمع: الاسم، رقم الهاتف، البريد الإلكتروني، تاريخ المناسبة، موقعها، تفاصيل الباقة، وملاحظاتكِ. عند رفع إثبات الدفع نخزّن الصورة في تخزين آمن مرتبط بحجزكِ فقط.")}
           </Block>
@@ -60,8 +60,8 @@ function PrivacyPage() {
 function Block({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-serif text-lg sm:text-xl mb-1.5 sm:mb-2">{tx(t)}</h2>
-      <p className="text-muted-foreground">{children}</p>
+      <h2 className="site-title mb-1.5 sm:mb-2">{tx(t)}</h2>
+      <p>{children}</p>
     </div>
   );
 }

@@ -192,7 +192,7 @@ function ReportsPage() {
                     initial={{ height: 0 }}
                     animate={{ height: `${(m.revenue / peak) * 100}%` }}
                     transition={{ delay: i * 0.04, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className={`w-full max-w-[44px] rounded-t-full transition-colors ${isLast ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" : "bg-gold/55 group-hover:bg-gold/80"}`}
+                    className={`w-full max-w-[44px] transition-colors ${isLast ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92]" : "bg-gold/55 group-hover:bg-gold/80"}`}
                     style={{ minHeight: m.revenue > 0 ? 4 : 0 }}
                   />
                   <div className={`text-[10px] whitespace-nowrap ${isLast ? "max-sm:self-end" : ""} ${i % 3 === 2 ? "" : "max-sm:invisible"} ${isLast ? "text-foreground font-medium" : "text-muted-foreground"}`}>{tx(m.label)}</div>
@@ -264,10 +264,10 @@ function ReportsPage() {
 
 function Stat({ icon, label, value, sub, subColor }: { icon: any; label: string; value: any; sub?: string; subColor?: string }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-5">
-      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2 [&_svg]:h-4 [&_svg]:w-4">{tx(icon)}<span>{tx(label)}</span></div>
+    <div className="min-w-0 border-t border-border py-5 [overflow-wrap:anywhere]">
+      <div className="site-meta mb-3 flex items-center gap-3 text-muted-foreground [&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:stroke-[1.5]">{tx(icon)}<span>{tx(label)}</span></div>
       <div className="font-serif text-3xl tabular-nums">{tx(value)}</div>
-      {sub && <div className={["text-xs mt-1", subColor ?? "text-muted-foreground"].join(" ")}>{tx(sub)}</div>}
+      {sub && <div className={["site-meta mt-1", subColor ?? "text-muted-foreground"].join(" ")}>{tx(sub)}</div>}
     </div>
   );
 }

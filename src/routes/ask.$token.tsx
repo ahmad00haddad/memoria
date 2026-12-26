@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHead, LightDoor } from "@/components/site/DoorScene";
+import { DoorHead } from "@/components/site/DoorScene";
 import { PageLoader } from "@/components/ui/loading";
 import { getQuestionByToken } from "@/lib/questions.functions";
 import { t, tx, locale } from "@/i18n";
@@ -35,7 +35,6 @@ function AskPage() {
       <section className="container-editorial max-w-xl py-6 sm:py-12">
         {!q ? (
           <div className="text-center">
-            <LightDoor className="mx-auto mb-6 w-11" />
             <p className="text-muted-foreground">{t("الرابط غير صالح.")}</p>
           </div>
         ) : (

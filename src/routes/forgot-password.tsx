@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { emailTypoSuggestion } from "@/lib/form-hints";
 import { useState } from "react";
 import { Header } from "@/components/site/Header";
-import { LightDoor } from "@/components/site/DoorScene";
 import { Footer } from "@/components/site/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -45,9 +44,8 @@ function ForgotPasswordPage() {
       <Header />
       <div className="container-editorial py-12 max-w-md">
         <div className="text-center mb-8">
-          <LightDoor className="mx-auto mb-6 w-11" />
-          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("استعادة الوصول")}</div>
-          <h1 className="font-serif text-4xl">{t("نسيتِ كلمة المرور؟")}</h1>
+          <div className="site-meta text-muted-foreground mb-3">{t("استعادة الوصول")}</div>
+          <h1 className="site-section">{t("نسيتِ كلمة المرور؟")}</h1>
         </div>
         {sent ? (
           <div className="bg-card border border-border rounded-xl p-6 text-center">
@@ -80,7 +78,7 @@ function ForgotPasswordPage() {
                 </button>
               )}
             </label>
-            <button disabled={loading} className="w-full bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal disabled:opacity-60 inline-flex items-center justify-center gap-2">
+            <button disabled={loading} className="site-action w-full bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal disabled:opacity-60 inline-flex items-center justify-center gap-2">
               <Mail className="h-4 w-4" />
               {loading ? t("جاري الإرسال…") : t("إرسال رابط الاستعادة")}
             </button>

@@ -76,15 +76,15 @@ export function SeoLanding(props: {
       <main>
         <article className="container-editorial max-w-3xl py-8 sm:py-16">
           <DoorHead title={tx(props.h1)}>
-            <p className="text-base sm:text-lg">{tx(props.intro)}</p>
+            <p className="site-copy">{tx(props.intro)}</p>
           </DoorHead>
           {props.paragraphs.map((p, i) => (
-            <p key={i} className="leading-relaxed sm:leading-loose mb-4 sm:mb-5">{tx(p)}</p>
+            <p key={i} className="site-copy mb-4 sm:mb-5">{tx(p)}</p>
           ))}
-          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على هالِس")}</h2>
-          <p className="leading-relaxed sm:leading-loose mb-5">{t("{0} للتفاصيل الكاملة اقرئي", [HOW_BOOKING])}{" "}<Link to="/guide" className="text-gold underline">{t("دليل الحجز")}</Link>.</p>
+          <h2 className="site-section mt-8 sm:mt-10 mb-2 sm:mb-3">{t("كيف يتم الحجز على هالِس")}</h2>
+          <p className="site-copy mb-5">{t("{0} للتفاصيل الكاملة اقرئي", [HOW_BOOKING])}{" "}<Link to="/guide" className="text-gold underline">{t("دليل الحجز")}</Link>.</p>
 
-          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-10 mb-3 sm:mb-4">{props.cityLabel ? t("مصوّرات في {0}", [props.cityLabel]) : t("مصوّرات منشورة")}</h2>
+          <h2 className="site-section mt-8 sm:mt-10 mb-3 sm:mb-4">{props.cityLabel ? t("مصوّرات في {0}", [props.cityLabel]) : t("مصوّرات منشورة")}</h2>
           {q.isLoading ? (
             <p className="text-sm text-muted-foreground">{t("جارٍ التحميل…")}</p>
           ) : list.length === 0 ? (
@@ -98,11 +98,11 @@ export function SeoLanding(props: {
                     <span className="block aspect-[3/4] overflow-hidden rounded-t-full bg-secondary">
                       {p.cover_url
                         ? <img src={p.cover_url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]" />
-                        : <span aria-hidden className="grid h-full place-items-center font-serif text-5xl text-gold/50">{(p.display_name ?? p.username).charAt(0)}</span>}
+                        : <span aria-hidden className="grid h-full place-items-center font-serif text-5xl text-muted-foreground">{(p.display_name ?? p.username).charAt(0)}</span>}
                     </span>
                     <span aria-hidden className="mb-3 block h-px bg-gradient-to-l from-gold to-transparent ltr:bg-gradient-to-r" />
-                    <div className="font-serif text-lg">{tx(p.display_name)}</div>
-                    <div className="text-xs text-muted-foreground mt-1">{[p.city, p.tagline].filter(Boolean).join(" · ")}</div>
+                    <div className="site-title">{tx(p.display_name)}</div>
+                    <div className="site-meta text-muted-foreground mt-1 [overflow-wrap:anywhere]">{[p.city, p.tagline].filter(Boolean).join(" · ")}</div>
                   </Link>
                 </li>
               ))}
@@ -114,25 +114,25 @@ export function SeoLanding(props: {
             </a>
           )}
 
-          <h2 className="font-serif text-xl sm:text-2xl mt-8 sm:mt-12 mb-3 sm:mb-4">{t("أسئلة شائعة")}</h2>
+          <h2 className="site-section mt-8 sm:mt-12 mb-3 sm:mb-4">{t("أسئلة شائعة")}</h2>
           <div className="border-t border-border">
             {props.faqs.map((f) => (
               <details key={f.q} className="group border-b border-border py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">{tx(f.q)}<ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-180" /></summary>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{tx(f.a)}</p>
+                <p className="site-copy mt-2">{tx(f.a)}</p>
               </details>
             ))}
           </div>
 
-          <h2 className="font-serif text-xl mt-8 sm:mt-12 mb-3">{tx(props.linksTitle)}</h2>
+          <h2 className="site-section mt-8 sm:mt-12 mb-3">{tx(props.linksTitle)}</h2>
           <ul className="flex flex-wrap gap-2">
             {props.links.map((l) => (
               <li key={l.to}>
-                <a href={l.to} className="inline-block rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{tx(l.label)}</a>
+                <a href={l.to} className="inline-block rounded-full border border-border px-4 py-2 site-action hover:bg-secondary">{tx(l.label)}</a>
               </li>
             ))}
-            <li><Link to="/guide" className="inline-block rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{t("دليل الحجز")}</Link></li>
-            <li><a href="/blog" className="inline-block rounded-full border border-border px-4 py-2 text-sm hover:bg-secondary">{t("المدوّنة")}</a></li>
+            <li><Link to="/guide" className="inline-block rounded-full border border-border px-4 py-2 site-action hover:bg-secondary">{t("دليل الحجز")}</Link></li>
+            <li><a href="/blog" className="inline-block rounded-full border border-border px-4 py-2 site-action hover:bg-secondary">{t("المدوّنة")}</a></li>
           </ul>
         </article>
       </main>

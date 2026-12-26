@@ -72,24 +72,24 @@ function FaqPage() {
         </div>
 
         <div className={group === "c" ? "" : "hidden sm:block"}>
-        <h2 className="hidden sm:block font-serif text-2xl mb-4">{t("للعميلات")}</h2>
+        <h2 className="hidden sm:block site-section mb-4">{t("للعميلات")}</h2>
         <Accordion type="single" collapsible className="sm:mb-10">
           {clientQ.map((q, i) => (
             <RiseIn key={i} cols={1}><AccordionItem value={`c-${i}`}>
-              <AccordionTrigger className="text-start">{tx(q.q)}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-loose">{tx(q.a)}</AccordionContent>
+              <AccordionTrigger className="site-title text-start text-xl sm:text-2xl">{tx(q.q)}</AccordionTrigger>
+              <AccordionContent className="site-copy">{tx(q.a)}</AccordionContent>
             </AccordionItem></RiseIn>
           ))}
         </Accordion>
         </div>
 
         <div className={group === "p" ? "" : "hidden sm:block"}>
-        <h2 className="hidden sm:block font-serif text-2xl mb-4">{t("للمصوّرات")}</h2>
+        <h2 className="hidden sm:block site-section mb-4">{t("للمصوّرات")}</h2>
         <Accordion type="single" collapsible>
           {photographerQ.map((q, i) => (
             <RiseIn key={i} cols={1}><AccordionItem value={`p-${i}`}>
-              <AccordionTrigger className="text-start">{tx(q.q)}</AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-loose">{tx(q.a)}</AccordionContent>
+              <AccordionTrigger className="site-title text-start text-xl sm:text-2xl">{tx(q.q)}</AccordionTrigger>
+              <AccordionContent className="site-copy">{tx(q.a)}</AccordionContent>
             </AccordionItem></RiseIn>
           ))}
         </Accordion>

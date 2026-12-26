@@ -1,4 +1,4 @@
-import { NumberDoor } from "@/components/DoorSteps";
+import { MetricValue } from "@/components/DoorSteps";
 import { EmptyState } from "@/components/ui/empty-state";
 import { HandCoins } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -76,7 +76,7 @@ function OffersPage() {
             return (
               <div key={o.id} className="rounded-xl border border-border bg-card p-5">
                 <div className="mb-4 flex items-end gap-4 border-b border-border">
-                  <NumberDoor value={fmt(o.offered_price)} unit={t("د.أ")} lit={pending} />
+                  <MetricValue value={fmt(o.offered_price)} unit={t("د.أ")} lit={pending} />
                   <div className="min-w-0 flex-1 self-center pb-3">
                     <div className="font-serif text-xl">{tx(o.client_name)}</div>
                     <div className="mt-1 text-xs text-muted-foreground"><bdi dir="ltr" className="block">{o.client_phone}</bdi><bdi dir="ltr" className="block truncate">{o.client_email}</bdi></div>

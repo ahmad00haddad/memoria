@@ -233,7 +233,7 @@ function SearchPage() {
         <section className="container-editorial py-6 sm:py-10 md:py-12">
           {/* Mobile Large Title */}
           <div className="sm:hidden mb-6 px-2">
-            <p className="font-serif text-3xl font-medium">{tr("البحث")}</p>
+            <p className="site-headline">{tr("البحث")}</p>
           </div>
 
           <div className="hidden sm:block">
@@ -859,7 +859,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out will-change-transform group-hover:scale-[1.04]"
                 />
               ) : (
-                <div className="absolute inset-0 grid place-items-center font-serif text-5xl text-gold/50">
+                <div className="absolute inset-0 grid place-items-center font-serif text-5xl text-muted-foreground">
                   {(p.display_name ?? p.username).charAt(0)}
                 </div>
               )}
@@ -874,11 +874,11 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
           <div aria-hidden className="h-px bg-gradient-to-l from-gold to-transparent ltr:bg-gradient-to-r" />
 
           <div className="pt-4">
-            <h3 className="flex items-center gap-2 font-serif text-lg leading-snug sm:text-2xl">
+            <h3 className="flex items-center gap-2 site-title">
               <span className="truncate">{p.display_name ?? p.username}</span>
               {p.verification_status === 'verified' && <VerifiedBadge variant="icon" />}
             </h3>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 site-meta text-muted-foreground">
               {p.city && <span>{tx(p.city)}</span>}
               {p.avg_rating > 0 && (
                 <span className="inline-flex items-center gap-1 tabular-nums">
@@ -889,7 +889,7 @@ const BentoPhotographerCard = forwardRef<HTMLDivElement, { p: SearchResultItem; 
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              {p.min_price != null ? <span className="text-sm text-foreground sm:text-base">{tr("من {0} د.أ", [p.min_price])}</span> : <span />}
+              {p.min_price != null ? <span className="text-base font-semibold text-foreground">{tr("من {0} د.أ", [p.min_price])}</span> : <span />}
               <button
                 onClick={(e) => {
                   e.preventDefault();

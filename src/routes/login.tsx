@@ -5,7 +5,6 @@ import { emailTypoSuggestion } from "@/lib/form-hints";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { LightDoor } from "@/components/site/DoorScene";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -164,9 +163,8 @@ function LoginPage() {
       <Header />
       <div className="container-editorial py-12 max-w-md">
         <div className="text-center mb-8">
-          <LightDoor className="mx-auto mb-6 w-11" />
-          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("بوابة المصوّرات")}</div>
-          <h1 className="font-serif text-4xl">{t("تسجيل الدخول")}</h1>
+          <div className="site-meta text-muted-foreground mb-3">{t("بوابة المصوّرات")}</div>
+          <h1 className="site-section">{t("تسجيل الدخول")}</h1>
         </div>
         <motion.div
           animate={shakeCtl}
@@ -228,7 +226,7 @@ function LoginPage() {
           </div>
           {success && <p className="text-sm text-foreground">{tx(success)}</p>}
           {errBox}
-          <button disabled={loading} className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
+          <button disabled={loading} className="site-action w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
             {loading ? t("ندخلك…") : t("دخول")}
           </button>

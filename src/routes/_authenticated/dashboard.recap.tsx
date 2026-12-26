@@ -117,7 +117,7 @@ function RecapPage() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  className={i === 0 ? "col-span-2 mx-auto flex h-64 w-44 flex-col items-center justify-center rounded-t-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] px-4 pt-8 text-center text-[#2E2622]" : "rounded-xl border border-border bg-card p-4"}
+                  className={i === 0 ? "col-span-2 border-y border-border py-8 text-center text-foreground" : "rounded-xl border border-border bg-card p-4"}
                 >
                   <div className={`font-serif ${i === 0 ? "text-7xl leading-none" : "text-2xl"}`}>{tx(f.value)}</div>
                   <div className={i === 0 ? "mt-3 text-sm" : "mt-1 text-sm text-muted-foreground"}>{tx(f.label)}</div>

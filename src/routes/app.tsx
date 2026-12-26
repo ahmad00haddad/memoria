@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { LightDoor } from "@/components/site/DoorScene";
 import { OpeningDoor } from "@/components/DoorSteps";
 import {
   Smartphone, Download, Share2, Plus, Check, CheckCircle2, Wifi, Zap, Bell,
@@ -139,11 +138,10 @@ function AppDownloadPage() {
           transition={{ duration: 0.4 }}
           className="text-center space-y-3"
         >
-          <LightDoor className="mx-auto mb-6 w-11" />
-          <h1 className="font-serif text-3xl md:text-4xl">
+          <h1 className="site-section">
             {tx(platformHeadline[platform])}
           </h1>
-          <p className="text-muted-foreground text-sm max-w-sm mx-auto">
+          <p className="site-copy text-muted-foreground max-w-sm mx-auto">
             {t("بدون متجر · يفتح بسرعة · أيقونة على شاشتك الرئيسية")}
           </p>
         </motion.div>
@@ -181,9 +179,9 @@ function AppDownloadPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-4 border border-border rounded-xl p-4"
+                className="flex items-start gap-4 border-t border-border py-5"
               >
-                <span className="grid h-12 w-[34px] shrink-0 place-items-center rounded-t-full bg-secondary pt-1.5 font-serif text-lg text-gold">
+                <span className="w-7 shrink-0 font-serif text-2xl tabular-nums text-muted-foreground">
                   {index + 1}
                 </span>
                 <div className="flex-1">
@@ -262,9 +260,9 @@ function AppDownloadPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="flex items-start gap-4 border border-border rounded-xl p-4"
+                className="flex items-start gap-4 border-t border-border py-5"
               >
-                <span className="grid h-12 w-[34px] shrink-0 place-items-center rounded-t-full bg-secondary pt-1.5 font-serif text-lg text-gold">
+                <span className="w-7 shrink-0 font-serif text-2xl tabular-nums text-muted-foreground">
                   {index + 1}
                 </span>
                 <div className="flex-1">

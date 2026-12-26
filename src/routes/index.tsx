@@ -146,12 +146,7 @@ function Landing() {
   const [showRoleGate, setShowRoleGate] = useState(false);
   const { loading: authLoading, authed, isPhotographer, userId } = useAuthState();
   const navigate = useNavigate();
-  // The root AnimatePresence has initial={false}, which skips `initial` on first
-  // load — so self-drawing lines start from state flipped after mount instead.
   const intro = useIntro();
-  // starts drawn on return visits (no intro), otherwise flips after mount to draw
-  const [archDrawn, setArchDrawn] = useState(!intro);
-  useEffect(() => setArchDrawn(true), []);
   // A refresh restores the old scroll position, so the hero built off-screen. Start
   // the first homepage of each page load at the top (after the router's restore).
   useEffect(() => {
@@ -294,9 +289,9 @@ function Landing() {
             animate="visible"
             className="hidden sm:flex items-center gap-4 text-muted-foreground mb-10"
           >
-            <span className="eyebrow">Halesse</span>
+            <span className="site-meta text-muted-foreground">Halesse</span>
             <DrawRule onMount delay={0.3} duration={1.1} className="h-px flex-1 max-w-24 bg-gold/40" />
-            <span className="text-xs">{tr("إربد · الأردن")}</span>
+            <span className="site-meta">{tr("إربد · الأردن")}</span>
           </motion.div>
 
           <div className="grid gap-12 sm:gap-14 lg:grid-cols-12 items-end lg:items-start">
@@ -306,19 +301,19 @@ function Landing() {
               initial="hidden"
               animate="visible"
             >
-              <motion.p variants={fadeUp} className="eyebrow">
+              <motion.p variants={fadeUp} className="site-meta text-muted-foreground">
                 {forBride ? tr("منصّة حجز مصوّرات الأعراس في الأردن") : tr("لمصوّرات الأعراس في الأردن")}
               </motion.p>
               <motion.h1
                 variants={fadeUp}
-                className="font-serif text-[2.4rem] sm:text-7xl lg:text-[5.6rem] !leading-[1.25]"
+                className="site-headline"
               >
                 {forBride ? tr("من أول بحث") : tr("رابط واحد")}
-                <span className="block font-script text-gold mt-1 sm:mt-3 lg:text-[0.85em]">
+                <span className="block mt-1 sm:mt-3">
                   {forBride ? tr("حتى تستلمي صوركِ") : tr("للحجز والعربون")}
                 </span>
               </motion.h1>
-              <motion.p variants={fadeUp} className="text-lg text-muted-foreground max-w-md leading-loose">
+              <motion.p variants={fadeUp} className="site-copy max-w-md">
                 {forBride
                   ? tr("اطّلعي على سعر كل باقة والأيام المتاحة قبل أي محادثة، وأرسلي طلب الحجز خلال دقائق.")
                   : tr("ضعيه في بايو إنستغرام: زبونتكِ ترى باقاتكِ وأيامكِ المتاحة، ترسل الطلب، وترفع إيصال العربون من المكان نفسه.")}
@@ -345,7 +340,7 @@ function Landing() {
                       <input type="date" value={heroDate} min={jordanToday()} onChange={(e) => setHeroDate(e.target.value)} aria-label={tr("تاريخ العرس")} className={`w-full bg-transparent text-sm outline-none ${heroDate ? "" : "text-transparent"}`} />
                     </span>
                   </label>
-                  <button type="submit" className="group inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm text-ivory transition-all hover:gap-3 active:scale-[0.98] dark:bg-gold dark:text-charcoal">
+                  <button type="submit" className="group inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 site-action text-ivory transition-all hover:gap-3 active:scale-[0.98] dark:bg-gold dark:text-charcoal">
                     {heroDate ? tr("المتاحات") : tr("ابحثي")} <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
                   </button>
                 </motion.form>
@@ -360,7 +355,7 @@ function Landing() {
                 {authLoading || authed ? (
                   <Link
                     to="/dashboard"
-                    className={visitorRole === "client" ? "hidden" : "inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"}
+                    className={visitorRole === "client" ? "hidden" : "inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"}
                   >
                     {tr("لوحتي")}
                   </Link>
@@ -368,14 +363,14 @@ function Landing() {
                   <>
                     <Link
                       to="/photographers/join"
-                      className="inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
+                      className="inline-flex items-center gap-2 bg-charcoal text-ivory px-7 py-3.5 rounded-full site-action transition hover:opacity-90 active:scale-[0.98] dark:bg-gold dark:text-charcoal"
                     >
                       {tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
                     </Link>
-                    <Link to="/photographers/$username" params={{ username: "layla-demo" }} className="text-sm border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
+                    <Link to="/photographers/$username" params={{ username: "layla-demo" }} className="site-action border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
                       {tr("شاهدي مثالاً")}
                     </Link>
-                    <Link to="/search" className="text-sm text-muted-foreground border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
+                    <Link to="/search" className="site-action border-b border-current/40 pb-1 hover:border-gold hover:text-gold transition-colors">
                       {tr("عروس؟ ابحثي عن مصوّرة")}
                     </Link>
                   </>
@@ -398,26 +393,23 @@ function Landing() {
               </motion.div>
             </motion.div>
 
-            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-7 sm:gap-10 pt-16 sm:pt-20 lg:pt-12">
-              <LivingMark drawn={archDrawn} className="w-[52%] max-w-[210px] shrink-0 sm:max-w-[250px] lg:max-w-[272px] ml-5 sm:ml-7">
-                <motion.img
+            <div className="order-2 lg:col-span-5 flex rtl:flex-row-reverse items-end gap-4 sm:gap-6">
+              <LivingMark className="w-[62%] max-w-[320px]">
+                <img
                   src={heroImg}
                   fetchPriority="high"
                   decoding="async"
                   alt={tr("عروس في إطلالة سينمائية")}
                   width={598}
                   height={1420}
-                  initial={{ scale: 1.12 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 2.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full object-cover object-top will-change-transform"
+                  className="h-full w-full object-cover object-top"
                 />
               </LivingMark>
               {/* the price stands in the light */}
-              <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative pb-5 sm:pb-8 max-w-[170px]">
-                <div className="text-xs text-muted-foreground">{tr("سعر فوري")}</div>
-                <div className="mt-1 font-serif text-4xl tabular-nums">~<CountTo onMount locale="en" from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
-                <div className="text-xs text-muted-foreground leading-relaxed mt-2">{tr("مثال: 4 ساعات تصوير و50 صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
+              <motion.div variants={fadeUp} initial="hidden" animate="visible" className="relative min-w-0 pb-5 sm:pb-8 max-w-[170px] [overflow-wrap:anywhere]">
+                <div className="site-meta text-muted-foreground">{tr("سعر فوري")}</div>
+                <div className="mt-1 font-serif text-3xl sm:text-4xl tabular-nums">~<CountTo onMount locale="en" from={200} to={320} delay={1.1} duration={1.8} /> <span className="text-sm text-muted-foreground">{tr("د.أ")}</span></div>
+                <div className="site-meta text-muted-foreground mt-2">{tr("مثال: 4 ساعات تصوير و50 صورة معدّلة. كل مصوّرة تحدّد سعرها.")}</div>
               </motion.div>
             </div>
           </div>
@@ -436,9 +428,9 @@ function Landing() {
         >
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-4 lg:pt-16">
-              <div className="eyebrow mb-3">{tr("ابدأ من هنا")}</div>
-              <h2 className="font-serif text-4xl sm:text-5xl">{tr("من أنت؟")}</h2>
-              <p className="mt-5 hidden sm:block text-muted-foreground leading-loose max-w-xs">
+              <div className="site-meta text-muted-foreground mb-3">{tr("ابدأ من هنا")}</div>
+              <h2 className="site-section">{tr("من أنت؟")}</h2>
+              <p className="mt-5 hidden sm:block site-copy max-w-xs">
                 {tr("العروس والمصوّرة تتابعان الحجز من المكان نفسه، من تصفّح المعرض حتى استلام الصور.")}
               </p>
             </div>
@@ -456,7 +448,7 @@ function Landing() {
                   <DoorLink
                     to="/photographers/join"
                     img={doorPhotographer}
-                    eyebrow={tr("للمصوّرين")}
+                    eyebrow={tr("للمصوّرات")}
                     title={tr("مصوّرة محترفة")}
                     desc={tr("اكتبي باقاتكِ وأسعاركِ واربطي تقويم Google، فلا تصلكِ طلبات إلا على أيامكِ المتاحة.")}
                     cta={tr("انضمي إلى المنصة")}
@@ -465,7 +457,7 @@ function Landing() {
                   <DoorLink
                     to="/dashboard"
                     img={doorPhotographer}
-                    eyebrow={tr("للمصوّرين")}
+                    eyebrow={tr("للمصوّرات")}
                     title={tr("حسابك جاهز")}
                     desc={tr("الباقات والحجوزات والاشتراك تجدينها في لوحة التحكم.")}
                     cta={tr("افتحي لوحة التحكم")}
@@ -491,9 +483,9 @@ function Landing() {
         <div className="grid gap-6 sm:gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <div className="eyebrow mb-3">{tr("سير العمل")}</div>
-              <h2 className="font-serif text-4xl sm:text-5xl !leading-[1.35] sm:mb-4">{tr("كيف يمشي الحجز")}<br /><span className="font-script text-gold">{tr("خطوة بخطوة")}</span></h2>
-              <p className="hidden sm:block text-muted-foreground leading-loose max-w-xs">{tr("التفاصيل التي كانت تضيع بين رسائل الواتساب تُكتب الآن في الحجز نفسه.")}</p>
+              <div className="site-meta text-muted-foreground mb-3">{tr("سير العمل")}</div>
+              <h2 className="site-section sm:mb-4">{tr("كيف يمشي الحجز")}<br /><span>{tr("خطوة بخطوة")}</span></h2>
+              <p className="hidden sm:block site-copy max-w-xs">{tr("التفاصيل التي كانت تضيع بين رسائل الواتساب تُكتب الآن في الحجز نفسه.")}</p>
             </div>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
@@ -522,8 +514,8 @@ function Landing() {
           viewport={viewportOnce}
         >
             <div className="container-editorial relative">
-            <div className="eyebrow mb-3">{tr("من حجوزات مكتملة")}</div>
-            <h2 className="font-serif text-4xl sm:text-5xl text-ivory mb-8 sm:mb-14">{tr("آراء العرائس")}</h2>
+            <div className="site-meta text-ivory/80 mb-3">{tr("من حجوزات مكتملة")}</div>
+            <h2 className="site-section text-ivory mb-8 sm:mb-14">{tr("آراء العرائس")}</h2>
             <div className="grid gap-12 lg:grid-cols-12">
               <motion.figure variants={fadeUp} className="lg:col-span-7">
                 <PhraseQuote
@@ -561,10 +553,10 @@ function Landing() {
         >
           <div className="flex items-end justify-between gap-6 mb-8 sm:mb-12 flex-wrap">
             <div>
-              <div className="eyebrow mb-3">{tr("مختارات هالِس")}</div>
-              <h2 className="font-serif text-4xl sm:text-5xl">{tr("مصوّرات اخترناهنّ لكِ")}</h2>
+              <div className="site-meta text-muted-foreground mb-3">{tr("مختارات هالِس")}</div>
+              <h2 className="site-section">{tr("مصوّرات اخترناهنّ لكِ")}</h2>
             </div>
-            <Link to="/search" className="group/all relative text-sm pb-1 hover:text-gold transition-colors">
+            <Link to="/search" className="group/all relative site-action pb-1 hover:text-gold transition-colors">
               {tr("كل المصوّرات")}
               <DrawRule className="absolute inset-x-0 bottom-0 h-px bg-current/40 group-hover/all:bg-gold" duration={1} delay={0.3} />
             </Link>
@@ -606,8 +598,8 @@ function Landing() {
                     {p.cover_url && <RiseImg src={p.cover_url} alt={tx(p.display_name)} loading="lazy" delay={i * 0.12} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                   </div>
                   <div className="pt-4 flex items-baseline justify-between gap-3">
-                    <div className="font-serif text-xl group-hover:text-gold transition-colors">{tx(p.display_name)}</div>
-                    {p.city && <div className="text-xs text-muted-foreground">{tx(p.city)}</div>}
+                    <div className="site-title group-hover:text-gold transition-colors">{tx(p.display_name)}</div>
+                    {p.city && <div className="site-meta text-muted-foreground">{tx(p.city)}</div>}
                   </div>
                 </Link>
               </motion.div>
@@ -622,7 +614,7 @@ function Landing() {
         <OpenDoor title={tr("ليومٍ لا يتكرّر.")}>
           <Link
             to={forBride ? "/search" : "/photographers/join"}
-            className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 site-action text-charcoal transition hover:opacity-90 active:scale-[0.98]"
           >
             {forBride ? tr("ابحثي عن مصوّرة") : tr("أنشئي رابطكِ")} <ArrowLeft className="h-4 w-4" />
           </Link>

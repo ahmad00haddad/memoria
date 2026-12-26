@@ -5,7 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Clock, XCircle, Hourglass } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorIcon, LightDoor } from "@/components/site/DoorScene";
+import { FeatureIcon } from "@/components/site/DoorScene";
 import { PageLoader } from "@/components/ui/loading";
 import { getOfferByToken } from "@/lib/negotiation.functions";
 import { locale } from "@/i18n";
@@ -53,7 +53,6 @@ function OfferPage() {
       <section className="container-editorial py-6 sm:py-12 max-w-xl mx-auto">
         {!offer ? (
           <div className="text-center">
-            <LightDoor className="mx-auto mb-6 w-11" />
             <h1 className="font-serif text-3xl mb-2">{t("العرض غير موجود")}</h1>
             <p className="text-muted-foreground">{error || t("الرابط غير صحيح.")}</p>
           </div>
@@ -63,7 +62,7 @@ function OfferPage() {
           const discount = offer.listed_price > 0 ? Math.round((1 - offer.offered_price / offer.listed_price) * 100) : 0;
           return (
             <div className="bg-card border border-border rounded-xl p-6 sm:p-8 text-center">
-              <DoorIcon icon={Icon} className="mx-auto mb-5 !h-[88px] !w-16 pt-4 [&_svg]:h-7 [&_svg]:w-7" />
+              <FeatureIcon icon={Icon} className="mx-auto mb-4" />
               <h1 className="font-serif text-3xl mb-2">{tx(c.title)}</h1>
               <p className="text-muted-foreground mb-5">{tx(c.text)}</p>
               <div className="rounded-xl border border-border bg-secondary/40 p-4 text-start text-sm space-y-1.5 mb-5">

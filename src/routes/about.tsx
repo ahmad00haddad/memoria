@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHero, DoorIcon } from "@/components/site/DoorScene";
+import { DoorHero, FeatureIcon } from "@/components/site/DoorScene";
 import { RiseIn } from "@/components/site/Reveal";
 import { Camera, Heart, Shield, User, MapPin, Mail } from "lucide-react";
 import { t, tx } from "@/i18n";
@@ -50,14 +50,14 @@ function AboutPage() {
         </section>
 
         <section className="mt-10 sm:mt-16 rounded-xl border border-border/60 bg-card p-5 sm:p-8">
-          <h2 className="font-serif text-2xl mb-4 sm:mb-6">{t("الكيان والتواصل")}</h2>
-          <ul className="space-y-3 text-sm">
+          <h2 className="site-title mb-4 sm:mb-6">{t("الكيان والتواصل")}</h2>
+          <ul className="space-y-3 break-words">
             <li className="flex items-start gap-3"><MapPin className="h-4 w-4 mt-1 text-gold" /><span>{t("إربد، المملكة الأردنية الهاشمية")}</span></li>
             <li className="flex items-start gap-3"><Mail className="h-4 w-4 mt-1 text-gold" /><a href="mailto:ahmad000haddad@gmail.com" className="hover:text-gold">ahmad000haddad@gmail.com</a></li>
           </ul>
-          <div className="mt-5 sm:mt-6 flex gap-3">
-            <Link to="/contact" className="text-sm rounded-full border border-border px-6 py-2.5 hover:bg-secondary">{t("تواصلي معنا")}</Link>
-            <Link to="/for-photographers" className="text-sm rounded-full bg-primary text-primary-foreground px-6 py-2.5 hover:opacity-90">{t("للمصوّرات")}</Link>
+          <div className="mt-5 sm:mt-6 flex flex-wrap gap-3">
+            <Link to="/contact" className="site-action rounded-full border border-border px-6 py-2.5 hover:bg-secondary">{t("تواصلي معنا")}</Link>
+            <Link to="/for-photographers" className="site-action rounded-full bg-primary text-primary-foreground px-6 py-2.5 hover:opacity-90">{t("للمصوّرات")}</Link>
           </div>
         </section>
       </main>
@@ -68,11 +68,11 @@ function AboutPage() {
 
 function Block({ icon: Icon, title, children }: { icon: typeof Heart; title: string; children: React.ReactNode }) {
   return (
-    <RiseIn className="flex gap-5 sm:gap-8" cols={1}>
-      <DoorIcon icon={Icon} />
+    <RiseIn className="flex gap-5 border-t border-border pt-6 sm:gap-8" cols={1}>
+      <FeatureIcon icon={Icon} />
       <div>
-        <h3 className="font-serif text-xl mb-1.5 sm:mb-2">{tx(title)}</h3>
-        <p className="text-muted-foreground leading-relaxed sm:leading-loose">{children}</p>
+        <h3 className="site-title mb-1.5 sm:mb-2">{tx(title)}</h3>
+        <p className="site-copy">{children}</p>
       </div>
     </RiseIn>
   );

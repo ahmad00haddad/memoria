@@ -1,8 +1,7 @@
-import { DoorRow } from "@/components/site/DoorScene";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHead } from "@/components/site/DoorScene";
+import { ArticleRow, DoorHead } from "@/components/site/DoorScene";
 import { BLOG_POSTS } from "@/content/blog";
 import { SITE_URL } from "@/content/site-url";
 import { t, tx } from "@/i18n";
@@ -50,7 +49,7 @@ function BlogIndex() {
           {BLOG_POSTS.map((p, i) => (
             <li key={p.slug} className="border-b border-border">
               <Link to="/blog/$slug" params={{ slug: p.slug }} className="group block">
-                <DoorRow n={i + 1} title={<h2>{tx(p.title)}</h2>}>{tx(p.excerpt)}</DoorRow>
+                <ArticleRow n={i + 1} title={<h2>{tx(p.title)}</h2>}>{tx(p.excerpt)}</ArticleRow>
               </Link>
             </li>
           ))}

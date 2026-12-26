@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHero, DoorIcon, OpenDoor } from "@/components/site/DoorScene";
+import { DoorHero, FeatureIcon } from "@/components/site/DoorScene";
 import doorBride from "@/assets/door-bride-tall.jpg";
 import { RiseIn } from "@/components/site/Reveal";
 import { Search, Shield, Star, MessageCircle, Camera, Lock, Eye, Heart, FileCheck, Bell, ReceiptText, ArrowLeft } from "lucide-react";
@@ -53,32 +53,32 @@ function ForClientsPage() {
           alt={t("باقة ورد بيد العروس")}
           aside={
             <>
-              <div className="text-xs text-muted-foreground">{t("التقييمات")}</div>
+              <div className="site-meta text-muted-foreground">{t("التقييمات")}</div>
               <div className="mt-1 font-serif text-lg leading-relaxed">{t("تقييمات فقط من عرائس أكملن الحجز")}</div>
             </>
           }
         >
-            <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
+            <Link to="/search" className="bg-charcoal text-ivory px-6 py-3 rounded-full site-action hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
               {t("ابدئي البحث الآن")}{" "}<ArrowLeft className="h-4 w-4" />
             </Link>
-            <Link to="/guide" className="border border-border px-6 py-3 rounded-full hover:bg-secondary">{t("كيف يعمل الحجز؟")}</Link>
+            <Link to="/guide" className="border border-border px-6 py-3 rounded-full site-action hover:bg-secondary">{t("كيف يعمل الحجز؟")}</Link>
         </DoorHero>
 
         <section className="container-editorial py-12 sm:py-20">
           <div className="mb-10 sm:mb-14">
-            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("لماذا نحن")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاثة أسباب لاختيار هالِس")}</h2>
+            <div className="site-meta text-muted-foreground mb-2">{t("لماذا نحن")}</div>
+            <h2 className="site-section">{t("ثلاثة أسباب لاختيار هالِس")}</h2>
           </div>
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
             {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => (
               <RiseIn key={f.title} index={i}>
-                <div className="flex gap-5 sm:block">
-                  <DoorIcon icon={f.icon} className="sm:mb-5" />
+                <div className="flex gap-5 border-t border-border pt-6 sm:block">
+                  <FeatureIcon icon={f.icon} className="sm:mb-5" />
                   <div>
-                    <h3 className="font-serif text-xl sm:text-2xl mb-2">{tx(f.title)}</h3>
-                    <p className="text-sm text-muted-foreground leading-loose">{tx(f.desc)}</p>
+                    <h3 className="site-title mb-2">{tx(f.title)}</h3>
+                    <p className="site-copy">{tx(f.desc)}</p>
                     {(f as any).link && (
-                      <a href={(f as any).link} className="mt-3 inline-flex items-center gap-1.5 text-sm text-gold hover:underline">
+                      <a href={(f as any).link} className="mt-3 inline-flex items-center gap-1.5 site-action hover:underline">
                         {tx((f as any).linkText)} <ArrowLeft className="h-4 w-4" />
                       </a>
                     )}
@@ -89,19 +89,20 @@ function ForClientsPage() {
           </div>
           {!showAll && (
             <div className="mt-12 flex">
-              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:bg-secondary">{t("عرض باقي المزايا")}</button>
+              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 site-action hover:bg-secondary">{t("عرض باقي المزايا")}</button>
             </div>
           )}
         </section>
 
-        <OpenDoor title={t("جاهزة لتجدي مصوّرتك؟")}>
-          <p className="mb-8 max-w-sm leading-loose text-ivory/75">{t("ابدئي البحث الآن وقارني الأعمال والأسعار والتوفّر في مكان واحد.")}</p>
-          <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+        <section className="container-editorial">
+          <h2 className="site-title mb-4">{t("جاهزة لتجدي مصوّرتك؟")}</h2>
+          <p className="site-copy mb-5 max-w-xl">{t("ابدئي البحث الآن وقارني الأعمال والأسعار والتوفّر في مكان واحد.")}</p>
+          <Link to="/search" className="inline-flex items-center gap-2 site-action rounded-full bg-primary px-7 py-3 text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">
             {t("ابحثي عن مصوّرة")} <ArrowLeft className="h-4 w-4" />
           </Link>
-        </OpenDoor>
+        </section>
       </main>
-      <Footer afterDoor />
+      <Footer />
     </div>
   );
 }

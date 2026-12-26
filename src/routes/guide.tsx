@@ -3,7 +3,7 @@ import { getLang, dirOf } from "@/i18n";
 import { Calendar, FileSignature, CreditCard, Star, ShieldCheck, ArrowLeft, CheckCircle2, X, Smartphone, HeartHandshake, Clock, Ban, Shield, Wallet } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHead, DoorIcon, LightSteps, OpenDoor } from "@/components/site/DoorScene";
+import { DoorHead, FeatureIcon, LightSteps } from "@/components/site/DoorScene";
 import { t, tx } from "@/i18n";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
@@ -96,57 +96,57 @@ const asSteps = (list: Step[]) =>
   list.map((s) => ({ title: tx(s.title), desc: tx(s.body), bullets: s.bullets?.map((b) => tx(b)) }));
 
 function GuidePage() {
-  // على الهاتف: رحلة واحدة ظاهرة (تبويبان) والمقارنة مطوية. الشاشات الكبيرة تعرض كل شيء.
   const [journey, setJourney] = useState<"bride" | "photographer">("bride");
   const [showCompare, setShowCompare] = useState(false);
   return (
     <div className="min-h-screen bg-background" dir={dirOf(getLang())}>
       <Header />
-      <div className="container-editorial pt-8 sm:pt-16">
+      <div className="container-editorial max-w-[760px] pt-8 sm:pt-16">
         <DoorHead eyebrow={t("دليل شامل خطوة بخطوة")} title={t("كيف يعمل هالِس؟")}>
           {t("رحلتان واضحتان: واحدة للعروس التي تبحث عن مصوّرة تثق بها، وواحدة للمصوّرة التي تريد تنظيم عملها. اختاري رحلتكِ وابدئي.")}
         </DoorHead>
       </div>
 
-      {/* تبويب الرحلتين — للهاتف فقط */}
-      <div className="sm:hidden sticky top-14 z-20 bg-background/95 backdrop-blur border-b px-4 py-3">
-        <div className="grid grid-cols-2 rounded-full border border-border p-1" role="tablist">
-          {([["bride", t("رحلة العروس")], ["photographer", t("رحلة المصوّرة")]] as const).map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={journey === k}
-              onClick={() => setJourney(k)}
-              className={`rounded-full py-2 text-sm transition ${journey === k ? "bg-charcoal text-ivory dark:bg-gold dark:text-charcoal" : "text-muted-foreground"}`}
-            >
-              {label}
-            </button>
-          ))}
+      <div className="container-editorial max-w-[760px]">
+        <div className="sticky top-14 z-20 bg-background py-2 sm:top-16">
+          <div className="grid grid-cols-2 border-b border-border" role="tablist">
+            {([["bride", t("رحلة العروس")], ["photographer", t("رحلة المصوّرة")]] as const).map(([k, label]) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={journey === k}
+                onClick={() => setJourney(k)}
+                className={`site-action -mb-px border-b-2 px-2 py-3 ${journey === k ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
 
-      <div className="container-editorial grid gap-x-16 py-10 sm:py-16 lg:grid-cols-2">
-        <section className={journey === "bride" ? "" : "hidden sm:block"}>
-          <h2 className="font-serif text-3xl sm:text-4xl">{t("رحلة العروس")}</h2>
-          <p className="mb-10 mt-2 text-sm text-muted-foreground">{t("من البحث عن مصوّرة إلى استلام صور العمر")}</p>
-          <LightSteps steps={asSteps(clientSteps)} />
-        </section>
-        <section className={`sm:max-lg:mt-20 ${journey === "photographer" ? "" : "hidden sm:block"}`}>
-          <h2 className="font-serif text-3xl sm:text-4xl">{t("رحلة المصوّرة")}</h2>
-          <p className="mb-10 mt-2 text-sm text-muted-foreground">{t("من التسجيل إلى إدارة عمل احترافي متكامل")}</p>
-          <LightSteps steps={asSteps(photographerSteps)} />
-        </section>
+        <div className="py-10">
+          <section className={journey === "bride" ? "" : "hidden"}>
+            <h2 className="site-section">{t("رحلة العروس")}</h2>
+            <p className="mb-10 mt-2 site-copy text-muted-foreground">{t("من البحث عن مصوّرة إلى استلام صور العمر")}</p>
+            <LightSteps steps={asSteps(clientSteps)} />
+          </section>
+          <section className={journey === "photographer" ? "" : "hidden"}>
+            <h2 className="site-section">{t("رحلة المصوّرة")}</h2>
+            <p className="mb-10 mt-2 site-copy text-muted-foreground">{t("من التسجيل إلى إدارة عمل احترافي متكامل")}</p>
+            <LightSteps steps={asSteps(photographerSteps)} />
+          </section>
+        </div>
       </div>
 
       {/* Comparison section */}
       <section className="container-editorial py-12 sm:py-16">
         <div className="mb-8 sm:mb-12">
-          <div className="mb-2 text-xs text-gold">{t("لماذا هالِس أفضل؟")}</div>
-          <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
+          <div className="mb-2 site-meta text-muted-foreground">{t("لماذا هالِس أفضل؟")}</div>
+          <h2 className="site-section">
             {t("الفرق بيننا وبين")}{" "}<span className="text-primary">{t("إنستغرام")}</span>{" "}{t("و")}{getLang() === "en" && " "}<span className="text-primary">{t("واتساب")}</span>
           </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+          <p className="mt-3 max-w-2xl site-copy">
             {t("نحن لا نعرض صوراً فحسب — نؤسّس تجربة حجز احترافية كاملة تحمي العروسين والمصوّرين معاً.")}
           </p>
         </div>
@@ -163,7 +163,7 @@ function GuidePage() {
           </button>
         </div>
         <div className={`${showCompare ? "mt-6" : "hidden"} sm:block sm:mt-0`}>
-        <div className="overflow-hidden rounded-xl border bg-card">
+        <div className="overflow-hidden rounded-xl border bg-card [overflow-wrap:anywhere] max-sm:[&_.lucide]:hidden max-sm:[&_.px-4]:px-2">
           {/* Header row */}
           <div className="grid grid-cols-3 border-b bg-muted/40 text-sm font-semibold text-foreground">
             <div className="border-e px-4 py-3 text-center sm:py-4">{t("النقطة")}</div>
@@ -243,11 +243,11 @@ function GuidePage() {
             { icon: Smartphone, title: t("تجربة موحّدة"), body: t("لا حاجة للتنقّل بين تطبيقات — كل شيء من البحث حتى التسليم في مكان واحد.") },
             { icon: Ban, title: t("لا مضايقات"), body: t("رقمكِ لا يظهر للعموم، وكل طلب يصلكِ بتفاصيله كاملة.") },
           ].map((card) => (
-            <div key={card.title} className="flex gap-5 sm:block">
-              <DoorIcon icon={card.icon} className="sm:mb-4" />
+            <div key={card.title} className="flex gap-5 border-t border-border pt-6 sm:block">
+              <FeatureIcon icon={card.icon} className="sm:mb-4" />
               <div>
-                <h4 className="font-serif text-xl text-foreground">{tx(card.title)}</h4>
-                <p className="mt-1.5 text-sm leading-7 text-muted-foreground">{tx(card.body)}</p>
+                <h4 className="site-title">{tx(card.title)}</h4>
+                <p className="mt-1.5 site-copy">{tx(card.body)}</p>
               </div>
             </div>
           ))}
@@ -259,38 +259,38 @@ function GuidePage() {
       <section className="container-editorial py-12 sm:py-16">
         <div className="border-t border-border pt-10">
           <div className="flex items-start gap-5 sm:gap-8">
-            <DoorIcon icon={ShieldCheck} />
+            <FeatureIcon icon={ShieldCheck} />
             <div>
-              <h3 className="font-serif text-2xl text-foreground">{t("حماية للطرفين")}</h3>
-              <p className="mt-2 text-sm leading-7 text-muted-foreground">
+              <h3 className="site-title">{t("حماية للطرفين")}</h3>
+              <p className="mt-2 site-copy">
                 {t("أسعار مكتوبة، تقويم لا يقبل الحجز المزدوج، سياسة عربون معلنة، إيصالات محفوظة، وتقييمات فقط من عرائس أتممن الحجز.")}
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link to="/" className="text-sm font-semibold text-primary hover:underline">{t("الصفحة الرئيسية")}</Link>
+                <Link to="/" className="site-action text-foreground hover:underline">{t("الصفحة الرئيسية")}</Link>
                 <span className="text-muted-foreground">·</span>
-                <Link to="/pricing" className="text-sm font-semibold text-primary hover:underline">{t("الاشتراك للمصوّرات")}</Link>
+                <Link to="/pricing" className="site-action text-foreground hover:underline">{t("الاشتراك للمصوّرات")}</Link>
                 <span className="text-muted-foreground">·</span>
-                <Link to="/search" className="text-sm font-semibold text-primary hover:underline">{t("تصفّحي المصوّرات")}</Link>
+                <Link to="/search" className="site-action text-foreground hover:underline">{t("تصفّحي المصوّرات")}</Link>
                 <span className="text-muted-foreground">·</span>
-                <a href="/blog" className="text-sm font-semibold text-primary hover:underline">{t("المدوّنة")}</a>
+                <a href="/blog" className="site-action text-foreground hover:underline">{t("المدوّنة")}</a>
                 <span className="text-muted-foreground">·</span>
-                <a href="/wedding-photographer/amman" className="text-sm font-semibold text-primary hover:underline">{t("مصورة أعراس في عمّان")}</a>
+                <a href="/wedding-photographer/amman" className="site-action text-foreground hover:underline">{t("مصورة أعراس في عمّان")}</a>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <OpenDoor title={t("ليومٍ لا يتكرّر.")}>
+      <section className="container-editorial">
         <div className="flex flex-wrap gap-3">
-          <Link to="/search" className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+          <Link to="/search" className="inline-flex items-center gap-2 site-action rounded-full bg-primary px-7 py-3 text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">
             {t("ابحثي عن مصوّرة")} <ArrowLeft className="h-4 w-4" />
           </Link>
-          <Link to="/photographers/join" className="inline-flex items-center rounded-full border border-ivory/40 px-7 py-3.5 text-ivory transition hover:bg-ivory/10">
+          <Link to="/photographers/join" className="inline-flex items-center site-action rounded-full border border-border px-7 py-3 transition hover:bg-secondary">
             {t("سجّلي كمصوّرة")}
           </Link>
         </div>
-      </OpenDoor>
-      <Footer afterDoor />
+      </section>
+      <Footer />
     </div>
   );
 }

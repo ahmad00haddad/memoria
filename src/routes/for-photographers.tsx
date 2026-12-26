@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHero, DoorIcon, OpenDoor } from "@/components/site/DoorScene";
+import { DoorHero, FeatureIcon, OpenDoor } from "@/components/site/DoorScene";
 import doorPhotographer from "@/assets/door-photographer-tall.jpg";
 import { RiseIn } from "@/components/site/Reveal";
 import { Calendar, FileSignature, MessageCircle, ListChecks, BarChart3, Bell, Camera, Image as ImageIcon, Lock, Smartphone, Globe, Sparkles, ArrowLeft, Wallet, ShieldCheck, Users } from "lucide-react";
@@ -60,36 +60,36 @@ function ForPhotographersPage() {
           aside={
             <>
               <div className="font-serif text-4xl tabular-nums">0 <span className="text-sm text-muted-foreground">{t("د.أ")}</span></div>
-              <div className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("مجاناً حتى أول عربون")}</div>
+              <div className="mt-2 site-meta text-muted-foreground">{t("مجاناً حتى أول عربون")}</div>
             </>
           }
         >
             {authed && isPhotographer ? (
-              <Link to="/dashboard" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
+              <Link to="/dashboard" className="bg-charcoal text-ivory px-6 py-3 rounded-full site-action hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
                 {t("انتقلي إلى لوحة التحكم")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             ) : (
-              <Link to="/photographers/join" className="bg-charcoal text-ivory px-6 py-3 rounded-full hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
+              <Link to="/photographers/join" className="bg-charcoal text-ivory px-6 py-3 rounded-full site-action hover:opacity-90 dark:bg-gold dark:text-charcoal inline-flex items-center gap-2">
                 {t("انضمّي مجاناً")}{" "}<ArrowLeft className="h-4 w-4" />
               </Link>
             )}
-            <Link to="/pricing" className="border border-border px-6 py-3 rounded-full hover:bg-secondary">{t("شاهدي خطط الاشتراك")}</Link>
+            <Link to="/pricing" className="border border-border px-6 py-3 rounded-full site-action hover:bg-secondary">{t("شاهدي خطط الاشتراك")}</Link>
         </DoorHero>
 
         <section className="container-editorial py-12 sm:py-20">
           <div className="mb-10 sm:mb-14">
-            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{t("المميّزات")}</div>
-            <h2 className="font-serif text-3xl sm:text-4xl">{t("ثلاث مشاكل نحلّها لكِ")}</h2>
-            <p className="text-sm text-muted-foreground mt-3 max-w-xl">{t("صُمّمت لطريقة عمل مصوّرات الأعراس في الأردن.")}</p>
+            <div className="site-meta text-muted-foreground mb-2">{t("المميّزات")}</div>
+            <h2 className="site-section">{t("ثلاث مشاكل نحلّها لكِ")}</h2>
+            <p className="site-copy mt-3 max-w-xl">{t("صُمّمت لطريقة عمل مصوّرات الأعراس في الأردن.")}</p>
           </div>
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
             {(showAll ? FEATURES : FEATURES.slice(0, MAIN)).map((f, i) => (
               <RiseIn key={f.title} index={i}>
-                <div className="flex gap-5 sm:block">
-                  <DoorIcon icon={f.icon} className="sm:mb-5" />
+                <div className="flex gap-5 border-t border-border pt-6 sm:block">
+                  <FeatureIcon icon={f.icon} className="sm:mb-5" />
                   <div>
-                    <h3 className="font-serif text-xl sm:text-2xl mb-2">{tx(f.title)}</h3>
-                    <p className="text-sm text-muted-foreground leading-loose">{tx(f.desc)}</p>
+                    <h3 className="site-title mb-2">{tx(f.title)}</h3>
+                    <p className="site-copy">{tx(f.desc)}</p>
                   </div>
                 </div>
               </RiseIn>
@@ -97,14 +97,14 @@ function ForPhotographersPage() {
           </div>
           {!showAll && (
             <div className="mt-12 flex">
-              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 text-sm hover:bg-secondary">{t("عرض باقي المزايا")}</button>
+              <button type="button" onClick={() => setShowAll(true)} className="rounded-full border border-border px-6 py-2.5 site-action hover:bg-secondary">{t("عرض باقي المزايا")}</button>
             </div>
           )}
         </section>
 
         <OpenDoor title={t("ابدئي اليوم — بدون بطاقة")}>
-          <p className="mb-8 max-w-sm leading-loose text-ivory/75">{t("مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى. كل الميزات مفتوحة.")}</p>
-          <Link to={authed && isPhotographer ? "/dashboard" : "/photographers/join"} className="inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
+          <p className="site-copy mb-5 max-w-lg text-ivory/85">{t("مجاناً حتى أول عربون تؤكّدينه، أو 90 يوماً كحد أقصى. كل الميزات مفتوحة.")}</p>
+          <Link to={authed && isPhotographer ? "/dashboard" : "/photographers/join"} className="inline-flex items-center gap-2 site-action rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">
             {authed && isPhotographer ? t("انتقلي إلى لوحة التحكم") : t("أنشئي حسابك الآن")} <ArrowLeft className="h-4 w-4" />
           </Link>
         </OpenDoor>

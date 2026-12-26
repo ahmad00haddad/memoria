@@ -20,9 +20,9 @@ function TermsPage() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="container-editorial py-8 sm:py-12 max-w-3xl">
-        <DoorHead title={tr("الشروط والأحكام")}><span className="text-sm">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</span></DoorHead>
+        <DoorHead title={tr("الشروط والأحكام")}><span className="site-meta">{tr("آخر تحديث: {0}", [new Date("2026-12-22").toLocaleDateString(locale("ar-JO"))])}</span></DoorHead>
 
-        <section className="space-y-5 sm:space-y-6 leading-relaxed sm:leading-loose">
+        <section className="site-copy space-y-6 sm:space-y-8">
           <Block t={tr("1. طبيعة المنصة")}>
             {tr("هالِس أداة إلكترونية لعرض أعمال المصوّرات وتنظيم الحجز. هي وسيط تقني فقط: ليست طرفاً في اتفاق التصوير، ولا وكيلة عن أي طرف، ولا جهة توظيف للمصوّرة، ولا ضامنة أو كفيلة لأحد. الاتفاق يُبرم مباشرة بين العميلة والمصوّرة، وهما وحدهما المسؤولتان عن تنفيذه.")}
           </Block>
@@ -72,8 +72,8 @@ function TermsPage() {
 function Block({ t, children }: { t: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="font-serif text-lg sm:text-xl mb-1.5 sm:mb-2">{tx(t)}</h2>
-      <p className="text-muted-foreground">{children}</p>
+      <h2 className="site-title mb-1.5 sm:mb-2">{tx(t)}</h2>
+      <p>{children}</p>
     </div>
   );
 }

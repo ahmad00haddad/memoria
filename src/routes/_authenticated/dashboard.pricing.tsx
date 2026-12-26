@@ -1,4 +1,4 @@
-import { NumberDoor } from "@/components/DoorSteps";
+import { MetricValue } from "@/components/DoorSteps";
 import { friendlyError } from "@/lib/friendlyErrors";
 import { useAutosave, AutosaveChip } from "@/hooks/use-autosave";
 import { g } from "@/hooks/use-gender";
@@ -338,8 +338,7 @@ function PricingMgr() {
                   onClick={() => setOpenKey(k)}
                   className="flex w-full min-w-0 items-end gap-4 rounded-xl bg-card px-4 pt-4 text-start ring-1 ring-border/70 transition-shadow hover:ring-gold/40 active:scale-[0.99]"
                 >
-                  {/* السعر يقف في باب: مضوي إذا الباقة جاهزة وظاهرة، وإطار فقط إذا كانت ناقصة أو مخفية */}
-                  <NumberDoor value={price} unit={t("د.أ")} lit={!incomplete && r.is_visible !== false} />
+                  <MetricValue value={price} unit={t("د.أ")} lit={!incomplete && r.is_visible !== false} />
                   <div className="min-w-0 flex-1 self-center pb-4">
                     <div className="truncate font-serif text-xl">{r.label ? tx(r.label) : t("باقة بلا اسم")}</div>
                     <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
@@ -451,7 +450,7 @@ function PricingMgr() {
           </AnimatePresence>
 
           <button onClick={add} className="group flex w-full items-end gap-4 rounded-xl border border-dashed border-border px-4 pt-4 text-start text-muted-foreground transition-colors hover:border-gold/60 hover:text-foreground">
-            <span className="grid h-[92px] w-[68px] shrink-0 place-items-center rounded-t-full border border-b-0 border-dashed border-gold/60 pt-3 transition-colors group-hover:bg-gold/15"><Plus className="h-5 w-5" /></span>
+            <span className="grid w-16 shrink-0 place-items-center pb-4"><Plus className="h-5 w-5" /></span>
             <span className="self-center pb-4 text-sm">{t("إضافة باقة جديدة")}</span>
           </button>
         </div>

@@ -461,10 +461,10 @@ function AccentDot({ color, label, on, onPick }: { color?: string; label: string
 function Block({ icon, title, hint, children }: { icon: React.ReactNode; title: string; hint?: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rise-in rounded-xl border border-border bg-card p-4 sm:p-5">
+    <div className="rise-in border-t border-border py-5 sm:py-6">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} className="flex w-full items-center gap-3 text-start sm:pointer-events-none">
-        <span className="grid h-[46px] w-[34px] shrink-0 place-items-center rounded-t-full bg-secondary pt-1.5 text-gold [&_svg]:h-4 [&_svg]:w-4">{icon}</span>
-        <h2 className="font-serif text-xl flex-1 sm:text-2xl">{title}</h2>
+        <span className="shrink-0 text-muted-foreground [&_svg]:size-5 [&_svg]:stroke-[1.5]">{icon}</span>
+        <h2 className="site-title flex-1">{title}</h2>
         <ChevronDown className={`sm:hidden h-4 w-4 text-muted-foreground transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
       </button>
       <div className={`${open ? "block rise-in" : "hidden"} sm:block`}>

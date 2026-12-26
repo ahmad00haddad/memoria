@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHead, DoorIcon } from "@/components/site/DoorScene";
+import { DoorHead, FeatureIcon } from "@/components/site/DoorScene";
 import { Mail, MessageCircle, Clock, MapPin, CheckCircle } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
@@ -100,20 +100,20 @@ function ContactPage() {
           {sent ? (
             <div className="rounded-xl border border-border/60 bg-card p-8 flex flex-col items-center justify-center text-center gap-4">
               <CheckCircle className="h-12 w-12 text-gold animate-pop check-draw" />
-              <h2 className="font-serif text-2xl">{t("تم إرسال رسالتك!")}</h2>
+              <h2 className="site-title">{t("تم إرسال رسالتك!")}</h2>
               <p className="text-muted-foreground text-sm">
                 {t("وصلت رسالتك بنجاح. سنتواصل معكِ على البريد الإلكتروني خلال يومي عمل.")}
               </p>
               <button
                 onClick={() => setSent(false)}
-                className="text-xs text-muted-foreground hover:text-foreground underline mt-2"
+                className="site-meta text-muted-foreground hover:text-foreground underline mt-2"
               >
                 {t("إرسال رسالة أخرى")}
               </button>
             </div>
           ) : (
             <form onSubmit={submit} className="rounded-xl border border-border/60 bg-card p-4 sm:p-6 space-y-4">
-              <h2 className="font-serif text-2xl">{t("أرسلي رسالة")}</h2>
+              <h2 className="site-title">{t("أرسلي رسالة")}</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field name="name" label={t("الاسم")} required />
                 <Field name="phone" label={t("الهاتف (اختياري)")} type="tel" />
@@ -133,11 +133,11 @@ function ContactPage() {
               <button
                 disabled={submitting}
                 type="submit"
-                className="w-full rounded-full bg-primary text-primary-foreground py-3 text-sm hover:opacity-90 disabled:opacity-50 transition-opacity"
+                className="site-action w-full rounded-full bg-primary text-primary-foreground py-3 hover:opacity-90 disabled:opacity-50 transition-opacity"
               >
                 {submitting ? t("جاري الإرسال...") : t("إرسال الرسالة")}
               </button>
-              <p className="text-xs text-muted-foreground">
+              <p className="site-meta text-muted-foreground">
                 {t("رسالتك ستصلنا مباشرة وستُحفظ بشكل آمن. لن يتم مشاركة بياناتك مع أي طرف آخر.")}
               </p>
             </form>
@@ -151,11 +151,11 @@ function ContactPage() {
 
 function Item({ icon: Icon, label, children, className = "flex" }: { icon: typeof Mail; label: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={`gap-4 ${className}`}>
-      <DoorIcon icon={Icon} />
+    <div className={`gap-4 border-t border-border pt-5 ${className}`}>
+      <FeatureIcon icon={Icon} />
       <div className="min-w-0 [overflow-wrap:anywhere]">
-        <div className="text-xs uppercase ltr:tracking-[0.2em] text-muted-foreground mb-1">{tx(label)}</div>
-        <div className="text-sm leading-relaxed">{children}</div>
+        <div className="site-meta text-muted-foreground mb-1">{tx(label)}</div>
+        <div className="site-copy">{children}</div>
       </div>
     </div>
   );

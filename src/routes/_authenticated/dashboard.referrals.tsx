@@ -1,4 +1,4 @@
-import { NumberDoor } from "@/components/DoorSteps";
+import { MetricValue } from "@/components/DoorSteps";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { g } from "@/hooks/use-gender";
 import { PageLoader } from "@/components/ui/loading";
@@ -80,11 +80,11 @@ function ReferralsPage() {
 
         <div className="grid grid-cols-2 gap-4 mb-8">
           <div className="flex flex-wrap items-end gap-x-4 rounded-xl border border-border bg-card px-5 pt-5">
-            <NumberDoor value={Math.round(joined)} lit={Math.round(joined) > 0} />
+            <MetricValue value={Math.round(joined)} lit={Math.round(joined) > 0} />
             <div className="min-w-[5rem] flex-1 self-center py-3 text-sm text-muted-foreground">{tr("زميلات سجّلن")}{pending > 0 ? tr("· {0} بانتظار الاشتراك", [pending]) : ""}</div>
           </div>
           <div className="flex flex-wrap items-end gap-x-4 rounded-xl border border-border bg-card px-5 pt-5">
-            <NumberDoor value={Math.round(earnedDays)} lit={Math.round(earnedDays) > 0} />
+            <MetricValue value={Math.round(earnedDays)} lit={Math.round(earnedDays) > 0} />
             <div className="min-w-[5rem] flex-1 self-center py-3 text-sm text-muted-foreground">{tr("يوماً مجانياً ربحتِها")}</div>
           </div>
         </div>
@@ -114,8 +114,8 @@ function ReferralsPage() {
 
         <ol className="grid gap-3 text-sm sm:grid-cols-3">
           {[g(tr("أرسلي رابطك لزميلة"), tr("أرسل رابطك لزميلة")), tr("تسجّل وتستخدمها مجاناً حتى أول عربون"), g(tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لكِ", [REWARD_DAYS]), tr("عند أول اشتراك مدفوع لها، يُضاف {0} يوماً لك", [REWARD_DAYS]))].map((t, i) => (
-            <li key={t} className="flex items-center gap-3 rounded-xl bg-secondary/50 p-4">
-              <span className="grid h-9 w-[26px] shrink-0 place-items-center rounded-t-full bg-gold/25 pt-1 font-serif text-sm text-foreground">{i + 1}</span>
+            <li key={t} className="flex items-baseline gap-4 border-t border-border py-4">
+              <span className="shrink-0 font-serif text-2xl tabular-nums text-muted-foreground">{i + 1}</span>
               <span>{tx(t)}</span>
             </li>
           ))}

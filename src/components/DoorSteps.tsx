@@ -1,6 +1,4 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
-import { useIntro } from "@/lib/intro";
 import { t, tx } from "@/i18n";
 
 export type BookingStage = { key: string; label: string; done: boolean };
@@ -82,41 +80,29 @@ export function OpeningDoor({ open, moment, start = false, className = "h-[108px
   );
 }
 
-/** Every stage is a door. A finished one is lit, the current one is opening, the rest wait in outline. */
+/** The line follows reading direction. Only the first unfinished stage has an opening. */
 export function DoorSteps({ stages, onDark = false, label, className = "" }: { stages: BookingStage[]; onDark?: boolean; label?: string; className?: string }) {
-  const intro = useIntro();
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(true), []);
   const current = stages.findIndex((s) => !s.done);
-  const wait = onDark ? "text-ivory/25 dark:text-foreground/25" : "text-foreground/20";
+  const sand = onDark ? "bg-[#E6DACF]/35" : "bg-border dark:bg-[#E6DACF]/35";
   return (
-    <ol className={`grid ${className}`} style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }} aria-label={label ?? t("مراحل الحجز")}>
+    <ol className={`relative grid ${current >= 0 ? "max-sm:pb-8" : ""} ${className}`} style={{ gridTemplateColumns: `repeat(${stages.length}, minmax(0, 1fr))` }} aria-label={label ?? t("مراحل الحجز")}>
       {stages.map((s, i) => {
         const now = i === current;
-        const light = s.done ? 1 : now ? 0.42 : 0;
         return (
-          <li key={s.key} aria-current={now ? "step" : undefined} className="flex flex-col items-center text-center">
-            <svg viewBox="0 0 40 46" aria-hidden className="h-10 w-full max-w-[40px] overflow-visible sm:h-12">
-              <defs>
-                <clipPath id={`door-${s.key}`}><path d="M8 45V18a12 12 0 0 1 24 0v27z" /></clipPath>
-              </defs>
-              <g clipPath={`url(#door-${s.key})`}>
-                <motion.rect
-                  x="8" width="24" height="40" fill="#C9AC92"
-                  initial={intro ? { y: 46 } : false}
-                  animate={{ y: on || !intro ? 45 - 39 * light : 46 }}
-                  transition={{ duration: 0.9, delay: intro ? 0.15 + i * 0.09 : 0, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </g>
-              <path
-                d="M8 45V18a12 12 0 0 1 24 0v27" fill="none" strokeWidth="1" stroke="currentColor"
-                className={s.done || now ? "text-[#C9AC92]" : wait}
-              />
-            </svg>
-            {/* one floor under all the doors */}
-            <span className={`h-px w-full ${s.done ? "bg-[#C9AC92]" : onDark ? "bg-ivory/15 dark:bg-border" : "bg-border"}`} />
+          <li key={s.key} aria-current={now ? "step" : undefined} className="flex min-w-0 flex-col items-center text-center">
+            <span id={`door-${s.key}`} aria-hidden className="flex h-6 w-full items-end">
+              {now ? (
+                <>
+                  <span className={`h-px flex-1 ${i > 0 ? "bg-[#C9AC92]" : sand}`} />
+                  <span className={`h-6 w-4 rounded-t-full border border-b-0 ${onDark ? "border-ivory" : "border-foreground"}`} />
+                  <span className={`h-px flex-1 ${sand}`} />
+                </>
+              ) : (
+                <span className={`h-px w-full ${s.done ? "bg-[#C9AC92]" : sand}`} />
+              )}
+            </span>
             <span
-              className={`mt-2 px-0.5 text-[10px] leading-tight sm:text-[11px] ${now ? "text-gold" : `hidden sm:inline ${onDark ? (s.done ? "text-ivory/80 dark:text-foreground" : "text-ivory/60 dark:text-muted-foreground") : s.done ? "text-foreground" : "text-muted-foreground"}`}`}
+              className={`mt-2 px-0.5 text-[13px] leading-snug [overflow-wrap:anywhere] ${now ? "font-semibold max-sm:absolute max-sm:inset-x-0 max-sm:top-6" : "hidden sm:inline"} ${onDark ? "text-ivory" : now || s.done ? "text-foreground" : "text-muted-foreground"}`}
             >
               {tx(s.label)}
             </span>
@@ -127,13 +113,13 @@ export function DoorSteps({ stages, onDark = false, label, className = "" }: { s
   );
 }
 
-/** A number standing in a door: lit when it counts, outline when it waits. */
-export function NumberDoor({ value, unit, lit = true, className = "h-[92px] w-[68px]" }: { value: string | number; unit?: string; lit?: boolean; className?: string }) {
+/** Prices and totals retain the distinction between active and inactive values. */
+export function MetricValue({ value, unit, lit = true }: { value: string | number; unit?: string; lit?: boolean }) {
   const n = String(value);
   return (
-    <span className={`flex shrink-0 flex-col items-center justify-center rounded-t-full pt-3 ${className} ${lit ? "bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] text-[#2E2622]" : "border border-b-0 border-[#C9AC92] text-foreground"}`}>
+    <span className={`flex w-16 shrink-0 flex-col items-center self-center pb-4 [overflow-wrap:anywhere] ${lit ? "text-foreground" : "text-muted-foreground"}`}>
       <span className={`font-serif leading-none tabular-nums ${n.length > 4 ? "text-lg" : n.length > 3 ? "text-2xl" : "text-3xl"}`}>{n}</span>
-      {unit && <span className="mt-1.5 text-[11px] leading-none">{unit}</span>}
+      {unit && <span className="mt-1.5 text-[13px] leading-none">{unit}</span>}
     </span>
   );
 }

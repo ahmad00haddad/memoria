@@ -322,6 +322,47 @@ html.dark:not([data-pfont], :has([data-pf-page])) {
   padding-inline: 1.25rem;
 }
 
+/* Opt-in public typography. Photographer pages keep their own theme and scale. */
+@utility site-headline {
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 6.25vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+@utility site-section {
+  font-family: var(--serif);
+  font-size: clamp(1.8125rem, 4vw, 2.625rem);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+@utility site-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  @media (min-width: 40rem) { font-size: 1.5rem; }
+}
+@utility site-copy {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.8;
+  @media (min-width: 40rem) { font-size: 1.125rem; }
+}
+@utility site-action {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+@utility site-meta {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  @media (min-width: 40rem) { font-size: 0.875rem; }
+}
+
 @utility font-script {
   font-family: var(--script);
   font-weight: 400;
@@ -823,14 +864,11 @@ input[type="checkbox"]:checked:focus, input[type="radio"]:checked:focus { animat
 @keyframes modal-in { from { scale: 0.9; opacity: 0; } to { scale: 1; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .elastic-modal { animation: none; } }
 
-/* Quiet settle: small things arrive from 0.9 with a hair of overshoot */
-.settle-in { animation: settle-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@keyframes settle-in { from { scale: 0.9; opacity: 0; } to { scale: 1; opacity: 1; } }
 /* Error messages drop 4px into place */
 [role="alert"], [id$="-form-item-message"] { animation: alert-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @keyframes alert-in { from { translate: 0 -4px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .settle-in, [role="alert"], [id$="-form-item-message"] { animation: none; }
+  [role="alert"], [id$="-form-item-message"] { animation: none; }
 }
 
 /* Quiet arrivals: tab panels rise 6px, picked package lifts 2px, new photos settle, toggled days tick */

@@ -305,7 +305,7 @@ function Onboarding() {
 
         <DoorSteps
           label={tr("إعداد الحساب")}
-          className="mb-8 [&_li>span:last-child]:hidden"
+          className="mb-8 max-sm:pb-0! [&_li>span:last-child]:hidden"
           stages={STEPS_().map((x, i) => ({ key: `setup-${i}`, label: x.title, done: i < step }))}
         />
 
@@ -325,9 +325,7 @@ function Onboarding() {
           transition={{ duration: 0.22 }}
         >
           <div className="flex items-start gap-4 mb-6">
-            <div className="grid h-[62px] w-[45px] place-items-center rounded-t-full bg-secondary pt-2 shrink-0">
-              <Icon className="h-6 w-6 text-gold" />
-            </div>
+            <Icon className="mt-1 size-6 shrink-0 text-muted-foreground" strokeWidth={1.5} />
             <div>
               <div className="text-xs text-muted-foreground mb-1">{tr("الخطوة {0} من {1}", [step + 1, STEPS_().length])}</div>
               <h1 className="font-serif text-3xl leading-tight">{tx(s.title)}</h1>

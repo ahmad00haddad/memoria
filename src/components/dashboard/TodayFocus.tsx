@@ -77,9 +77,7 @@ export function TodayFocus({ items, whatsNew }: { items: FocusItem[]; whatsNew?:
             animate={{ opacity: 1 }}
             className="flex items-center gap-4 rounded-xl border border-border bg-card p-6"
           >
-            <div className="grid h-14 w-10 shrink-0 place-items-center rounded-t-full bg-gradient-to-b from-[#EBDDD1] to-[#C9AC92] pt-2 text-[#2E2622]">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
+            <CheckCircle2 className="size-6 shrink-0 text-muted-foreground" strokeWidth={1.5} />
             <div>
               <div className="font-serif text-xl">{t("لا شيء عاجل اليوم")}</div>
               <p className="text-sm text-muted-foreground">{g(t("كل الطلبات مرتّبة. استمتعي بيومك."), t("كل الطلبات مرتّبة. استمتع بيومك."))}</p>

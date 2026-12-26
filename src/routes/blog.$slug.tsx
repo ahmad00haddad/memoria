@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { DoorHead, DoorRow, OpenDoor } from "@/components/site/DoorScene";
+import { DoorHead, ArticleRow } from "@/components/site/DoorScene";
 import { BLOG_POSTS } from "@/content/blog";
 import { SITE_URL } from "@/content/site-url";
 import { locale } from "@/i18n";
@@ -72,22 +72,22 @@ function BlogPostPage() {
       <Header />
       <main>
         <article className="container-editorial max-w-3xl py-8 sm:py-20">
-          <nav className="text-xs text-muted-foreground mb-4">
+          <nav className="site-meta text-muted-foreground mb-4">
             <a href="/blog" className="hover:text-gold">{tr("المدوّنة")}</a>
           </nav>
           <DoorHead title={tx(post.title)}>
-            <time dateTime={post.datePublished} className="text-xs text-muted-foreground">
+            <time dateTime={post.datePublished} className="site-meta text-muted-foreground">
               {new Date(post.datePublished).toLocaleDateString(locale("ar-JO"), { year: "numeric", month: "long", day: "numeric" })}
             </time>
           </DoorHead>
           {post.sections.map((s) => (
             <section key={s.h}>
-              <h2 className="font-serif text-xl sm:text-2xl mt-7 sm:mt-10 mb-2 sm:mb-3">{tx(s.h)}</h2>
+              <h2 className="site-section mt-7 sm:mt-10 mb-2 sm:mb-3">{tx(s.h)}</h2>
               {s.p.map((t, i) => (
-                <p key={i} className="leading-relaxed sm:leading-loose mb-3 sm:mb-4">{tx(t)}</p>
+                <p key={i} className="site-copy mb-3 sm:mb-4">{tx(t)}</p>
               ))}
               {s.list && (
-                <ul className="list-disc ps-6 space-y-1 mb-4 leading-relaxed sm:leading-loose">
+                <ul className="list-disc ps-6 space-y-1 mb-4 site-copy">
                   {s.list.map((li) => (
                     <li key={li}>{tx(li)}</li>
                   ))}
@@ -96,20 +96,21 @@ function BlogPostPage() {
             </section>
           ))}
 
-          <h2 className="font-serif text-xl mt-8 sm:mt-12 mb-3 sm:mb-4">{tr("مقالات ذات صلة")}</h2>
+          <h2 className="site-section mt-8 sm:mt-12 mb-3 sm:mb-4">{tr("مقالات ذات صلة")}</h2>
           <ul>
             {related.map((r, i) => (
               <li key={r.slug} className="border-b border-border">
-                <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block"><DoorRow n={i + 1} title={tx(r.title)} /></Link>
+                <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block"><ArticleRow n={i + 1} title={tx(r.title)} /></Link>
               </li>
             ))}
           </ul>
         </article>
-        <OpenDoor title={tr("جاهزة للبحث عن مصوّرتك؟")}>
-          <Link to="/search" className="inline-flex items-center rounded-full bg-gold px-7 py-3.5 text-charcoal transition hover:opacity-90 active:scale-[0.98]">{tr("تصفّحي المصوّرات")}</Link>
-        </OpenDoor>
+        <section className="container-editorial max-w-3xl">
+          <h2 className="site-title mb-4">{tr("جاهزة للبحث عن مصوّرتك؟")}</h2>
+          <Link to="/search" className="inline-flex items-center site-action rounded-full bg-primary px-7 py-3 text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">{tr("تصفّحي المصوّرات")}</Link>
+        </section>
       </main>
-      <Footer afterDoor />
+      <Footer />
     </div>
   );
 }

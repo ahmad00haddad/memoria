@@ -5,7 +5,6 @@ import { emailTypoSuggestion, passwordStrength } from "@/lib/form-hints";
 import { AnimatePresence, motion } from "framer-motion";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { LightDoor } from "@/components/site/DoorScene";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { friendlyError } from "@/lib/friendlyErrors";
@@ -181,7 +180,7 @@ function JoinPage() {
       <div className="container-editorial py-6 sm:py-12 max-w-lg">
         {confirmSent ? (
           <div className="bg-card border border-border rounded-xl p-6 shadow-soft text-center">
-            <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("تحقّقي من بريدك")}</div>
+            <div className="site-meta text-muted-foreground mb-3">{tr("تحقّقي من بريدك")}</div>
             <h1 className="font-serif text-3xl mb-3">{tr("رابط تفعيل في طريقه إليكِ")}</h1>
             <p className="text-sm text-muted-foreground leading-relaxed mb-2">
               {tr("أرسلنا رابط تفعيل إلى")}{" "}<strong dir="ltr">{tx(confirmSent)}</strong>{tr(". افتحي الرابط لإكمال إنشاء حسابكِ.")}
@@ -209,10 +208,9 @@ function JoinPage() {
           </div>
         ) : (<>
         <div className="text-center mb-5 sm:mb-8">
-          <div className="hidden sm:block"><LightDoor className="mx-auto mb-6 w-11" /></div>
-          <div className="text-xs uppercase ltr:tracking-[0.3em] text-gold mb-2">{tr("بوابة المصوّرات")}</div>
-          <h1 className="font-serif text-3xl sm:text-4xl">{tr("انضمي إلى هالِس")}</h1>
-          <p className="text-sm text-muted-foreground mt-2">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق. مجاناً حتى أول عربون، وبدون بطاقة.")}</p>
+          <div className="site-meta text-muted-foreground mb-3">{tr("بوابة المصوّرات")}</div>
+          <h1 className="site-section">{tr("انضمي إلى هالِس")}</h1>
+          <p className="site-copy mt-3">{tr("حسابكِ خلال دقيقة، وملفكِ جاهز خلال 5 دقائق. مجاناً حتى أول عربون، وبدون بطاقة.")}</p>
         </div>
         <div className="mb-4 space-y-3">
           <p className="text-center text-xs text-muted-foreground">
@@ -276,7 +274,7 @@ function JoinPage() {
             )}
           </div>
           <AnimatePresence initial={false}>{err && <motion.p key="join-error" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }} className="overflow-hidden text-sm text-destructive">{friendlyError(err)}</motion.p>}</AnimatePresence>
-          <button disabled={loading || uState === "taken"} className="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
+          <button disabled={loading || uState === "taken"} className="site-action w-full inline-flex items-center justify-center gap-2 bg-charcoal text-ivory py-3 rounded-full hover:opacity-90 disabled:opacity-60 active:scale-[0.99] transition-transform dark:bg-gold dark:text-charcoal">
             {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />}
             {loading ? tr("ننشئ حسابك…") : tr("إنشاء حسابي")}
           </button>

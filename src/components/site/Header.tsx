@@ -174,7 +174,7 @@ export function Header() {
           <BrandLogo />
         </Link>
         </div>
-        <nav className="ms-auto flex items-center gap-1 max-sm:flex-wrap max-sm:justify-end sm:gap-2 text-sm">
+        <nav className="ms-auto flex items-center gap-1 max-sm:flex-wrap max-sm:justify-end sm:gap-2 text-sm lg:text-base lg:font-semibold">
           {/* ── روابط تكيّفية حسب دور الزائر ── */}
           {authed && isPhotographer ? (
             // ── مصوّرة مسجّلة: أدوات عملها بدل روابط العرائس ──
@@ -188,7 +188,7 @@ export function Header() {
           ) : authed ? (
             // ── مسجّل دخول: عرض الروابط الكاملة ──
             <>
-              <NavLink to="/search" className="hidden sm:inline-flex">{t("ابحث عن مصوّر")}</NavLink>
+              <NavLink to="/search" className="hidden sm:inline-flex">{t("ابحثي عن مصوّرة")}</NavLink>
               <NavLink to="/guide" className="hidden md:inline-flex">{t("كيف يعمل")}</NavLink>
             </>
           ) : visitorRole === "client" ? (
@@ -229,7 +229,7 @@ export function Header() {
           ) : (
             // ── زائر جديد بدون دور محفوظ: روابط محايدة ──
             <>
-              <NavLink to="/search" className="hidden sm:inline-flex">{t("ابحث عن مصوّر")}</NavLink>
+              <NavLink to="/search" className="hidden sm:inline-flex">{t("ابحثي عن مصوّرة")}</NavLink>
               <NavLink to="/for-photographers" className="hidden lg:inline-flex">{t("للمصوّرات")}</NavLink>
             </>
           )}
