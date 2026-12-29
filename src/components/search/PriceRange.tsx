@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import * as SliderPrimitive from "@radix-ui/react-slider";
-import { t as tr, locale } from "@/i18n";
+import { t as tr, locale, dirOf, getLang } from "@/i18n";
 
 const MAX = 3000;
 const STEP = 50;
@@ -32,6 +32,7 @@ export function PriceRange({
         <span>{vals[1] >= MAX ? tr("{0}+ د.أ", [fmt(MAX)]) : tr("{0} د.أ", [fmt(vals[1])])}</span>
       </div>
       <SliderPrimitive.Root
+        dir={dirOf(getLang())}
         min={0}
         max={MAX}
         step={STEP}
@@ -45,8 +46,8 @@ export function PriceRange({
         <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-border">
           <SliderPrimitive.Range className="absolute h-full bg-gold" />
         </SliderPrimitive.Track>
-        <SliderPrimitive.Thumb aria-label={tr("الحد الأدنى للسعر")} className="jelly-thumb block h-5 w-5 rounded-full border-2 border-gold bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60" />
-        <SliderPrimitive.Thumb aria-label={tr("الحد الأعلى للسعر")} className="jelly-thumb block h-5 w-5 rounded-full border-2 border-gold bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60" />
+        <SliderPrimitive.Thumb aria-label={tr("الحد الأدنى للسعر")} className="jelly-thumb block h-6 w-6 rounded-full border-2 border-gold bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60" />
+        <SliderPrimitive.Thumb aria-label={tr("الحد الأعلى للسعر")} className="jelly-thumb block h-6 w-6 rounded-full border-2 border-gold bg-background shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60" />
       </SliderPrimitive.Root>
     </div>
   );

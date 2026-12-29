@@ -324,6 +324,7 @@ function SearchPage() {
                               value={minPrice}
                               onChange={(e) => setMinPrice(e.target.value)}
                               placeholder={tr("من")}
+                              aria-label={tr("الحد الأدنى للسعر")}
                               className="w-1/2 rounded-md border border-input bg-background px-3 py-2.5 text-sm"
                             />
                             <input
@@ -333,6 +334,7 @@ function SearchPage() {
                               value={maxPrice}
                               onChange={(e) => setMaxPrice(e.target.value)}
                               placeholder={tr("إلى")}
+                              aria-label={tr("الحد الأعلى للسعر")}
                               className="w-1/2 rounded-md border border-input bg-background px-3 py-2.5 text-sm"
                             />
                           </div>
